@@ -285,9 +285,9 @@
    * (F1≈650, F2≈1150, F3≈2500 Hz); inhale ≈ a whispered "hii/hff", thinner and higher, through a narrower
    * tract. The airflow drives both loudness AND brightness (more flow = more high-frequency turbulence), and
    * the flow is never perfectly steady (slow wobble). That coupling is what makes it read as a body, not hiss. */
-  function fireWhisper(c, now, d, isInhale, level, warmth, out, nodes) {
+  function fireWhisper(c, now, d, isInhale, level, warmth, out, nodes, opt = {}) {
     const buf = getWhisperBuffer(c); if (!buf) return null;
-    const env = breathCurve(isInhale, 128, Math.random() * 10);
+    const env = opt.even && !isInhale ? evenExhaleCurve(128, Math.random() * 10) : breathCurve(isInhale, 128, Math.random() * 10);
     const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
     const pre = c.createGain(); pre.gain.value = 1;
     // flow-driven brightness: the tract opens up and the turbulence brightens with the flow
@@ -307,6 +307,15 @@
       const g = c.createGain(); g.gain.value = a;
       pre.connect(bp); bp.connect(g); g.connect(sum);
     });
+    // optional soft "sh" through rounded lips (4-7-8 exhale): a wide, low-Q band taken before the darkening,
+    // kept well under 3 kHz so it reads as a hush, never as hiss
+    if (opt.sh > 0) {
+      const shBp = c.createBiquadFilter(); shBp.type = "bandpass"; shBp.Q.value = 1.1;
+      shBp.frequency.setValueAtTime(2000, now); shBp.frequency.linearRampToValueAtTime(1800, now + d);
+      const shLp = c.createBiquadFilter(); shLp.type = "lowpass"; shLp.frequency.value = 2900; shLp.Q.value = 0.3;
+      const shG = c.createGain(); shG.gain.value = 0.5 * Math.min(1, opt.sh) * breathSoft;
+      hp.connect(shBp); shBp.connect(shLp); shLp.connect(shG); shG.connect(sum);
+    }
     // a little unfiltered aspiration on top (lips/nostrils), very quiet
     const asp = c.createGain(); asp.gain.value = (isInhale ? 0.05 : 0.03) * breathSoft * breathSoft; pre.connect(asp); asp.connect(sum);
     // unsteady flow: slow wobble of the level
@@ -349,6 +358,22 @@
     a[0] = 0; a[n - 1] = 0;
     return a;
   }
+  // a long, even stream (4-7-8 exhale "to the end of eight"): soft opening, steady flow, gentle close
+  function evenExhaleCurve(n, seed) {
+    const a = new Float32Array(n);
+    let wob = 0, wv = 0;
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      const open = Math.sin(Math.min(1, u / 0.12) * Math.PI * 0.5);
+      const close = u > 0.82 ? Math.cos(((u - 0.82) / 0.18) * Math.PI * 0.5) : 1;
+      const v = Math.pow(open, 1.6) * (1 - u * 0.3) * Math.pow(close, 1.2);
+      wv += (Math.sin(seed + i * 0.9) * 0.5 + (Math.random() - 0.5)) * 0.06;
+      wv *= 0.85; wob += wv; wob *= 0.9;
+      a[i] = Math.max(0, v * (1 + wob * 0.5));
+    }
+    a[0] = 0; a[n - 1] = 0;
+    return a;
+  }
   const liveBreaths = new Set();
   let breathTexture = "whisper";
   let breathSpace = 0.5;
@@ -370,8 +395,10 @@
     } catch (_) {}
   }
   /**
-   * playBreath({ inhale, dur, level, warmth })
+   * playBreath({ inhale, dur, level, warmth, fill, even, sh })
    * level 0..1 (≈ loudness, default 0.5), warmth 0..1 (darker = calmer).
+   * fill: share of `dur` the sound occupies; even: a steady exhale stream instead of a let-go sigh;
+   * sh 0..1: a soft "sh" through the lips on the exhale (4-7-8).
    */
   function playBreath(o = {}) {
     if (!soundEnabled) return;
@@ -392,7 +419,8 @@
           // the previous breath simply finishes its own tail underneath this one
           const now = c.currentTime + 0.01;
           // breaths don't fill the whole phase: leave air between them so the sound stays sparse
-          const d = Math.max(0.45, dur * (texture === "whisper" ? (isInhale ? 0.85 : 0.8) : texture === "air" ? (isInhale ? 0.6 : 0.5) : (isInhale ? 0.72 : 0.62)));
+          const fill = o.fill > 0 ? Math.min(1, o.fill) : (texture === "whisper" ? (isInhale ? 0.85 : 0.8) : texture === "air" ? (isInhale ? 0.6 : 0.5) : (isInhale ? 0.72 : 0.62));
+          const d = Math.max(0.45, dur * fill);
           const gain = c.createGain();
           gain.gain.setValueAtTime(0, now);
           const peak = (texture === "air" ? 0.05 : 0.035) + level * (texture === "air" ? 0.05 : 0.05);
@@ -409,7 +437,7 @@
           if (texture === "whisper") {
             gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(1, now);
             dry.gain.value = 0.8; // a close breath, with only a touch of the space around it
-            const w = fireWhisper(c, now, d, isInhale, level, warmth, gain, nodes);
+            const w = fireWhisper(c, now, d, isInhale, level, warmth, gain, nodes, { even: Boolean(o.even), sh: Number(o.sh) || 0 });
             if (!w) return;
             const rec = { src: w.src, gain: w.gain, fader };
             liveBreaths.add(rec);
