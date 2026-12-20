@@ -292,12 +292,12 @@
     const pre = c.createGain(); pre.gain.value = 1;
     // flow-driven brightness: the tract opens up and the turbulence brightens with the flow
     const tilt = c.createBiquadFilter(); tilt.type = "lowpass"; tilt.Q.value = 0.4;
-    const lo = isInhale ? 900 : 800, hi = (isInhale ? 2600 : 2200) * (1.05 - warmth * 0.25);
+    const lo = (isInhale ? 900 : 800) * breathSoft, hi = (isInhale ? 2600 : 2200) * (1.05 - warmth * 0.25) * breathSoft;
     tilt.frequency.setValueCurveAtTime(env.map((v) => lo + (hi - lo) * Math.sqrt(v)), now, d);
     const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = isInhale ? 380 : 260; hp.Q.value = 0.6;
     src.connect(hp); hp.connect(tilt); tilt.connect(pre);
     // low Q and weak upper formants: a soft, relaxed tract — high Q sounded hollow and raspy ("a mummy breathing")
-    const F = isInhale ? [[520, 2.2, 0.7], [1400, 2.6, 0.55], [2400, 3, 0.18]] : [[600, 2, 1], [1100, 2.4, 0.5], [2300, 3, 0.12]];
+    const F = isInhale ? [[500, 1.7, 0.75], [1300, 2, 0.45], [2300, 2.4, 0.1]] : [[560, 1.5, 1], [1050, 1.8, 0.4], [2200, 2.4, 0.06]];
     const sum = c.createGain(); sum.gain.value = 1;
     F.forEach(([f, q, a], i) => {
       const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = q;
@@ -308,7 +308,7 @@
       pre.connect(bp); bp.connect(g); g.connect(sum);
     });
     // a little unfiltered aspiration on top (lips/nostrils), very quiet
-    const asp = c.createGain(); asp.gain.value = isInhale ? 0.05 : 0.03; pre.connect(asp); asp.connect(sum);
+    const asp = c.createGain(); asp.gain.value = (isInhale ? 0.05 : 0.03) * breathSoft * breathSoft; pre.connect(asp); asp.connect(sum);
     // unsteady flow: slow wobble of the level
     const wob = c.createOscillator(); wob.frequency.value = 1.2 + Math.random() * 1.2;
     const wobG = c.createGain(); wobG.gain.value = 0.035; const flow = c.createGain(); flow.gain.value = 1;
@@ -351,7 +351,9 @@
   }
   const liveBreaths = new Set();
   let breathTexture = "whisper";
-  let breathSpace = 0.35;
+  let breathSpace = 0.5;
+  let breathSoft = 0.78; // < 1 = darker, softer
+  function setBreathSoft(v) { breathSoft = Math.max(0.4, Math.min(1.2, Number(v))); }
   function setBreathSpace(v) { breathSpace = Math.max(0, Math.min(2, Number(v))); }
   function setBreathTexture(t) { breathTexture = ["glass", "air", "whisper"].includes(t) ? t : "whisper"; }
   function stopBreathGlide(fade = 0.12) {
@@ -536,6 +538,7 @@
     setBreathTexture,
     setAirDensity,
     setBreathSpace,
+    setBreathSoft,
     stopBreathGlide,
     playPhaseDoneChime,
     playTestTone,
