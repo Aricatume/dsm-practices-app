@@ -210,6 +210,14 @@ details.steps[open] summary::after { content: " ⌄"; }
 .phase-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); text-shadow: var(--shadow-text); margin-bottom: 8px; }
 .step-line { font-family: var(--serif); font-size: clamp(18px, 5vw, 23px); line-height: 1.38; text-shadow: var(--shadow-text); max-width: 26em; margin: 0 auto; transition: opacity 1s ease, filter 1s ease; }
 .step-line.fade { opacity: 0; filter: blur(6px); }
+/* two channels: legend floats in the air, the dots echo the two lights over the water */
+.two-legend { display: inline-flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; margin: 0 auto 10px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); text-shadow: var(--shadow-text); max-width: 26em; }
+.two-legend.hidden { display: none; }
+.two-legend .tl { display: flex; align-items: baseline; gap: 7px; }
+.two-legend b { font-weight: 600; color: var(--ink); }
+.two-legend i { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; transform: translateY(-1px); }
+.two-legend .gaze i { background: #e9f6ff; box-shadow: 0 0 6px 2px rgba(150, 210, 255, .85); }
+.two-legend .attn i { background: #ffd08a; box-shadow: 0 0 6px 2px rgba(255, 170, 70, .85); }
 .timer-ring { width: 64px; height: 64px; position: relative; flex: 0 0 auto; }
 .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .timer-ring .tr-bg { stroke: rgba(255,255,255,.18); }
@@ -402,3 +410,11 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 .pebble-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .pebble-card.holding { transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s; transform: translateY(-4px) scale(1.01); filter: brightness(1.08); }
 .pebble-card.pinned .pc-title::after { content: " ⌂"; opacity: .7; font-size: .85em; }
+/* keep room for up to three lines of the step, so the figure below does not jump when the step changes */
+.run-center.two .step-line { min-height: 4.2em; font-size: clamp(16px, 4.4vw, 20px); }
+.two-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none !important; opacity: 0; transition: opacity 1.6s ease; overflow: visible; }
+.two-ring.on { opacity: 1; }
+.two-ring path { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; stroke-dasharray: 1.5 5; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(255, 255, 255, .35)); }
+html[data-sky="day"] .two-ring path { stroke: rgba(255, 255, 255, .55); filter: drop-shadow(0 0 2px rgba(20, 40, 60, .25)); }
+.run-center.two .step-line { position: absolute; left: 26px; right: 26px; }
+.screen.two-mode .drift-hint { display: none; }

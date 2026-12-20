@@ -870,10 +870,12 @@
       </div>
       <div class="run-center">
         <div class="phase-title"></div>
+        <div class="two-legend hidden"></div>
         <div class="breath-word"></div>
         <div class="breath-count"></div>
         <div class="step-line"></div>
       </div>
+      <svg class="two-ring" aria-hidden="true"><path d=""/></svg>
       <div class="ready-panel glass layer hidden"></div>
       <div class="legacy-wrap layer legacy-viz hidden"></div>
       <div class="run-foot layer">
@@ -901,7 +903,7 @@
       scr, main, phaseN: scr.querySelector(".run-phase-n"), ring: scr.querySelector(".tr-fg"), ringT: scr.querySelector(".tr-t"),
       phaseTitle: scr.querySelector(".phase-title"), word: scr.querySelector(".breath-word"), count: scr.querySelector(".breath-count"),
       line: scr.querySelector(".step-line"), ready: scr.querySelector(".ready-panel"), legacy: scr.querySelector(".legacy-wrap"),
-      center: scr.querySelector(".run-center"),
+      center: scr.querySelector(".run-center"), head: scr.querySelector(".run-head"), legend: scr.querySelector(".two-legend"), ring: scr.querySelector(".two-ring"),
     };
     AMB.duck(0.45);
     preparePhase(0, true);
@@ -952,6 +954,8 @@
     u.word.textContent = "";
     u.count.textContent = "";
     u.line.textContent = "";
+    renderTwoLegend(ph, i);
+    placeCenter();
     const auto = !first && AUTOFLOW.has(state.practice.category);
     if (auto) return beginPhase();
     const g = state.practice.guidance && I.lang === "ru" ? state.practice.guidance : null;
@@ -984,16 +988,162 @@
     root._picto.observe(root, { childList: true, subtree: true, characterData: true });
   }
   // mechanics that only the classic visualizer draws faithfully (until each gets its own living rite)
-  const LEGACY_EYE = new Set(["cross", "fixation", "fixation_head"]);
+  const LEGACY_EYE = new Set(["fixation", "fixation_head"]);
   function usesLegacyViz(s) {
     return s.engine === "neuro" || s.engine === "path" || (s.engine === "attention" && s.mode !== "orbit_attn") || (s.engine === "eye" && LEGACY_EYE.has(s.mode));
   }
+  // the phase text starts right under the header (long titles wrap to 2–3 lines; a fixed % top overlapped them)
+  function placeCenter() {
+    const u = state.ui;
+    if (!u || !u.head || !u.center) return;
+    const top = u.head.getBoundingClientRect().bottom - u.scr.getBoundingClientRect().top;
+    u.center.style.top = `${Math.round(top + 14)}px`;
+    u.center.classList.toggle("two", Boolean(state.twoKind));
+    u.scr.classList.toggle("two-mode", Boolean(state.twoKind));
+    if (state.twoKind) fitTwoFigure();
+    else u.line.style.top = "";
+  }
+  // put the figure into the free air between the text and the stones, then lift it into world space
+  function fitTwoFigure() {
+    const u = state.ui;
+    const H = window.innerHeight, Wd = window.innerWidth;
+    const sTop = u.scr.getBoundingClientRect().top;
+    // text on top (title + legend), the figure in the middle, the current step under it
+    const cRect = u.center.getBoundingClientRect();
+    const top = u.legend.getBoundingClientRect().bottom || cRect.top;
+    const foot = u.scr.querySelector(".run-foot");
+    const lineH = parseFloat(getComputedStyle(u.line).minHeight) || 80;
+    const bottom = (foot ? foot.getBoundingClientRect().top : H * 0.75) - lineH - 10;
+    const gap = Math.max(90, bottom - top);
+    const rPx = Math.min(gap * 0.42, Wd * 0.32, H * 0.2);
+    const sy = top + gap / 2;
+    u.line.style.top = `${Math.round(sy + rPx + 18 - cRect.top)}px`;
+    const z = 4;
+    const p = W.params.pitch;
+    const cp = Math.cos(p), sp = Math.sin(p);
+    const k = (H / 2 - sy) / H / 1.45;
+    const dy = (z * (k * cp - sp)) / (cp + k * sp);
+    const zf = -dy * sp + z * cp;
+    state.twoGeom = { y: W.params.camH + dy, z, R: ((rPx / H) * zf) / 1.45, aspect: Wd / H };
+  }
+  window.addEventListener("resize", () => { if (state.screen === "run") placeCenter(); });
+
+  /* two channels, gaze and attention: two lights over the water.
+     gaze = cool firefly (uFly), attention = small warm ember (uOrb). */
+  const CROSS_ORDER = ["sync", "eye_orbit_attn_center", "eye_center_attn_cw", "eye_center_attn_ccw", "defocus"];
+  function twoKind(ph, i) {
+    const s = state.spec;
+    if (s.engine === "eye" && s.mode === "cross") return (ph && ph.viz_phase) || CROSS_ORDER[Math.min(CROSS_ORDER.length - 1, i)];
+    if (s.engine === "attention" && s.mode === "orbit_attn" && ph && /^sector_\d$/.test(ph.viz_phase || "")) return ph.viz_phase;
+    return null;
+  }
+  const TWO_CUES = {
+    sync: ["two.e.orbit", "two.a.with"],
+    eye_orbit_attn_center: ["two.e.orbit", "two.a.center"],
+    eye_center_attn_cw: ["two.e.center", "two.a.cw"],
+    eye_center_attn_ccw: ["two.e.center", "two.a.ccw"],
+    defocus: ["two.e.soft", "two.a.field"],
+    sector_0: ["two.e.still", "two.a.here"],
+    sector_1: ["two.e.still", "two.a.cw"],
+    sector_2: ["two.e.still", "two.a.ccw"],
+    sector_3: ["two.e.still", "two.a.small"],
+    sector_4: ["two.e.still", "two.a.snag"],
+    sector_5: ["two.e.still", "two.a.home"],
+  };
+  function renderTwoLegend(ph, i) {
+    const u = state.ui;
+    const kind = twoKind(ph, i);
+    state.twoKind = kind;
+    if (!u.legend) return;
+    if (!kind) { u.legend.classList.add("hidden"); u.legend.innerHTML = ""; return; }
+    const [e, a] = TWO_CUES[kind];
+    u.legend.innerHTML = `<div class="tl gaze"><i></i><b>${esc(t("two.gaze"))}</b> ${esc(t(e))}</div>
+      <div class="tl attn"><i></i><b>${esc(t("two.attn"))}</b> ${esc(t(a))}</div>`;
+    u.legend.classList.remove("hidden");
+  }
+  // world frame of the figure: a vertical circle floating above the water in front of you
+  function twoFrame(kind, e, day) {
+    const G = state.twoGeom || { y: 0.9, z: 4, R: 0.36, aspect: 0.56 };
+    const { y: cy, z: cz, R } = G;
+    // the room-sized circle of «Вращение внимания» is a wide ellipse, as wide as the screen allows
+    const big = [Math.min(R * 2, (G.aspect * 0.42 * cz) / 1.45), R * 1.15];
+    // clockwise as seen by the viewer, starting at 12 o'clock
+    const onCircle = (th, rx, ry, zz = cz, yy = cy) => [Math.sin(th) * rx, yy + Math.cos(th) * ry, zz];
+    const lap = 11.5;
+    const cw = (e / lap) * Math.PI * 2;
+    let g = [0, cy, cz], a = [0, cy, cz], gk = 1, ar = 0.05, ai = 1.15;
+    if (kind !== "defocus") W.set("band", [8, 1.2, 0, 0]);
+    switch (kind) {
+      case "sync": g = onCircle(cw, R, R); a = g.slice(); ai = 0.9; break;
+      case "eye_orbit_attn_center": g = onCircle(cw, R, R); break;
+      case "eye_center_attn_cw": a = onCircle(cw, R, R); gk = 0.8; break;
+      case "eye_center_attn_ccw": a = onCircle(-cw, R, R); gk = 0.8; break;
+      case "defocus": {
+        const br = 0.5 + 0.5 * Math.sin(e * 0.7);
+        // both lights dissolve into a soft wide glow on the water: nothing to hold on to
+        gk = 0.3; ar = 0.03; ai = 0.25 + br * 0.2;
+        W.set("band", [cz + 5, 7, 0.25 + br * 0.2, 0]);
+        break;
+      }
+      case "sector_0": gk = 0.7; ar = 0.045 + 0.015 * Math.sin(e * 1.2); ai = 0.9; break;
+      case "sector_1": a = onCircle((e / 20) * Math.PI * 2, big[0], big[1]); gk = 0.7; break;
+      case "sector_2": a = onCircle(-(e / 20) * Math.PI * 2, big[0], big[1]); gk = 0.7; break;
+      case "sector_3": a = onCircle((e / 16) * Math.PI * 2, R * 0.4, R * 0.4); gk = 0.7; break;
+      case "sector_4": {
+        // same big circle, but the attention "snags": three near-stops per lap
+        const base = (e / 20) * Math.PI * 2;
+        a = onCircle(base + 0.31 * Math.sin(base * 3), big[0], big[1]); gk = 0.7;
+        break;
+      }
+      case "sector_5": {
+        const k = clamp(e / 12, 0, 1);
+        a = [0, cy - k * R * 1.6, cz - k * 1.2]; gk = 0.7 * (1 - k * 0.6); ai = 1.1 - k * 0.5;
+        break;
+      }
+    }
+    // one soft tick each time the moving light passes 12 o'clock
+    const moving = kind === "sync" || kind === "eye_orbit_attn_center" || /attn_c/.test(kind) || /^sector_[1-4]$/.test(kind);
+    const lapLen = /^sector_[124]$/.test(kind) ? 20 : kind === "sector_3" ? 16 : lap;
+    const n = moving ? Math.floor(e / lapLen) : -1;
+    if (moving && n !== state.fx.lap) {
+      if (state.fx.lap != null) {
+        SN.haptic("select");
+        if (lsGet("dsm_snd", "1") === "1" && AC && AC.playCue) AC.playCue(kind.startsWith("eye_orbit") || kind === "sync" ? 523 : 392, 0.2, 0.02);
+      }
+      state.fx.lap = n;
+    }
+    const ring = /^(sync|eye_)/.test(kind) ? [R, R] : /^sector_[124]$/.test(kind) ? big : kind === "sector_3" ? [R * 0.4, R * 0.4] : null;
+    drawTwoRing(ring, cy, cz);
+    W.set("fly", [g[0], g[1], g[2], gk * (1 + day * 0.8)]);
+    W.params.flyCol = day > 0.5 ? [0.72, 0.88, 1.0] : [0.62, 0.86, 1.0];
+    W.set("orb", [a[0], a[1], a[2], ar]);
+    W.set("orbCol", [1, 0.74, 0.36, ai * (1 + day * 1.2)]);
+  }
+
+  // a faint trace of the path, projected from the same world circle the lights move on
+  function drawTwoRing(ring, cy, cz) {
+    const svg = state.ui && state.ui.ring;
+    if (!svg) return;
+    if (!ring) { svg.classList.remove("on"); return; }
+    const sTop = state.ui.scr.getBoundingClientRect().top;
+    let d = "";
+    for (let i = 0; i <= 48; i++) {
+      const th = (i / 48) * Math.PI * 2;
+      const q = W.waterToScreen(Math.sin(th) * ring[0], cy + Math.cos(th) * ring[1], cz);
+      if (!q) return;
+      d += `${i ? "L" : "M"}${q[0].toFixed(1)} ${(q[1] - sTop).toFixed(1)}`;
+    }
+    svg.firstChild.setAttribute("d", d + "Z");
+    svg.classList.add("on");
+  }
+
   function beginPhase() {
     const u = state.ui;
     state.phaseStarted = true;
     state.paused = false;
     u.ready.classList.add("hidden");
     u.center.style.opacity = "1";
+    placeCenter();
     setMainLabel(t("run.pause"));
     SN.haptic("medium");
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
@@ -1146,6 +1296,7 @@
     u.word.textContent = "";
     u.count.textContent = "";
     const pace = s.defaultPaceSec || 1.4;
+    if (state.twoKind) { twoFrame(state.twoKind, e, day); return; }
     if (s.engine === "eye" && !usesLegacyViz(s)) {
       let fx = 0, fy = 1.05, fz = 6, k = 1;
       if (s.mode === "smooth") { fx = Math.sin(e * 0.55) * 1.5; fy = 1.05 + Math.sin(e * 0.37) * 0.32; }
