@@ -731,7 +731,7 @@
         <div class="step-line"></div>
       </div>
       <div class="ready-panel glass layer hidden"></div>
-      <div class="legacy-wrap glass layer legacy-viz hidden"></div>
+      <div class="legacy-wrap layer legacy-viz hidden"></div>
       <div class="run-foot layer">
         ${state.isFocus ? `<div class="drift-count">0 ${esc(t("run.returns"))}</div><div class="drift-hint">${esc(t("run.drift"))}</div>` : ""}
         <div class="row ctl"></div>
@@ -818,6 +818,23 @@
     setMainLabel(t("run.go"));
     WIND.settleIn(u.ready);
   }
+  // the classic visualizer writes emoji into its words (✊ КУЛАК, 🔔); in the world they read as screen widgets, so they go
+  const PICTO = /(?![\u2190-\u21FF])(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*/gu;
+  function unpictograph(root) {
+    const clean = (n) => {
+      const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+      for (let tn = w.nextNode(); tn; tn = w.nextNode()) {
+        if (!PICTO.test(tn.data)) continue;
+        PICTO.lastIndex = 0;
+        tn.data = tn.data.replace(PICTO, "").replace(/\s{2,}/g, " ").trim();
+      }
+      PICTO.lastIndex = 0;
+    };
+    clean(root);
+    if (root._picto) return;
+    root._picto = new MutationObserver((ms) => ms.forEach((m) => clean(m.type === "characterData" ? m.target.parentNode || root : m.target)));
+    root._picto.observe(root, { childList: true, subtree: true, characterData: true });
+  }
   // mechanics that only the classic visualizer draws faithfully (until each gets its own living rite)
   const LEGACY_EYE = new Set(["cross", "fixation", "fixation_head"]);
   function usesLegacyViz(s) {
@@ -839,6 +856,9 @@
       if (!state.legacyViz) {
         state.legacyViz = new window.DSMVisualizer.PracticeVisualizer(u.legacy);
         state.legacyViz.mount(state.practice, { startPaused: false, phaseIdx: state.phaseIdx, phaseObj: state.phases[state.phaseIdx] });
+        // its own sound toggle is hidden in the world skin: the beat follows the app's sound setting
+        state.legacyViz.soundOn = lsGet("dsm_snd", "1") === "1";
+        unpictograph(u.legacy);
       } else {
         state.legacyViz.setPhase(state.phaseIdx, state.phases[state.phaseIdx]);
         state.legacyViz.startFromZero();

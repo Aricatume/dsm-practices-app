@@ -219,12 +219,13 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 .run-foot .stone.main { --w: 112px; --h: 80px; }
 .drift-hint { font-size: 12.5px; color: var(--ink-faint); text-align: center; text-shadow: var(--shadow-text); max-width: 26em; }
 .drift-count { font-family: var(--serif); font-size: 18px; text-shadow: var(--shadow-text); }
-.ready-panel { padding: 16px 18px; margin: 10px 0 0; max-height: 46vh; overflow-y: auto; flex-shrink: 1 !important; min-height: 120px; }
+.ready-panel { padding: 16px 18px; margin: 10px 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; min-height: 120px; }
 .ready-panel .rp-title { font-family: var(--serif); font-size: 19px; margin-bottom: 6px; }
 .ready-panel ol { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
 .ready-panel ol li { margin: 4px 0; }
 .ready-panel .guidance { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; line-height: 1.45; }
-.legacy-wrap { margin: 12px auto 0; width: min(420px, 100%); padding: 8px; border-radius: 26px; max-height: calc(100% - 300px); min-height: 160px; overflow: hidden; flex-shrink: 1 !important; }
+/* the visualizer takes the room between the header and the stones; if it is taller, it scrolls inside instead of clipping its own controls */
+.legacy-wrap { margin: 12px auto 0; width: min(420px, 100%); padding: 8px; border-radius: 26px; min-height: 160px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; }
 .legacy-wrap canvas { max-height: 100%; }
 .prog-bar { height: 2px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; margin-top: 8px; }
 .prog-bar > i { display: block; height: 100%; background: var(--ink); width: 0; transition: width 1s ease; }
