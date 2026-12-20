@@ -199,124 +199,127 @@
     } catch (_) {}
   }
 
-  let breathNoiseBuf = null;
-
-  function getBreathNoiseBuffer(c) {
-    if (breathNoiseBuf && breathNoiseBuf.sampleRate === c.sampleRate) {
-      return breathNoiseBuf;
-    }
+  // A breath is air, not a tone. Soft, close, unhurried: brown+pink air through a wide, barely moving
+  // "mouth" filter, an asymmetric human envelope with tiny irregularities, and no pitch that climbs.
+  // Consecutive breaths overlap by a few hundred ms instead of being cut, so nothing clicks.
+  let airBuf = null;
+  function getAirBuffer(c) {
+    if (airBuf && airBuf.sampleRate === c.sampleRate) return airBuf;
     try {
-      const buf = c.createBuffer(1, Math.floor(c.sampleRate * 2.0), c.sampleRate);
-      const data = buf.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < data.length; i++) {
-        const w = Math.random() * 2 - 1;
-        b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
-        data[i] = (b0 + b1 + b2 + w * 0.1848) * 0.11;
+      const len = Math.floor(c.sampleRate * 3.0);
+      const buf = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        let b0 = 0, b1 = 0, b2 = 0, br = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
+          br = (br + 0.02 * w) / 1.02;
+          d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.07 + br * 1.6;
+        }
+        // seamless loop: crossfade the tail into the head
+        const xf = Math.floor(c.sampleRate * 0.08);
+        for (let i = 0; i < xf; i++) { const k = i / xf; d[len - xf + i] = d[len - xf + i] * (1 - k) + d[i] * k; }
       }
-      breathNoiseBuf = buf;
+      airBuf = buf;
       return buf;
-    } catch (_) {
-      return null;
-    }
+    } catch (_) { return null; }
   }
-
-  let activeGlideOsc = null;
-  let activeGlideGain = null;
-  let activeGlideNodes = [];
-
-  function stopBreathGlide() {
-    const g = activeGlideGain;
-    const nodes = activeGlideNodes.slice();
-    activeGlideOsc = null;
-    activeGlideGain = null;
-    activeGlideNodes = [];
-    try {
-      if (ctx) {
-        const t0 = ctx.currentTime;
-        if (g) {
-          g.gain.cancelScheduledValues(t0);
-          g.gain.setValueAtTime(Math.max(0.0001, g.gain.value || 0.008), t0);
-          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.045);
-        }
-        for (const node of nodes) {
-          try {
-            node.stop(t0 + 0.05);
-          } catch (_) {}
-        }
+  // human-ish breath envelope, 0..1 over the breath, with slow irregularity
+  function breathCurve(isInhale, n, seed) {
+    const a = new Float32Array(n);
+    let wob = 0, wv = 0;
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      let v;
+      if (isInhale) {
+        // soft onset, fuller towards the top, gentle close
+        const rise = Math.sin(Math.min(1, u / 0.78) * Math.PI * 0.5);
+        const close = u > 0.78 ? Math.cos(((u - 0.78) / 0.22) * Math.PI * 0.5) : 1;
+        v = Math.pow(rise, 1.6) * close;
       } else {
-        for (const node of nodes) {
-          try {
-            node.stop();
-          } catch (_) {}
-        }
+        // a let-go: quick opening, long sigh that fades to nothing
+        const open = Math.sin(Math.min(1, u / 0.14) * Math.PI * 0.5);
+        v = open * Math.pow(1 - u, 1.35) * (1 + 0.25 * Math.exp(-u * 6));
       }
+      wv += (Math.sin(seed + i * 0.9) * 0.5 + (Math.random() - 0.5)) * 0.08;
+      wv *= 0.85; wob += wv; wob *= 0.9;
+      a[i] = Math.max(0, v * (1 + wob * 0.6));
+    }
+    a[0] = 0; a[n - 1] = 0;
+    return a;
+  }
+  const liveBreaths = new Set();
+  function stopBreathGlide(fade = 0.12) {
+    try {
+      if (!ctx) { liveBreaths.clear(); return; }
+      const t0 = ctx.currentTime;
+      // each breath has its own untouched envelope; stopping only fades a separate "fader" gain,
+      // so nothing is cancelled mid-curve (which clicks) and the fade is always smooth
+      liveBreaths.forEach((b) => {
+        try { b.fader.gain.setTargetAtTime(0, t0, Math.max(0.02, fade / 3)); } catch (_) {}
+        try { b.src.stop(t0 + fade * 2 + 0.05); } catch (_) {}
+      });
+      liveBreaths.clear();
     } catch (_) {}
   }
-
-  // a breath is air, not a tone: pink noise through a moving "throat" formant + nasal/airflow layers
-  function playBreathGlide(fromFreq = 220, toFreq = 310, durSec = 4.0, gainPeak = 0.032) {
+  /**
+   * playBreath({ inhale, dur, level, warmth })
+   * level 0..1 (≈ loudness, default 0.5), warmth 0..1 (darker = calmer).
+   */
+  function playBreath(o = {}) {
     if (!soundEnabled) return;
-    stopBreathGlide();
     try {
       const c = ensureContext();
-      if (!c) return;
-      const dur = Math.max(0.6, Math.min(12.0, Number(durSec || 4.0)));
-      const peak = Math.max(0.004, Number(gainPeak || 0.032)) * 2.4;
-      const isInhale = toFreq >= fromFreq;
-      const nBuf = getBreathNoiseBuffer(c);
-      if (!nBuf || typeof c.createBiquadFilter !== "function") return;
+      if (!c || typeof c.createBiquadFilter !== "function") return;
+      const buf = getAirBuffer(c);
+      if (!buf) return;
+      const isInhale = o.inhale !== false;
+      const dur = Math.max(0.6, Math.min(12, Number(o.dur || 3)));
+      const level = Math.max(0, Math.min(1, o.level == null ? 0.5 : o.level));
+      const warmth = Math.max(0, Math.min(1, o.warmth == null ? 0.5 : o.warmth));
       const fire = () => {
         try {
-          const now = c.currentTime;
-          const end = now + dur;
-          const gain = c.createGain();
-          gain.gain.setValueAtTime(0.0001, now);
+          // the previous breath simply finishes its own tail underneath this one
+          const now = c.currentTime + 0.01;
+          const src = c.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 140; hp.Q.value = 0.5;
+          const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.35;
+          const top = (isInhale ? 1500 : 1150) * (1.15 - warmth * 0.45);
           if (isInhale) {
-            // inhale: quick-ish onset, swells, closes softly
-            gain.gain.linearRampToValueAtTime(peak * 0.7, now + Math.min(0.45, dur * 0.2));
-            gain.gain.linearRampToValueAtTime(peak, now + dur * 0.6);
-            gain.gain.linearRampToValueAtTime(peak * 0.5, now + dur * 0.9);
+            lp.frequency.setValueAtTime(top * 0.6, now);
+            lp.frequency.linearRampToValueAtTime(top, now + dur * 0.8);
           } else {
-            // exhale: strongest at the start, long tapering sigh
-            gain.gain.linearRampToValueAtTime(peak * 1.05, now + Math.min(0.3, dur * 0.12));
-            gain.gain.exponentialRampToValueAtTime(peak * 0.35, now + dur * 0.75);
+            lp.frequency.setValueAtTime(top, now);
+            lp.frequency.exponentialRampToValueAtTime(top * 0.45, now + dur);
           }
-          gain.gain.exponentialRampToValueAtTime(0.0001, end);
-          const lp = c.createBiquadFilter();
-          lp.type = "lowpass";
-          lp.frequency.setValueAtTime(isInhale ? 2400 : 1800, now);
-          lp.frequency.linearRampToValueAtTime(isInhale ? 3400 : 900, end);
-          gain.connect(lp);
-          lp.connect(c.destination);
-          // two layers: a body formant (throat) and a higher airflow hiss (nose/lips)
-          const layers = isInhale
-            ? [[500, 900, 1.4, 1], [1900, 2600, 0.9, 0.55]]
-            : [[700, 420, 1.2, 1], [1500, 1100, 0.8, 0.45]];
-          layers.forEach(([f1, f2, q, amt]) => {
-            const src = c.createBufferSource();
-            src.buffer = nBuf;
-            src.loop = true;
-            const bp = c.createBiquadFilter();
-            bp.type = "bandpass";
-            bp.Q.setValueAtTime(q, now);
-            bp.frequency.setValueAtTime(f1, now);
-            bp.frequency.exponentialRampToValueAtTime(f2, now + dur * 0.9);
-            const g = c.createGain();
-            g.gain.value = amt;
-            src.connect(bp);
-            bp.connect(g);
-            g.connect(gain);
-            src.start(now, Math.random() * 1.5);
-            src.stop(end + 0.06);
-            activeGlideNodes.push(src);
-          });
-          activeGlideGain = gain;
+          // a very wide, barely moving "mouth" resonance — body, not whistle
+          const pk = c.createBiquadFilter(); pk.type = "peaking"; pk.Q.value = 0.7; pk.gain.value = 4;
+          pk.frequency.setValueAtTime(isInhale ? 520 : 620, now);
+          pk.frequency.linearRampToValueAtTime(isInhale ? 640 : 480, now + dur);
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0, now);
+          const peak = 0.04 + level * 0.11;
+          const curve = breathCurve(isInhale, 96, Math.random() * 10).map((v) => v * peak);
+          gain.gain.setValueCurveAtTime(curve, now, dur);
+          const fader = c.createGain();
+          fader.gain.value = 1;
+          src.connect(hp); hp.connect(lp); lp.connect(pk); pk.connect(gain); gain.connect(fader); fader.connect(c.destination);
+          src.start(now, Math.random() * 2.5);
+          src.stop(now + dur + 0.1);
+          const rec = { src, gain, fader };
+          liveBreaths.add(rec);
+          src.onended = () => liveBreaths.delete(rec);
         } catch (_) {}
       };
       if (c.state !== "running") c.resume().then(fire).catch(() => {});
       else fire();
     } catch (_) {}
+  }
+  // legacy signature used by the classic engine: rising freq = inhale; gain maps to loudness
+  function playBreathGlide(fromFreq = 220, toFreq = 310, durSec = 4.0, gainPeak = 0.032) {
+    playBreath({ inhale: toFreq >= fromFreq, dur: durSec, level: Math.max(0.15, Math.min(0.8, (gainPeak || 0.03) * 16)) });
   }
 
   function playPhaseDoneChime() {
@@ -384,6 +387,7 @@
     isEnabled,
     playCue,
     playBreathGlide,
+    playBreath,
     stopBreathGlide,
     playPhaseDoneChime,
     playTestTone,

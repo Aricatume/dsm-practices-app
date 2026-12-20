@@ -148,14 +148,19 @@
     return el;
   }
   function liveStone(el, onTap, opts = {}) {
+    let armed = true;
     return new ST.LivingStone(el, {
       onTap: (s) => {
+        // a stone answers one touch at a time; a screen that is being carried away answers none
+        if (!armed || el.closest(".screen.leaving") || !el.isConnected) return;
+        armed = false;
+        setTimeout(() => { armed = true; }, opts.repeatMs || 700);
         SN.haptic("medium");
         const r = el.getBoundingClientRect();
         const wp = W.screenToWater(r.left + r.width / 2, r.bottom - r.height * 0.15);
         if (wp) W.ripple(wp[0], wp[1], 1.1);
         if (AC && AC.playCue && lsGet("dsm_snd", "1") === "1") AC.playCue(330 + Math.random() * 60, 0.12, 0.03);
-        setTimeout(() => onTap && onTap(s), 160);
+        setTimeout(() => { if (onTap && el.isConnected && !el.closest(".screen.leaving")) onTap(s); }, 160);
       },
       onDrop: () => SN.haptic("soft"),
       enterDelay: opts.delay || 0,
@@ -166,8 +171,19 @@
   /* ------------------------------------------------------------------ navigation */
   let navBusy = false;
   async function go(name, params = {}, opts = {}) {
-    if (navBusy && !opts.force) return;
+    if (navBusy && !opts.force) return false;
+    // a rite opens straight into its own living space: no card in between
+    if (name === "arrive" && params.practiceId && !params.programId && window.DSMRites && window.DSMRites.has(params.practiceId)) {
+      const rp = findPractice(params.practiceId);
+      const rit = state.atlas && state.atlas.byId[params.practiceId];
+      // the gate (if still closed) keeps its own screen; once open, the rite starts with no card in between
+      if (rp && (!rit || state.atlas.isOpen(rit))) { prepSingle(rp, Number(lsGet("dsm_last_noise", "5"))); name = "run"; params = {}; opts = { ...opts, clearHistory: true }; }
+    }
     navBusy = true;
+    try { await goInner(name, params, opts); } finally { navBusy = false; }
+    return true;
+  }
+  async function goInner(name, params, opts) {
     const old = stage.querySelector(".screen:not(.leaving)");
     if (old && !opts.replace) state.history.push({ name: state.screen, params: state.params });
     if (opts.clearHistory) state.history = [];
@@ -193,7 +209,6 @@
     WIND.settleIn(scr);
     trackScreen(`#${name}`, name);
     if (tg) { try { if (name === "home" || name === "run") tg.BackButton.hide(); else tg.BackButton.show(); } catch (_) {} }
-    navBusy = false;
   }
   function back() {
     if (state.screen === "run") return;
@@ -620,6 +635,13 @@
 
   // ---- RUN
   function startSingle(p) {
+    prepSingle(p);
+    go("run", {}, { clearHistory: true });
+  }
+  function prepSingle(p, noiseBefore) {
+    if (noiseBefore != null) state.noiseBefore = noiseBefore;
+    state.finishing = false;
+    state.saving = false;
     state.runMode = "single";
     state.program = null;
     state.practice = p;
@@ -628,9 +650,9 @@
     state.completed = true;
     state.totalElapsed = 0;
     track("practice_start", { practice_id: p.id, noise_before: state.noiseBefore, lang: I.lang });
-    go("run", {}, { clearHistory: true });
   }
   async function startProgram(pr) {
+    state.finishing = false;
     state.runMode = "program";
     state.program = pr;
     state.focusReturns = 0;
@@ -655,6 +677,8 @@
   function launchProgramStep(i) {
     const pr = state.program;
     if (!pr || i >= pr.steps.length) return go("finish", {}, { clearHistory: true });
+    state.finishing = false;
+    state.saving = false;
     state.programStep = i;
     const step = pr.steps[i];
     const p = step.kind === "practice" && step.practice_id ? findPractice(step.practice_id) : null;
@@ -727,7 +751,7 @@
     end.className = "meta-air";
     end.style.padding = "8px 14px";
     end.textContent = t("run.end");
-    end.addEventListener("click", () => { state.completed = state.phaseIdx >= state.phases.length - 1; endRun(); });
+    end.addEventListener("click", () => { if (state.finishing) return; state.completed = state.phaseIdx >= state.phases.length - 1; endRun(); });
     scr.querySelector(".run-foot").appendChild(end);
     state.ui = {
       scr, main, phaseN: scr.querySelector(".run-phase-n"), ring: scr.querySelector(".tr-fg"), ringT: scr.querySelector(".tr-t"),
@@ -744,7 +768,9 @@
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
     state.rite = window.DSMRites.mount(p.id, scr, {
       W, SN, AC, AMB, t, esc, lang: I.lang, title: pTitle(p), practice: p,
-      stoneEl, liveStone, track,
+      stoneEl, liveStone, track, waterScale,
+      lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
+      setNoiseBefore: (v) => { state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
       soundOn: () => lsGet("dsm_snd", "1") === "1",
       setEyes, addTime: (dt) => { state.totalElapsed += dt; },
       restoreWeather: () => { applyWeather(); },
@@ -838,6 +864,8 @@
     preparePhase(state.phaseIdx + 1, false);
   }
   async function finishPracticeOrStep(skipped) {
+    if (state.finishing) return;
+    state.finishing = true;
     state.phaseStarted = false;
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     if (state.runMode === "program") {
@@ -845,16 +873,19 @@
         await state.client.advanceProgramStep({ run_id: state.programRunId, step_idx: state.programStep, duration_sec: Math.max(10, Math.round(state.stepElapsed || 60)), skipped: Boolean(skipped) });
       } catch (_) {}
       track("program_step_done", { program_id: state.program.id, step_idx: state.programStep });
-      if (state.programStep + 1 >= state.program.steps.length) return go("finish", {}, { clearHistory: true });
-      return go("between", {}, { clearHistory: true });
+      const ok = await go(state.programStep + 1 >= state.program.steps.length ? "finish" : "between", {}, { clearHistory: true });
+      if (!ok) state.finishing = false;
+      return;
     }
-    go("finish", {}, { clearHistory: true });
+    if (!(await go("finish", {}, { clearHistory: true }))) state.finishing = false;
   }
   function endRun() {
+    if (state.finishing) return;
+    state.finishing = true;
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     state.phaseStarted = false;
     if (state.runMode === "program" && state.programStep < state.program.steps.length - 1) state.completed = false;
-    go("finish", {}, { clearHistory: true });
+    go("finish", {}, { clearHistory: true }).then((ok) => { if (!ok) state.finishing = false; });
   }
   function setEyes(on) {
     document.documentElement.dataset.blackout = on ? "true" : "false";
@@ -1113,6 +1144,8 @@
   };
 
   async function saveResult(after) {
+    if (state.saving) return;
+    state.saving = true;
     state.noiseAfter = after;
     lsSet("dsm_last_noise", String(after));
     let data = null;
@@ -1131,8 +1164,9 @@
     } catch (err) { console.warn(err); }
     state.lastDelta = data && typeof data.delta_noise === "number" ? data.delta_noise : state.noiseBefore - after;
     state.lastResult = data;
-    await refreshUserState();
-    go("done", {}, { clearHistory: true });
+    try { await refreshUserState(); } catch (_) {}
+    await go("done", {}, { clearHistory: true, force: true });
+    state.saving = false;
   }
 
   // ---- DONE

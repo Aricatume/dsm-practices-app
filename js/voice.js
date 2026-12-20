@@ -6,6 +6,9 @@
   const synth = window.speechSynthesis || null;
   const LOCALE = { ru: "ru-RU", en: "en-US", uk: "uk-UA", es: "es-ES", fr: "fr-FR", de: "de-DE", it: "it-IT", pt: "pt-BR", tr: "tr-TR", th: "th-TH", vi: "vi-VN", id: "id-ID", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR" };
   let voices = [];
+  // voices that sound like a person rather than a reader: iOS/macOS "Enhanced"/"Premium" (also localised),
+  // Siri, Android/Chrome "Natural"/"Neural"/"Wavenet"
+  const GOOD = /(premium|enhanced|natural|neural|siri|wavenet|улучш|расширен|премиум|amélior|erweitert|mejorad|nâng cao|ขั้นสูง)/i;
   const load = () => { try { voices = synth ? synth.getVoices() : []; } catch (_) { voices = []; } };
   if (synth) { load(); try { synth.addEventListener("voiceschanged", load); } catch (_) { synth.onvoiceschanged = load; } }
 
@@ -15,9 +18,11 @@
     const cands = voices.filter((v) => (v.lang || "").toLowerCase().replace("_", "-").startsWith(base));
     if (!cands.length) return null;
     // prefer natural/enhanced/premium voices and exact locale
-    const rank = (v) => (/(premium|enhanced|natural|neural|siri)/i.test(v.name) ? 4 : 0) + ((v.lang || "").replace("_", "-") === loc ? 2 : 0) + (v.localService ? 1 : 0);
+    const rank = (v) => (GOOD.test(v.name) ? 4 : 0) + ((v.lang || "").replace("_", "-") === loc ? 2 : 0) + (v.localService ? 1 : 0);
     return cands.sort((a, b) => rank(b) - rank(a))[0];
   }
+  /** a voice good enough to guide a breath practice, or null (then guide with sound instead) */
+  function good(lang) { if (!voices.length) load(); const v = pick(lang); return v && GOOD.test(v.name) ? v : null; }
   function enabled() { try { return localStorage.getItem("dsm_voice") !== "0"; } catch (_) { return true; } }
   function setEnabled(on) { try { localStorage.setItem("dsm_voice", on ? "1" : "0"); } catch (_) {} if (!on) cancel(); }
   function available(lang) { if (!synth) return false; if (!voices.length) load(); return Boolean(pick(lang)) || !voices.length; }
@@ -36,5 +41,5 @@
     } catch (_) {}
   }
   function cancel() { try { synth && synth.cancel(); } catch (_) {} }
-  window.DSMVoice = { say, cancel, enabled, setEnabled, available };
+  window.DSMVoice = { say, cancel, enabled, setEnabled, available, good };
 })();

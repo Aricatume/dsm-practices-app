@@ -96,7 +96,12 @@
     const W = innerWidth;
     let maxEnd = 0;
     const blocks = el.querySelectorAll(".wind-block, .stone, .glass, img, canvas, svg");
+    // phones choke on hundreds of blurred letters at once (the "freeze" after a practice):
+    // only the first letters fly individually, without blur when there are many; the rest just fade
+    const CAP = 220, heavy = grains.length > 140;
+    let flown = 0;
     for (const g of grains) {
+      if (flown >= CAP) { g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 120, fill: "forwards" }); continue; }
       const r = g.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) { g.style.opacity = "0"; continue; }
       const xk = dir > 0 ? r.left / W : 1 - r.right / W;
@@ -106,8 +111,13 @@
       const dx = dir * (90 + Math.random() * 220);
       const dy = -30 - Math.random() * 70 + (Math.random() - 0.5) * 40;
       const rot = (Math.random() - 0.5) * 140;
+      flown++;
       g.animate(
-        [
+        heavy ? [
+          { transform: "translate(0,0) rotate(0)", opacity: 1 },
+          { transform: `translate(${dx * 0.25}px,${dy * 0.3}px) rotate(${rot * 0.3}deg)`, opacity: 0.85, offset: 0.25 },
+          { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(0.4)`, opacity: 0 },
+        ] : [
           { transform: "translate(0,0) rotate(0)", opacity: 1, filter: "blur(0px)" },
           { transform: `translate(${dx * 0.25}px,${dy * 0.3}px) rotate(${rot * 0.3}deg)`, opacity: 0.85, filter: "blur(0.4px)", offset: 0.25 },
           { transform: `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(0.4)`, opacity: 0, filter: "blur(3px)" },
@@ -145,7 +155,8 @@
     const grains = splitText(el);
     const W = innerWidth;
     let maxEnd = 0;
-    const cap = Math.min(grains.length, 900);
+    const cap = Math.min(grains.length, 260);
+    const heavy = grains.length > 140;
     for (let i = 0; i < grains.length; i++) {
       const g = grains[i];
       if (i >= cap) { g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 400 }); continue; }
@@ -156,8 +167,9 @@
       maxEnd = Math.max(maxEnd, delay + dur);
       g.animate(
         [
-          { transform: `translate(${-60 - Math.random() * 100}px,${-10 - Math.random() * 30}px) rotate(${(Math.random() - 0.5) * 60}deg)`, opacity: 0, filter: "blur(4px)" },
-          { transform: "translate(0,0) rotate(0)", opacity: 1, filter: "blur(0)" },
+          heavy ? { transform: `translate(${-60 - Math.random() * 100}px,${-10 - Math.random() * 30}px) rotate(${(Math.random() - 0.5) * 60}deg)`, opacity: 0 }
+            : { transform: `translate(${-60 - Math.random() * 100}px,${-10 - Math.random() * 30}px) rotate(${(Math.random() - 0.5) * 60}deg)`, opacity: 0, filter: "blur(4px)" },
+          heavy ? { transform: "translate(0,0) rotate(0)", opacity: 1 } : { transform: "translate(0,0) rotate(0)", opacity: 1, filter: "blur(0)" },
         ],
         { duration: dur, delay: delay + (opts.delay || 0), easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }
       );
