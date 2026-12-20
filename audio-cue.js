@@ -250,8 +250,8 @@
     return a;
   }
   const liveBreaths = new Set();
-  let breathTexture = "glass";
-  function setBreathTexture(t) { breathTexture = t === "air" ? "air" : "glass"; }
+  let breathTexture = "air";
+  function setBreathTexture(t) { breathTexture = t === "glass" ? "glass" : "air"; }
   function stopBreathGlide(fade = 0.12) {
     try {
       if (!ctx) { liveBreaths.clear(); return; }
@@ -288,10 +288,10 @@
           // the previous breath simply finishes its own tail underneath this one
           const now = c.currentTime + 0.01;
           // breaths don't fill the whole phase: leave air between them so the sound stays sparse
-          const d = Math.max(0.5, dur * (isInhale ? 0.72 : 0.62));
+          const d = Math.max(0.45, dur * (texture === "air" ? (isInhale ? 0.6 : 0.5) : (isInhale ? 0.72 : 0.62)));
           const gain = c.createGain();
           gain.gain.setValueAtTime(0, now);
-          const peak = (texture === "air" ? 0.05 : 0.035) + level * 0.05;
+          const peak = (texture === "air" ? 0.032 : 0.035) + level * (texture === "air" ? 0.03 : 0.05);
           const curve = breathCurve(isInhale, 96, Math.random() * 10).map((v) => v * peak);
           gain.gain.setValueCurveAtTime(curve, now, d);
           const fader = c.createGain();
@@ -302,16 +302,20 @@
           const src = c.createBufferSource();
           src.buffer = buf; src.loop = true;
           const bp = c.createBiquadFilter(); bp.type = "bandpass";
-          bp.Q.value = texture === "air" ? 1.6 : 2.2;
-          const f0 = (isInhale ? 900 : 1100) * (1.1 - warmth * 0.3);
+          bp.Q.value = texture === "air" ? 0.9 : 2.2;
+          const f0 = (texture === "air" ? (isInhale ? 1700 : 1900) : (isInhale ? 900 : 1100)) * (1.1 - warmth * 0.3);
           bp.frequency.setValueAtTime(f0, now);
           bp.frequency.linearRampToValueAtTime(isInhale ? f0 * 1.25 : f0 * 0.75, now + d);
-          const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1900; lp.Q.value = 0.3;
-          const airG = c.createGain(); airG.gain.value = texture === "air" ? 1 : 0.22;
+          const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = texture === "air" ? 3600 : 1900; lp.Q.value = 0.3;
+          const airG = c.createGain(); airG.gain.value = texture === "air" ? 0.6 : 0.22;
           // gusts: the air thins and returns, so it never sounds like a sheet of sand
           const gust = c.createOscillator(); gust.frequency.value = 0.7 + Math.random() * 0.6;
-          const gustG = c.createGain(); gustG.gain.value = texture === "air" ? 0.35 : 0.2;
+          const gustG = c.createGain(); gustG.gain.value = texture === "air" ? 0.55 : 0.2;
           gust.connect(gustG); gustG.connect(airG.gain);
+          // a second, slower sway so the gaps are irregular, like real moving air
+          const sway = c.createOscillator(); sway.frequency.value = 0.31 + Math.random() * 0.2;
+          const swayG = c.createGain(); swayG.gain.value = texture === "air" ? 0.3 : 0;
+          sway.connect(swayG); swayG.connect(airG.gain); sway.start(now); sway.stop(now + d + 0.1);
           src.connect(bp); bp.connect(lp); lp.connect(airG); airG.connect(gain);
           src.start(now, Math.random() * 2.5); src.stop(now + d + 0.1);
           gust.start(now); gust.stop(now + d + 0.1);
