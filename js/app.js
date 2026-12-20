@@ -13,6 +13,7 @@
   const ST = window.DSMStones;
   const PL = window.DSMPlace;
   const AMB = window.DSMAmbience;
+  const RF = window.DSMRefuge;
   const AC = window.DSMAudioCue;
   const TT = window.DSMTouch;
   const SPECS = (window.DSMVisualizer && window.DSMVisualizer.SPECS) || {};
@@ -375,6 +376,7 @@
     // where the person is and what the weather is shows only as the world itself (light, sky, rain),
     // never as coordinates or numbers: presence, not telemetry
     scr.appendChild(top);
+    placeWord(top);
 
     const A = state.atlas;
     let need = currentNeed();
@@ -1738,6 +1740,59 @@
     else window.open(url, "_blank", "noopener,noreferrer");
   }
 
+  /* ------------------------------------------------------------------ place of solitude */
+  // "here" follows where the person physically is; otherwise it is the refuge they chose.
+  function applyPlace(kind) {
+    state.place = kind;
+    W.setPlace(kind, { lat: state.geo && state.geo.lat });
+    flora.setPlace(kind);
+    AMB.setPlace(kind);
+  }
+  async function resolvePlace() {
+    const m = RF.mode();
+    return m === "here" ? RF.inferHere(state.geo) : m;
+  }
+  // the old place dissolves into mist and the new one condenses out of it
+  let placeTween = null;
+  function dissolveTo(kind) {
+    if (placeTween) W.offFrame(placeTween);
+    if (reducedMotion) { applyPlace(kind); return; }
+    let u = 0, swapped = false;
+    const r0 = W.params.reveal;
+    placeTween = W.onFrame((dt) => {
+      u += dt / 2.6;
+      const k = u < 0.42 ? r0 * (1 - ease(u / 0.42)) : ease((u - 0.42) / 0.58);
+      W.snap("reveal", Math.max(0, Math.min(1, k)));
+      if (!swapped && u >= 0.42) { swapped = true; applyPlace(kind); }
+      if (u >= 1) { W.snap("reveal", 1); W.offFrame(placeTween); placeTween = null; }
+    });
+    SN.haptic("soft");
+  }
+  function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function placeWord(scr) {
+    const box = document.createElement("div");
+    box.className = "place-pick layer";
+    const draw = (open) => {
+      const m = RF.mode();
+      const cur = state.place || "shore";
+      const label = m === "here" ? `${t(`place.${cur}`)} · ${t("place.here")}` : t(`place.${cur}`);
+      box.innerHTML = `<button type="button" class="place-now">${esc(label)}</button>` + (open ? `<div class="place-list">${["here", ...RF.KINDS]
+        .map((k) => `<button type="button" data-k="${k}" class="${k === m ? "on" : ""}">${esc(t(k === "here" ? "place.hereLong" : `place.${k}`))}</button>`).join("")}</div>` : "");
+      box.classList.toggle("open", Boolean(open));
+      box.querySelector(".place-now").addEventListener("click", () => { SN.haptic("light"); draw(!open); });
+      box.querySelectorAll(".place-list button").forEach((b) => b.addEventListener("click", async () => {
+        const k = b.dataset.k;
+        RF.setMode(k);
+        track("place_pick", { place: k });
+        const kind = k === "here" ? await RF.inferHere(state.geo) : k;
+        if (kind !== state.place) dissolveTo(kind);
+        draw(false);
+      }));
+    };
+    draw(false);
+    scr.appendChild(box);
+  }
+
   /* ------------------------------------------------------------------ world: weather, sky bodies */
   async function applyWeather() {
     const mode = lsGet("dsm_wx_mode", "auto");
@@ -1752,7 +1807,7 @@
     W.set("wind", wx.wind);
     W.params.cloud = wx.cloud;
     W.params.storm = wx.kind === "storm" ? 1 : 0;
-    AMB.setWeather({ wind: wx.wind, rain: wx.rain, snow: wx.snow, day: W.daylight() });
+    AMB.setWeather({ wind: wx.wind, rain: wx.rain, snow: wx.snow, day: W.daylight(), temp: typeof wx.temp === "number" ? wx.temp : null });
     return wx;
   }
   function updateSkyBodies() {
@@ -1794,6 +1849,7 @@
     const locate = PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
       state.geo = g || PL.cached() || PL.guessFromTimezone();
       W.setGeo(state.geo);
+      resolvePlace().then(applyPlace);
       W.introGeoReady();
     });
     if (reducedMotion) {
@@ -1826,6 +1882,7 @@
     await I.setLang(lang);
     state.geo = PL.cached();
     if (state.geo) W.setGeo(state.geo);
+    resolvePlace().then(applyPlace);
     const first = lsGet("dsm_intro_seen", "0") !== "1";
     let markReady;
     const appReady = new Promise((r) => { markReady = r; });
@@ -1871,5 +1928,5 @@
   boot();
 
   // debugging handle for development
-  window.__dsm = { state, W, go };
+  window.__dsm = { state, W, go, setPlace: (k, now) => (now ? applyPlace(k) : dissolveTo(k)) };
 })();

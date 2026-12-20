@@ -24,6 +24,8 @@
       this.particles = [];
       this.fireflies = [];
       this.gust = 0;
+      this.place = "shore";
+      this.embers = [];
       this.resize();
       window.addEventListener("resize", () => this.resize());
       this.build();
@@ -38,11 +40,22 @@
       this.c.height = Math.round(this.H * dpr);
       this.build();
     }
+    // the place decides what grows at your feet: reeds on the shore, grass and ferns by the forest
+    // fire, a few tufts in the yard, nothing on a roof
+    setPlace(kind) {
+      if (kind === this.place) return;
+      this.place = kind;
+      this.build();
+    }
     build() {
       const r = rng(7);
       this.reeds = [];
+      const pl = this.place || "shore";
       // an open shore, not a hide in the reeds: a few low blades at the very edges
-      const clusters = [
+      const clusters = pl === "roof" ? [] : pl === "yard" ? [
+        { x: -0.02, side: 1, n: 4 },
+        { x: 1.02, side: -1, n: 3 },
+      ] : [
         { x: -0.02, side: 1, n: 6 },
         { x: 1.02, side: -1, n: 5 },
       ];
@@ -56,8 +69,8 @@
             lean: cl.side * (0.05 + r() * 0.25),
             phase: r() * TAU,
             stiff: 0.6 + r() * 0.8,
-            cattail: r() < 0.18,
-            grass: r() < 0.35,
+            cattail: pl === "shore" && r() < 0.18,
+            grass: pl !== "shore" || r() < 0.35,
             depth,
             hue: r(),
           });
@@ -72,7 +85,12 @@
       const spots = base.slice();
       [[2.1, [[0.4, 9], [-1.2, 13.5], [1.7, 18]]], [3.4, [[-0.3, 10.5], [1.4, 7.4], [-2.2, 16]]], [4.6, [[0.9, 12], [-1.6, 8.6]]]]
         .forEach(([a, pts]) => pts.forEach(([x, z]) => spots.push([x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)])));
+      const edge = this.world.waterEdge ? this.world.waterEdge() - 4 : 1e5;
+      const keep = pl === "roof" ? 0 : pl === "yard" ? 3 : pl === "forest" ? 8 : 99;
+      let kept = 0;
       for (const [x, z] of spots) {
+        if (Math.hypot(x, z) > edge || kept >= keep) continue;
+        kept += 1;
         this.lilies.push({
           x, z, r: 0.22 + lr() * 0.16, rot: lr() * TAU, notch: lr() * TAU,
           flower: lr() < 0.75, petals: 8 + Math.floor(lr() * 5), tone: lr(), phase: lr() * TAU,
@@ -108,6 +126,7 @@
       this.drawParticles(ctx, dt, t, day, wind);
       if (this.reedK > 0.01) this.drawReeds(ctx, t, day, wind, P.snow || 0);
       this.drawFireflies(ctx, dt, t, day);
+      if (this.place === "forest") this.drawFire(ctx, dt, t, day, wind);
       ctx.globalAlpha = 1;
     }
 
@@ -273,7 +292,7 @@
 
     drawParticles(ctx, dt, t, day, wind) {
       const P = this.world.params;
-      const wantPetals = (this.mode === "full" || this.mode === "soft") && P.rain < 0.2 && P.snow < 0.2 ? Math.round((this.season === "winter" ? 1 : this.season === "summer" ? 3 : 5) + wind * 9) : 0;
+      const wantPetals = (this.mode === "full" || this.mode === "soft") && this.place !== "roof" && P.rain < 0.2 && P.snow < 0.2 ? Math.round((this.season === "winter" ? 1 : this.season === "summer" ? 3 : 5) + wind * 9) : 0;
       while (this.particles.length < wantPetals) {
         this.particles.push({
           x: -20 - Math.random() * this.W * 0.5, y: Math.random() * this.H * 0.8,
@@ -311,7 +330,8 @@
 
     drawFireflies(ctx, dt, t, day) {
       const night = Math.max(0, 1 - day * 1.6);
-      const want = this.mode === "none" || this.world.params.rain > 0.3 || this.world.params.snow > 0.3 ? 0 : Math.round(night * 14);
+      const per = this.place === "roof" ? 0 : this.place === "yard" ? 6 : this.place === "forest" ? 18 : 14;
+      const want = this.mode === "none" || this.world.params.rain > 0.3 || this.world.params.snow > 0.3 ? 0 : Math.round(night * per);
       while (this.fireflies.length < want) {
         const left = Math.random() < 0.5;
         this.fireflies.push({
@@ -336,5 +356,45 @@
       }
     }
   }
+  Flora.prototype.drawFire = function (ctx, dt, t, day, wind) {
+    // the campfire is just out of view, down to the left: you feel it as warm breathing light and
+    // as sparks drifting up past you, never as a drawn picture of a fire
+    const k = this.world.params.fire || 0;
+    if (k < 0.02) return;
+    const W = this.W, H = this.H;
+    const fl = 0.8 + 0.12 * Math.sin(t * 9.1) + 0.06 * Math.sin(t * 23.7 + 1.3) + 0.05 * Math.sin(t * 3.3);
+    const night = 1 - day * 0.75;
+    const cx = W * 0.02, cy = H * 1.02;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const R = Math.max(W, H) * 0.55 * (0.96 + 0.04 * fl);
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+    g.addColorStop(0, `rgba(255,150,60,${0.30 * k * fl * night})`);
+    g.addColorStop(0.25, `rgba(255,110,40,${0.12 * k * fl * night})`);
+    g.addColorStop(1, "rgba(255,90,30,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    // sparks: born in the fire, lifted by the heat, bent by the wind, cooling from yellow to red
+    if (this.mode !== "none" && Math.random() < dt * 7 * k) {
+      this.embers.push({ x: cx + Math.random() * W * 0.12, y: H + 4, vx: 6 + Math.random() * 22, vy: -(40 + Math.random() * 70), life: 0, max: 1.6 + Math.random() * 2.4, r: 0.7 + Math.random() * 1.3, ph: Math.random() * TAU });
+    }
+    for (let i = this.embers.length - 1; i >= 0; i--) {
+      const e = this.embers[i];
+      e.life += dt;
+      if (e.life > e.max) { this.embers.splice(i, 1); continue; }
+      e.vy *= Math.exp(-dt * 0.45);
+      e.vx += (wind * 20 + Math.sin(t * 2.1 + e.ph) * 14) * dt;
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      const u = e.life / e.max;
+      const a = (1 - u) * (0.6 + 0.4 * Math.sin(t * 17 + e.ph)) * k;
+      const c = u < 0.4 ? [255, 214, 120] : u < 0.75 ? [255, 150, 60] : [220, 80, 30];
+      const gr = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 4);
+      gr.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${a})`);
+      gr.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.r * 4, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  };
   window.DSMFlora = { Flora };
 })();
