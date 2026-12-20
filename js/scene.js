@@ -1223,8 +1223,8 @@ void main(){
         this.intro = {
           start: this.time,
           stage: this.pCosmos ? "cosmos" : "globe",
-          k: opts.full ? 1 : 0.6,     // time scale of the cosmic part
-          gk: opts.full ? 1 : 0.75,   // … and of the descent to the Earth
+          short: !opts.full,          // repeat launch: field → point → Earth in ~10 s
+          gk: opts.full ? 1 : 0.36,   // time scale of the descent to the Earth
           flight: 0,
           spin: 0,
           phase: "spin",
@@ -1263,7 +1263,19 @@ void main(){
     _cosmosFrame(dt) {
       const I = this.intro;
       const gl = this.gl;
-      const tc = (this.time - I.start) / I.k;   // timeline in "full" seconds
+      // timeline in "full" seconds; the short version runs the same story faster and skips the galaxy and the Sun
+      const SHORT = [[0, 0], [3.2, 7.5], [4.2, 9], [4.9, 14.6], [5.9, 15.9]];
+      const mapT = (x) => {
+        if (!I.short) return x;
+        for (let i = 1; i < SHORT.length; i++) {
+          const [a0, b0] = SHORT[i - 1], [a1, b1] = SHORT[i];
+          if (x <= a1) return b0 + ((x - a0) / (a1 - a0)) * (b1 - b0);
+        }
+        return 15.9 + (x - 5.9);
+      };
+      const rt = this.time - I.start;
+      const tc = mapT(rt);
+      const dtc = tc - mapT(Math.max(0, rt - dt));
       const sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
       const field = sm(0.2, 2.2, tc) * (1 - sm(7.6, 8.6, tc));
       const collapse = sm(4.6, 7.3, tc);
@@ -1271,14 +1283,14 @@ void main(){
       const space = sm(7.5, 10.0, tc);
       if (tc > 7.5) {
         const speed = tc < 11 ? lerp(7, 1.2, sm(7.5, 11, tc)) : lerp(1.2, 0.5, sm(12, 15, tc));
-        I.flight += (dt / I.k) * speed;
+        I.flight += Math.min(dtc, dt * 2) * speed;
       }
       if (collapse > 0.97 && !I.pointed) { I.pointed = true; I.onStage("point"); }
       if (tc > 7.5 && !I.opened) { I.opened = true; I.onStage("universe"); }
       const g = sm(9.2, 13.4, tc);
-      const gal = [lerp(0.06, -0.95, g * g), lerp(0.10, 0.34, g), lerp(0.10, 1.1, g * g), sm(9.2, 10.4, tc) * (1 - sm(12.6, 13.4, tc))];
+      const gal = [lerp(0.06, -0.95, g * g), lerp(0.10, 0.34, g), lerp(0.10, 1.1, g * g), I.short ? 0 : sm(9.2, 10.4, tc) * (1 - sm(12.6, 13.4, tc))];
       const su = sm(12.4, 15.2, tc);
-      const sun = [lerp(0.12, 1.25, su * su), lerp(-0.04, -0.22, su), lerp(0.008, 0.05, su * su), sm(12.4, 13.2, tc) * (1 - sm(14.6, 15.2, tc))];
+      const sun = [lerp(0.12, 1.25, su * su), lerp(-0.04, -0.22, su), lerp(0.008, 0.05, su * su), I.short ? 0 : sm(12.4, 13.2, tc) * (1 - sm(14.6, 15.2, tc))];
       const dot = [0, 0, lerp(0.0025, 0.011, sm(13.6, 15.8, tc)), sm(13.4, 14.6, tc)];
       const alpha = 1 - sm(14.6, 15.9, tc);
       // the globe takes over underneath
