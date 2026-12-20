@@ -99,3 +99,61 @@ html[data-blackout="true"] .legacy-viz .viz-caption {color: #93c5fd;}
   font-size: 28px; font-weight: 800;}
 .legacy-viz .viz-stage {min-height: 268px;}
 .legacy-viz .viz-svg {max-width: 330px;}
+/* ---- World skin (new UI only): no frame, no glass, no widgets.
+   The classic figures float above the water as soft lights and are mirrored in it. */
+.legacy-wrap.legacy-viz {
+  background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  --viz-surface: transparent; --viz-track: rgba(255,255,255,.26);
+  --dsm-cobalt: var(--ink); --dsm-ink: var(--ink); --dsm-ink-soft: var(--ink-soft); --dsm-ink-muted: var(--ink-faint);
+  --dsm-line-subtle: transparent; --dsm-glass-soft: transparent;
+  scrollbar-width: none;
+}
+.legacy-wrap.legacy-viz::-webkit-scrollbar { display: none; }
+html[data-sky="day"] .legacy-wrap.legacy-viz { --viz-track: rgba(20,40,60,.22); }
+.legacy-wrap .viz-controls { display: none; }
+.legacy-wrap .viz-host, .legacy-wrap.viz-host { padding: 0; }
+.legacy-wrap .viz-stage { min-height: 0; gap: 14px; }
+/* figures: lights instead of UI dots; the water holds their reflection */
+.legacy-wrap .viz-svg, .legacy-wrap .neuro-ring-svg {
+  max-width: 340px; overflow: visible;
+  filter: saturate(.45) brightness(1.18) drop-shadow(0 0 5px rgba(255,244,220,.55)) drop-shadow(0 0 18px rgba(255,236,200,.28));
+  -webkit-box-reflect: below 2px linear-gradient(transparent 52%, rgba(255,255,255,.16));
+}
+html[data-sky="day"] .legacy-wrap .viz-svg, html[data-sky="day"] .legacy-wrap .neuro-ring-svg {
+  filter: saturate(.5) brightness(.92) drop-shadow(0 0 6px rgba(255,255,255,.7));
+}
+.legacy-wrap .viz-svg text { display: none; }
+/* words: the same voice as the practice text, rising from the water */
+.legacy-wrap .viz-caption, .legacy-wrap .neuro-title, .legacy-wrap .neuro-sub, .legacy-wrap .neuro-next-hint,
+.legacy-wrap .poly-tag, .legacy-wrap .vz-leg {
+  font-family: var(--serif); font-weight: 400; text-transform: none; letter-spacing: .005em;
+  color: var(--ink); text-shadow: var(--shadow-text); background: none; border: 0;
+}
+.legacy-wrap .viz-caption { font-size: 17px; line-height: 1.4; padding: 0 10px; }
+.legacy-wrap .neuro-title { font-size: clamp(22px, 6.4vw, 28px); margin-bottom: 6px; }
+.legacy-wrap .neuro-sub { font-size: 15px; color: var(--ink-soft); line-height: 1.45; }
+.legacy-wrap .neuro-next-hint { font-size: 14px; color: var(--ink-faint); padding: 0; margin-top: 10px; }
+.legacy-wrap .neuro-icon { display: none; }
+.legacy-wrap .neuro-strip { gap: 4px 14px; }
+.legacy-wrap .nchip { font-family: var(--serif); font-size: 15px; color: var(--ink-faint); text-shadow: var(--shadow-text); background: none; border: 0; padding: 0; transition: color .6s ease, opacity .6s ease; }
+.legacy-wrap .nchip.active, .legacy-wrap .nchip.on, .legacy-wrap .nchip.now { color: var(--ink); }
+.legacy-wrap .viz-channel-legend { background: none; border: 0; padding: 0 6px; }
+.legacy-wrap .attn-badge {
+  background: radial-gradient(circle, rgba(255,246,226,.30), rgba(255,246,226,0) 68%); border: 0;
+  width: 96px; height: 96px; font-family: var(--serif); font-weight: 400; font-size: 40px; color: var(--ink); text-shadow: var(--shadow-text);
+}
+.legacy-wrap .clock-inline { font-family: var(--serif); font-weight: 400; color: var(--ink); text-shadow: var(--shadow-text); font-size: 44px; }
+.legacy-wrap .btn { background: none; border: 0; box-shadow: none; color: var(--ink-soft); font-family: var(--serif); font-size: 16px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.35); padding: 10px 14px; }
+.legacy-wrap .poly-wrap { filter: saturate(.45) brightness(1.18); }
+.legacy-wrap .pdot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.16); transition: transform .18s ease, box-shadow .18s ease; }
+.legacy-wrap .pdot.beat { background: rgba(255,244,220,.42); }
+.legacy-wrap .pdot.now { transform: scale(1.7); box-shadow: 0 0 14px rgba(255,244,220,.75); }
+/* no frames around the figures, and the gesture timer is a thin thread of light, not a progress widget */
+.legacy-wrap .viz-svg > rect[x="14"] { display: none; }
+.legacy-wrap .neuro-ring-svg circle { stroke-width: 1.6; }
+.legacy-wrap .neuro-ring-svg #vz-nring { stroke: var(--ink); stroke-width: 2.4; opacity: .8; }
+.legacy-wrap .neuro-ring-wrap { width: 96px; height: 96px; }
+.legacy-wrap .neuro-ring-svg { width: 96px; height: 96px; }
+/* the old data shouts in capitals; in the world it is said quietly */
+.legacy-wrap .neuro-title, .legacy-wrap .viz-caption { text-transform: lowercase; }
+.legacy-wrap .neuro-title::first-letter, .legacy-wrap .viz-caption::first-letter { text-transform: uppercase; }

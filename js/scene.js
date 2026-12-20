@@ -35,6 +35,57 @@ float starField(vec3 rd, float dens, float thr){
   float d = length(fq - off*0.6);
   return smoothstep(thr,1.0,h) * smoothstep(0.16, 0.0, d);
 }
+
+// Falling snow, seen through a lens. Eight depth layers: far flakes are sub-pixel specks,
+// mid flakes are small lumpy crystals that tumble and drift, the nearest are out of focus
+// (large, faint, soft) like snow passing right in front of the camera. Shapes are measured in
+// real screen pixels; a short motion streak follows each flake's velocity. Returns coverage 0..1.
+float snowFall(vec2 uv, float snow, float wind, float tm, float resY){
+  float pxu = 1.0/resY;                    // one pixel in uv
+  float keep = 1.0;
+  for(int k=0;k<8;k++){
+    float fk = float(k);
+    float z = 0.45*pow(1.42, fk);          // depth (near 0.45 … far 5.4)
+    float scl = 5.5*z;                      // cells per screen height
+    float fall = 0.50/z;                    // screen heights per second
+    float drift = (0.06 + wind*0.55)/z;
+    vec2 q = uv*scl + vec2(-tm*drift*scl, tm*fall*scl);
+    vec2 cell = floor(q);
+    float h = hash12(cell + fk*37.1);
+    float dens = snow*mix(0.10, 0.85, smoothstep(0.0, 5.0, fk));
+    if(h > dens) continue;
+    float h2 = hash12(cell + 11.7 + fk);
+    float h3 = hash12(cell + 23.3 + fk);
+    vec2 f = fract(q) - 0.5;
+    vec2 o = (vec2(h2, h3) - 0.5)*0.5;
+    // flutter: every flake its own slow swing and spin
+    o.x += sin(tm*(0.6 + h2*0.9) + h*40.0)*0.14;
+    o.y += sin(tm*(0.9 + h3*0.7) + h*17.0)*0.05;
+    vec2 d = (f - o)/scl;                   // uv offset from the flake centre
+    vec2 dp = d/pxu;                        // ... in pixels
+    float rpx = (0.7 + 1.9*h2*h2) * (2.2/z) * resY/844.0;   // physical size
+    float focus = 1.9;                      // depth that is in focus
+    float blur = abs(1.0/z - 1.0/focus) * 5.5 * resY/844.0;   // circle of confusion, px
+    // motion streak along velocity (short shutter)
+    vec2 vel = vec2(drift + cos(tm*(0.6+h2*0.9)+h*40.0)*0.16*(0.6+h2*0.9)/scl, -fall);
+    vec2 vpx = vel*resY/60.0*0.45;
+    float vl = length(vpx);
+    vec2 vd = vl > 0.01 ? vpx/vl : vec2(0.0,1.0);
+    float along = clamp(dot(dp, vd), -vl*0.5, vl*0.5);
+    vec2 cp = dp - vd*along;
+    // lumpy, tumbling silhouette (only visible on the larger flakes)
+    float ang = atan(cp.y, cp.x) + tm*(h3-0.5)*2.0;
+    float lump = 1.0 + 0.10*sin(ang*3.0 + h*31.0) + 0.06*sin(ang*5.0 + h2*17.0);
+    float r = max(rpx*lump, 0.6);
+    float dist = length(cp);
+    float edge = max(blur, 0.75);
+    float a = smoothstep(r + edge, r - edge*0.6, dist);
+    // energy is conserved: a defocused flake spreads the same light over a larger disc
+    a *= min(1.0, (rpx*rpx + 0.4)/((rpx + blur)*(rpx + blur) + 0.4)) * mix(0.55, 1.0, h3);
+    keep *= 1.0 - clamp(a, 0.0, 1.0);
+  }
+  return 1.0 - keep;
+}
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
 `;
 
@@ -65,7 +116,7 @@ bool hitSphere(vec3 ro, vec3 rd, float r, out float t0, out float t1){
   if(h<0.0) return false; h = sqrt(h); t0 = -b-h; t1 = -b+h; return true;
 }
 vec3 stars(vec3 rd){
-  float s = starField(rd, 140.0, 0.9);
+  float s = starField(rd, 140.0, 0.86) + 0.55*starField(rd, 320.0, 0.8);
   float tw = 0.75+0.25*sin(uTime*2.0+rd.x*400.0);
   float band = exp(-pow(rd.y*2.6+rd.x*0.6,2.0))*0.06;
   return vec3(0.85,0.9,1.0)*s*tw*1.2 + vec3(0.25,0.28,0.4)*band*fbm3(rd.xz*6.0+rd.y*3.0);
@@ -134,8 +185,8 @@ void main(){
       surf += atm*fr*0.55*lit;
       // marker of the user's place
       float md = distance(n, uMark);
-      float ring = exp(-pow((md - 0.012 - 0.02*fract(uTime*0.6))*160.0,2.0))*(1.0-fract(uTime*0.6));
-      surf += (vec3(1.0,0.95,0.8)*exp(-md*md*90000.0)*1.6 + vec3(0.8,0.95,1.0)*ring*0.9)*uMarkK;
+      // not a pin: a small warm glow, as if someone left a light on
+      surf += vec3(1.0,0.86,0.62)*(exp(-md*md*120000.0)*0.9 + exp(-md*md*9000.0)*0.12)*uMarkK;
       col = surf;
       col += atm*glowK*0.18*lit;
     } else {
@@ -151,6 +202,147 @@ void main(){
   col = mix(col, mix(vec3(0.9,0.93,0.97), vec3(0.16,0.19,0.28), uNight), uFade);
   float vig = 1.0 - 0.35*dot(uv,uv);
   gl_FragColor = vec4(col*mix(vig,1.0,uCloudMix), 1.0);
+}`;
+
+  // ---------------------------------------------------------------- COSMOS (before the globe)
+  // An artistic metaphor, not a physics claim: a field of overlapping waves with no place and no time
+  // (everything is possible, nothing is yet "somewhere"), the waves converge into one point — the
+  // moment of observation — the point opens into light, and the light becomes the material universe
+  // we fly through: dust, stars, a galaxy, the Sun, and ahead a small pale-blue dot.
+  const COSMOS_FRAG = COMMON + `
+uniform float uField;     // 0..1 presence of the field
+uniform float uCollapse;  // 0..1 waves converge into a point
+uniform float uBloom;     // 0..1 the point opens into light
+uniform float uSpace;     // 0..1 the material universe unfolds from the point
+uniform float uFlight;    // distance travelled
+uniform vec4 uGal;        // galaxy: screen xy, size, visibility
+uniform vec4 uSunG;       // sun glow: screen xy, size, visibility
+uniform vec4 uDot;        // the Earth: screen xy, size, visibility
+uniform float uAlpha;
+const float PI = 3.14159265;
+
+vec3 starCol(float h){
+  return mix(mix(vec3(0.62,0.74,1.0), vec3(1.0,0.97,0.92), smoothstep(0.0,0.55,h)), vec3(1.0,0.78,0.55), smoothstep(0.75,1.0,h));
+}
+// a layer of stars in screen space (sizes in screen units, so they stay crisp at any resolution)
+float starLayer(vec2 p, float scale, float density, float px, out vec3 tint){
+  vec2 q = p*scale; vec2 g = floor(q); vec2 f = fract(q)-0.5;
+  float h = hash12(g); float h2 = hash12(g+17.3);
+  vec2 off = vec2(hash12(g+3.1), hash12(g+7.7))-0.5;
+  float d = length(f - off*0.7)/scale;
+  float on = step(1.0-density, h);
+  float b = mix(0.25, 1.0, h2*h2);
+  tint = starCol(fract(h*7.13));
+  return on*b*exp(-d*d/(px*px));
+}
+vec3 field(vec2 uv, float t){
+  float c = uCollapse;
+  float r = length(uv);
+  // five slowly wandering sources; observation pulls them into one place
+  // white light: each colour has its own wavelength, so where the waves meet the fringes
+  // split into soft iridescence, as in a soap film
+  vec3 sum = vec3(0.0);
+  for(int i=0;i<5;i++){
+    float fi = float(i);
+    vec2 s = vec2(cos(t*0.05*(1.0+fi*0.31)+fi*1.7), sin(t*0.043*(1.0+fi*0.27)+fi*2.9))*mix(0.95, 0.0, c*c);
+    float k = mix(30.0, 80.0, c);
+    float d = length(uv-s);
+    float ph = - t*(0.9+0.13*fi) + fi*2.1;
+    sum += sin(vec3(k, k*1.012, k*1.026)*d + ph);
+  }
+  vec3 w = sum/5.0;
+  vec3 soft = w*w;                                   // interference intensity
+  vec3 lines = pow(max(1.0-abs(w)*2.2, 0.0), vec3(3.0)); // thin threads where the waves cancel
+  float breath = 0.80 + 0.20*sin(t*0.63);           // ~6 breaths a minute
+  float mist = fbm3(uv*2.2 + vec2(t*0.012, -t*0.009));
+  vec3 L = (0.035 + 0.22*soft*(0.55+0.45*mist) + 0.16*lines*mist)*breath;
+  L = mix(vec3(dot(L, vec3(0.33))), L, 0.55);        // only a hint of colour
+  // virtual particles: sparks that appear and vanish
+  vec2 sq = uv*36.0; vec2 sg = floor(sq); float st = floor(t*0.8 + hash12(sg)*5.0);
+  float sh = hash13(vec3(sg, st));
+  float spark = step(0.985, sh)*exp(-pow(length(fract(sq)-0.5)*7.0,2.0))*sin(fract(t*0.8+hash12(sg)*5.0)*PI);
+  // pearl light, a faint iridescence where the waves meet
+  vec3 pearl = mix(vec3(0.62,0.66,0.92), vec3(1.0,0.95,0.88), 0.5+0.5*sin(mist*3.0+t*0.05));
+  vec3 col = pearl*L + vec3(0.9,0.95,1.0)*spark*0.5*(1.0-c);
+  // contract into the point
+  float reach = mix(1.6, 0.012, pow(c, 1.6));
+  col *= exp(-r*r/(reach*reach));
+  float pt = exp(-r*r*mix(300.0, 9000.0, c))*c*c*1.6 + exp(-r*mix(9.0, 30.0, c))*c*0.35;
+  col += vec3(1.0,0.97,0.92)*pt;
+  return col*(0.25+0.75*(1.0-exp(-r*3.0-0.2)))*uField;  // calm centre, never a flat white
+}
+vec3 galaxy(vec2 uv){
+  vec2 q = (uv - uGal.xy)/uGal.z;
+  float ca = cos(0.5), sa = sin(0.5);
+  q = mat2(ca,-sa,sa,ca)*q; q.y /= 0.42;      // tilted disk
+  float r = length(q); float a = atan(q.y,q.x);
+  float arms = pow(0.5+0.5*cos(2.0*(a - log(r+0.02)*2.6) + uFlight*0.02), 2.5);
+  float dust = fbm(q*7.0 + vec2(a*0.3, r));
+  float disk = exp(-r*3.2);
+  float core = exp(-r*r*55.0);
+  vec3 c = vec3(0.55,0.66,1.0)*arms*disk*(0.4+0.8*dust) + vec3(1.0,0.85,0.62)*(core*1.5 + disk*0.18);
+  c *= 1.0 - 0.6*smoothstep(0.55,0.8,dust)*arms*smoothstep(0.05,0.3,r);
+  vec3 tint; float s = starLayer(q, 70.0, 0.3, 0.004, tint);
+  c += tint*s*disk*arms*1.2;
+  return c*uGal.w;
+}
+void main(){
+  vec2 uv = (gl_FragCoord.xy - 0.5*uRes)/uRes.y;
+  float r = length(uv);
+  vec3 col = vec3(0.004,0.005,0.010);
+  float px = 1.15/uRes.y;
+  if(uField > 0.001) col += field(uv, uTime);
+  if(uSpace > 0.001){
+    // light spreads out of the point: the universe exists only where it has already reached
+    float reach = smoothstep(uSpace*2.2, uSpace*2.2 - 0.6, r);
+    vec3 sp = vec3(0.0);
+    // background: a faint band of the Milky Way
+    vec2 bq = mat2(0.86,-0.5,0.5,0.86)*uv;
+    float band = exp(-pow(bq.y*2.4,2.0));
+    float bfb = fbm(bq*3.0 + vec2(uFlight*0.004, 0.0));
+    sp += mix(vec3(0.10,0.11,0.17), vec3(0.20,0.17,0.14), bfb)*band*bfb*0.55;
+    sp *= 1.0 - 0.7*smoothstep(0.55,0.75,fbm(bq*6.0+3.0))*band;
+    vec3 tint; float s;
+    s = starLayer(uv, 90.0, 0.35, px*1.0, tint); sp += tint*s*0.6*(0.8+0.2*sin(uTime*3.0+uv.x*300.0));
+    // flying through depth: layers come towards us, grow brighter, pass
+    for(int i=0;i<6;i++){
+      float fi = float(i);
+      float z = fract(fi/6.0 - uFlight*0.05);
+      float scale = mix(1.2, 26.0, z);
+      float fade = smoothstep(1.0, 0.75, z)*smoothstep(0.0, 0.12, z);
+      vec2 p = uv + vec2(hash12(vec2(fi,1.0)), hash12(vec2(fi,2.0)))*9.0;
+      s = starLayer(p, scale, 0.42, px*mix(2.4, 1.0, z), tint);
+      sp += tint*s*fade*mix(1.6, 0.5, z);
+      // dust clouds we drift through
+      float n = fbm3(p*scale*0.18 + fi*3.7);
+      float neb = smoothstep(0.52, 0.85, n)*fade*0.10;
+      sp += mix(vec3(0.20,0.32,0.52), vec3(0.55,0.30,0.38), hash12(vec2(fi,5.0)))*neb*(0.6+0.4*z);
+    }
+    if(uGal.w > 0.001) sp += galaxy(uv);
+    // the Sun passing by: warm, round, with a gentle halo
+    if(uSunG.w > 0.001){
+      float ds = length(uv - uSunG.xy);
+      sp += vec3(1.0,0.93,0.82)*(exp(-pow(ds/uSunG.z, 2.0))*2.4 + exp(-ds/(uSunG.z*6.0))*0.35)*uSunG.w;
+    }
+    // the pale blue dot ahead
+    if(uDot.w > 0.001){
+      float dd = length(uv - uDot.xy);
+      sp += vec3(0.55,0.75,1.0)*(exp(-pow(dd/uDot.z,2.0))*1.4 + exp(-dd/(uDot.z*4.0))*0.10)*uDot.w;
+    }
+    col += sp*reach*uSpace;
+  }
+  // the point's light opening
+  if(uBloom > 0.001){
+    float b = uBloom;
+    col += vec3(1.0,0.96,0.9)*exp(-r*mix(40.0, 9.0, b))*sin(b*PI)*0.8;
+    // the front of the first light, running outwards
+    float front = uSpace*2.2;
+    col += vec3(0.85,0.9,1.0)*exp(-pow((r-front)*9.0,2.0))*0.07*(1.0-uSpace);
+  }
+  col = aces(col*1.1);
+  col = pow(col, vec3(0.94));
+  col += (hash12(gl_FragCoord.xy + fract(uTime)*71.0) - 0.5)/255.0*1.5;
+  gl_FragColor = vec4(col, uAlpha);
 }`;
 
   // ---------------------------------------------------------------- WORLD (sky + water)
@@ -180,6 +372,7 @@ uniform float uSnow;
 uniform float uMist;
 uniform float uWind;
 uniform float uSplit;       // 1 = sharp elements are drawn by the native-resolution pass
+uniform vec3 uFlash;        // lightning: intensity, screen-x of the bolt's cloud, unused
 
 const float PI = 3.14159265;
 
@@ -242,6 +435,12 @@ vec3 skyCol(vec3 rd, bool withClouds, float direct){
   // overcast / weather
   vec3 grey = mix(vec3(0.05,0.06,0.08), mix(vec3(0.55,0.58,0.62), vec3(0.80,0.82,0.86), uSnow), dayK);
   col = mix(col, grey*(0.85+0.15*fbm3(rd.xz/(rd.y+0.1)*0.6+uTime*0.02)), over*0.85);
+  // lightning inside the clouds: the whole cloud deck lights from within, brightest around the bolt
+  if(uFlash.x > 0.001){
+    float az = exp(-pow((rd.x - uFlash.y)*2.2, 2.0));
+    float deck = (0.25 + 0.75*fbm3(rd.xz/(rd.y+0.12)*0.8 + uFlash.y*7.0)) * smoothstep(-0.02, 0.25, rd.y);
+    col += vec3(0.62,0.66,0.85)*uFlash.x*(0.18 + 0.9*az)*deck;
+  }
   return col;
 }
 
@@ -354,8 +553,10 @@ void main(){
   { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
 
   vec3 col;
+  float tHit = 1e4;
   if(rd.y < -0.0005){
     float t = -ro.y/rd.y;
+    tHit = t;
     vec3 p = ro + rd*t;
     vec3 n = waveNormal(p.xz, t);
     float ndv = max(dot(n, -rd), 0.0);
@@ -402,21 +603,30 @@ void main(){
   float hz = exp(-abs(rd.y)*mix(40.0, 6.0, uMist));
   float mf = hz * (0.55 + 0.45*fbm3(vec2(rd.x/(abs(rd.y)+0.05)*0.3 + uTime*0.03*(0.4+uWind), rd.y*8.0)));
   float mistA = clamp(mf*(0.25 + uMist*0.8), 0.0, 0.92);
+  // real fog: a volume lying on the water. Light is lost with distance (Beer–Lambert), the far
+  // shore and the sky dissolve, and the sun or moon glows through it as a pale disc. Density is
+  // patchy and drifts with the wind, so banks of fog slowly cross the water.
+  float fogD = smoothstep(0.35, 1.0, uMist);
+  float fogA = 0.0;
+  if(fogD > 0.001){
+    float path = rd.y < -0.0005 ? tHit : min((5.0 - ro.y)/max(rd.y, 0.02), 80.0);
+    vec3 pm = ro + rd*min(path*0.5, 14.0);
+    float bank = fbm3(pm.xz*0.16 + vec2(uTime*0.045*(0.3+uWind), uTime*0.012));
+    float sigma = fogD*0.13*(0.55 + 0.9*bank);
+    fogA = (1.0 - exp(-path*sigma)) * mix(0.0, 0.97, fogD);
+    float sdir = max(dot(rd, uSun), 0.0);
+    float mdir = max(dot(rd, uMoon), 0.0);
+    vec3 fogC = mistC*(0.9 + 0.2*bank)
+      + vec3(1.0,0.92,0.8)*pow(sdir, 10.0)*0.45*dayK2
+      + vec3(0.55,0.6,0.7)*pow(mdir, 12.0)*0.25*(1.0-dayK2)*uMoonPhase.x;
+    col = mix(col, fogC, fogA);
+  }
   col = mix(col, mistC, mistA);
-  // falling snow: three parallax layers
+  mistA = 1.0 - (1.0 - mistA)*(1.0 - fogA*0.9);
+  // falling snow (fallback when the crisp pass is unavailable)
   if(uSnow > 0.01 && uSplit < 0.5){
-    for(int k=0;k<3;k++){
-      float fk = float(k);
-      float sc = 4.0 + fk*4.0;
-      vec2 q = uv*sc + vec2(uTime*(0.25+uWind*0.6)*(1.0+fk*0.3) + sin(uTime*0.6+fk)*0.3, uTime*(0.9 - fk*0.18));
-      vec2 cell = floor(q); vec2 f = fract(q) - 0.5;
-      float h = hash12(cell + fk*31.0);
-      vec2 o = vec2(hash12(cell+1.3), hash12(cell+2.9)) - 0.5;
-      o.x += sin(uTime*1.3 + h*20.0)*0.15;
-      float d = length(f - o*0.7);
-      float flake = smoothstep(0.10 - fk*0.02, 0.01, d) * step(h, uSnow*0.95);
-      col = mix(col, vec3(0.97,0.98,1.0)*mix(0.35,1.0,dayK2), flake*(0.9 - fk*0.2));
-    }
+    float sa = snowFall(uv, uSnow, uWind, uTime, uRes.y);
+    col = mix(col, mix(vec3(0.30,0.33,0.40), vec3(0.93,0.95,0.98), dayK2), sa*0.85);
   }
   // rain streaks
   if(uRain > 0.01 && uSplit < 0.5){
@@ -581,8 +791,10 @@ void main(){
           float vis = smoothstep(-0.02,-0.15,s) * smoothstep(-0.02, 0.02, uMoon.y);
           float occ = cloudAt(rd);
           float a = edge*vis*(1.0 - occ*0.92)*(1.0 - over*0.9)*veil;
-          float litK = clamp(lit*1.4, 0.0, 1.0);
-          col = mix(col, aces(mc*1.05), a*mix(0.22, 1.0, litK));
+          // the unlit limb is not a dark disc: the sky's own glow lies in front of it,
+          // so moonlight only ever adds to the sky (plus the faint earthshine).
+          vec3 m = aces(mc*1.05);
+          col = mix(col, max(col, m + col*0.12), a);
         }
       }
     }
@@ -611,23 +823,11 @@ void main(){
   }
   add = mix(add, add*uTint.rgb*1.4, uTint.w);
   col += aces(add*1.05)*veil;
-  // falling snow (crisp)
+  // falling snow (crisp, native pixels)
   if(uSnow > 0.01){
-    for(int k=0;k<3;k++){
-      float fk = float(k);
-      float scl = 4.0 + fk*4.0;
-      vec2 q = uv*scl + vec2(uTime*(0.25+uWind*0.6)*(1.0+fk*0.3) + sin(uTime*0.6+fk)*0.3, uTime*(0.9 - fk*0.18));
-      vec2 cell = floor(q); vec2 f = fract(q) - 0.5;
-      float h = hash12(cell + fk*31.0);
-      vec2 o = vec2(hash12(cell+1.3), hash12(cell+2.9)) - 0.5;
-      o.x += sin(uTime*1.3 + h*20.0)*0.15;
-      float d = length(f - o*0.7);
-      float rad = 0.075 - fk*0.018;
-      float aa2 = scl/uRes.y*1.5;
-      float flake = smoothstep(rad + aa2, rad - aa2, d) * step(h, uSnow*0.95);
-      float soft = smoothstep(rad*2.2, 0.0, d)*0.25*step(h, uSnow*0.95);
-      col = mix(col, vec3(0.97,0.98,1.0)*mix(0.35,1.0,dayK), clamp(flake*(0.9 - fk*0.2) + soft*(1.0-fk*0.3), 0.0, 1.0)*mix(0.6,1.0,veil));
-    }
+    float sa = snowFall(uv, uSnow, uWind, uTime, uRes.y);
+    vec3 flakeC = mix(vec3(0.30,0.33,0.40), vec3(0.93,0.95,0.98), dayK) + vec3(0.10,0.11,0.13)*uMoonPhase.x*(1.0-dayK);
+    col = mix(col, flakeC, sa*0.9);
   }
   if(uRain > 0.01){
     for(int k=0;k<2;k++){
@@ -713,7 +913,7 @@ void main(){
     return { subLat, subLon, elev, az };
   }
 
-  function loadTex(gl, url, onReady) {
+  function loadTex(gl, url, onReady, mip) {
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([10, 30, 60, 255]));
@@ -724,7 +924,15 @@ void main(){
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      const pot = (n) => (n & (n - 1)) === 0;
+      if (mip && pot(img.width) && pot(img.height)) {
+        // the Moon map is shrunk ~8× onto a small disc: without mipmaps every pixel samples one
+        // random texel and the surface sparkles like sand. Trilinear + anisotropic sampling keeps it smooth.
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        const an = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+        if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       onReady && onReady();
     };
@@ -764,7 +972,7 @@ void main(){
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
         sunOverride: null,
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
-        rain: 0, rainT: 0, snow: 0, snowT: 0, mist: 0.15, mistT: 0.15, wind: 0.3, windT: 0.3,
+        rain: 0, rainT: 0, snow: 0, snowT: 0, storm: 0, flash: 0, flashX: 0, nextFlash: 4, mist: 0.15, mistT: 0.15, wind: 0.3, windT: 0.3,
       };
       this.intro = null;
       this.listeners = [];
@@ -785,7 +993,7 @@ void main(){
           this.pSharp = program(gl, SHARP_FRAG);
           this.fbTex = gl.createTexture();
           this.fb = gl.createFramebuffer();
-          this.texMoon = loadTex(gl, "./assets/moon.jpg", () => { this.moonReady = 1; });
+          this.texMoon = loadTex(gl, "./assets/moon.jpg", () => { this.moonReady = 1; }, true);
           this.moonReady = 0;
         } catch (err) {
           console.warn("[world] sharp pass unavailable", err);
@@ -812,15 +1020,34 @@ void main(){
       const gl = this.gl;
       try {
         this.pGlobe = program(gl, GLOBE_FRAG);
+        this.pCosmos = program(gl, COSMOS_FRAG);
       } catch (err) {
         console.warn("[world] globe shader failed", err);
+        this.pGlobe = null;
         return;
       }
       this.texReady = 0;
       let n = 0;
-      const done = () => { n += 1; if (n === 2) this.texReady = 1; };
+      const done = () => { n += 1; if (n === 2) { this.texReady = 1; this._loadHiRes(); } };
       this.texDay = loadTex(gl, "./assets/earth.jpg", done);
       this.texAux = loadTex(gl, "./assets/earth-aux.jpg", done);
+    }
+    // 4K Earth (NASA Blue Marble + Black Marble) streams in while the intro is still in deep space.
+    _loadHiRes() {
+      const gl = this.gl;
+      const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0;
+      const c = navigator.connection || {};
+      if (max < 4096 || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")) return;
+      let n = 0;
+      const done = () => {
+        n += 1;
+        if (n < 2) return;
+        const oldD = this.texDay, oldA = this.texAux;
+        this.texDay = day; this.texAux = aux; this.hiRes = true;
+        gl.deleteTexture(oldD); gl.deleteTexture(oldA);
+      };
+      const day = loadTex(gl, "./assets/earth-4k.jpg", done);
+      const aux = loadTex(gl, "./assets/earth-aux-4k.jpg", done);
     }
 
     resize() {
@@ -986,7 +1213,8 @@ void main(){
     onFrame(fn) { this.listeners.push(fn); return fn; }
     offFrame(fn) { this.listeners = this.listeners.filter((f) => f !== fn); }
 
-    // --- intro: globe approach -----------------------------------------------
+    // --- intro: the field → the universe → the Earth → here ------------------
+    // opts.full: the long version (first launch); otherwise a shorter one.
     playIntro(opts = {}) {
       this.ensureGlobe();
       if (!this.pGlobe) return Promise.resolve();
@@ -994,15 +1222,20 @@ void main(){
         const s = solar(new Date());
         this.intro = {
           start: this.time,
+          stage: this.pCosmos ? "cosmos" : "globe",
+          short: !opts.full,          // repeat launch: field → point → Earth in ~10 s
+          gk: opts.full ? 1 : 0.36,   // time scale of the descent to the Earth
+          flight: 0,
           spin: 0,
           phase: "spin",
           geoAt: null,
+          readyAt: opts.waitReady ? null : 0,
           resolve,
           onStage: opts.onStage || (() => {}),
           sun: dirFromLatLon(s.subLat, s.subLon),
           lonOffset: 160 + Math.random() * 60,
-          lockLon: 0,
-          zoomStart: 0,
+          gStart: this.pCosmos ? null : this.time,
+          warm: 0,
         };
         this.mode = "globe";
       });
@@ -1012,6 +1245,10 @@ void main(){
       const se = solar(new Date(), this.geo.lat, this.geo.lon).elev;
       this.intro.night = clamp((-se + 0.02) / 0.2, 0, 1);
       if (!this.intro.geoAt) this.intro.geoAt = this.time;
+    }
+    // the app behind the intro has loaded: the descent may finish
+    introAppReady() {
+      if (this.intro && this.intro.readyAt == null) this.intro.readyAt = this.time;
     }
     skipIntro() {
       if (!this.intro) return;
@@ -1023,21 +1260,96 @@ void main(){
       r && r();
     }
 
+    _cosmosFrame(dt) {
+      const I = this.intro;
+      const gl = this.gl;
+      // timeline in "full" seconds; the short version runs the same story faster and skips the galaxy and the Sun
+      const SHORT = [[0, 0], [3.2, 7.5], [4.2, 9], [4.9, 14.6], [5.9, 15.9]];
+      const mapT = (x) => {
+        if (!I.short) return x;
+        for (let i = 1; i < SHORT.length; i++) {
+          const [a0, b0] = SHORT[i - 1], [a1, b1] = SHORT[i];
+          if (x <= a1) return b0 + ((x - a0) / (a1 - a0)) * (b1 - b0);
+        }
+        return 15.9 + (x - 5.9);
+      };
+      const rt = this.time - I.start;
+      const tc = mapT(rt);
+      const dtc = tc - mapT(Math.max(0, rt - dt));
+      const sm = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+      const field = sm(0.2, 2.2, tc) * (1 - sm(7.6, 8.6, tc));
+      const collapse = sm(4.6, 7.3, tc);
+      const bloom = clamp((tc - 7.0) / 1.6, 0, 1);
+      const space = sm(7.5, 10.0, tc);
+      if (tc > 7.5) {
+        const speed = tc < 11 ? lerp(7, 1.2, sm(7.5, 11, tc)) : lerp(1.2, 0.5, sm(12, 15, tc));
+        I.flight += Math.min(dtc, dt * 2) * speed;
+      }
+      if (collapse > 0.97 && !I.pointed) { I.pointed = true; I.onStage("point"); }
+      if (tc > 7.5 && !I.opened) { I.opened = true; I.onStage("universe"); }
+      const g = sm(9.2, 13.4, tc);
+      const gal = [lerp(0.06, -0.95, g * g), lerp(0.10, 0.34, g), lerp(0.10, 1.1, g * g), I.short ? 0 : sm(9.2, 10.4, tc) * (1 - sm(12.6, 13.4, tc))];
+      const su = sm(12.4, 15.2, tc);
+      const sun = [lerp(0.12, 1.25, su * su), lerp(-0.04, -0.22, su), lerp(0.008, 0.05, su * su), I.short ? 0 : sm(12.4, 13.2, tc) * (1 - sm(14.6, 15.2, tc))];
+      const dot = [0, 0, lerp(0.0025, 0.011, sm(13.6, 15.8, tc)), sm(13.4, 14.6, tc)];
+      const alpha = 1 - sm(14.6, 15.9, tc);
+      // the globe takes over underneath
+      if (tc >= 14.6 && I.gStart == null) { I.gStart = this.time; I.onStage("earth"); }
+      if (I.gStart != null) this._globeFrame(dt);
+      if (!this.intro) return; // skipped meanwhile
+      if (alpha <= 0.001) { I.stage = "globe"; return; }
+      // warm up the other shaders while nobody can see them (avoids a hitch later)
+      if (I.gStart == null && I.warm < 2 && tc > 1) {
+        I.warm += 1;
+        if (I.warm === 1) this._worldFrame(0);
+        else {
+          gl.useProgram(this.pGlobe.p);
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texDay);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.texAux);
+          gl.uniform1i(this.pGlobe.u.uDay, 0); gl.uniform1i(this.pGlobe.u.uAux, 1);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+      }
+      const p = this.pCosmos;
+      gl.useProgram(p.p);
+      gl.uniform2f(p.u.uRes, this.pSharp ? this.fbW : this.canvas.width, this.pSharp ? this.fbH : this.canvas.height);
+      gl.uniform1f(p.u.uTime, this.time - I.start);
+      gl.uniform1f(p.u.uField, field);
+      gl.uniform1f(p.u.uCollapse, collapse);
+      gl.uniform1f(p.u.uBloom, bloom);
+      gl.uniform1f(p.u.uSpace, space);
+      gl.uniform1f(p.u.uFlight, I.flight);
+      gl.uniform4fv(p.u.uGal, gal);
+      gl.uniform4fv(p.u.uSunG, sun);
+      gl.uniform4fv(p.u.uDot, dot);
+      gl.uniform1f(p.u.uAlpha, alpha);
+      const blend = I.gStart != null;
+      if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (blend) gl.disable(gl.BLEND);
+    }
+
     _globeFrame(dt) {
       const I = this.intro;
       const gl = this.gl;
-      const t = this.time - I.start;
+      const gk = I.gk || 1;
+      const t = (this.time - I.gStart) / gk;
+      dt /= gk;
       const geo = this.geo;
       // phase timeline
       let dist, lonCam, latCam, cloudMix = 0, fade = 0, markK = 0;
-      const minSpin = 2.6;
-      const geoReadyAt = I.geoAt == null ? Infinity : Math.max(I.geoAt - I.start, minSpin);
+      const fromSpace = Boolean(this.pCosmos);
+      const minSpin = fromSpace ? 4.6 : 2.6;
+      // wait for the place and for the app behind the curtain (but never more than ~9 s of slow spinning)
+      const waitApp = I.readyAt == null && t < 9 ? Infinity : 0;
+      const geoReadyAt = I.geoAt == null && t < 9 ? Infinity : Math.max(minSpin, waitApp);
       if (t < geoReadyAt) {
-        // free spin, slowly approaching
-        I.spin += dt * lerp(55, 32, clamp(t / 4, 0, 1));
+        // free spin, approaching from the pale blue dot
+        I.spin += dt * (fromSpace ? lerp(8, 30, clamp((t - 1.5) / 3, 0, 1)) : lerp(55, 32, clamp(t / 4, 0, 1)));
         lonCam = geo.lon + I.lonOffset - I.spin;
         latCam = lerp(18, geo.lat * 0.6, clamp(t / 6, 0, 1));
-        dist = lerp(7.5, 5.2, ease(t / 4));
+        dist = fromSpace ? 5.2 * Math.pow(70 / 5.2, 1 - ease(t / 4.6)) : lerp(7.5, 5.2, ease(t / 4));
+        if (fromSpace && t > 4.6) dist = 5.2 - 0.25 * clamp((t - 4.6) / 6, 0, 1);
         I.lockFrom = { lon: lonCam, lat: latCam, dist, t };
       } else {
         const lf = I.lockFrom;
@@ -1056,6 +1368,7 @@ void main(){
         if (cloudMix > 0 && I.phase === "approach") { I.phase = "clouds"; I.onStage("clouds"); }
         fade = clamp((u - 6.4) / 0.9, 0, 1);
         if (u > 7.4) {
+          I.onStage("arrived");
           const r = I.resolve;
           this.intro = null;
           this.mode = "world";
@@ -1123,6 +1436,20 @@ void main(){
       P.snow = damp(P.snow, P.snowT, 0.6, dt);
       P.mist = damp(P.mist, P.mistT, 0.6, dt);
       P.wind = damp(P.wind, P.windT, 0.8, dt);
+      // storm: irregular flashes (a main stroke and 1–3 return strokes), thunder arrives later
+      P.flash *= Math.exp(-dt * 9);
+      if (P.storm > 0.5 && P.rain > 0.5) {
+        P.nextFlash -= dt;
+        if (P.nextFlash <= 0) {
+          const strokes = 1 + Math.floor(Math.random() * 3);
+          P.flashX = (Math.random() - 0.5) * 1.6;
+          const peak = 0.6 + Math.random() * 0.9;
+          for (let i = 0; i < strokes; i++) setTimeout(() => { P.flash = Math.max(P.flash, peak * (i ? 0.55 + Math.random() * 0.4 : 1)); }, i * (60 + Math.random() * 110));
+          const delay = 1.5 + Math.random() * 6;   // distance: ~340 m per second of delay
+          if (window.DSMAmbience && window.DSMAmbience.thunder) setTimeout(() => window.DSMAmbience.thunder(1 / (0.6 + delay * 0.25)), delay * 1000);
+          P.nextFlash = 7 + Math.random() * 18;
+        }
+      }
       for (const k of ["orb", "orbCol", "fly", "flame", "band", "tint"]) {
         const a = P[k], b = P[k + "T"];
         const sp = k === "fly" ? 6 : k === "orb" ? 5 : 2.2;
@@ -1179,6 +1506,7 @@ void main(){
       gl.uniform1f(p.u.uSnow, P.snow);
       gl.uniform1f(p.u.uMist, P.mist);
       gl.uniform1f(p.u.uWind, P.wind);
+      gl.uniform3f(p.u.uFlash, P.flash, P.flashX, 0);
       gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -1217,7 +1545,8 @@ void main(){
           gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
           gl.viewport(0, 0, this.fbW, this.fbH);
         } else gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-        if (globe) this._globeFrame(dt);
+        if (globe && this.intro.stage === "cosmos") this._cosmosFrame(dt);
+        else if (globe) this._globeFrame(dt);
         else this._worldFrame(dt);
         if (this.pSharp) this._sharpFrame();
       }

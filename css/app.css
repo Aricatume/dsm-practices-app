@@ -115,6 +115,9 @@ html[data-blackout="true"] #eyes-veil { opacity: 0.94; pointer-events: auto; }
   text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.18);
   line-height: 1.15;
 }
+/* raised lettering is part of the stone image; the DOM label stays for screen readers and selection */
+.stone.raised .stone-label { color: transparent !important; text-shadow: none !important; }
+.stone.raised .stone-label i { opacity: 0; }
 .stone.light .stone-label { color: rgba(40, 32, 24, 0.82); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55), 0 -1px 0 rgba(0, 0, 0, 0.25); }
 .stone-label b { display: block; font-family: var(--serif); font-weight: 500; font-size: var(--fs, 17px); letter-spacing: 0.005em; }
 .stone-label small { display: block; margin-top: 3px; font-size: 11.5px; opacity: 0.82; letter-spacing: 0.02em; }
@@ -207,6 +210,14 @@ details.steps[open] summary::after { content: " ⌄"; }
 .phase-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); text-shadow: var(--shadow-text); margin-bottom: 8px; }
 .step-line { font-family: var(--serif); font-size: clamp(18px, 5vw, 23px); line-height: 1.38; text-shadow: var(--shadow-text); max-width: 26em; margin: 0 auto; transition: opacity 1s ease, filter 1s ease; }
 .step-line.fade { opacity: 0; filter: blur(6px); }
+/* two channels: legend floats in the air, the dots echo the two lights over the water */
+.two-legend { display: inline-flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; margin: 0 auto 10px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); text-shadow: var(--shadow-text); max-width: 26em; }
+.two-legend.hidden { display: none; }
+.two-legend .tl { display: flex; align-items: baseline; gap: 7px; }
+.two-legend b { font-weight: 600; color: var(--ink); }
+.two-legend i { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; transform: translateY(-1px); }
+.two-legend .gaze i { background: #e9f6ff; box-shadow: 0 0 6px 2px rgba(150, 210, 255, .85); }
+.two-legend .attn i { background: #ffd08a; box-shadow: 0 0 6px 2px rgba(255, 170, 70, .85); }
 .timer-ring { width: 64px; height: 64px; position: relative; flex: 0 0 auto; }
 .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .timer-ring .tr-bg { stroke: rgba(255,255,255,.18); }
@@ -219,12 +230,13 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 .run-foot .stone.main { --w: 112px; --h: 80px; }
 .drift-hint { font-size: 12.5px; color: var(--ink-faint); text-align: center; text-shadow: var(--shadow-text); max-width: 26em; }
 .drift-count { font-family: var(--serif); font-size: 18px; text-shadow: var(--shadow-text); }
-.ready-panel { padding: 16px 18px; margin: 10px 0 0; max-height: 46vh; overflow-y: auto; flex-shrink: 1 !important; min-height: 120px; }
+.ready-panel { padding: 16px 18px; margin: 10px 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; min-height: 120px; }
 .ready-panel .rp-title { font-family: var(--serif); font-size: 19px; margin-bottom: 6px; }
 .ready-panel ol { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
 .ready-panel ol li { margin: 4px 0; }
 .ready-panel .guidance { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; line-height: 1.45; }
-.legacy-wrap { margin: 12px auto 0; width: min(420px, 100%); padding: 8px; border-radius: 26px; max-height: calc(100% - 300px); min-height: 160px; overflow: hidden; flex-shrink: 1 !important; }
+/* the visualizer takes the room between the header and the stones; if it is taller, it scrolls inside instead of clipping its own controls */
+.legacy-wrap { margin: 12px auto 0; width: min(420px, 100%); padding: 8px; border-radius: 26px; min-height: 160px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; }
 .legacy-wrap canvas { max-height: 100%; }
 .prog-bar { height: 2px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; margin-top: 8px; }
 .prog-bar > i { display: block; height: 100%; background: var(--ink); width: 0; transition: width 1s ease; }
@@ -275,7 +287,8 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 }
 #intro-ui .i-line { font-family: var(--serif); font-size: 22px; text-shadow: 0 0 20px rgba(0,0,0,.6); min-height: 1.3em; transition: opacity 1.2s ease, filter 1.2s ease; }
 #intro-ui .i-coords { font-size: 12px; letter-spacing: .14em; opacity: .7; margin-top: 8px; min-height: 1.2em; font-variant-numeric: tabular-nums; }
-#intro-ui .i-skip { position: fixed; top: calc(16px + var(--safe-t)); right: 18px; pointer-events: auto; padding: 8px 14px; border-radius: 999px; font-size: 13px; color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.22); }
+#intro-ui .i-skip { position: fixed; top: calc(16px + var(--safe-t)); right: 18px; pointer-events: none; padding: 8px 14px; font-size: 13px; letter-spacing: .04em; color: rgba(255,255,255,.55); opacity: 0; transition: opacity 2.4s ease; }
+#intro-ui .i-skip.shown { opacity: 1; pointer-events: auto; }
 #intro-ui.gone { opacity: 0; transition: opacity 1.4s ease; }
 .boot-err { position: fixed; inset: auto 20px 40px; z-index: 30; padding: 16px; text-align: center; }
 .wind-dust { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 15; pointer-events: none; }
@@ -403,3 +416,20 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 .rite-whm .whm-foot { position: relative; z-index: 4; }
 .rite-whm .rite-center { z-index: 2; }
 .rite-whm .rite-word { transition: opacity .25s linear; }
+/* ---------- the person's own shore ---------- */
+.air-line { position: fixed; z-index: 50; pointer-events: none; white-space: nowrap; font-family: var(--serif); font-size: 15px;
+  color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 12px rgba(0, 10, 20, 0.6); transform: translate(-50%, 0); }
+.pin-word { display: inline-block; margin: 2px 0 6px; padding: 4px 0; font: inherit; font-size: 13px; color: var(--ink-soft);
+  text-decoration: underline; text-decoration-color: rgba(255,255,255,.28); text-underline-offset: 3px; }
+.pin-hint { text-align: center; font-size: 12px; opacity: .72; margin: 4px 0 2px; }
+.pebble-card { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.pebble-card.holding { transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .5s; transform: translateY(-4px) scale(1.01); filter: brightness(1.08); }
+.pebble-card.pinned .pc-title::after { content: " ⌂"; opacity: .7; font-size: .85em; }
+/* keep room for up to three lines of the step, so the figure below does not jump when the step changes */
+.run-center.two .step-line { min-height: 4.2em; font-size: clamp(16px, 4.4vw, 20px); }
+.two-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none !important; opacity: 0; transition: opacity 1.6s ease; overflow: visible; }
+.two-ring.on { opacity: 1; }
+.two-ring path { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; stroke-dasharray: 1.5 5; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(255, 255, 255, .35)); }
+html[data-sky="day"] .two-ring path { stroke: rgba(255, 255, 255, .55); filter: drop-shadow(0 0 2px rgba(20, 40, 60, .25)); }
+.run-center.two .step-line { position: absolute; left: 26px; right: 26px; }
+.screen.two-mode .drift-hint { display: none; }

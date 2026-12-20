@@ -126,6 +126,30 @@
     s.start(t, Math.random() * 3); s.stop(t + 0.1);
   }
 
+  // distant thunder: brown noise through a falling low-pass, a sharp-ish crack for near strikes
+  // and a long rolling tail (echoes from the cloud base and terrain)
+  let thunderBuf = null;
+  function thunder(near) {
+    if (!ctx || !enabled) return;
+    near = Math.max(0.15, Math.min(1, near || 0.5));
+    if (!thunderBuf) thunderBuf = noiseBuffer(ctx, "brown");
+    const t = ctx.currentTime;
+    const s = ctx.createBufferSource();
+    s.buffer = thunderBuf;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.5;
+    lp.frequency.setValueAtTime(260 + near * 900, t);
+    lp.frequency.exponentialRampToValueAtTime(70, t + 5);
+    const g = ctx.createGain();
+    const dur = 4 + (1 - near) * 4;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.5 * near, t + 0.08 + (1 - near) * 0.6);
+    // rolling: a few swells as the sound returns from different parts of the cloud
+    for (let i = 1; i < 4; i++) g.gain.exponentialRampToValueAtTime(0.5 * near * (0.35 + Math.random() * 0.5) / i, t + i * dur / 4);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(lp); lp.connect(g); g.connect(master);
+    s.start(t, Math.random() * 2); s.stop(t + dur + 0.1);
+  }
+
   function bird() {
     if (!ctx || state.day < 0.45 || state.rain > 0.2 || state.snow > 0.3) return;
     const t0 = ctx.currentTime + 0.05;
@@ -188,6 +212,7 @@
 
   window.DSMAmbience = {
     start,
+    thunder,
     setWeather(w) { state = Object.assign(state, w || {}); apply(); },
     setEnabled(v) { enabled = Boolean(v); apply(); },
     isEnabled() { return enabled; },

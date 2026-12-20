@@ -136,15 +136,39 @@
     el.style.setProperty("--h", `${h}px`);
     if (o.fs) el.style.setProperty("--fs", `${o.fs}px`);
     if (o.aria) el.setAttribute("aria-label", o.aria);
-    const url = ST.renderStone({
+    const small = /\bsmall\b/.test(o.cls || "");
+    const spec = (label, sub) => ({
       seed: o.seed || 1, w, h, mineral: o.mineral || "river", wet: o.wet ?? 0.4, flat: o.flat ?? 0.35,
       dpr: Math.min(window.devicePixelRatio || 1, o.dpr || 2.5), light: [sunSide() * 0.45, -0.6, 0.66],
+      // the label is raised out of the stone itself (see stones.js); the DOM text stays for screen readers
+      text: label || sub || o.icon ? { label, sub, icon: o.icon, fs: o.fs, small } : null,
     });
+    el.classList.add("raised");
     el.innerHTML = `
       ${o.ring === false ? "" : '<span class="stone-ring"></span><span class="stone-ring r2"></span>'}
-      ${o.reflect === false ? "" : `<span class="stone-reflect" style="background-image:url(${url})"></span>`}
-      <span class="stone-body" style="background-image:url(${url})"></span>
+      ${o.reflect === false ? "" : '<span class="stone-reflect"></span>'}
+      <span class="stone-body"></span>
       <span class="stone-label">${o.icon ? `<i>${o.icon}</i>` : ""}${o.label ? `<b>${esc(o.label)}</b>` : ""}${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</span>`;
+    let want = 0;
+    const paint = (label, sub) => {
+      const my = ++want;
+      let sync = true;
+      ST.renderLater(spec(label, sub), (u) => {
+        if (my !== want || !u) return;
+        el.querySelectorAll(".stone-body,.stone-reflect").forEach((x) => { x.style.backgroundImage = `url(${u})`; });
+        if (!sync) el.querySelector(".stone-body").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      });
+      sync = false;
+    };
+    paint(o.label, o.sub);
+    // labels that change later (pause ↔ resume) are re-carved
+    const lab = el.querySelector(".stone-label");
+    if (typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => {
+        const b = lab.querySelector("b"), sm = lab.querySelector("small");
+        paint(b ? b.textContent : "", sm ? sm.textContent : "");
+      }).observe(lab, { subtree: true, childList: true, characterData: true });
+    }
     return el;
   }
   function liveStone(el, onTap, opts = {}) {
@@ -165,7 +189,49 @@
       onDrop: () => SN.haptic("soft"),
       enterDelay: opts.delay || 0,
       bob: opts.bob,
+      free: opts.free, hx: opts.hx, hy: opts.hy, clamp: opts.clamp,
+      onPlace: opts.onPlace, onThrow: opts.onThrow,
+      onGone: (st) => {
+        // a thrown stone leaves a splash where it leaves the screen
+        const r = el.getBoundingClientRect();
+        const cx = clamp(r.left + r.width / 2, 8, window.innerWidth - 8), cy = clamp(r.top + r.height / 2, window.innerHeight * 0.45, window.innerHeight - 8);
+        const wp = W.screenToWater(cx, cy);
+        if (wp) W.ripple(wp[0], wp[1], 1.4);
+        SN.haptic("soft");
+        setTimeout(() => { st.destroy(); el.remove(); }, 900);
+        if (opts.onGone) opts.onGone(st);
+      },
     });
+  }
+
+  /* ---- the home shore is the person's own: stones stay where they were put, favourite practices
+   * can be laid there (hold a stone on the shore list), and a stone thrown off the screen is let go. */
+  const PIN_KEY = "dsm_home_pins_v1", LAYOUT_KEY = "dsm_home_layout_v1";
+  const lsJSON = (k, d) => { try { const v = JSON.parse(lsGet(k, "")); return v == null ? d : v; } catch (_) { return d; } };
+  // a short line that rises from an element and dissolves in the air (no toast windows)
+  function airLine(anchor, text) {
+    const r = anchor.getBoundingClientRect();
+    const d = document.createElement("div");
+    d.className = "air-line";
+    d.textContent = text;
+    d.style.left = `${clamp(r.left + r.width / 2, 90, window.innerWidth - 90)}px`;
+    d.style.top = `${Math.max(40, r.top - 6)}px`;
+    document.body.appendChild(d);
+    d.animate([
+      { opacity: 0, transform: "translate(-50%, 8px)", filter: "blur(3px)" },
+      { opacity: 1, transform: "translate(-50%, -6px)", filter: "blur(0)", offset: 0.25 },
+      { opacity: 0, transform: "translate(-50%, -34px)", filter: "blur(6px)" },
+    ], { duration: 2400, easing: "ease-out", fill: "forwards" }).onfinish = () => d.remove();
+  }
+  function homePins() { return lsJSON(PIN_KEY, []).filter((id) => findPractice(id)); }
+  function isPinned(id) { return homePins().includes(id); }
+  function setPinned(id, on) {
+    let pins = homePins().filter((x) => x !== id);
+    if (on) pins = [id, ...pins].slice(0, 6);
+    lsSet(PIN_KEY, JSON.stringify(pins));
+    if (!on) { const L = lsJSON(LAYOUT_KEY, {}); delete L[`pin:${id}`]; lsSet(LAYOUT_KEY, JSON.stringify(L)); }
+    track(on ? "pin_add" : "pin_remove", { practice_id: id });
+    return pins;
   }
 
   /* ------------------------------------------------------------------ navigation */
@@ -283,15 +349,13 @@
     W.resetPractice();
     W.set("chop", chopFor(Number(lsGet("dsm_last_noise", "4"))));
     waterTap(scr);
-    const wx = state.wx;
-    const tempStr = wx && typeof wx.temp === "number" ? ` · ${Math.round(wx.temp)}°` : "";
-    const wxStr = wx ? t(`wx.${wx.kind}`) + tempStr : "";
     const top = document.createElement("div");
     top.className = "home-top layer";
     top.innerHTML = `
       <div class="kicker">${esc(t("brand"))}</div>
-      <h1 class="h-air">${esc(t(greetKey()))}</h1>
-      <div class="home-place meta-air" id="home-place"><span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span>${wxStr ? `<span>· ${esc(wxStr)}</span>` : ""}</div>`;
+      <h1 class="h-air">${esc(t(greetKey()))}</h1>`;
+    // where the person is and what the weather is shows only as the world itself (light, sky, rain),
+    // never as coordinates or numbers: presence, not telemetry
     scr.appendChild(top);
 
     const A = state.atlas;
@@ -313,8 +377,26 @@
       el.style.top = `${clamp(y * H, 0, H - wh[1])}px`;
     };
     let nowEl = null, altEl = null;
+    const skipped = new Set();
+    const layout = lsJSON(LAYOUT_KEY, {});
+    // keep a moved stone fully on the field
+    const clampIn = (el) => (x, y) => {
+      const l = parseFloat(el.style.left) || 0, tp = parseFloat(el.style.top) || 0;
+      const w = el.offsetWidth || 100, h = el.offsetHeight || 60;
+      return [clamp(x, -l + 2, Wd - w - l - 2), clamp(y, -tp - H * 0.25, H - h - tp + 4)];
+    };
+    const arrange = (el, key) => {
+      const p = layout[key];
+      const o = { free: true, clamp: clampIn(el), onPlace: (st) => {
+        const L = lsJSON(LAYOUT_KEY, {});
+        L[key] = [+(st.hx / Wd).toFixed(4), +(st.hy / H).toFixed(4)];
+        lsSet(LAYOUT_KEY, JSON.stringify(L));
+      } };
+      if (p) { const c = clampIn(el)(p[0] * Wd, p[1] * H); o.hx = c[0]; o.hy = c[1]; }
+      return o;
+    };
     function renderNow(animate) {
-      const recs = A.recommend(need, { n: 3, maxSec: need === "sleep" || need === "deep" ? 16 * 60 : 9 * 60 });
+      const recs = A.recommend(need, { n: 3 + skipped.size, maxSec: need === "sleep" || need === "deep" ? 16 * 60 : 9 * 60 }).filter((r) => !skipped.has(r.id)).slice(0, 3);
       const it = recs[0];
       if (!it) return;
       if (nowEl) { ST.clearAll(nowEl); nowEl.remove(); }
@@ -323,7 +405,13 @@
         label: itemTitle(it), sub: `${t("home.now")} · ${minLabel(it.sec)}`, fs: 17, cls: "now-stone" });
       place(nowEl, 0.5, 0.0, wh);
       field.appendChild(nowEl);
-      liveStone(nowEl, () => go("arrive", { practiceId: it.id, quick: true, need }), { delay: animate ? 0 : 0.25 });
+      const ne = nowEl;
+      liveStone(nowEl, () => go("arrive", { practiceId: it.id, quick: true, need }), {
+        delay: animate ? 0 : 0.25,
+        // "not this one": thrown away, the water offers the next stone
+        onThrow: () => { skipped.add(it.id); track("now_throw", { practice_id: it.id }); return true; },
+        onGone: () => { if (nowEl === ne) { nowEl = null; setTimeout(() => renderNow(true), 350); } },
+      });
       if (altEl) altEl.remove();
       altEl = document.createElement("div");
       altEl.className = "alt-line meta-air";
@@ -366,7 +454,23 @@
       const el = stoneEl({ seed: it.seed, w: it.wh[0], h: it.wh[1], mineral: it.mineral, label: it.label, sub: it.sub, cls: it.cls, fs: it.fs });
       place(el, it.x, it.y, it.wh);
       field.appendChild(el);
-      liveStone(el, it.tap, { delay: 0.15 * i + 0.45 });
+      liveStone(el, it.tap, { delay: 0.15 * i + 0.45, ...arrange(el, `core:${it.seed}`) });
+    });
+    // favourite practices laid by the person on their shore
+    const SPOTS = [[0.18, 0.31], [0.5, 0.31], [0.83, 0.29], [0.5, 0.75], [0.24, 0.75], [0.5, 0.6]];
+    homePins().forEach((id, i) => {
+      const it = A.byId[id];
+      if (!it) return;
+      const wh = big(122, 66);
+      const el = stoneEl({ seed: 1400 + id.length * 7 + i, w: wh[0], h: wh[1], mineral: EL_MINERAL[it.element] || "river", label: itemTitle(it), fs: 13, ring: false });
+      el.classList.add("pinned");
+      const sp = SPOTS[i % SPOTS.length];
+      place(el, sp[0], sp[1], wh);
+      field.appendChild(el);
+      liveStone(el, () => go("arrive", { practiceId: id }), {
+        delay: 0.12 * i + 0.9, ...arrange(el, `pin:${id}`),
+        onThrow: () => { setPinned(id, false); return true; },
+      });
     });
     const legacy = document.createElement("a");
     legacy.className = "legacy-link home-legacy";
@@ -419,6 +523,10 @@
     search.placeholder = t("choose.search");
     search.value = params.q || "";
     scr.appendChild(search);
+    if (Number(lsGet("dsm_pin_hint", "0")) < 3) {
+      lsSet("dsm_pin_hint", String(Number(lsGet("dsm_pin_hint", "0")) + 1));
+      scr.insertAdjacentHTML("beforeend", `<div class="pin-hint meta-air layer">${esc(t("pin.hint"))}</div>`);
+    }
     // living stories — practices already re-imagined as their own scene
     const rites = Object.keys((window.DSMRites && window.DSMRites.list) || {});
     if (rites.length && !search.value) {
@@ -460,7 +568,28 @@
         card.innerHTML = `<span class="pc-ico">${open ? esc(p.emoji || "•") : "◌"}</span>
           <span class="pc-main"><div class="pc-title">${esc(pTitle(p))} ${marks}</div><div class="pc-sub">${esc(sub)}</div></span>
           <span class="pc-dur">${esc(minLabel(it.sec))}<small>${esc(t(`depth.${it.depth}`))}</small></span>`;
-        card.addEventListener("click", () => { SN.haptic("light"); go("arrive", { practiceId: p.id }); });
+        if (open && isPinned(p.id)) card.classList.add("pinned");
+        let holdT = 0, held = false, sx = 0, sy = 0;
+        const cancelHold = () => { clearTimeout(holdT); holdT = 0; card.classList.remove("holding"); };
+        card.addEventListener("pointerdown", (e) => {
+          if (!open) return;
+          held = false; sx = e.clientX; sy = e.clientY;
+          card.classList.add("holding");
+          holdT = setTimeout(() => {
+            held = true; holdT = 0;
+            card.classList.remove("holding");
+            const on = !isPinned(p.id);
+            setPinned(p.id, on);
+            card.classList.toggle("pinned", on);
+            card.animate([{ transform: "none" }, { transform: "translateY(-10px) scale(1.02)" }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+            SN.haptic(on ? "success" : "soft");
+            airLine(card, t(on ? "pin.added" : "pin.removed"));
+          }, 520);
+        });
+        card.addEventListener("pointermove", (e) => { if (holdT && Math.hypot(e.clientX - sx, e.clientY - sy) > 9) cancelHold(); });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => card.addEventListener(ev, cancelHold));
+        card.addEventListener("contextmenu", (e) => e.preventDefault());
+        card.addEventListener("click", (e) => { if (held) { held = false; e.preventDefault(); return; } SN.haptic("light"); go("arrive", { practiceId: p.id }); });
         river.appendChild(card);
         paintPebble(card, open ? EL_MINERAL[it.element] || "river" : "basalt", i);
         card.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: Math.min(i, 12) * 50, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
@@ -600,6 +729,21 @@
     scr.classList.add("scroll");
     head.querySelectorAll(".clamp").forEach((el) => el.addEventListener("click", () => el.classList.toggle("open")));
     const it = p && state.atlas ? state.atlas.byId[p.id] : null;
+    if (p && it && state.atlas.isOpen(it)) {
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "pin-word";
+      const paintPin = () => { pin.textContent = `⌂ ${t(isPinned(p.id) ? "pin.remove" : "pin.add")}`; };
+      paintPin();
+      pin.addEventListener("click", () => {
+        const on = !isPinned(p.id);
+        setPinned(p.id, on);
+        SN.haptic(on ? "success" : "soft");
+        paintPin();
+        airLine(pin, t(on ? "pin.added" : "pin.removed"));
+      });
+      head.querySelector("h1").insertAdjacentElement("afterend", pin);
+    }
     if (p && window.DSMRites && window.DSMRites.has(p.id)) head.querySelector(".kicker").insertAdjacentHTML("afterbegin", `<span class="rite-badge">✦ ${esc(t("shore.rite"))}</span> `);
     if (it && !state.atlas.isOpen(it)) {
       const gl = state.atlas.gateLeft(it);
@@ -726,12 +870,14 @@
       </div>
       <div class="run-center">
         <div class="phase-title"></div>
+        <div class="two-legend hidden"></div>
         <div class="breath-word"></div>
         <div class="breath-count"></div>
         <div class="step-line"></div>
       </div>
+      <svg class="two-ring" aria-hidden="true"><path d=""/></svg>
       <div class="ready-panel glass layer hidden"></div>
-      <div class="legacy-wrap glass layer legacy-viz hidden"></div>
+      <div class="legacy-wrap layer legacy-viz hidden"></div>
       <div class="run-foot layer">
         ${state.isFocus ? `<div class="drift-count">0 ${esc(t("run.returns"))}</div><div class="drift-hint">${esc(t("run.drift"))}</div>` : ""}
         <div class="row ctl"></div>
@@ -757,7 +903,7 @@
       scr, main, phaseN: scr.querySelector(".run-phase-n"), ring: scr.querySelector(".tr-fg"), ringT: scr.querySelector(".tr-t"),
       phaseTitle: scr.querySelector(".phase-title"), word: scr.querySelector(".breath-word"), count: scr.querySelector(".breath-count"),
       line: scr.querySelector(".step-line"), ready: scr.querySelector(".ready-panel"), legacy: scr.querySelector(".legacy-wrap"),
-      center: scr.querySelector(".run-center"),
+      center: scr.querySelector(".run-center"), head: scr.querySelector(".run-head"), legend: scr.querySelector(".two-legend"), ring: scr.querySelector(".two-ring"),
     };
     AMB.duck(0.45);
     preparePhase(0, true);
@@ -768,11 +914,15 @@
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
     state.rite = window.DSMRites.mount(p.id, scr, {
       W, SN, AC, AMB, t, esc, lang: I.lang, title: pTitle(p), practice: p,
+      phases: pPhases(p).phases,
+      // in a program the step has its own length (e.g. body scan "short — 3 min"); rites fit their story into it
+      stepSec: state.runMode === "program" && state.program && state.program.steps[state.programStep] ? state.program.steps[state.programStep].duration_sec : null,
+      kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}` : null,
       stoneEl, liveStone, track, waterScale,
       lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
       setNoiseBefore: (v) => { state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
       soundOn: () => lsGet("dsm_snd", "1") === "1",
-      setEyes, addTime: (dt) => { state.totalElapsed += dt; },
+      setEyes, addTime: (dt) => { state.totalElapsed += dt; state.stepElapsed = (state.stepElapsed || 0) + dt; },
       restoreWeather: () => { applyWeather(); },
       finish: (completed) => {
         state.completed = Boolean(completed);
@@ -804,6 +954,8 @@
     u.word.textContent = "";
     u.count.textContent = "";
     u.line.textContent = "";
+    renderTwoLegend(ph, i);
+    placeCenter();
     const auto = !first && AUTOFLOW.has(state.practice.category);
     if (auto) return beginPhase();
     const g = state.practice.guidance && I.lang === "ru" ? state.practice.guidance : null;
@@ -818,17 +970,180 @@
     setMainLabel(t("run.go"));
     WIND.settleIn(u.ready);
   }
+  // the classic visualizer writes emoji into its words (✊ КУЛАК, 🔔); in the world they read as screen widgets, so they go
+  const PICTO = /(?![\u2190-\u21FF])(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*/gu;
+  function unpictograph(root) {
+    const clean = (n) => {
+      const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+      for (let tn = w.nextNode(); tn; tn = w.nextNode()) {
+        if (!PICTO.test(tn.data)) continue;
+        PICTO.lastIndex = 0;
+        tn.data = tn.data.replace(PICTO, "").replace(/\s{2,}/g, " ").trim();
+      }
+      PICTO.lastIndex = 0;
+    };
+    clean(root);
+    if (root._picto) return;
+    root._picto = new MutationObserver((ms) => ms.forEach((m) => clean(m.type === "characterData" ? m.target.parentNode || root : m.target)));
+    root._picto.observe(root, { childList: true, subtree: true, characterData: true });
+  }
   // mechanics that only the classic visualizer draws faithfully (until each gets its own living rite)
-  const LEGACY_EYE = new Set(["cross", "fixation", "fixation_head"]);
+  const LEGACY_EYE = new Set(["fixation", "fixation_head"]);
   function usesLegacyViz(s) {
     return s.engine === "neuro" || s.engine === "path" || (s.engine === "attention" && s.mode !== "orbit_attn") || (s.engine === "eye" && LEGACY_EYE.has(s.mode));
   }
+  // the phase text starts right under the header (long titles wrap to 2–3 lines; a fixed % top overlapped them)
+  function placeCenter() {
+    const u = state.ui;
+    if (!u || !u.head || !u.center) return;
+    const top = u.head.getBoundingClientRect().bottom - u.scr.getBoundingClientRect().top;
+    u.center.style.top = `${Math.round(top + 14)}px`;
+    u.center.classList.toggle("two", Boolean(state.twoKind));
+    u.scr.classList.toggle("two-mode", Boolean(state.twoKind));
+    if (state.twoKind) fitTwoFigure();
+    else u.line.style.top = "";
+  }
+  // put the figure into the free air between the text and the stones, then lift it into world space
+  function fitTwoFigure() {
+    const u = state.ui;
+    const H = window.innerHeight, Wd = window.innerWidth;
+    const sTop = u.scr.getBoundingClientRect().top;
+    // text on top (title + legend), the figure in the middle, the current step under it
+    const cRect = u.center.getBoundingClientRect();
+    const top = u.legend.getBoundingClientRect().bottom || cRect.top;
+    const foot = u.scr.querySelector(".run-foot");
+    const lineH = parseFloat(getComputedStyle(u.line).minHeight) || 80;
+    const bottom = (foot ? foot.getBoundingClientRect().top : H * 0.75) - lineH - 10;
+    const gap = Math.max(90, bottom - top);
+    const rPx = Math.min(gap * 0.42, Wd * 0.32, H * 0.2);
+    const sy = top + gap / 2;
+    u.line.style.top = `${Math.round(sy + rPx + 18 - cRect.top)}px`;
+    const z = 4;
+    const p = W.params.pitch;
+    const cp = Math.cos(p), sp = Math.sin(p);
+    const k = (H / 2 - sy) / H / 1.45;
+    const dy = (z * (k * cp - sp)) / (cp + k * sp);
+    const zf = -dy * sp + z * cp;
+    state.twoGeom = { y: W.params.camH + dy, z, R: ((rPx / H) * zf) / 1.45, aspect: Wd / H };
+  }
+  window.addEventListener("resize", () => { if (state.screen === "run") placeCenter(); });
+
+  /* two channels, gaze and attention: two lights over the water.
+     gaze = cool firefly (uFly), attention = small warm ember (uOrb). */
+  const CROSS_ORDER = ["sync", "eye_orbit_attn_center", "eye_center_attn_cw", "eye_center_attn_ccw", "defocus"];
+  function twoKind(ph, i) {
+    const s = state.spec;
+    if (s.engine === "eye" && s.mode === "cross") return (ph && ph.viz_phase) || CROSS_ORDER[Math.min(CROSS_ORDER.length - 1, i)];
+    if (s.engine === "attention" && s.mode === "orbit_attn" && ph && /^sector_\d$/.test(ph.viz_phase || "")) return ph.viz_phase;
+    return null;
+  }
+  const TWO_CUES = {
+    sync: ["two.e.orbit", "two.a.with"],
+    eye_orbit_attn_center: ["two.e.orbit", "two.a.center"],
+    eye_center_attn_cw: ["two.e.center", "two.a.cw"],
+    eye_center_attn_ccw: ["two.e.center", "two.a.ccw"],
+    defocus: ["two.e.soft", "two.a.field"],
+    sector_0: ["two.e.still", "two.a.here"],
+    sector_1: ["two.e.still", "two.a.cw"],
+    sector_2: ["two.e.still", "two.a.ccw"],
+    sector_3: ["two.e.still", "two.a.small"],
+    sector_4: ["two.e.still", "two.a.snag"],
+    sector_5: ["two.e.still", "two.a.home"],
+  };
+  function renderTwoLegend(ph, i) {
+    const u = state.ui;
+    const kind = twoKind(ph, i);
+    state.twoKind = kind;
+    if (!u.legend) return;
+    if (!kind) { u.legend.classList.add("hidden"); u.legend.innerHTML = ""; return; }
+    const [e, a] = TWO_CUES[kind];
+    u.legend.innerHTML = `<div class="tl gaze"><i></i><b>${esc(t("two.gaze"))}</b> ${esc(t(e))}</div>
+      <div class="tl attn"><i></i><b>${esc(t("two.attn"))}</b> ${esc(t(a))}</div>`;
+    u.legend.classList.remove("hidden");
+  }
+  // world frame of the figure: a vertical circle floating above the water in front of you
+  function twoFrame(kind, e, day) {
+    const G = state.twoGeom || { y: 0.9, z: 4, R: 0.36, aspect: 0.56 };
+    const { y: cy, z: cz, R } = G;
+    // the room-sized circle of «Вращение внимания» is a wide ellipse, as wide as the screen allows
+    const big = [Math.min(R * 2, (G.aspect * 0.42 * cz) / 1.45), R * 1.15];
+    // clockwise as seen by the viewer, starting at 12 o'clock
+    const onCircle = (th, rx, ry, zz = cz, yy = cy) => [Math.sin(th) * rx, yy + Math.cos(th) * ry, zz];
+    const lap = 11.5;
+    const cw = (e / lap) * Math.PI * 2;
+    let g = [0, cy, cz], a = [0, cy, cz], gk = 1, ar = 0.05, ai = 1.15;
+    if (kind !== "defocus") W.set("band", [8, 1.2, 0, 0]);
+    switch (kind) {
+      case "sync": g = onCircle(cw, R, R); a = g.slice(); ai = 0.9; break;
+      case "eye_orbit_attn_center": g = onCircle(cw, R, R); break;
+      case "eye_center_attn_cw": a = onCircle(cw, R, R); gk = 0.8; break;
+      case "eye_center_attn_ccw": a = onCircle(-cw, R, R); gk = 0.8; break;
+      case "defocus": {
+        const br = 0.5 + 0.5 * Math.sin(e * 0.7);
+        // both lights dissolve into a soft wide glow on the water: nothing to hold on to
+        gk = 0.3; ar = 0.03; ai = 0.25 + br * 0.2;
+        W.set("band", [cz + 5, 7, 0.25 + br * 0.2, 0]);
+        break;
+      }
+      case "sector_0": gk = 0.7; ar = 0.045 + 0.015 * Math.sin(e * 1.2); ai = 0.9; break;
+      case "sector_1": a = onCircle((e / 20) * Math.PI * 2, big[0], big[1]); gk = 0.7; break;
+      case "sector_2": a = onCircle(-(e / 20) * Math.PI * 2, big[0], big[1]); gk = 0.7; break;
+      case "sector_3": a = onCircle((e / 16) * Math.PI * 2, R * 0.4, R * 0.4); gk = 0.7; break;
+      case "sector_4": {
+        // same big circle, but the attention "snags": three near-stops per lap
+        const base = (e / 20) * Math.PI * 2;
+        a = onCircle(base + 0.31 * Math.sin(base * 3), big[0], big[1]); gk = 0.7;
+        break;
+      }
+      case "sector_5": {
+        const k = clamp(e / 12, 0, 1);
+        a = [0, cy - k * R * 1.6, cz - k * 1.2]; gk = 0.7 * (1 - k * 0.6); ai = 1.1 - k * 0.5;
+        break;
+      }
+    }
+    // one soft tick each time the moving light passes 12 o'clock
+    const moving = kind === "sync" || kind === "eye_orbit_attn_center" || /attn_c/.test(kind) || /^sector_[1-4]$/.test(kind);
+    const lapLen = /^sector_[124]$/.test(kind) ? 20 : kind === "sector_3" ? 16 : lap;
+    const n = moving ? Math.floor(e / lapLen) : -1;
+    if (moving && n !== state.fx.lap) {
+      if (state.fx.lap != null) {
+        SN.haptic("select");
+        if (lsGet("dsm_snd", "1") === "1" && AC && AC.playCue) AC.playCue(kind.startsWith("eye_orbit") || kind === "sync" ? 523 : 392, 0.2, 0.02);
+      }
+      state.fx.lap = n;
+    }
+    const ring = /^(sync|eye_)/.test(kind) ? [R, R] : /^sector_[124]$/.test(kind) ? big : kind === "sector_3" ? [R * 0.4, R * 0.4] : null;
+    drawTwoRing(ring, cy, cz);
+    W.set("fly", [g[0], g[1], g[2], gk * (1 + day * 0.8)]);
+    W.params.flyCol = day > 0.5 ? [0.72, 0.88, 1.0] : [0.62, 0.86, 1.0];
+    W.set("orb", [a[0], a[1], a[2], ar]);
+    W.set("orbCol", [1, 0.74, 0.36, ai * (1 + day * 1.2)]);
+  }
+
+  // a faint trace of the path, projected from the same world circle the lights move on
+  function drawTwoRing(ring, cy, cz) {
+    const svg = state.ui && state.ui.ring;
+    if (!svg) return;
+    if (!ring) { svg.classList.remove("on"); return; }
+    const sTop = state.ui.scr.getBoundingClientRect().top;
+    let d = "";
+    for (let i = 0; i <= 48; i++) {
+      const th = (i / 48) * Math.PI * 2;
+      const q = W.waterToScreen(Math.sin(th) * ring[0], cy + Math.cos(th) * ring[1], cz);
+      if (!q) return;
+      d += `${i ? "L" : "M"}${q[0].toFixed(1)} ${(q[1] - sTop).toFixed(1)}`;
+    }
+    svg.firstChild.setAttribute("d", d + "Z");
+    svg.classList.add("on");
+  }
+
   function beginPhase() {
     const u = state.ui;
     state.phaseStarted = true;
     state.paused = false;
     u.ready.classList.add("hidden");
     u.center.style.opacity = "1";
+    placeCenter();
     setMainLabel(t("run.pause"));
     SN.haptic("medium");
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
@@ -839,6 +1154,9 @@
       if (!state.legacyViz) {
         state.legacyViz = new window.DSMVisualizer.PracticeVisualizer(u.legacy);
         state.legacyViz.mount(state.practice, { startPaused: false, phaseIdx: state.phaseIdx, phaseObj: state.phases[state.phaseIdx] });
+        // its own sound toggle is hidden in the world skin: the beat follows the app's sound setting
+        state.legacyViz.soundOn = lsGet("dsm_snd", "1") === "1";
+        unpictograph(u.legacy);
       } else {
         state.legacyViz.setPhase(state.phaseIdx, state.phases[state.phaseIdx]);
         state.legacyViz.startFromZero();
@@ -978,6 +1296,7 @@
     u.word.textContent = "";
     u.count.textContent = "";
     const pace = s.defaultPaceSec || 1.4;
+    if (state.twoKind) { twoFrame(state.twoKind, e, day); return; }
     if (s.engine === "eye" && !usesLegacyViz(s)) {
       let fx = 0, fy = 1.05, fz = 6, k = 1;
       if (s.mode === "smooth") { fx = Math.sin(e * 0.55) * 1.5; fy = 1.05 + Math.sin(e * 0.37) * 0.32; }
@@ -1308,7 +1627,7 @@
       <div class="opt" style="display:block">${esc(t("set.weather"))}
         <div class="wxs">${["auto", "clear", "partly", "fog", "rain", "storm", "snow"].map((k) => `<button data-wx="${k}" class="${wxMode === k ? "on" : ""}">${esc(k === "auto" ? t("set.wx.auto") : t(`wx.${k}`))}</button>`).join("")}</div></div>
       <button class="opt" data-a="intro">${esc(t("set.intro"))}<span class="v">🌍</span></button>
-      <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">${esc(PL.formatCoords(state.geo))}</span></button>
+      <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">↻</span></button>
       <button class="opt" data-a="export">${esc(t("set.export"))}<span class="v">JSON</span></button>
       <button class="opt" data-a="voice">${esc(t("whm.voice"))}<span class="v">${esc(onoff(window.DSMVoice ? window.DSMVoice.enabled() : false))}</span></button>
       <button class="opt" data-a="reset">${esc(t("set.reset"))}<span class="v">↺</span></button>
@@ -1344,7 +1663,7 @@
       } else if (a === "intro") {
         stage.innerHTML = "";
         ST.clearAll();
-        await playArrival(true);
+        await playArrival(true, Promise.resolve());
         return go("home", {}, { clearHistory: true, replace: true, force: true });
       } else if (a === "locate") {
         state.geo = await PL.locate({ tg, timeoutMs: 9000 });
@@ -1413,13 +1732,8 @@
     W.set("mist", wx.mist);
     W.set("wind", wx.wind);
     W.params.cloud = wx.cloud;
+    W.params.storm = wx.kind === "storm" ? 1 : 0;
     AMB.setWeather({ wind: wx.wind, rain: wx.rain, snow: wx.snow, day: W.daylight() });
-    const hp = document.getElementById("home-place");
-    if (hp) {
-      const temp = typeof wx.temp === "number" ? ` · ${Math.round(wx.temp)}°` : "";
-      const pr = wx.pressure ? ` · ${wx.pressure} hPa` : "";
-      hp.innerHTML = `<span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span><span>· ${esc(t(`wx.${wx.kind}`) + temp + pr)}</span>`;
-    }
     return wx;
   }
   function updateSkyBodies() {
@@ -1442,50 +1756,49 @@
   }
 
   /* ------------------------------------------------------------------ arrival */
-  async function playArrival(full) {
+  // Every launch: the field → the universe → the Earth → here. The app loads behind it,
+  // so the intro is also the loading time. `full` = the long version (first launch, or asked for).
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  async function playArrival(full, appReady) {
     const ui = $("intro-ui");
     const line = $("intro-line"), coords = $("intro-coords");
+    line.textContent = ""; coords.textContent = "";
     ui.classList.remove("hidden", "gone");
-    $("intro-skip").textContent = t("intro.skip");
-    $("intro-skip").onclick = () => W.skipIntro();
+    const skip = $("intro-skip");
+    skip.textContent = t("intro.skip");
+    skip.classList.remove("shown");
+    skip.onclick = () => W.skipIntro();
+    // the skip word appears only once there is somewhere to arrive
+    Promise.resolve(appReady).then(() => skip.classList.add("shown"));
     flora.setMode("none");
-    if (!full) {
-      // short arrival: mist parts over the water
-      ui.classList.add("hidden");
-      W.snap("reveal", 0);
-      W.set("reveal", 1);
-      const g = await Promise.race([PL.locate({ tg, timeoutMs: 4000 }), new Promise((r) => setTimeout(() => r(null), 4500))]);
+    flora.visible = 0; flora.reedK = 0; flora.lilyK = 0; // no reeds over open space
+    const locate = PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
       state.geo = g || PL.cached() || PL.guessFromTimezone();
       W.setGeo(state.geo);
-      return;
-    }
-    line.textContent = t("intro.locating");
-    coords.textContent = "";
-    const intro = W.playIntro({
-      onStage: (st) => {
-        if (st === "approach") {
-          line.style.opacity = "0";
-          setTimeout(() => {
-            line.textContent = t("intro.here");
-            coords.textContent = PL.formatCoords(state.geo) + (state.geo && state.geo.approx ? ` · ${t("intro.approx")}` : "");
-            line.style.opacity = "1";
-          }, 600);
-        }
-        if (st === "clouds") { line.style.opacity = "0"; coords.style.opacity = "0"; SN.haptic("soft"); }
-      },
-    });
-    PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
-      state.geo = g;
-      W.setGeo(g);
       W.introGeoReady();
     });
+    if (reducedMotion) {
+      // no flight: the mist simply parts over the water
+      ui.classList.add("hidden");
+      await Promise.race([Promise.all([locate, appReady]), new Promise((r) => setTimeout(r, 6000))]);
+      W.snap("reveal", 0);
+      W.set("reveal", 1);
+      return;
+    }
+    const intro = W.playIntro({
+      full,
+      waitReady: true,
+      onStage: (st) => {
+        if (st === "point") SN.haptic("soft");
+        if (st === "clouds") SN.haptic("soft");
+      },
+    });
+    Promise.resolve(appReady).then(() => W.introAppReady(), () => W.introAppReady());
     await intro;
-    coords.style.opacity = "1";
-    line.style.opacity = "1";
     ui.classList.add("gone");
     setTimeout(() => ui.classList.add("hidden"), 1500);
     lsSet("dsm_intro_seen", "1");
-    track("intro_done", { approx: Boolean(state.geo && state.geo.approx) });
+    track("intro_done", { approx: Boolean(state.geo && state.geo.approx), full: full ? 1 : 0 });
   }
 
   /* ------------------------------------------------------------------ boot */
@@ -1495,7 +1808,9 @@
     state.geo = PL.cached();
     if (state.geo) W.setGeo(state.geo);
     const first = lsGet("dsm_intro_seen", "0") !== "1";
-    const arrival = playArrival(first);
+    let markReady;
+    const appReady = new Promise((r) => { markReady = r; });
+    const arrival = playArrival(first, appReady);
     try {
       state.client = await window.DSMStorage.createClient({ tg, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
       state.catalog = state.client.catalog;
@@ -1504,7 +1819,9 @@
       const prefs = (state.userState && state.userState.prefs) || {};
       if (prefs.sound_enabled === false && lsGet("dsm_snd", null) == null) lsSet("dsm_snd", "0");
       if (AC && AC.setEnabled) AC.setEnabled(lsGet("dsm_snd", "1") === "1");
+      markReady();
     } catch (err) {
+      markReady();
       console.error(err);
       stage.insertAdjacentHTML("beforeend", `<div class="boot-err glass">${esc(t("err.load"))}</div>`);
       return;
