@@ -1,0 +1,1323 @@
+/* DSM · Living World — main controller.
+ * Flow: arrival from space → calm water home (stones) → quick practice / program for now / choose →
+ * arrival at the practice (measure your inner water) → the practice lives in water and light →
+ * measure again → noted → rhythm. Storage, analytics, catalog and Tribute are kept from v4. */
+(() => {
+  "use strict";
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  const $ = (id) => document.getElementById(id);
+  const I = window.DSMi18n;
+  const t = (k, v) => I.t(k, v);
+  const SN = window.DSMSensors;
+  const WIND = window.DSMWind;
+  const ST = window.DSMStones;
+  const PL = window.DSMPlace;
+  const AMB = window.DSMAmbience;
+  const AC = window.DSMAudioCue;
+  const SPECS = (window.DSMVisualizer && window.DSMVisualizer.SPECS) || {};
+
+  const TRIBUTE_TG_URL = "https://t.me/tribute/app?startapp=dUHt";
+  const TRIBUTE_WEB_URL = "https://web.tribute.tg/d/UHt";
+
+  const W = new window.DSMWorld.LivingWorld($("world"));
+  const flora = new window.DSMFlora.Flora($("flora"), W);
+  const stage = $("stage");
+
+  const state = {
+    client: null, catalog: null, userState: null,
+    geo: null, wx: null,
+    screen: null, history: [],
+    // run
+    runMode: "single", practice: null, phases: [], phaseIdx: 0, phaseElapsed: 0, totalElapsed: 0,
+    running: false, paused: false, phaseStarted: false,
+    program: null, programRunId: null, programStep: 0,
+    noiseBefore: 5, noiseAfter: 4, friction: "none", focusReturns: 0, completed: true,
+    sessionKey: null, lastDelta: 0, legacyViz: null,
+    breath: { idx: -1 }, fx: {},
+  };
+
+  const track = (g, p) => { try { window.DSMAnalytics && window.DSMAnalytics.track(g, p); } catch (_) {} };
+  const trackScreen = (h, title) => { try { window.DSMAnalytics && window.DSMAnalytics.screen(h, title); } catch (_) {} };
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (_) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const fmtClock = (s) => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const minLabel = (sec) => `${Math.max(1, Math.round(sec / 60))} ${t("min")}`;
+
+  /* ------------------------------------------------------------------ Telegram chrome */
+  if (tg) {
+    try { tg.ready(); tg.expand(); } catch (_) {}
+    try { if (tg.isVersionAtLeast && tg.isVersionAtLeast("7.7")) tg.disableVerticalSwipes(); } catch (_) {}
+    try { tg.BackButton.onClick(() => back()); } catch (_) {}
+  }
+  function syncChrome() {
+    const day = W.daylight();
+    const isDay = day > 0.5 && document.documentElement.dataset.blackout !== "true";
+    document.documentElement.dataset.sky = isDay ? "day" : "night";
+    const hex = isDay ? "#b9c9d8" : "#0b1220";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", hex);
+    if (tg) {
+      try { tg.setHeaderColor(hex); tg.setBackgroundColor(hex); } catch (_) {}
+      try { if (tg.setBottomBarColor) tg.setBottomBarColor(hex); } catch (_) {}
+    }
+  }
+  setInterval(syncChrome, 2500);
+
+  /* ------------------------------------------------------------------ first gesture: audio, sensors */
+  let gestured = false;
+  function onGesture() {
+    if (AC && AC.unlock) AC.unlock();
+    if (gestured) return;
+    gestured = true;
+    if (lsGet("dsm_amb", "1") === "1") AMB.start();
+    AMB.setEnabled(lsGet("dsm_amb", "1") === "1");
+    SN.enable();
+  }
+  document.addEventListener("pointerdown", onGesture, { capture: true, passive: true });
+  document.addEventListener("touchend", () => AC && AC.unlock && AC.unlock(), { capture: true, passive: true });
+
+  /* ------------------------------------------------------------------ content helpers */
+  const CAT = {
+    "дыхание": { key: "breath", mineral: "slate", icon: "〰" },
+    "тело": { key: "body", mineral: "river", icon: "◍" },
+    "зрение": { key: "vision", mineral: "jade", icon: "◉" },
+    "слух": { key: "hearing", mineral: "basalt", icon: "◌" },
+    "нейрогимнастика": { key: "neuro", mineral: "slate", icon: "∞" },
+    "внимание": { key: "attention", mineral: "basalt", icon: "✧" },
+    "экстра": { key: "extra", mineral: "river", icon: "✦" },
+    "__deep__": { key: "deep", mineral: "jade", icon: "◐" },
+  };
+  const CAT_ORDER = ["дыхание", "тело", "зрение", "слух", "внимание", "нейрогимнастика", "экстра", "__deep__"];
+  const catOf = (p) => (p.layer === "deep" ? "__deep__" : p.category);
+  const findPractice = (id) => state.catalog && state.catalog.practices.find((p) => p.id === id);
+  const findProgram = (id) => state.catalog && state.catalog.programs.find((p) => p.id === id);
+  const pTitle = (p) => I.txt("practices", p.id, "title", p.title);
+  const pSummary = (p) => I.txt("practices", p.id, "summary", p.summary);
+  const prTitle = (pr) => I.txt("programs", pr.id, "title", pr.title);
+  const prGoal = (pr) => I.txt("programs", pr.id, "goal", pr.goal);
+  function pPhases(p) {
+    const r = I.pick("practices", p.id, "phases", null);
+    const ov = r.v;
+    return {
+      lang: ov ? r.lang : "ru",
+      phases: p.phases.map((ph, i) => ({
+        ...ph,
+        title: (ov && ov[i] && ov[i].title) || ph.title,
+        steps: (ov && ov[i] && ov[i].steps) || ph.steps,
+      })),
+    };
+  }
+  function stepTitle(pr, step, i) {
+    if (step.kind === "practice" && step.practice_id) {
+      const p = findPractice(step.practice_id);
+      if (p) return pTitle(p);
+    }
+    const ov = I.txt("programs", pr.id, "custom", null);
+    return (ov && ov[i]) || (I.lang === "ru" ? step.title : t("prog.custom"));
+  }
+  function langNote(contentLang) {
+    if (contentLang === I.lang || I.lang === "ru" && contentLang === "ru") return "";
+    return `<div class="lang-note">${esc(t("src.lang", { l: I.LANG_NAMES[contentLang] || contentLang }))}</div>`;
+  }
+
+  /* ------------------------------------------------------------------ stones */
+  function sunSide() {
+    const s = W._sun;
+    return s && s.dir[0] > 0.02 ? 1 : -1;
+  }
+  function stoneEl(o) {
+    const w = o.w || 140, h = o.h || 96;
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = `stone ${o.cls || ""} ${["quartz", "sandstone"].includes(o.mineral) ? "light" : ""}`.trim();
+    el.style.setProperty("--w", `${w}px`);
+    el.style.setProperty("--h", `${h}px`);
+    if (o.fs) el.style.setProperty("--fs", `${o.fs}px`);
+    if (o.aria) el.setAttribute("aria-label", o.aria);
+    const url = ST.renderStone({
+      seed: o.seed || 1, w, h, mineral: o.mineral || "river", wet: o.wet ?? 0.4, flat: o.flat ?? 0.35,
+      dpr: Math.min(window.devicePixelRatio || 1, o.dpr || 1.5), light: [sunSide() * 0.45, -0.6, 0.66],
+    });
+    el.innerHTML = `
+      ${o.ring === false ? "" : '<span class="stone-ring"></span><span class="stone-ring r2"></span>'}
+      ${o.reflect === false ? "" : `<span class="stone-reflect" style="background-image:url(${url})"></span>`}
+      <span class="stone-body" style="background-image:url(${url})"></span>
+      <span class="stone-label">${o.icon ? `<i>${o.icon}</i>` : ""}${o.label ? `<b>${esc(o.label)}</b>` : ""}${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</span>`;
+    return el;
+  }
+  function liveStone(el, onTap, opts = {}) {
+    return new ST.LivingStone(el, {
+      onTap: (s) => {
+        SN.haptic("medium");
+        const r = el.getBoundingClientRect();
+        const wp = W.screenToWater(r.left + r.width / 2, r.bottom - r.height * 0.15);
+        if (wp) W.ripple(wp[0], wp[1], 1.1);
+        if (AC && AC.playCue && lsGet("dsm_snd", "1") === "1") AC.playCue(330 + Math.random() * 60, 0.12, 0.03);
+        setTimeout(() => onTap && onTap(s), 160);
+      },
+      onDrop: () => SN.haptic("soft"),
+      enterDelay: opts.delay || 0,
+      bob: opts.bob,
+    });
+  }
+
+  /* ------------------------------------------------------------------ navigation */
+  let navBusy = false;
+  async function go(name, params = {}, opts = {}) {
+    if (navBusy && !opts.force) return;
+    navBusy = true;
+    const old = stage.querySelector(".screen:not(.leaving)");
+    if (old && !opts.replace) state.history.push({ name: state.screen, params: state.params });
+    if (opts.clearHistory) state.history = [];
+    state.screen = name;
+    state.params = params;
+    if (old) {
+      old.classList.add("leaving");
+      SN.haptic("soft");
+      const blow = WIND.blowAway(old, { dir: opts.dir || 1, color: document.documentElement.dataset.sky === "day" ? "255,255,255" : "220,230,240" });
+      blow.then(() => { ST.clearAll(old); old.remove(); });
+      await new Promise((r) => setTimeout(r, 380));
+    }
+    const scr = document.createElement("section");
+    scr.className = "screen";
+    scr.dataset.name = name;
+    stage.appendChild(scr);
+    try {
+      SCREENS[name](scr, params);
+    } catch (err) {
+      console.error(err);
+    }
+    WIND.settleIn(scr);
+    trackScreen(`#${name}`, name);
+    if (tg) { try { if (name === "home" || name === "run") tg.BackButton.hide(); else tg.BackButton.show(); } catch (_) {} }
+    navBusy = false;
+  }
+  function back() {
+    if (state.screen === "run") return;
+    const prev = state.history.pop();
+    if (!prev || !prev.name) return go("home", {}, { replace: true, dir: -1, clearHistory: true });
+    go(prev.name, prev.params || {}, { replace: true, dir: -1 });
+  }
+  function navRow(scr, { home = true, backBtn = true, right = null } = {}) {
+    const row = document.createElement("div");
+    row.className = "nav-row layer";
+    if (backBtn) {
+      const b = stoneEl({ seed: 901, w: 58, h: 44, mineral: "basalt", label: "‹", fs: 22, cls: "small", aria: t("nav.back"), ring: false });
+      row.appendChild(b);
+      liveStone(b, back);
+    } else row.appendChild(document.createElement("span"));
+    if (right) row.appendChild(right);
+    else if (home) {
+      const h = stoneEl({ seed: 902, w: 58, h: 44, mineral: "basalt", label: "⌂", fs: 18, cls: "small", aria: t("nav.home"), ring: false });
+      row.appendChild(h);
+      liveStone(h, () => go("home", {}, { clearHistory: true, replace: true, dir: -1 }));
+    }
+    scr.appendChild(row);
+    return row;
+  }
+  function waterTap(scr, fn) {
+    const wt = document.createElement("div");
+    wt.className = "water-tap";
+    wt.addEventListener("pointerdown", (e) => {
+      const wp = W.screenToWater(e.clientX, e.clientY);
+      if (wp) {
+        W.ripple(wp[0], wp[1], 1);
+        SN.haptic("soft");
+        if (fn) fn(e, wp);
+      }
+    });
+    scr.appendChild(wt);
+    return wt;
+  }
+
+  /* ------------------------------------------------------------------ time of day helpers */
+  function localHour() { return new Date().getHours() + new Date().getMinutes() / 60; }
+  function greetKey() {
+    const h = localHour();
+    return h >= 5 && h < 12 ? "greet.morning" : h < 17 ? "greet.day" : h < 22 ? "greet.evening" : "greet.night";
+  }
+  function programForNow() {
+    const h = localHour();
+    const id = h >= 21 || h < 5 ? "перед-сном" : h >= 17 ? "вечер" : h < 12 ? "утро" : "день";
+    return findProgram(id) || state.catalog.programs[0];
+  }
+  function quickForNow() {
+    const h = localHour();
+    const id = h >= 20 || h < 5 ? "dyhanie-4-7-8" : "fiziologicheskij-vzdoh";
+    return findPractice(id) || state.catalog.practices[0];
+  }
+
+  /* ------------------------------------------------------------------ SCREENS */
+  const SCREENS = {};
+
+  // ---- HOME
+  SCREENS.home = (scr) => {
+    flora.setMode("full");
+    W.resetPractice();
+    W.set("chop", chopFor(Number(lsGet("dsm_last_noise", "4"))));
+    waterTap(scr);
+    const wx = state.wx;
+    const tempStr = wx && typeof wx.temp === "number" ? ` · ${Math.round(wx.temp)}°` : "";
+    const wxStr = wx ? t(`wx.${wx.kind}`) + tempStr : "";
+    const top = document.createElement("div");
+    top.className = "home-top layer";
+    top.innerHTML = `
+      <div class="kicker">${esc(t("brand"))}</div>
+      <h1 class="h-air">${esc(t(greetKey()))}</h1>
+      <div class="home-place meta-air" id="home-place"><span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span>${wxStr ? `<span>· ${esc(wxStr)}</span>` : ""}</div>`;
+    scr.appendChild(top);
+
+    const field = document.createElement("div");
+    field.className = "home-stones";
+    scr.appendChild(field);
+    const H = field.clientHeight || window.innerHeight * 0.6;
+    const Wd = field.clientWidth || window.innerWidth;
+    const q = quickForNow();
+    const pr = programForNow();
+    const run = state.userState && state.userState.active_program_run;
+    const runPr = run && findProgram(run.program_id);
+    const sc = clamp(Wd / 390, 0.82, 1.25);
+    const big = (w, h) => [Math.round(w * sc), Math.round(h * sc)];
+    const items = [
+      { id: "program", seed: 31, mineral: "jade", wh: big(176, 112), x: 0.70, y: 0.05, label: t("home.program"),
+        sub: runPr ? t("resume.text", { t: prTitle(runPr) }) : `${prTitle(pr)} · ${pr.duration_min} ${t("min")}`,
+        tap: () => (runPr ? resumeProgram(run, runPr) : go("arrive", { programId: pr.id })) },
+      { id: "quick", seed: 17, mineral: "slate", wh: big(160, 104), x: 0.27, y: 0.22, label: t("home.quick"),
+        sub: `${pTitle(q)} · ${minLabel(q.total_sec || q.duration_min * 60)}`, tap: () => go("arrive", { practiceId: q.id, quick: true }) },
+      { id: "choose", seed: 47, mineral: "granite", wh: big(208, 128), x: 0.55, y: 0.5, label: t("home.choose"), fs: 19,
+        sub: `${state.catalog.practices.length} · ${state.catalog.programs.length}`, tap: () => go("choose", { tab: "practices" }) },
+      { id: "rhythm", seed: 61, mineral: "basalt", wh: big(96, 64), x: 0.13, y: 0.72, label: t("nav.rhythm"), cls: "small", tap: () => go("rhythm") },
+      { id: "support", seed: 73, mineral: "amber", wh: big(80, 60), x: 0.88, y: 0.78, label: "♡", fs: 20, cls: "small", tap: () => go("support") },
+      { id: "settings", seed: 89, mineral: "river", wh: big(108, 62), x: 0.33, y: 0.86, label: t("nav.settings"), cls: "small", tap: () => go("settings") },
+    ];
+    items.forEach((it, i) => {
+      const el = stoneEl({ seed: it.seed, w: it.wh[0], h: it.wh[1], mineral: it.mineral, label: it.label, sub: it.sub, cls: it.cls, fs: it.fs });
+      el.style.left = `${clamp(it.x * Wd - it.wh[0] / 2, 4, Wd - it.wh[0] - 4)}px`;
+      el.style.top = `${clamp(it.y * H, 0, H - it.wh[1])}px`;
+      field.appendChild(el);
+      liveStone(el, it.tap, { delay: 0.15 * i + 0.3 });
+    });
+    const hint = document.createElement("div");
+    hint.className = "home-hint";
+    hint.textContent = t("home.hint");
+    if (Number(lsGet("dsm_home_visits", "0")) < 4) scr.appendChild(hint);
+    lsSet("dsm_home_visits", String(Number(lsGet("dsm_home_visits", "0")) + 1));
+  };
+
+  // ---- CHOOSE
+  SCREENS.choose = (scr, params) => {
+    flora.setMode("soft");
+    scr.classList.add("scroll");
+    navRow(scr);
+    const tab = params.tab || "practices";
+    const wrap = document.createElement("div");
+    wrap.className = "layer";
+    wrap.innerHTML = `
+      <div class="seg"><button data-t="practices" class="${tab === "practices" ? "on" : ""}">${esc(t("choose.practices"))}</button>
+      <button data-t="programs" class="${tab === "programs" ? "on" : ""}">${esc(t("choose.programs"))}</button></div>`;
+    scr.appendChild(wrap);
+    wrap.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.t === tab) return;
+      SN.haptic("select");
+      go("choose", { ...params, tab: b.dataset.t }, { replace: true });
+    }));
+    if (tab === "programs") return renderPrograms(scr, params);
+    const search = document.createElement("input");
+    search.className = "search layer";
+    search.type = "search";
+    search.placeholder = t("choose.search");
+    search.value = params.q || "";
+    scr.appendChild(search);
+    const cats = document.createElement("div");
+    cats.className = "cats layer";
+    scr.appendChild(cats);
+    let sel = params.cat || "дыхание";
+    const catStones = {};
+    CAT_ORDER.forEach((c, i) => {
+      const m = CAT[c];
+      const el = stoneEl({ seed: 200 + i, w: 92, h: 70, mineral: m.mineral, label: t(`cat.${m.key}`), icon: m.icon, cls: `small ${c === sel ? "on" : ""}`, ring: false, reflect: false, dpr: 1.25 });
+      catStones[c] = el;
+      cats.appendChild(el);
+      liveStone(el, () => { sel = c; search.value = ""; Object.entries(catStones).forEach(([k, e]) => e.classList.toggle("on", k === sel)); fill(); }, { delay: 0.05 * i, bob: 0.4 });
+    });
+    const river = document.createElement("div");
+    river.className = "river layer";
+    scr.appendChild(river);
+    function fill() {
+      const q = search.value.trim().toLowerCase();
+      const list = state.catalog.practices.filter((p) => {
+        if (q) return (pTitle(p) + " " + p.title + " " + (p.summary || "")).toLowerCase().includes(q);
+        return catOf(p) === sel;
+      });
+      river.innerHTML = list.length ? "" : `<div class="empty">${esc(t("choose.empty"))}</div>`;
+      list.forEach((p, i) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "pebble-card";
+        card.innerHTML = `<span class="pc-ico">${esc(p.emoji || "•")}</span>
+          <span class="pc-main"><div class="pc-title">${esc(pTitle(p))}</div><div class="pc-sub">${esc(pSummary(p) || "")}</div></span>
+          <span class="pc-dur">${esc(minLabel(p.total_sec || p.duration_min * 60))}</span>`;
+        card.addEventListener("click", () => {
+          SN.haptic("light");
+          go("arrive", { practiceId: p.id });
+        });
+        river.appendChild(card);
+        paintPebble(card, CAT[catOf(p)] ? CAT[catOf(p)].mineral : "river", i);
+        card.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: Math.min(i, 12) * 50, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      });
+    }
+    let deb = 0;
+    search.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(fill, 160); });
+    fill();
+  };
+  const pebbleQueue = [];
+  let pebbleBusy = false;
+  function paintPebble(el, mineral, i) {
+    const w = Math.round(Math.min(window.innerWidth - 44, 560)), h = 84;
+    const opts = { seed: 500 + (i % 5), w, h, mineral, wet: 0.3, flat: 0.9, dpr: 1, light: [-0.45, -0.6, 0.66], sq: 3.6, pad: 0.025 };
+    pebbleQueue.push([el, opts]);
+    if (!pebbleBusy) drainPebbles();
+  }
+  function drainPebbles() {
+    pebbleBusy = true;
+    const item = pebbleQueue.shift();
+    if (!item) { pebbleBusy = false; return; }
+    const [el, o] = item;
+    if (document.body.contains(el)) el.style.backgroundImage = `url(${ST.renderStone(o)})`;
+    setTimeout(drainPebbles, 0);
+  }
+  function renderPrograms(scr, params) {
+    const group = params.group || "daily";
+    const seg = document.createElement("div");
+    seg.className = "seg layer";
+    seg.innerHTML = `<button data-g="daily" class="${group === "daily" ? "on" : ""}">${esc(t("choose.daily"))}</button><button data-g="deep" class="${group === "deep" ? "on" : ""}">${esc(t("choose.deep"))}</button>`;
+    scr.appendChild(seg);
+    seg.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.g === group) return;
+      go("choose", { ...params, group: b.dataset.g }, { replace: true });
+    }));
+    const river = document.createElement("div");
+    river.className = "river layer";
+    scr.appendChild(river);
+    state.catalog.programs.filter((p) => p.group === group).sort((a, b) => a.sort_order - b.sort_order).forEach((pr, i) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "pebble-card";
+      card.innerHTML = `<span class="pc-ico">${esc(pr.emoji || "•")}</span>
+        <span class="pc-main"><div class="pc-title">${esc(prTitle(pr))}</div><div class="pc-sub">${esc(prGoal(pr) || "")}</div></span>
+        <span class="pc-dur">${esc(`${pr.duration_min} ${t("min")}`)}</span>`;
+      card.addEventListener("click", () => { SN.haptic("light"); go("arrive", { programId: pr.id }); });
+      river.appendChild(card);
+      paintPebble(card, group === "deep" ? "jade" : "slate", i);
+    });
+  }
+
+  // ---- ARRIVE (pre-start for practice or program)
+  function chopFor(v) { return 0.06 + Math.pow(clamp(v, 0, 10) / 10, 1.4) * 2.7; }
+  function waterScale(container, initial, onChange) {
+    const sc = document.createElement("div");
+    sc.className = "scale";
+    sc.innerHTML = `<div class="scale-line"></div><div class="scale-ends"><span>0 · ${esc(t("arrive.calm"))}</span><span>${esc(t("arrive.restless"))} · 10</span></div>`;
+    const st = stoneEl({ seed: 333, w: 74, h: 60, mineral: "river", cls: "small", ring: false, reflect: false });
+    sc.appendChild(st);
+    const val = document.createElement("div");
+    val.className = "scale-val";
+    container.appendChild(val);
+    container.appendChild(sc);
+    let v = initial;
+    const place = () => {
+      const r = sc.getBoundingClientRect();
+      const x = 34 + (r.width - 68) * (v / 10);
+      st.style.left = `${x}px`;
+      st.style.transform = `rotate(${(v - 5) * 6}deg)`;
+      val.innerHTML = `${esc(t(`lvl.${Math.round(v)}`))}<small>${Math.round(v)}/10</small>`;
+    };
+    const set = (nv, fromUser) => {
+      const old = Math.round(v);
+      v = clamp(nv, 0, 10);
+      place();
+      W.set("chop", chopFor(v));
+      W.set("wind", 0.15 + v * 0.07);
+      if (Math.round(v) !== old && fromUser) {
+        SN.haptic("select");
+        const wp = W.screenToWater(st.getBoundingClientRect().left + 37, st.getBoundingClientRect().bottom);
+        if (wp && Math.random() < 0.5) W.ripple(wp[0], wp[1], 0.6);
+      }
+      onChange(Math.round(v));
+    };
+    let drag = false;
+    const fromEvent = (e) => {
+      const r = sc.getBoundingClientRect();
+      return ((e.clientX - r.left - 34) / (r.width - 68)) * 10;
+    };
+    sc.addEventListener("pointerdown", (e) => { drag = true; try { sc.setPointerCapture(e.pointerId); } catch (_) {} set(fromEvent(e), true); });
+    sc.addEventListener("pointermove", (e) => { if (drag) set(fromEvent(e), true); });
+    const end = () => { if (!drag) return; drag = false; set(Math.round(v), false); SN.haptic("light"); };
+    sc.addEventListener("pointerup", end);
+    sc.addEventListener("pointercancel", end);
+    requestAnimationFrame(() => set(v, false));
+    return { get: () => Math.round(v) };
+  }
+
+  SCREENS.arrive = (scr, params) => {
+    flora.setMode("soft");
+    navRow(scr);
+    const isProg = Boolean(params.programId);
+    const pr = isProg ? findProgram(params.programId) : null;
+    const p = isProg ? null : findPractice(params.practiceId);
+    if (!pr && !p) return go("home", {}, { replace: true, force: true });
+    const head = document.createElement("div");
+    head.className = "layer";
+    if (p) {
+      const { phases, lang } = pPhases(p);
+      const m = CAT[catOf(p)] || CAT["экстра"];
+      head.innerHTML = `
+        <div class="kicker">${esc(t(`cat.${m.key}`))} · ${esc(minLabel(p.total_sec || p.duration_min * 60))}</div>
+        <h1 class="h-air sm">${esc(p.emoji || "")} ${esc(pTitle(p))}</h1>
+        <p class="p-air">${esc(pSummary(p))}</p>
+        ${langNote(I.pick("practices", p.id, "summary", null).v ? I.pick("practices", p.id, "summary", null).lang : "ru")}
+        <details class="steps"><summary>${esc(t("arrive.steps"))} · ${phases.length}</summary>
+          <div class="steps-body glass">${phases.map((ph) => `<h4>${esc(ph.title)}</h4><ul>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`).join("")}
+          ${p.mode_note && I.lang === "ru" ? `<h4>⚠︎</h4><p>${esc(p.mode_note)}</p>` : ""}
+          ${(p.safety || []).length && (I.lang === "ru" || lang === "ru") ? `<h4>⚠︎</h4><ul>${p.safety.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+          </div></details>`;
+    } else {
+      head.innerHTML = `
+        <div class="kicker">${esc(t("arrive.program"))} · ${pr.duration_min} ${esc(t("min"))}</div>
+        <h1 class="h-air sm">${esc(pr.emoji || "")} ${esc(prTitle(pr))}</h1>
+        <p class="p-air">${esc(prGoal(pr))}</p>
+        <div class="path">${pr.steps.map((s, i) => `${i ? '<span class="arr">→</span>' : ""}<span class="pp">${esc(stepTitle(pr, s, i))} · ${Math.max(1, Math.round(s.duration_sec / 60))}′</span>`).join("")}</div>`;
+    }
+    scr.appendChild(head);
+    const body = document.createElement("div");
+    body.className = "arrive-body layer";
+    body.innerHTML = `<div class="p-air" style="text-align:center;margin:0 auto">${esc(t("arrive.state"))}</div>`;
+    scr.appendChild(body);
+    const initial = Number(lsGet("dsm_last_noise", "5"));
+    let nb = initial;
+    waterScale(body, initial, (v) => { nb = v; });
+    const row = document.createElement("div");
+    row.className = "go-row";
+    const begin = stoneEl({ seed: 404, w: 172, h: 108, mineral: "jade", label: t("arrive.begin"), cls: "big", fs: 20 });
+    row.appendChild(begin);
+    body.appendChild(row);
+    liveStone(begin, () => {
+      state.noiseBefore = nb;
+      lsSet("dsm_last_noise", String(nb));
+      if (pr) startProgram(pr);
+      else startSingle(p);
+    }, { delay: 0.4 });
+  };
+
+  // ---- RUN
+  function startSingle(p) {
+    state.runMode = "single";
+    state.program = null;
+    state.practice = p;
+    state.sessionKey = `sess:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
+    state.focusReturns = 0;
+    state.completed = true;
+    state.totalElapsed = 0;
+    track("practice_start", { practice_id: p.id, noise_before: state.noiseBefore, lang: I.lang });
+    go("run", {}, { clearHistory: true });
+  }
+  async function startProgram(pr) {
+    state.runMode = "program";
+    state.program = pr;
+    state.focusReturns = 0;
+    state.completed = true;
+    state.totalElapsed = 0;
+    try {
+      const data = await state.client.startProgram({ program_id: pr.id, noise_before: state.noiseBefore, trigger_source: "living_world" });
+      state.programRunId = data.run_id;
+    } catch (_) { state.programRunId = null; }
+    track("program_start", { program_id: pr.id, noise_before: state.noiseBefore });
+    launchProgramStep(0);
+  }
+  function resumeProgram(run, pr) {
+    state.runMode = "program";
+    state.program = pr;
+    state.programRunId = run.run_id;
+    state.noiseBefore = Number(run.noise_before ?? 5);
+    state.focusReturns = 0;
+    state.completed = true;
+    launchProgramStep(clamp(Number(run.current_step_idx || 0), 0, pr.steps.length - 1));
+  }
+  function launchProgramStep(i) {
+    const pr = state.program;
+    if (!pr || i >= pr.steps.length) return go("finish", {}, { clearHistory: true });
+    state.programStep = i;
+    const step = pr.steps[i];
+    const p = step.kind === "practice" && step.practice_id ? findPractice(step.practice_id) : null;
+    if (p) state.practice = p;
+    else {
+      const title = stepTitle(pr, step, i);
+      state.practice = {
+        id: null, emoji: step.emoji || "✨", title, custom: true, category: "внимание", interactive_kind: "focus_return",
+        phases: [{ title, duration_sec: step.duration_sec, steps: [I.lang === "ru" ? (step.note || step.title) : title] }],
+      };
+    }
+    go("run", {}, { clearHistory: true });
+  }
+
+  SCREENS.run = (scr) => {
+    flora.setMode("practice");
+    const p = state.practice;
+    const ph = p.custom ? { phases: p.phases, lang: I.lang } : pPhases(p);
+    state.phases = ph.phases;
+    state.phaseIdx = 0;
+    state.spec = (p.id && SPECS[p.id]) || { engine: p.custom ? "deep" : "body", mode: p.custom ? "silence" : "slow" };
+    state.legacyViz = null;
+    W.resetPractice();
+    W.set("chop", chopFor(Math.max(1, state.noiseBefore - 2)));
+    state.isFocus = p.interactive_kind === "focus_return";
+    waterTap(scr, () => {
+      if (!state.phaseStarted || state.paused) return;
+      if (state.isFocus) {
+        state.focusReturns += 1;
+        SN.haptic("light");
+        const c = scr.querySelector(".drift-count");
+        if (c) c.textContent = `${state.focusReturns} ${t("run.returns")}`;
+        if (state.legacyViz) state.legacyViz.pulseReturn();
+      }
+    });
+    const pr = state.program;
+    const kicker = pr ? `${prTitle(pr)} · ${t("prog.step", { n: state.programStep + 1, m: pr.steps.length })}` : t(`cat.${(CAT[catOf(p)] || CAT["экстра"]).key}`);
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="run-head layer">
+        <div class="titles"><div class="kicker">${esc(kicker)}</div><div class="h-air sm" style="font-size:24px">${esc(p.emoji || "")} ${esc(p.custom ? p.title : pTitle(p))}</div>
+          ${pr ? `<div class="prog-bar"><i style="width:${Math.round((state.programStep / pr.steps.length) * 100)}%"></i></div>` : ""}
+          <div class="meta-air run-phase-n"></div></div>
+        <div class="timer-ring"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="28" fill="none" stroke-width="2"/><circle class="tr-fg" cx="32" cy="32" r="28" fill="none" stroke-width="2" stroke-dasharray="175.9" stroke-dashoffset="0"/></svg><div class="tr-t">0:00</div></div>
+      </div>
+      <div class="run-center">
+        <div class="phase-title"></div>
+        <div class="breath-word"></div>
+        <div class="breath-count"></div>
+        <div class="step-line"></div>
+      </div>
+      <div class="ready-panel glass layer hidden"></div>
+      <div class="legacy-wrap glass layer legacy-viz hidden"></div>
+      <div class="run-foot layer">
+        ${state.isFocus ? `<div class="drift-count">0 ${esc(t("run.returns"))}</div><div class="drift-hint">${esc(t("run.drift"))}</div>` : ""}
+        <div class="row ctl"></div>
+      </div>`);
+    const ctl = scr.querySelector(".ctl");
+    const eyes = stoneEl({ seed: 610, w: 84, h: 64, mineral: "basalt", label: t("run.eyes"), cls: "small" });
+    const main = stoneEl({ seed: 611, w: 112, h: 80, mineral: "jade", label: t("run.go"), cls: "main" });
+    const next = stoneEl({ seed: 612, w: 84, h: 64, mineral: "slate", label: t("run.next"), cls: "small" });
+    ctl.append(eyes, main, next);
+    liveStone(eyes, () => setEyes(true));
+    liveStone(main, () => {
+      if (!state.phaseStarted) beginPhase();
+      else setPaused(!state.paused);
+    });
+    liveStone(next, () => nextPhase(true));
+    const end = document.createElement("button");
+    end.className = "meta-air";
+    end.style.padding = "8px 14px";
+    end.textContent = t("run.end");
+    end.addEventListener("click", () => { state.completed = state.phaseIdx >= state.phases.length - 1; endRun(); });
+    scr.querySelector(".run-foot").appendChild(end);
+    state.ui = {
+      scr, main, phaseN: scr.querySelector(".run-phase-n"), ring: scr.querySelector(".tr-fg"), ringT: scr.querySelector(".tr-t"),
+      phaseTitle: scr.querySelector(".phase-title"), word: scr.querySelector(".breath-word"), count: scr.querySelector(".breath-count"),
+      line: scr.querySelector(".step-line"), ready: scr.querySelector(".ready-panel"), legacy: scr.querySelector(".legacy-wrap"),
+      center: scr.querySelector(".run-center"),
+    };
+    AMB.duck(0.45);
+    preparePhase(0, true);
+  };
+  function setMainLabel(txt) {
+    const b = state.ui && state.ui.main && state.ui.main.querySelector(".stone-label b");
+    if (b) b.textContent = txt;
+  }
+  const AUTOFLOW = new Set(["дыхание", "тело", "слух"]);
+  function preparePhase(i, first) {
+    const ph = state.phases[i];
+    if (!ph) return finishPracticeOrStep();
+    state.phaseIdx = i;
+    state.phaseElapsed = 0;
+    state.phaseStarted = false;
+    state.paused = false;
+    state.breath = { idx: -1 };
+    state.fx = { lastEmit: 0, stepIdx: -1, words: [] };
+    const u = state.ui;
+    u.phaseN.textContent = t("run.phase", { n: i + 1, m: state.phases.length });
+    u.ringT.textContent = fmtClock(ph.duration_sec);
+    u.ring.style.strokeDashoffset = "0";
+    u.phaseTitle.textContent = ph.title;
+    u.word.textContent = "";
+    u.count.textContent = "";
+    u.line.textContent = "";
+    const auto = !first && AUTOFLOW.has(state.practice.category);
+    if (auto) return beginPhase();
+    const g = state.practice.guidance && I.lang === "ru" ? state.practice.guidance : null;
+    u.ready.innerHTML = `<div class="rp-title">${esc(ph.title)}</div><ol>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      ${g ? `<div class="guidance">${[g.eyes, g.attention, g.body].filter(Boolean).map(esc).join("<br>")}</div>` : ""}
+      <div class="guidance">${esc(t("run.ready"))}</div>`;
+    u.ready.classList.remove("hidden");
+    u.center.style.opacity = "0";
+    setMainLabel(t("run.go"));
+    WIND.settleIn(u.ready);
+  }
+  function beginPhase() {
+    const u = state.ui;
+    state.phaseStarted = true;
+    state.paused = false;
+    u.ready.classList.add("hidden");
+    u.center.style.opacity = "1";
+    setMainLabel(t("run.pause"));
+    SN.haptic("medium");
+    if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
+    const s = state.spec;
+    const legacy = s.engine === "neuro" || s.engine === "path" || (s.engine === "attention" && s.mode !== "orbit_attn");
+    if (legacy && window.DSMVisualizer) {
+      u.legacy.classList.remove("hidden");
+      if (!state.legacyViz) {
+        state.legacyViz = new window.DSMVisualizer.PracticeVisualizer(u.legacy);
+        state.legacyViz.mount(state.practice, { startPaused: false, phaseIdx: state.phaseIdx, phaseObj: state.phases[state.phaseIdx] });
+      } else {
+        state.legacyViz.setPhase(state.phaseIdx, state.phases[state.phaseIdx]);
+        state.legacyViz.startFromZero();
+      }
+      u.center.style.top = "15%";
+    }
+  }
+  function setPaused(p) {
+    state.paused = p;
+    setMainLabel(p ? t("run.resume") : t("run.pause"));
+    if (state.legacyViz) state.legacyViz.setPaused(p);
+    if (p && AC && AC.stopBreathGlide) AC.stopBreathGlide();
+    SN.haptic("light");
+  }
+  function nextPhase(skipped) {
+    if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
+    if (!skipped) {
+      if (AC && AC.playPhaseDoneChime && lsGet("dsm_snd", "1") === "1") AC.playPhaseDoneChime();
+      SN.haptic("success");
+    }
+    if (state.phaseIdx + 1 >= state.phases.length) return finishPracticeOrStep(skipped);
+    preparePhase(state.phaseIdx + 1, false);
+  }
+  async function finishPracticeOrStep(skipped) {
+    state.phaseStarted = false;
+    if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
+    if (state.runMode === "program") {
+      try {
+        await state.client.advanceProgramStep({ run_id: state.programRunId, step_idx: state.programStep, duration_sec: Math.max(10, Math.round(state.stepElapsed || 60)), skipped: Boolean(skipped) });
+      } catch (_) {}
+      track("program_step_done", { program_id: state.program.id, step_idx: state.programStep });
+      if (state.programStep + 1 >= state.program.steps.length) return go("finish", {}, { clearHistory: true });
+      return go("between", {}, { clearHistory: true });
+    }
+    go("finish", {}, { clearHistory: true });
+  }
+  function endRun() {
+    if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
+    state.phaseStarted = false;
+    if (state.runMode === "program" && state.programStep < state.program.steps.length - 1) state.completed = false;
+    go("finish", {}, { clearHistory: true });
+  }
+  function setEyes(on) {
+    document.documentElement.dataset.blackout = on ? "true" : "false";
+    $("eyes-veil-text").textContent = on ? t("run.eyesHint") : "";
+    W.set("dim", on ? 0.85 : 0);
+    if (on) {
+      lsSet("dsm_snd", "1");
+      if (AC && AC.setEnabled) AC.setEnabled(true);
+      if (!state.phaseStarted && state.screen === "run") beginPhase();
+    }
+    SN.haptic("medium");
+    syncChrome();
+  }
+  $("eyes-veil").addEventListener("click", () => setEyes(false));
+
+  // the practice "frame": drive time + nature per engine
+  function easeSine(u) { return 0.5 - 0.5 * Math.cos(Math.PI * clamp(u, 0, 1)); }
+  function hexRgb(h) { const n = parseInt(String(h || "#9fd4ff").slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+  function breathKind(c, prev, spec) {
+    if (spec.shape === "hum" && c.target < prev) return "hum";
+    if (c.target > prev + 0.05) return "in";
+    if (c.target < prev - 0.05) return "out";
+    return c.target > 0.6 ? "hold" : "rest";
+  }
+  W.onFrame((dt, time) => {
+    if (state.screen !== "run" || !state.phaseStarted || state.paused) return;
+    const ph = state.phases[state.phaseIdx];
+    if (!ph) return;
+    state.phaseElapsed += dt;
+    state.totalElapsed += dt;
+    state.stepElapsed = (state.stepElapsed || 0) + dt;
+    const u = state.ui;
+    const left = ph.duration_sec - state.phaseElapsed;
+    u.ringT.textContent = fmtClock(left);
+    u.ring.style.strokeDashoffset = String(175.9 * clamp(state.phaseElapsed / ph.duration_sec, 0, 1));
+    // step line rotation
+    const steps = ph.steps || [];
+    if (steps.length) {
+      const si = Math.min(steps.length - 1, Math.floor((state.phaseElapsed / ph.duration_sec) * steps.length));
+      if (si !== state.fx.stepIdx) {
+        state.fx.stepIdx = si;
+        u.line.classList.add("fade");
+        setTimeout(() => { u.line.textContent = steps[si]; u.line.classList.remove("fade"); }, state.fx.stepIdx === 0 && !u.line.textContent ? 0 : 700);
+      }
+    }
+    natureFrame(dt, time, ph);
+    if (left <= 0) nextPhase(false);
+  });
+
+  function natureFrame(dt, time, ph) {
+    const s = state.spec;
+    const e = state.phaseElapsed;
+    const u = state.ui;
+    const day = W.daylight();
+    const col = hexRgb(s.color);
+    const warm = [1, 0.86, 0.66];
+    const lightCol = [0, 1, 2].map((i) => col[i] * 0.45 + warm[i] * 0.55);
+    if (s.engine === "breath" && s.cycles && s.cycles.length) {
+      const total = s.cycles.reduce((a, c) => a + c.sec, 0);
+      let pos = e % total, i = 0;
+      while (i < s.cycles.length - 1 && pos > s.cycles[i].sec) { pos -= s.cycles[i].sec; i++; }
+      const c = s.cycles[i];
+      const prev = s.cycles[(i - 1 + s.cycles.length) % s.cycles.length].target;
+      const b = prev + (c.target - prev) * easeSine(pos / c.sec);
+      if (state.breath.idx !== i) {
+        state.breath.idx = i;
+        const kind = breathKind(c, prev, s);
+        u.word.textContent = I.lang === "ru" ? c.label : t(kind === "hum" ? "br.hum" : `br.${kind}`);
+        SN.breathPulse(kind === "hum" ? "out" : kind, c.sec);
+        if (lsGet("dsm_snd", "1") === "1" && AC && AC.playBreathGlide) {
+          if (kind === "in") AC.playBreathGlide(200, 300, c.sec, 0.03);
+          else if (kind === "out" || kind === "hum") AC.playBreathGlide(300, 190, c.sec, 0.03);
+          else if (AC.stopBreathGlide) AC.stopBreathGlide();
+        }
+        if (kind === "out" || kind === "hum") W.ripple(state.fx.orbX || 0, 8.2, 1.3);
+      }
+      u.count.textContent = String(Math.max(1, Math.ceil(c.sec - pos)));
+      let x = 0;
+      if (s.shape === "nostrils") x = c.side === "left" ? -0.9 : c.side === "right" ? 0.9 : 0;
+      state.fx.orbX = x;
+      W.set("orb", [x, 1.02 + b * 0.36, 8.5, 0.17 + b * 0.24]);
+      W.set("orbCol", [...lightCol, (0.5 + b * 0.8) * (1 + day * 1.3) + (1 - day) * 0.15]);
+      W.set("chop", chopFor(1.2 + (1 - b) * 0.8));
+      if (s.shape === "hum" && c.target < prev && Math.floor(e * 2.5) !== state.fx.hum) {
+        state.fx.hum = Math.floor(e * 2.5);
+        W.ripple(x + (Math.random() - 0.5) * 0.3, 8.3, 0.5);
+      }
+      return;
+    }
+    u.word.textContent = "";
+    u.count.textContent = "";
+    const pace = s.defaultPaceSec || 1.4;
+    if (s.engine === "eye") {
+      let fx = 0, fy = 1.05, fz = 6, k = 1;
+      if (s.mode === "smooth") { fx = Math.sin(e * 0.55) * 1.5; fy = 1.05 + Math.sin(e * 0.37) * 0.32; }
+      else if (s.mode === "saccade") {
+        const pts = [[-1.4, 1.2], [1.4, 1.2], [-1.4, 0.75], [1.4, 0.75], [0, 1.35], [0, 0.7]];
+        const n = Math.floor(e / pace);
+        const pt = pts[n % pts.length];
+        fx = pt[0]; fy = pt[1];
+        if (n !== state.fx.sacc) { state.fx.sacc = n; SN.haptic("select"); }
+      } else if (s.mode === "depth") { fz = 4 + (0.5 + 0.5 * Math.sin(e * 0.5)) * 14; fy = 0.9 + fz * 0.02; }
+      else if (s.mode === "cross") {
+        const seg = Math.floor(e / 2.5) % 4, uu = easeSine((e % 2.5) / 2.5);
+        const path = [[0, 0, 1.5, 0], [1.5, 0, -1.5, 0], [-1.5, 0, 0, 0], [0, 0.45, 0, -0.35]][seg];
+        fx = path[0] + (path[2] - path[0]) * uu; fy = 1.05 + path[1] + ((path[3] || 0) - path[1]) * uu;
+      } else if (s.mode === "flame") {
+        W.set("flame", [0, 0.6, 4.4, 1.0]);
+        W.set("fly", [0, 1, 6, 0]);
+        return;
+      } else if (s.mode === "sun") {
+        W.set("orb", [0, 0.35 + Math.min(1, e / 60) * 0.5, 18, 0.7]);
+        W.set("orbCol", [1, 0.72, 0.45, 0.9]);
+        return;
+      } else if (s.mode === "panorama") {
+        k = 0.25 + 0.15 * Math.sin(e * 0.4);
+        W.set("band", [12, 6, 0.5, 0]);
+        W.set("pitch", 0.08);
+      }
+      W.set("fly", [fx, fy, fz, k]);
+      W.params.flyCol = day > 0.5 ? [1, 0.95, 0.8] : [0.75, 0.95, 1];
+      return;
+    }
+    if (s.engine === "deep") {
+      if (s.mode === "silence") { W.set("chop", 0.02); }
+      else if (s.mode === "space") { W.set("camH", 3.2); W.set("pitch", -0.02); W.set("chop", 0.15); }
+      else if (s.mode === "light") { W.set("orb", [0, 1.4, 10, 0.2 + Math.min(1, e / 90) * 0.45]); W.set("orbCol", [1, 0.96, 0.9, 0.5 + Math.min(1, e / 90) * 0.6]); W.set("chop", 0.1); }
+      else if (s.mode === "sky") { W.set("pitch", -0.22); W.set("chop", 0.2); }
+      return;
+    }
+    if (s.engine === "sound") {
+      const period = s.mode === "hold" ? 4 : s.mode === "three_rings" ? 2.2 : 2.6;
+      const n = Math.floor(e / period);
+      if (n !== state.fx.snd) {
+        state.fx.snd = n;
+        let x = 0, z = 7;
+        if (s.mode === "radar") { const a = n * 0.9; x = Math.sin(a) * 2.6; z = 7 + Math.cos(a) * 2.4; }
+        else if (s.mode === "field") { x = (Math.random() - 0.5) * 6; z = 4 + Math.random() * 9; }
+        else if (s.mode === "three_rings") { z = [4, 8, 14][n % 3]; x = (Math.random() - 0.5) * 2; }
+        W.ripple(x, z, 1.2);
+        if (lsGet("dsm_snd", "1") === "1" && AC && AC.playCue) AC.playCue(260 + (14 - z) * 22, 0.18, 0.022);
+      }
+      W.set("chop", 0.12);
+      return;
+    }
+    if (s.engine === "attention" && s.mode === "orbit_attn") {
+      const a = e * ((Math.PI * 2) / 16);
+      W.set("fly", [Math.sin(a) * 1.8, 1.0, 7 + Math.cos(a) * 2.5, 1]);
+      return;
+    }
+    if (s.engine === "body") {
+      if (s.mode === "scan") { const cyc = 24; const z = 22 - ((e % cyc) / cyc) * 20; W.set("band", [z, 1.6, 1, 0]); W.set("chop", 0.35); }
+      else if (s.mode === "cold") { W.set("tint", [0.72, 0.9, 1.15, 0.45]); W.set("mist", 0.7); W.set("chop", 0.5); }
+      else if (s.mode === "shake") { W.set("chop", 1.4 + Math.abs(Math.sin(e * 3.2)) * 1.2); }
+      else if (s.mode === "feet") { W.set("camH", 0.75); W.set("chop", 0.35); }
+      else if (s.mode === "slow") { W.set("chop", 0.25); W.set("orb", [0, 0.9 + Math.sin(e * 0.4) * 0.15, 9, 0.18]); W.set("orbCol", [...lightCol, 0.5]); }
+      else if (s.mode === "tense_release") {
+        const cyc = 12, k = e % cyc;
+        W.set("chop", k < 7 ? 0.3 + (k / 7) * 2.2 : 0.15);
+        if (Math.floor(e / cyc) !== state.fx.tr && k >= 7) { state.fx.tr = Math.floor(e / cyc); W.ripple(0, 6, 2); SN.haptic("heavy"); }
+      } else if (s.mode === "balance") { W.set("tilt", Math.sin(e * 0.5) * 0.06 * Math.max(0, 1 - e / 120)); W.set("chop", 0.2); }
+      return;
+    }
+    // legacy (neuro/path/attention): gentle water only
+    W.set("chop", 0.3);
+  }
+
+  // ---- BETWEEN program steps
+  SCREENS.between = (scr) => {
+    flora.setMode("soft");
+    waterTap(scr);
+    const pr = state.program;
+    const i = state.programStep + 1;
+    const step = pr.steps[i];
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="layer" style="margin-top:18vh;text-align:center">
+        <div class="kicker">${esc(prTitle(pr))} · ${esc(t("prog.step", { n: i + 1, m: pr.steps.length }))}</div>
+        <h1 class="h-air">${esc(t("prog.done"))}</h1>
+        <div class="path" style="justify-content:center">${pr.steps.map((s, k) => `${k ? '<span class="arr">→</span>' : ""}<span class="pp ${k === i ? "on" : ""}">${esc(stepTitle(pr, s, k))}</span>`).join("")}</div>
+        <p class="p-air" style="margin:14px auto 0">${esc(step.emoji || "")} ${esc(stepTitle(pr, step, i))} · ${Math.max(1, Math.round(step.duration_sec / 60))} ${esc(t("min"))}</p>
+      </div>
+      <div class="run-foot layer"><div class="row go-row"></div></div>`);
+    const row = scr.querySelector(".go-row");
+    const nx = stoneEl({ seed: 707, w: 172, h: 108, mineral: "jade", label: t("prog.next"), cls: "big", fs: 19 });
+    const ps = stoneEl({ seed: 708, w: 110, h: 72, mineral: "basalt", label: t("run.pause"), cls: "small" });
+    row.append(ps, nx);
+    liveStone(nx, () => { state.stepElapsed = 0; launchProgramStep(i); }, { delay: 0.3 });
+    liveStone(ps, () => go("home", {}, { clearHistory: true, replace: true }), { delay: 0.45 });
+  };
+
+  // ---- FINISH (measure again)
+  SCREENS.finish = (scr) => {
+    flora.setMode("soft");
+    W.resetPractice();
+    if (AC && AC.releaseWakeLock) try { AC.releaseWakeLock(); } catch (_) {}
+    AMB.duck(0);
+    if (document.documentElement.dataset.blackout === "true") setEyes(false);
+    waterTap(scr);
+    const title = state.runMode === "program" ? prTitle(state.program) : (state.practice.custom ? state.practice.title : pTitle(state.practice));
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="layer" style="margin-top:8vh">
+        <div class="kicker">${esc(title)}</div>
+        <h1 class="h-air">${esc(t("fin.title"))}</h1>
+      </div>
+      <div class="arrive-body layer"></div>`);
+    const body = scr.querySelector(".arrive-body");
+    let na = clamp(state.noiseBefore - 2, 0, 10);
+    waterScale(body, na, (v) => { na = v; });
+    body.insertAdjacentHTML("beforeend", `<div class="p-air" style="text-align:center;margin:6px auto 0">${esc(t("fin.friction"))}</div><div class="chips"></div><div class="go-row"></div>`);
+    const chips = body.querySelector(".chips");
+    state.friction = "none";
+    const chipEls = {};
+    ["none", "tired", "rushed", "distracted", "stopped_early"].forEach((k, i) => {
+      const el = stoneEl({ seed: 800 + i, w: 92, h: 56, mineral: k === "none" ? "jade" : "river", label: t(`fr.${k}`), cls: `small ${k === "none" ? "on" : ""}`, ring: false, reflect: false });
+      chipEls[k] = el;
+      chips.appendChild(el);
+      liveStone(el, () => { state.friction = k; Object.entries(chipEls).forEach(([kk, e]) => e.classList.toggle("on", kk === k)); }, { delay: 0.05 * i, bob: 0.3 });
+    });
+    const save = stoneEl({ seed: 820, w: 172, h: 104, mineral: "jade", label: t("fin.save"), cls: "big", fs: 18 });
+    body.querySelector(".go-row").appendChild(save);
+    liveStone(save, () => saveResult(na), { delay: 0.4 });
+  };
+
+  async function saveResult(after) {
+    state.noiseAfter = after;
+    lsSet("dsm_last_noise", String(after));
+    let data = null;
+    try {
+      if (state.runMode === "program") {
+        data = await state.client.finishProgram({ run_id: state.programRunId, noise_after: after, friction_tag: state.friction, completed: state.completed });
+        track("program_finish", { program_id: state.program.id, noise_before: state.noiseBefore, noise_after: after, delta_noise: data.delta_noise });
+      } else if (state.practice && state.practice.id) {
+        data = await state.client.completeSession({
+          practice_id: state.practice.id, noise_before: state.noiseBefore, noise_after: after,
+          duration_sec: Math.max(10, Math.round(state.totalElapsed)), focus_returns: state.focusReturns,
+          friction_tag: state.friction, trigger_source: "living_world", completed: state.completed, idempotency_key: state.sessionKey,
+        });
+        track("practice_finish", { practice_id: state.practice.id, noise_before: state.noiseBefore, noise_after: after, delta_noise: data.delta_noise, focus_returns: state.focusReturns });
+      }
+    } catch (err) { console.warn(err); }
+    state.lastDelta = data && typeof data.delta_noise === "number" ? data.delta_noise : state.noiseBefore - after;
+    state.lastResult = data;
+    await refreshUserState();
+    go("done", {}, { clearHistory: true });
+  }
+
+  // ---- DONE
+  SCREENS.done = (scr) => {
+    flora.setMode("full");
+    W.set("chop", chopFor(state.noiseAfter));
+    waterTap(scr);
+    const d = state.lastDelta;
+    const sub = d > 0 ? t("done.calmer", { n: d }) : d === 0 ? t("done.same") : t("done.more", { n: Math.abs(d) });
+    const data = state.lastResult || {};
+    const due = data.schedule && data.schedule.next_due_at ? new Date(data.schedule.next_due_at) : null;
+    const dueStr = due && !isNaN(due) ? due.toLocaleDateString(I.lang, { day: "numeric", month: "long" }) : "";
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="layer">
+        <div class="kicker" style="text-align:center;margin-top:6vh">${esc(t("done.title"))}</div>
+        <div class="delta-big" style="margin-top:3vh">${state.noiseBefore} <span style="opacity:.5">→</span> ${state.noiseAfter}</div>
+        <div class="delta-sub">${esc(sub)}</div>
+        ${data.reflection && data.reflection.text && I.lang === "ru" ? `<div class="reflection glass">${esc(data.reflection.text)}</div>` : ""}
+        ${dueStr ? `<div class="note" style="text-align:center">${esc(t("done.next", { d: dueStr }))}</div>` : ""}
+      </div>
+      <div class="run-foot layer"><div class="row r1"></div><div class="row r2"></div></div>`);
+    const r1 = scr.querySelector(".r1"), r2 = scr.querySelector(".r2");
+    const home = stoneEl({ seed: 901, w: 120, h: 80, mineral: "slate", label: t("nav.home"), cls: "small" });
+    r1.appendChild(home);
+    liveStone(home, () => go("home", {}, { clearHistory: true, replace: true }), { delay: 0.3 });
+    if (state.runMode === "single") {
+      const again = stoneEl({ seed: 902, w: 160, h: 92, mineral: "jade", label: t("done.again"), fs: 15 });
+      r1.appendChild(again);
+      liveStone(again, () => { const p = findPractice("nablyudenie-dyhaniya") || state.practice; state.noiseBefore = state.noiseAfter; startSingle(p); }, { delay: 0.4 });
+    }
+    const rh = stoneEl({ seed: 903, w: 96, h: 64, mineral: "basalt", label: t("nav.rhythm"), cls: "small" });
+    const sup = stoneEl({ seed: 904, w: 150, h: 70, mineral: "amber", label: t("sup.btn"), cls: "small" });
+    r2.append(rh, sup);
+    liveStone(rh, () => go("rhythm"), { delay: 0.5 });
+    liveStone(sup, () => openTribute("done_card"), { delay: 0.6 });
+    SN.haptic("success");
+  };
+
+  // ---- RHYTHM
+  SCREENS.rhythm = (scr) => {
+    flora.setMode("soft");
+    scr.classList.add("scroll");
+    navRow(scr);
+    const us = state.userState || {};
+    const hud = us.hud || {};
+    const wrap = document.createElement("div");
+    wrap.className = "layer";
+    wrap.innerHTML = `<h1 class="h-air sm">${esc(t("rh.title"))}</h1><p class="p-air">${esc(t("rh.sub"))}</p><div class="stats"></div>`;
+    scr.appendChild(wrap);
+    const stats = wrap.querySelector(".stats");
+    const avg = Number(hud.avg_delta_noise || 0);
+    [
+      [hud.completed_practices || 0, t("rh.sessions"), "slate"],
+      [hud.total_minutes || 0, t("rh.minutes"), "river"],
+      [(avg > 0 ? "−" : "") + Math.abs(avg).toFixed(1), t("rh.shift"), "jade"],
+      [hud.calm_days || 0, t("rh.days"), "basalt"],
+    ].forEach(([v, l, m], i) => {
+      const el = stoneEl({ seed: 1000 + i, w: 86, h: 74, mineral: m, label: String(v), sub: l, cls: "small", ring: false, reflect: false });
+      stats.appendChild(el);
+      liveStone(el, null, { delay: 0.08 * i, bob: 0.4 });
+    });
+    const trend = hud.recent_trend || [];
+    if (trend.length) {
+      const box = document.createElement("div");
+      box.className = "wave-box glass layer";
+      box.innerHTML = `<div class="sec-title" style="margin:0 4px 6px">${esc(t("rh.wave"))}</div><canvas></canvas>
+        <div class="legend"><span><i style="background:rgba(255,200,160,.9)"></i>before</span><span><i style="background:rgba(170,230,255,.95)"></i>after</span></div>`;
+      scr.appendChild(box);
+      requestAnimationFrame(() => drawWave(box.querySelector("canvas"), trend));
+    }
+    const best = hud.top_effective || [];
+    if (best.length) {
+      scr.insertAdjacentHTML("beforeend", `<div class="sec-title layer">${esc(t("rh.best"))}</div><div class="list glass layer">${best.map((b) => {
+        const p = b.kind === "practice" ? findPractice(b.entity_id) : null;
+        const pr = b.kind === "program" ? findProgram(String(b.entity_id || "").replace(/^program:/, "")) : null;
+        const title = p ? pTitle(p) : pr ? prTitle(pr) : b.title;
+        return `<div class="li"><span class="l">${esc(b.emoji || "")} ${esc(title)}</span><span class="r">${b.avg_delta > 0 ? "−" : ""}${Math.abs(b.avg_delta)} · ×${b.count}</span></div>`;
+      }).join("")}</div>`);
+    }
+    const hist = (hud.recent_trend || []).slice().reverse().slice(0, 14);
+    scr.insertAdjacentHTML("beforeend", `<div class="sec-title layer">${esc(t("rh.history"))}</div><div class="list glass layer">${hist.length ? hist.map((h) => {
+      const p = h.kind === "practice" ? findPractice(h.entity_id) : null;
+      const title = p ? pTitle(p) : h.title;
+      return `<div class="li"><span class="l">${esc(h.emoji || "")} ${esc(title)}</span><span class="r">${h.before} → ${h.after} · ${esc(String(h.ts || "").slice(5, 10))}</span></div>`;
+    }).join("") : `<div class="li"><span class="l" style="white-space:normal">${esc(t("rh.empty"))}</span></div>`}</div>`);
+    supportBlock(scr, "rhythm_card");
+  };
+  function drawWave(cv, trend) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    const c = cv.getContext("2d");
+    c.scale(dpr, dpr);
+    const pts = trend.slice(-12);
+    const n = pts.length;
+    const X = (i) => (n === 1 ? w / 2 : 10 + (i / (n - 1)) * (w - 20));
+    const Y = (v) => 10 + (v / 10) * (h - 20);
+    const line = (key, color, fill) => {
+      c.beginPath();
+      pts.forEach((p, i) => {
+        const x = X(i), y = Y(Number(p[key]));
+        if (!i) c.moveTo(x, y);
+        else { const px = X(i - 1), py = Y(Number(pts[i - 1][key])); c.bezierCurveTo((px + x) / 2, py, (px + x) / 2, y, x, y); }
+      });
+      c.strokeStyle = color; c.lineWidth = 2; c.stroke();
+      if (fill) { c.lineTo(X(n - 1), h); c.lineTo(X(0), h); c.closePath(); const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, fill); g.addColorStop(1, "rgba(120,200,255,0)"); c.fillStyle = g; c.fill(); }
+    };
+    line("before", "rgba(255,200,160,.9)");
+    line("after", "rgba(170,230,255,.95)", "rgba(120,200,255,.25)");
+  }
+
+  // ---- SETTINGS
+  SCREENS.settings = (scr) => {
+    flora.setMode("soft");
+    scr.classList.add("scroll");
+    navRow(scr);
+    const wrap = document.createElement("div");
+    wrap.className = "layer";
+    wrap.innerHTML = `<h1 class="h-air sm">${esc(t("set.title"))}</h1><div class="sec-title">${esc(t("set.lang"))}</div><div class="langs"></div>`;
+    scr.appendChild(wrap);
+    const langs = wrap.querySelector(".langs");
+    I.LANGS.forEach(([code, name], i) => {
+      const el = stoneEl({ seed: 1200 + i, w: 108, h: 56, mineral: ["slate", "river", "basalt", "jade"][i % 4], label: name, cls: `small ${code === I.lang ? "on" : ""}`, ring: false, reflect: false, dpr: 1.25 });
+      langs.appendChild(el);
+      liveStone(el, async () => {
+        await I.setLang(code);
+        track("lang_set", { lang: code });
+        go("settings", {}, { replace: true });
+      }, { delay: 0.03 * i, bob: 0.3 });
+    });
+    const wxMode = lsGet("dsm_wx_mode", "auto");
+    const opts = document.createElement("div");
+    opts.className = "list glass layer";
+    opts.style.marginTop = "14px";
+    const onoff = (v) => (v ? t("on") : t("off"));
+    opts.innerHTML = `
+      <button class="opt" data-a="snd">${esc(t("set.sound"))}<span class="v">${esc(onoff(lsGet("dsm_snd", "1") === "1"))}</span></button>
+      <button class="opt" data-a="amb">${esc(t("set.ambience"))}<span class="v">${esc(onoff(lsGet("dsm_amb", "1") === "1"))}</span></button>
+      <div class="opt" style="display:block">${esc(t("set.weather"))}
+        <div class="wxs">${["auto", "clear", "partly", "fog", "rain", "storm", "snow"].map((k) => `<button data-wx="${k}" class="${wxMode === k ? "on" : ""}">${esc(k === "auto" ? t("set.wx.auto") : t(`wx.${k}`))}</button>`).join("")}</div></div>
+      <button class="opt" data-a="intro">${esc(t("set.intro"))}<span class="v">🌍</span></button>
+      <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">${esc(PL.formatCoords(state.geo))}</span></button>
+      <button class="opt" data-a="export">${esc(t("set.export"))}<span class="v">JSON</span></button>
+      <button class="opt" data-a="reset">${esc(t("set.reset"))}<span class="v">↺</span></button>`;
+    scr.appendChild(opts);
+    scr.insertAdjacentHTML("beforeend", `<div class="note layer">${esc(t("set.privacy"))}<br>${esc(t("set.storage", { s: state.client ? state.client.storageLabel : "—" }))}</div>`);
+    opts.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-a],[data-wx]");
+      if (!b) return;
+      SN.haptic("select");
+      if (b.dataset.wx) {
+        lsSet("dsm_wx_mode", b.dataset.wx);
+        await applyWeather();
+        return go("settings", {}, { replace: true });
+      }
+      const a = b.dataset.a;
+      if (a === "snd") {
+        const v = lsGet("dsm_snd", "1") !== "1";
+        lsSet("dsm_snd", v ? "1" : "0");
+        if (AC && AC.setEnabled) AC.setEnabled(v);
+        try { await state.client.updatePrefs({ sound_enabled: v }); } catch (_) {}
+      } else if (a === "amb") {
+        const v = lsGet("dsm_amb", "1") !== "1";
+        lsSet("dsm_amb", v ? "1" : "0");
+        if (v) AMB.start();
+        AMB.setEnabled(v);
+      } else if (a === "intro") {
+        stage.innerHTML = "";
+        ST.clearAll();
+        await playArrival(true);
+        return go("home", {}, { clearHistory: true, replace: true, force: true });
+      } else if (a === "locate") {
+        state.geo = await PL.locate({ tg, timeoutMs: 9000 });
+        W.setGeo(state.geo);
+        updateSkyBodies();
+        await applyWeather();
+      } else if (a === "export") {
+        try {
+          const snap = await state.client.exportSnapshot();
+          const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const aEl = document.createElement("a");
+          aEl.href = url; aEl.download = `dsm-practices-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(aEl); aEl.click(); aEl.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        } catch (_) {}
+        return;
+      } else if (a === "reset") {
+        if (!window.confirm(t("set.resetConfirm"))) return;
+        try { await state.client.resetAll(); } catch (_) {}
+        await refreshUserState();
+      }
+      go("settings", {}, { replace: true });
+    });
+  };
+
+  // ---- SUPPORT
+  SCREENS.support = (scr) => {
+    flora.setMode("full");
+    navRow(scr);
+    waterTap(scr);
+    scr.insertAdjacentHTML("beforeend", `<div class="layer" style="margin-top:auto"></div>`);
+    supportBlock(scr.lastElementChild, "home_stone");
+  };
+  function supportBlock(parent, placement) {
+    const box = document.createElement("div");
+    box.className = "support glass layer";
+    box.innerHTML = `<h3>${esc(t("sup.title"))}</h3><p>${esc(t("sup.text"))}</p>`;
+    const btn = stoneEl({ seed: 1300, w: 230, h: 84, mineral: "amber", label: t("sup.btn"), fs: 16 });
+    box.appendChild(btn);
+    parent.appendChild(box);
+    liveStone(btn, () => openTribute(placement), { delay: 0.3 });
+  }
+  function isInsideTelegram() { return Boolean(tg && (tg.initData || (tg.platform && tg.platform !== "unknown"))); }
+  function openTribute(placement) {
+    const inTg = isInsideTelegram();
+    const url = inTg ? TRIBUTE_TG_URL : TRIBUTE_WEB_URL;
+    track("donate_click", { provider: "tribute", placement, env: inTg ? "telegram" : "web", screen: state.screen, delta_noise: state.lastDelta });
+    try { window.DSMAnalytics && window.DSMAnalytics.params({ donate_clicked: { tribute: 1, [placement]: 1, [inTg ? "telegram" : "web"]: 1 } }); } catch (_) {}
+    SN.haptic("success");
+    if (inTg && tg && typeof tg.openTelegramLink === "function") tg.openTelegramLink(url);
+    else if (inTg && tg && typeof tg.openLink === "function") tg.openLink(url);
+    else window.open(url, "_blank", "noopener,noreferrer");
+  }
+
+  /* ------------------------------------------------------------------ world: weather, sky bodies */
+  async function applyWeather() {
+    const mode = lsGet("dsm_wx_mode", "auto");
+    let wx = null;
+    if (mode === "auto") wx = await PL.weather(state.geo);
+    else wx = PL.toScene(mode, { windKmh: mode === "storm" ? 40 : 10 });
+    if (!wx) wx = PL.toScene("partly", {});
+    state.wx = wx;
+    W.set("rain", wx.rain);
+    W.set("snow", wx.snow);
+    W.set("mist", wx.mist);
+    W.set("wind", wx.wind);
+    W.params.cloud = wx.cloud;
+    AMB.setWeather({ wind: wx.wind, rain: wx.rain, snow: wx.snow, day: W.daylight() });
+    const hp = document.getElementById("home-place");
+    if (hp) {
+      const temp = typeof wx.temp === "number" ? ` · ${Math.round(wx.temp)}°` : "";
+      const pr = wx.pressure ? ` · ${wx.pressure} hPa` : "";
+      hp.innerHTML = `<span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span><span>· ${esc(t(`wx.${wx.kind}`) + temp + pr)}</span>`;
+    }
+    return wx;
+  }
+  function updateSkyBodies() {
+    const g = state.geo;
+    if (!g) return;
+    const m = SN.moon(new Date(), g.lat, g.lon);
+    W.params.moonDir = { alt: m.alt, az: m.azFromNorth };
+    W.params.moonPhase = [m.fraction, (m.waxing ? 1 : -1) * (g.lat >= 0 ? 1 : -1)];
+    flora.season = SN.season(g.lat);
+    AMB.setWeather({ day: W.daylight() });
+  }
+  setInterval(updateSkyBodies, 60000);
+
+  async function refreshUserState() {
+    try { state.userState = await state.client.getState(); } catch (_) {}
+  }
+
+  /* ------------------------------------------------------------------ arrival */
+  async function playArrival(full) {
+    const ui = $("intro-ui");
+    const line = $("intro-line"), coords = $("intro-coords");
+    ui.classList.remove("hidden", "gone");
+    $("intro-skip").textContent = t("intro.skip");
+    $("intro-skip").onclick = () => W.skipIntro();
+    flora.setMode("none");
+    if (!full) {
+      // short arrival: mist parts over the water
+      ui.classList.add("hidden");
+      W.snap("reveal", 0);
+      W.set("reveal", 1);
+      const g = await Promise.race([PL.locate({ tg, timeoutMs: 4000 }), new Promise((r) => setTimeout(() => r(null), 4500))]);
+      state.geo = g || PL.cached() || PL.guessFromTimezone();
+      W.setGeo(state.geo);
+      return;
+    }
+    line.textContent = t("intro.locating");
+    coords.textContent = "";
+    const intro = W.playIntro({
+      onStage: (st) => {
+        if (st === "approach") {
+          line.style.opacity = "0";
+          setTimeout(() => {
+            line.textContent = t("intro.here");
+            coords.textContent = PL.formatCoords(state.geo) + (state.geo && state.geo.approx ? ` · ${t("intro.approx")}` : "");
+            line.style.opacity = "1";
+          }, 600);
+        }
+        if (st === "clouds") { line.style.opacity = "0"; coords.style.opacity = "0"; SN.haptic("soft"); }
+      },
+    });
+    PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
+      state.geo = g;
+      W.setGeo(g);
+      W.introGeoReady();
+    });
+    await intro;
+    coords.style.opacity = "1";
+    line.style.opacity = "1";
+    ui.classList.add("gone");
+    setTimeout(() => ui.classList.add("hidden"), 1500);
+    lsSet("dsm_intro_seen", "1");
+    track("intro_done", { approx: Boolean(state.geo && state.geo.approx) });
+  }
+
+  /* ------------------------------------------------------------------ boot */
+  async function boot() {
+    const lang = I.detect(tg);
+    await I.setLang(lang);
+    state.geo = PL.cached();
+    if (state.geo) W.setGeo(state.geo);
+    const first = lsGet("dsm_intro_seen", "0") !== "1";
+    const arrival = playArrival(first);
+    try {
+      state.client = await window.DSMStorage.createClient({ tg, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
+      state.catalog = state.client.catalog;
+      await refreshUserState();
+      const prefs = (state.userState && state.userState.prefs) || {};
+      if (prefs.sound_enabled === false && lsGet("dsm_snd", null) == null) lsSet("dsm_snd", "0");
+      if (AC && AC.setEnabled) AC.setEnabled(lsGet("dsm_snd", "1") === "1");
+    } catch (err) {
+      console.error(err);
+      stage.insertAdjacentHTML("beforeend", `<div class="boot-err glass">${esc(t("err.load"))}</div>`);
+      return;
+    }
+    await arrival;
+    if (!state.geo) state.geo = PL.cached() || PL.guessFromTimezone();
+    W.setGeo(state.geo);
+    updateSkyBodies();
+    applyWeather();
+    syncChrome();
+    track("app_open", { lang: I.lang, first: first ? 1 : 0, tg: isInsideTelegram() ? 1 : 0 });
+    // deep links
+    const dl = window.DSMAnalytics && window.DSMAnalytics.parseDeepLink ? window.DSMAnalytics.parseDeepLink(window.location.search, tg) : {};
+    if (first) {
+      const msg = document.createElement("div");
+      msg.className = "screen";
+      msg.innerHTML = `<div class="layer" style="margin:auto;text-align:center"><h1 class="h-air">${esc(t("intro.breathe"))}</h1></div>`;
+      stage.appendChild(msg);
+      WIND.settleIn(msg);
+      await new Promise((r) => setTimeout(r, 2600));
+    }
+    await go("home", {}, { clearHistory: true, force: true });
+    if (dl && dl.practiceId && findPractice(dl.practiceId)) go("arrive", { practiceId: dl.practiceId });
+    else if (dl && dl.programId && findProgram(dl.programId)) go("arrive", { programId: dl.programId });
+    else if (dl && dl.tab === "rhythm") go("rhythm");
+    else if (dl && (dl.tab === "single" || dl.tab === "practices")) go("choose", { tab: "practices" });
+  }
+  boot();
+
+  // debugging handle for development
+  window.__dsm = { state, W, go };
+})();

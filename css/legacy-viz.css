@@ -1,0 +1,101 @@
+/* Legacy practice visualizer (neuro / path / attention modes), re-skinned for the misty panel. */
+.legacy-viz {
+  --dsm-ink: #eef4f8; --dsm-ink-soft: rgba(238,244,248,.78); --dsm-ink-muted: rgba(238,244,248,.6);
+  --dsm-cobalt: #bfe3ff; --dsm-cyan: #9be7e0; --dsm-indigo: #c7c2ff; --dsm-amber: #ffd58a;
+  --dsm-glass-soft: rgba(255,255,255,.08); --dsm-glass-strong: rgba(10,20,30,.28); --dsm-glass-edge: rgba(255,255,255,.18);
+  --dsm-line-subtle: rgba(255,255,255,.14); --dsm-radius-card: 24px; --dsm-shadow-card: none;
+  --dsm-grad-primary: linear-gradient(135deg,#9fd4ff,#c7c2ff);
+  --viz-ink: #eef4f8; --viz-muted: rgba(238,244,248,.55); --viz-surface: rgba(255,255,255,.06); --viz-track: rgba(255,255,255,.18);
+  color: var(--dsm-ink);
+}
+.legacy-viz .hidden { display: none !important; }
+.legacy-viz .viz-host, .legacy-viz.viz-host { margin: 0; background: transparent; border: 0; box-shadow: none; padding: 6px 4px; }
+.legacy-viz .neuro-next-hint {margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--dsm-ink-soft);
+  background: var(--dsm-glass-soft);
+  border: 1px solid var(--dsm-line-subtle);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;}
+.legacy-viz .clock-inline {font-size: 25px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsm-cobalt);}
+html[data-blackout="true"] .legacy-viz .clock-inline {color: #7dd3fc;}
+.legacy-viz .viz-host {margin: 8px 0 12px;
+  background: var(--dsm-glass-strong);
+  border: 1.5px solid var(--dsm-glass-edge);
+  box-shadow: var(--dsm-shadow-card);
+  border-radius: var(--dsm-radius-card);
+  padding: 14px 12px;
+  transition: background-color 0.42s ease, border-color 0.42s ease;}
+.legacy-viz .viz-stage {min-height: 214px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;}
+.legacy-viz .viz-caption {font-size: 13.5px;
+  font-weight: 650;
+  color: var(--dsm-cobalt);
+  text-align: center;
+  line-height: 1.38;
+  padding: 0 6px;}
+html[data-blackout="true"] .legacy-viz .viz-caption {color: #93c5fd;}
+.legacy-viz .viz-svg {width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto;}
+.legacy-viz .viz-controls {display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--dsm-line-subtle);}
+.legacy-viz .viz-pace {display: flex; align-items: center; gap: 5px;}
+.legacy-viz .viz-pill, .viz-hint-pill {border: 1px solid var(--dsm-line-subtle);
+  background: var(--dsm-glass-soft);
+  color: var(--dsm-ink-soft);
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;}
+.legacy-viz .viz-pill.active {background: var(--dsm-grad-primary);
+  border-color: transparent;
+  color: #ffffff;}
+.legacy-viz .viz-hint-pill {cursor: default; border-color: transparent; background: transparent; color: var(--dsm-ink-muted);}
+.legacy-viz .g-key.attn {color: var(--dsm-amber);}
+.legacy-viz .viz-channel-legend {display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--dsm-glass-soft);
+  border: 1px solid var(--dsm-line-subtle);}
+.legacy-viz .vz-leg {display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--dsm-ink-soft);}
+.legacy-viz .vz-leg strong {color: var(--dsm-ink); font-weight: 700;}
+.legacy-viz .vz-dot {width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block;}
+.legacy-viz .vz-dot.eye {background: #3778ff;}
+.legacy-viz .vz-dot.attn {background: #f59e0b;}
+.legacy-viz .neuro-card {text-align: center; width: 100%; padding: 6px 4px;}
+.legacy-viz .neuro-ring-wrap {position: relative; width: 116px; height: 116px; margin: 0 auto 8px;}
+.legacy-viz .neuro-ring-svg {width: 116px; height: 116px;}
+.legacy-viz .neuro-icon {position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 46px;}
+.legacy-viz .neuro-title {font-size: 17px; font-weight: 750; color: var(--dsm-ink); margin-bottom: 4px;}
+.legacy-viz .neuro-sub {font-size: 13px; color: var(--dsm-ink-soft); margin-bottom: 10px;}
+.legacy-viz .neuro-strip {display: flex; justify-content: center; flex-wrap: wrap; gap: 6px;}
+.legacy-viz .poly-wrap {width: 100%; padding: 10px 6px; text-align: center;}
+.legacy-viz .poly-row {display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;}
+.legacy-viz .poly-tag {font-size: 12px; font-weight: 700; color: var(--dsm-ink-soft); min-width: 78px; text-align: left;}
+.legacy-viz .poly-dots {display: flex; gap: 8px; flex: 1; justify-content: space-around;}
+.legacy-viz .attn-badge {width: 68px; height: 68px; margin: 0 auto 10px;
+  border-radius: 50%;
+  background: rgba(55, 120, 255, 0.12);
+  border: 2px solid var(--dsm-cobalt);
+  color: var(--dsm-cobalt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800;}
+.legacy-viz .viz-stage {min-height: 268px;}
+.legacy-viz .viz-svg {max-width: 330px;}
