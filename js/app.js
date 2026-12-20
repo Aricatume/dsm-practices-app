@@ -1853,16 +1853,9 @@
       resolvePlace().then(applyPlace);
       W.introGeoReady();
     });
-    if (reducedMotion) {
-      // no flight: the mist simply parts over the water
-      ui.classList.add("hidden");
-      await Promise.race([Promise.all([locate, appReady]), new Promise((r) => setTimeout(r, 6000))]);
-      W.snap("reveal", 0);
-      W.set("reveal", 1);
-      return;
-    }
+    // "reduce motion" (often on by default on laptops): still the flight, but the short, slow one
     const intro = W.playIntro({
-      full,
+      full: full && !reducedMotion,
       waitReady: true,
       onStage: (st) => {
         if (st === "point") SN.haptic("soft");

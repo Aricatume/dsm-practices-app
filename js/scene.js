@@ -1347,14 +1347,10 @@ void main(){
     ensureGlobe() {
       if (this.pGlobe || !this.ok) return;
       const gl = this.gl;
-      try {
-        this.pGlobe = program(gl, GLOBE_FRAG);
-        this.pCosmos = program(gl, COSMOS_FRAG);
-      } catch (err) {
-        console.warn("[world] globe shader failed", err);
-        this.pGlobe = null;
-        return;
-      }
+      // each part may fail on some GPU alone; the intro plays with whatever compiled
+      try { this.pCosmos = program(gl, COSMOS_FRAG); } catch (err) { console.warn("[world] cosmos shader failed", err); this.pCosmos = null; }
+      try { this.pGlobe = program(gl, GLOBE_FRAG); } catch (err) { console.warn("[world] globe shader failed", err); this.pGlobe = null; }
+      if (!this.pGlobe) { this.pCosmos = null; return; }
       this.texReady = 0;
       let n = 0;
       const done = () => { n += 1; if (n === 2) { this.texReady = 1; this._loadHiRes(); } };
@@ -1442,7 +1438,9 @@ void main(){
       const W = Math.max(1, Math.round(cw * sd)), H = Math.max(1, Math.round(ch * sd));
       if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
       const globe = this.mode === "globe";
-      const k = globe ? Math.min(dprRaw, 3) * this.introQ : Math.min(dprRaw, 2) * this.quality;
+      let k = globe ? Math.min(dprRaw, 3) * this.introQ : Math.min(dprRaw, 2) * this.quality;
+      // big screens (laptops, desktops): the intro renders at most ~1.3 Mpx and is upscaled
+      if (globe && cw * ch * k * k > 1.3e6) k = Math.sqrt(1.3e6 / (cw * ch));
       const fw = Math.max(1, Math.round(cw * k)), fh = Math.max(1, Math.round(ch * k));
       if (this.fbW !== fw || this.fbH !== fh) {
         const gl = this.gl;
@@ -1740,17 +1738,45 @@ void main(){
       let dist, lonCam, latCam, cloudMix = 0, fade = 0, markK = 0;
       const fromSpace = Boolean(this.pCosmos);
       const minSpin = fromSpace ? 4.6 : 2.6;
-      // wait for the place and for the app behind the curtain (but never more than ~9 s of slow spinning)
+      // wait for the app behind the curtain (at most ~9 s) and briefly for a precise place.
+      // Without one (no permission, a laptop, a refusal) we still descend: into the clouds over
+      // wherever the Earth has turned, so the place stays unknown.
       const waitApp = I.readyAt == null && t < 9 ? Infinity : 0;
-      const geoReadyAt = I.geoAt == null && t < 9 ? Infinity : Math.max(minSpin, waitApp);
+      const precise = Boolean(geo && !geo.approx && I.geoAt != null);
+      const waitGeo = !precise && t < minSpin + 2.5 ? Infinity : 0;
+      const geoReadyAt = Math.max(minSpin, waitApp, waitGeo);
+      if (I.lon0 == null) I.lon0 = geo.lon + I.lonOffset;   // the spin never jumps when the place arrives
       if (t < geoReadyAt) {
         // free spin, approaching from the pale blue dot
         I.spin += dt * (fromSpace ? lerp(8, 30, clamp((t - 1.5) / 3, 0, 1)) : lerp(55, 32, clamp(t / 4, 0, 1)));
-        lonCam = geo.lon + I.lonOffset - I.spin;
-        latCam = lerp(18, geo.lat * 0.6, clamp(t / 6, 0, 1));
+        lonCam = I.lon0 - I.spin;
+        latCam = lerp(18, (precise ? geo.lat : 20) * 0.6, clamp(t / 6, 0, 1));
         dist = fromSpace ? 5.2 * Math.pow(70 / 5.2, 1 - ease(t / 4.6)) : lerp(7.5, 5.2, ease(t / 4));
         if (fromSpace && t > 4.6) dist = 5.2 - 0.25 * clamp((t - 4.6) / 6, 0, 1);
         I.lockFrom = { lon: lonCam, lat: latCam, dist, t };
+      } else if (I.anon || !precise) {
+        I.anon = true;
+        const lf = I.lockFrom;
+        const u = (t - lf.t);
+        // keep turning, slower and slower, and sink into the cloud deck before any coast is readable
+        I.spin += dt * 30 * Math.max(0, 1 - u / 3.5);
+        lonCam = I.lon0 - I.spin;
+        latCam = lerp(lf.lat, 12, ease(u / 3.5));
+        dist = lerp(lf.dist, 1.25, Math.pow(ease(u / 3.6), 1.3));
+        if (I.phase === "spin") { I.phase = "approach"; I.onStage("approach"); }
+        cloudMix = clamp((u - 1.7) / 1.4, 0, 1);
+        if (cloudMix > 0 && I.phase === "approach") { I.phase = "clouds"; I.onStage("clouds"); }
+        fade = clamp((u - 3.3) / 0.9, 0, 1);
+        if (u > 4.3) {
+          I.onStage("arrived");
+          const r = I.resolve;
+          this.intro = null;
+          this.mode = "world";
+          this.params.reveal = 0;
+          this.params.revealT = 1;
+          r && r();
+          return;
+        }
       } else {
         const lf = I.lockFrom;
         const u = (t - lf.t);
