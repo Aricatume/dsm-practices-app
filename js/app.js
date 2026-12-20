@@ -938,6 +938,7 @@
       phases: pPhases(p).phases,
       // in a program the step has its own length (e.g. body scan "short — 3 min"); rites fit their story into it
       stepSec: state.runMode === "program" && state.program && state.program.steps[state.programStep] ? state.program.steps[state.programStep].duration_sec : null,
+      programId: state.runMode === "program" && state.program ? state.program.id : null,
       kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}` : null,
       stoneEl, liveStone, track, waterScale,
       lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
