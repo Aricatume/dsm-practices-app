@@ -604,6 +604,24 @@
     "whm.o.voiceWeak": "На этом устройстве только механический голос, поэтому поведут дыхание и чаша. Чтобы голос был живым на iPhone: Настройки → Универсальный доступ → Устный контент → Голоса → выбери «улучшенный» или «премиум».",
   });
 
+
+  /* ---- v5.3: the person's own shore (favourite stones by home) */
+  Object.assign(D.en, { "pin.hint": "Hold a stone to lay it by your home", "pin.add": "keep by home", "pin.remove": "take away from home", "pin.added": "The stone now lies by your home", "pin.removed": "The stone went back to the shore" });
+  Object.assign(D.ru, { "pin.hint": "Удержи камень — он ляжет у дома", "pin.add": "положить у дома", "pin.remove": "убрать с главной", "pin.added": "Камень теперь лежит у дома", "pin.removed": "Камень вернулся на берег" });
+  Object.assign(D.uk, { "pin.hint": "Утримай камінь — він ляже біля дому", "pin.add": "покласти біля дому", "pin.remove": "прибрати з головної", "pin.added": "Камінь тепер лежить біля дому", "pin.removed": "Камінь повернувся на берег" });
+  Object.assign(D.es, { "pin.hint": "Mantén pulsada una piedra para dejarla junto a tu casa", "pin.add": "dejar junto a casa", "pin.remove": "quitar de inicio", "pin.added": "La piedra ya está junto a tu casa", "pin.removed": "La piedra volvió a la orilla" });
+  Object.assign(D.fr, { "pin.hint": "Garde le doigt sur une pierre pour la poser près de chez toi", "pin.add": "poser près de chez moi", "pin.remove": "retirer de l'accueil", "pin.added": "La pierre est maintenant près de chez toi", "pin.removed": "La pierre est retournée sur la rive" });
+  Object.assign(D.de, { "pin.hint": "Halte einen Stein, um ihn vor dein Zuhause zu legen", "pin.add": "vors Zuhause legen", "pin.remove": "vom Start entfernen", "pin.added": "Der Stein liegt jetzt vor deinem Zuhause", "pin.removed": "Der Stein ist zurück am Ufer" });
+  Object.assign(D.it, { "pin.hint": "Tieni premuta una pietra per posarla vicino a casa", "pin.add": "posa vicino a casa", "pin.remove": "togli dalla home", "pin.added": "Ora la pietra è vicino a casa", "pin.removed": "La pietra è tornata sulla riva" });
+  Object.assign(D.pt, { "pin.hint": "Segure uma pedra para deixá-la perto de casa", "pin.add": "deixar perto de casa", "pin.remove": "tirar do início", "pin.added": "A pedra agora está perto de casa", "pin.removed": "A pedra voltou à margem" });
+  Object.assign(D.tr, { "pin.hint": "Bir taşı evinin yanına koymak için basılı tut", "pin.add": "evin yanına koy", "pin.remove": "ana ekrandan kaldır", "pin.added": "Taş artık evinin yanında", "pin.removed": "Taş kıyıya döndü" });
+  Object.assign(D.th, { "pin.hint": "แตะค้างที่ก้อนหินเพื่อวางไว้ใกล้บ้าน", "pin.add": "วางไว้ใกล้บ้าน", "pin.remove": "เอาออกจากหน้าแรก", "pin.added": "ก้อนหินอยู่ใกล้บ้านแล้ว", "pin.removed": "ก้อนหินกลับไปที่ฝั่งแล้ว" });
+  Object.assign(D.vi, { "pin.hint": "Giữ một hòn đá để đặt nó cạnh nhà", "pin.add": "đặt cạnh nhà", "pin.remove": "bỏ khỏi trang chính", "pin.added": "Hòn đá giờ nằm cạnh nhà bạn", "pin.removed": "Hòn đá đã trở về bờ" });
+  Object.assign(D.id, { "pin.hint": "Tahan sebuah batu untuk menaruhnya di dekat rumah", "pin.add": "taruh di dekat rumah", "pin.remove": "hapus dari beranda", "pin.added": "Batu kini ada di dekat rumahmu", "pin.removed": "Batu kembali ke tepi" });
+  Object.assign(D.zh, { "pin.hint": "长按石头，把它放在家门口", "pin.add": "放在家门口", "pin.remove": "从首页移走", "pin.added": "石头已放在你家门口", "pin.removed": "石头回到了岸边" });
+  Object.assign(D.ja, { "pin.hint": "石を長押しすると家のそばに置けます", "pin.add": "家のそばに置く", "pin.remove": "ホームから外す", "pin.added": "石は家のそばに置かれました", "pin.removed": "石は岸に戻りました" });
+  Object.assign(D.ko, { "pin.hint": "돌을 길게 눌러 집 앞에 놓으세요", "pin.add": "집 앞에 두기", "pin.remove": "홈에서 치우기", "pin.added": "돌이 이제 집 앞에 있어요", "pin.removed": "돌이 물가로 돌아갔어요" });
+
   function t(key, vars) {
     let s = (D[current] && D[current][key]) ?? D.en[key] ?? key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
