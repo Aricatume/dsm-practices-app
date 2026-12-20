@@ -655,6 +655,7 @@ uniform float uDim;
 uniform float uTilt;
 uniform float uCamH;
 uniform float uPitch;
+uniform float uFocal;      // focal length of the eye (1.45 normal; smaller = wider view)
 uniform float uReveal;      // 0 = white mist, 1 = clear
 uniform float uStarK;
 uniform float uRain;
@@ -852,12 +853,12 @@ void main(){
   vec3 fw = vec3(0.0, -sp, cp);
   vec3 up = vec3(0.0, cp, sp);
   vec3 rt = vec3(1.0, 0.0, 0.0);
-  vec3 rd = normalize(fw*1.45 + rt*uv.x + up*uv.y);
+  vec3 rd = normalize(fw*uFocal + rt*uv.x + up*uv.y);
   { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
 
   vec3 col;
   float tHit = 1e4;
-  float pxr = 1.0/(1.45*uRes.y);
+  float pxr = 1.0/(uFocal*uRes.y);
   float dayL = smoothstep(-0.12, 0.22, uSun.y);
   // the colour of the air at the horizon (without the sun's disc) for aerial perspective on the land
   vec3 haze = uPlace > 0.5 ? skyCol(normalize(vec3(rd.x, 0.02, rd.z)), false, 1.0) : vec3(0.0);
@@ -1019,6 +1020,7 @@ uniform vec4 uTint;
 uniform float uTilt;
 uniform float uCamH;
 uniform float uPitch;
+uniform float uFocal;      // focal length of the eye (1.45 normal; smaller = wider view)
 uniform float uStarK;
 uniform float uRain;
 uniform float uSnow;
@@ -1073,9 +1075,9 @@ void main(){
   float cpp = cos(uPitch), spp = sin(uPitch);
   vec3 fw = vec3(0.0, -spp, cpp);
   vec3 up = vec3(0.0, cpp, spp);
-  vec3 rd = normalize(fw*1.45 + vec3(1.0,0.0,0.0)*uv.x + up*uv.y);
+  vec3 rd = normalize(fw*uFocal + vec3(1.0,0.0,0.0)*uv.x + up*uv.y);
   { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
-  float px = 1.0/(1.45*uRes.y);           // one screen pixel in radians
+  float px = 1.0/(uFocal*uRes.y);           // one screen pixel in radians
   float s = uSun.y;
   float over = max(uRain, uSnow*0.85);
   float dayK = smoothstep(-0.12, 0.22, s);
@@ -1308,6 +1310,7 @@ void main(){
         tilt: 0, tiltT: 0,
         camH: 1.5, camHT: 1.5,
         pitch: 0.12, pitchT: 0.12,
+        focal: 1.45, focalT: 1.45, // the eye's focal length: panorama widens the view by lowering it
         reveal: 1, revealT: 1,
         orb: [0, 1.15, 8.5, 0.35], orbT: [0, 1.15, 8.5, 0.35],
         orbCol: [1, 0.86, 0.66, 0], orbColT: [1, 0.86, 0.66, 0],
@@ -1511,6 +1514,7 @@ void main(){
         gl.uniform1f(p.u.uTilt, P.tilt + P.devTilt);
         gl.uniform1f(p.u.uCamH, P.camH);
         gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
+        gl.uniform1f(p.u.uFocal, P.focal);
         gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place]);
       gl.uniform1f(p.u.uPlace, P.place);
       gl.uniform1f(p.u.uFire, P.fire);
@@ -1579,7 +1583,8 @@ void main(){
       const p = this.params.pitch + this.params.devPitch;
       const cp = Math.cos(p), sp = Math.sin(p);
       const fw = [0, -sp, cp], up = [0, cp, sp];
-      const rd = v3.norm([fw[0] * 1.45 + ux + up[0] * uy, fw[1] * 1.45 + up[1] * uy, fw[2] * 1.45 + up[2] * uy]);
+      const F = this.params.focal;
+      const rd = v3.norm([fw[0] * F + ux + up[0] * uy, fw[1] * F + up[1] * uy, fw[2] * F + up[2] * uy]);
       if (rd[1] >= -0.002) return null;
       const tt = -this.params.camH / rd[1];
       return [rd[0] * tt, rd[2] * tt];
@@ -1592,8 +1597,9 @@ void main(){
       const d = [x, y - this.params.camH, z];
       const zf = d[0] * fw[0] + d[1] * fw[1] + d[2] * fw[2];
       if (zf <= 0.01) return null;
-      const ax = (d[0] / zf) * 1.45;
-      const ay = ((d[0] * up[0] + d[1] * up[1] + d[2] * up[2]) / zf) * 1.45;
+      const F = this.params.focal;
+      const ax = (d[0] / zf) * F;
+      const ay = ((d[0] * up[0] + d[1] * up[1] + d[2] * up[2]) / zf) * F;
       const t = -(this.params.tilt + this.params.devTilt);
       const ct = Math.cos(t), st = Math.sin(t);
       const ux = ct * ax - st * ay, uy = st * ax + ct * ay;
@@ -1601,7 +1607,7 @@ void main(){
     }
     horizonY() {
       const p = this.params.pitch + this.params.devPitch;
-      return window.innerHeight / 2 - Math.tan(p) * 1.45 * window.innerHeight;
+      return window.innerHeight / 2 - Math.tan(p) * this.params.focal * window.innerHeight;
     }
     set(key, val) {
       if (!(key + "T" in this.params)) { this.params[key] = val; return; }
@@ -1622,6 +1628,7 @@ void main(){
       this.set("tilt", 0);
       this.set("camH", 1.5);
       this.set("pitch", 0.12);
+      this.set("focal", 1.45);
     }
     onFrame(fn) { this.listeners.push(fn); return fn; }
     offFrame(fn) { this.listeners = this.listeners.filter((f) => f !== fn); }
@@ -1935,6 +1942,7 @@ void main(){
       P.tilt = damp(P.tilt, P.tiltT, 1.5, dt);
       P.camH = damp(P.camH, P.camHT, 0.8, dt);
       P.pitch = damp(P.pitch, P.pitchT, 0.8, dt);
+      P.focal = damp(P.focal, P.focalT, 1.1, dt);
       P.reveal = damp(P.reveal, P.revealT, 0.9, dt);
       P.rain = damp(P.rain, P.rainT, 0.6, dt);
       P.snow = damp(P.snow, P.snowT, 0.6, dt);
@@ -2007,6 +2015,7 @@ void main(){
       gl.uniform1f(p.u.uYaw, this._yaw || 0);
       gl.uniform1f(p.u.uCamH, P.camH);
       gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
+        gl.uniform1f(p.u.uFocal, P.focal);
       gl.uniform1f(p.u.uReveal, P.reveal);
       gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place]);
       gl.uniform1f(p.u.uPlace, P.place);
