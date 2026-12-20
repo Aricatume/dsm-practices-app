@@ -518,3 +518,36 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
   content: ""; position: absolute; left: -6%; right: -6%; bottom: -1px; height: 6px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 236, 200, .62), rgba(255, 236, 200, .16) 55%, transparent); animation: glint 6s ease-in-out infinite;
 }
+/* ---------- rite: body scan — warm light crossing the water, words rising where the light is ---------- */
+.rite-scan .scan-top { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
+.rite-scan .scan-kick { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); text-shadow: var(--shadow-text); max-width: 78%; }
+.scan-verses { position: absolute; left: 0; right: 0; top: 12%; z-index: 3; padding: 0 28px; text-align: center; transition: opacity 1.2s ease, filter 1.2s ease, transform 1.4s ease; }
+.scan-verses.gone { opacity: 0; filter: blur(8px); transform: translateY(-30px); pointer-events: none; }
+.scan-verses h1 { margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 8.6vw, 42px); color: var(--ink); text-shadow: var(--shadow-text);
+  animation: scanUp 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.scan-verses p { max-width: 21em; margin: 0 auto .55em; font-family: var(--serif); font-size: clamp(16.5px, 4.5vw, 20px); line-height: 1.4; color: var(--ink); text-shadow: var(--shadow-text);
+  text-wrap: pretty; animation: scanUp 1.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.5s + var(--i) * .55s); }
+.scan-verses .scan-opt { margin-top: 1em; }
+@keyframes scanUp { from { opacity: 0; transform: translateY(18px); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.rite-scan .scan-center { top: 13%; z-index: 2; }
+.rite-scan .scan-foot { position: relative; z-index: 4; }
+.scan-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+.scan-rise { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--serif); font-size: clamp(19px, 5.4vw, 25px); color: #fff4e6;
+  animation: scanRise var(--life) ease-in-out forwards; }
+.scan-rise b { display: block; font-weight: 400; text-shadow: 0 0 18px rgba(255, 190, 120, .45), 0 1px 10px rgba(0, 10, 20, .45); }
+.scan-rise i { display: block; font-style: normal; transform: scaleY(-1) translateY(-.08em); opacity: .28; filter: blur(1.6px); color: #ffd7a8;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 85%); mask-image: linear-gradient(to top, #000, transparent 85%); }
+@keyframes scanRise {
+  0% { opacity: 0; transform: translateY(16px); filter: blur(5px); }
+  18% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  75% { opacity: 1; transform: translateY(-6px); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-34px) translateX(18px); filter: blur(7px); } }
+.scan-glint { position: absolute; left: 0; top: 0; width: 0; height: 0; transition: opacity 2s ease; }
+.scan-glint::before { content: ""; position: absolute; left: calc(-7px * var(--k)); top: calc(-7px * var(--k)); width: calc(14px * var(--k)); height: calc(14px * var(--k)); border-radius: 50%;
+  background: radial-gradient(circle, #fff6e8 0, rgba(255, 196, 130, .85) 30%, rgba(255, 160, 80, 0) 72%); animation: scanTwinkle 3.6s ease-in-out infinite; }
+.scan-glint::after { content: ""; position: absolute; left: calc(-1.5px * var(--k)); top: calc(4px * var(--k)); width: calc(3px * var(--k)); height: calc(26px * var(--k));
+  background: linear-gradient(to bottom, rgba(255, 196, 130, .55), rgba(255, 196, 130, 0)); filter: blur(1.5px); }
+.scan-glint.quiet::before { background: radial-gradient(circle, rgba(220, 236, 255, .8) 0, rgba(160, 196, 240, .35) 35%, rgba(150, 190, 240, 0) 70%); transform: scale(.7); }
+.scan-glint.quiet::after { background: linear-gradient(to bottom, rgba(170, 205, 245, .3), rgba(170, 205, 245, 0)); }
+.scan-glint.past { opacity: .28; }
+@keyframes scanTwinkle { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
