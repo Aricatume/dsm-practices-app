@@ -267,6 +267,62 @@
       return input;
     } catch (_) { return null; }
   }
+  // continuous aspiration noise for the formant breath: mostly white (turbulence is broadband), a bit of pink
+  let whisperBuf = null;
+  function getWhisperBuffer(c) {
+    if (whisperBuf && whisperBuf.sampleRate === c.sampleRate) return whisperBuf;
+    try {
+      const len = Math.floor(c.sampleRate * 3), buf = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch); let b0 = 0, b1 = 0;
+        for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; b0 = 0.997 * b0 + w * 0.03; b1 = 0.6 * b1 + w * 0.4; d[i] = w * 0.35 + (b0 + b1) * 0.5; }
+      }
+      whisperBuf = buf; return buf;
+    } catch (_) { return null; }
+  }
+  /* Breath the way speech science describes it: a breath is an unvoiced "h" — turbulent aspiration noise
+   * shaped by the vocal tract's resonances (formants). Exhale through a relaxed open mouth ≈ a whispered "haa"
+   * (F1≈650, F2≈1150, F3≈2500 Hz); inhale ≈ a whispered "hii/hff", thinner and higher, through a narrower
+   * tract. The airflow drives both loudness AND brightness (more flow = more high-frequency turbulence), and
+   * the flow is never perfectly steady (slow wobble). That coupling is what makes it read as a body, not hiss. */
+  function fireWhisper(c, now, d, isInhale, level, warmth, out, nodes) {
+    const buf = getWhisperBuffer(c); if (!buf) return null;
+    const env = breathCurve(isInhale, 128, Math.random() * 10);
+    const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+    const pre = c.createGain(); pre.gain.value = 1;
+    // flow-driven brightness: the tract opens up and the turbulence brightens with the flow
+    const tilt = c.createBiquadFilter(); tilt.type = "lowpass"; tilt.Q.value = 0.4;
+    const lo = isInhale ? 1200 : 1000, hi = (isInhale ? 4200 : 3800) * (1.05 - warmth * 0.25);
+    tilt.frequency.setValueCurveAtTime(env.map((v) => lo + (hi - lo) * Math.sqrt(v)), now, d);
+    const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = isInhale ? 380 : 260; hp.Q.value = 0.6;
+    src.connect(hp); hp.connect(tilt); tilt.connect(pre);
+    const F = isInhale ? [[480, 5, 0.6], [1450, 6, 0.8], [2450, 7, 0.45], [3400, 6, 0.18]] : [[650, 5, 1], [1150, 6, 0.7], [2500, 7, 0.35], [3300, 6, 0.15]];
+    const sum = c.createGain(); sum.gain.value = 1;
+    F.forEach(([f, q, a], i) => {
+      const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = q;
+      // the tract drifts a little during the breath (jaw/tongue settling)
+      bp.frequency.setValueAtTime(f * (isInhale ? 0.96 : 1.03), now);
+      bp.frequency.linearRampToValueAtTime(f * (isInhale ? 1.04 : 0.95), now + d);
+      const g = c.createGain(); g.gain.value = a * (1 + i * 0.15);
+      pre.connect(bp); bp.connect(g); g.connect(sum);
+    });
+    // a little unfiltered aspiration on top (lips/nostrils), very quiet
+    const asp = c.createGain(); asp.gain.value = isInhale ? 0.12 : 0.07; pre.connect(asp); asp.connect(sum);
+    // unsteady flow: slow wobble of the level
+    const wob = c.createOscillator(); wob.frequency.value = 3 + Math.random() * 2.5;
+    const wobG = c.createGain(); wobG.gain.value = 0.07; const flow = c.createGain(); flow.gain.value = 1;
+    wob.connect(wobG); wobG.connect(flow.gain);
+    sum.connect(flow);
+    const gain = c.createGain();
+    const peak = (0.11 + level * 0.12) * (isInhale ? 0.8 : 1);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.setValueCurveAtTime(env.map((v) => v * peak), now, d);
+    flow.connect(gain); gain.connect(out);
+    src.start(now, Math.random() * 2.5); src.stop(now + d + 0.1);
+    wob.start(now); wob.stop(now + d + 0.1);
+    nodes.push(src, wob);
+    return { src, gain };
+  }
   function setAirDensity(n) { airDensity = Number(n) || 800; }
   // human-ish breath envelope, 0..1 over the breath, with slow irregularity
   function breathCurve(isInhale, n, seed) {
@@ -293,8 +349,10 @@
     return a;
   }
   const liveBreaths = new Set();
-  let breathTexture = "air";
-  function setBreathTexture(t) { breathTexture = t === "glass" ? "glass" : "air"; }
+  let breathTexture = "whisper";
+  let breathSpace = 0.35;
+  function setBreathSpace(v) { breathSpace = Math.max(0, Math.min(2, Number(v))); }
+  function setBreathTexture(t) { breathTexture = ["glass", "air", "whisper"].includes(t) ? t : "whisper"; }
   function stopBreathGlide(fade = 0.12) {
     try {
       if (!ctx) { liveBreaths.clear(); return; }
@@ -331,7 +389,7 @@
           // the previous breath simply finishes its own tail underneath this one
           const now = c.currentTime + 0.01;
           // breaths don't fill the whole phase: leave air between them so the sound stays sparse
-          const d = Math.max(0.45, dur * (texture === "air" ? (isInhale ? 0.6 : 0.5) : (isInhale ? 0.72 : 0.62)));
+          const d = Math.max(0.45, dur * (texture === "whisper" ? (isInhale ? 0.85 : 0.8) : texture === "air" ? (isInhale ? 0.6 : 0.5) : (isInhale ? 0.72 : 0.62)));
           const gain = c.createGain();
           gain.gain.setValueAtTime(0, now);
           const peak = (texture === "air" ? 0.05 : 0.035) + level * (texture === "air" ? 0.05 : 0.05);
@@ -343,8 +401,18 @@
           const dry = c.createGain(); dry.gain.value = 0.38;
           gain.connect(fader); fader.connect(dry); dry.connect(c.destination);
           const sp = getSpace(c);
-          if (sp) { const wet = c.createGain(); wet.gain.value = 1.3; fader.connect(wet); wet.connect(sp); }
+          if (sp) { const wet = c.createGain(); wet.gain.value = texture === "whisper" ? breathSpace : 1.3; fader.connect(wet); wet.connect(sp); }
           const nodes = [];
+          if (texture === "whisper") {
+            gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(1, now);
+            dry.gain.value = 0.8; // a close breath, with only a touch of the space around it
+            const w = fireWhisper(c, now, d, isInhale, level, warmth, gain, nodes);
+            if (!w) return;
+            const rec = { src: w.src, gain: w.gain, fader };
+            liveBreaths.add(rec);
+            w.src.onended = () => liveBreaths.delete(rec);
+            return;
+          }
           // whisper of air: narrow band, no hiss on top, no weight below
           const src = c.createBufferSource();
           src.buffer = buf; src.loop = true;
@@ -466,6 +534,7 @@
     playBreath,
     setBreathTexture,
     setAirDensity,
+    setBreathSpace,
     stopBreathGlide,
     playPhaseDoneChime,
     playTestTone,
