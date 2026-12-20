@@ -649,6 +649,7 @@ uniform vec3 uFlyCol;
 uniform vec4 uFlame;        // pos.xyz, intensity
 uniform vec4 uBand;         // z position, width, intensity, unused
 uniform vec4 uBandX;        // lateral centre, lateral half-width (0 = across the whole lake), warmth 0..1, unused
+uniform vec4 uHum;          // a voice on the water: x, z, amplitude, wavenumber (low tone = long waves)
 uniform vec4 uTint;         // rgb, amount
 uniform float uDim;
 uniform float uTilt;
@@ -772,6 +773,18 @@ vec3 waveNormal(vec2 p, float dist){
       float a = exp(-ring*ring*900.0)*(1.0-ph)*step(h, uRain*0.95);
       g += (dv2/r2) * sin(ring*120.0) * a * 0.7 * fine;
     }
+  }
+  // a hum: a steady train of fine capillary waves running out from under the light, like water on a singing bowl
+  if(uHum.z > 0.001){
+    vec2 dv = p - uHum.xy;
+    float rr = length(dv) + 1e-3;
+    float k = uHum.w;
+    float env = uHum.z * exp(-rr*0.32) / (1.0 + rr*0.9) * smoothstep(0.0, 0.25, rr);
+    float ph = rr*k - t*k*0.55;
+    float wob = 1.0 + 0.25*sin(atan(dv.y, dv.x)*3.0 + t*0.7);
+    g += (dv/rr) * (cos(ph) + 0.35*cos(ph*2.03 + 1.1)) * env * wob * 0.42;
+    // the whole surface near the voice shivers a little (the hum is felt, not only seen)
+    g += vec2(n0 - nx, nz - n0) * uHum.z * 0.9 * exp(-rr*0.25) * fine;
   }
   // interactive ripples
   for(int i=0;i<8;i++){
@@ -1303,6 +1316,7 @@ void main(){
         flame: [0, 0.62, 4.6, 0], flameT: [0, 0.62, 4.6, 0],
         band: [8, 1.2, 0, 0], bandT: [8, 1.2, 0, 0],
         bandX: [0, 0, 0, 0], bandXT: [0, 0, 0, 0],
+        hum: [0, 7, 0, 6], humT: [0, 7, 0, 6],
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
         sunOverride: null,
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
@@ -1603,6 +1617,7 @@ void main(){
       this.set("flame", [0, 0.62, 4.6, 0]);
       this.set("band", [8, 1.2, 0, 0]);
       this.set("bandX", [0, 0, 0, 0]);
+      this.set("hum", [0, 7, 0, 6]);
       this.set("tint", [1, 1, 1, 0]);
       this.set("tilt", 0);
       this.set("camH", 1.5);
@@ -1940,9 +1955,9 @@ void main(){
           P.nextFlash = 7 + Math.random() * 18;
         }
       }
-      for (const k of ["orb", "orbCol", "fly", "flame", "band", "bandX", "tint"]) {
+      for (const k of ["orb", "orbCol", "fly", "flame", "band", "bandX", "tint", "hum"]) {
         const a = P[k], b = P[k + "T"];
-        const sp = k === "fly" ? 6 : k === "orb" ? 5 : 2.2;
+        const sp = k === "fly" ? 6 : k === "orb" ? 5 : k === "hum" ? 3.5 : 2.2;
         for (let i = 0; i < a.length; i++) a[i] = damp(a[i], b[i], sp, dt);
       }
       const sun = this.sunDirection();
@@ -1984,6 +1999,7 @@ void main(){
       gl.uniform4fv(p.u.uFlame, this._emit.flame);
       gl.uniform4fv(p.u.uBand, P.band);
       gl.uniform4fv(p.u.uBandX, P.bandX);
+      { const q = this.camToWorld(P.hum[0], P.hum[1]); gl.uniform4f(p.u.uHum, q[0], q[1], P.hum[2], P.hum[3]); }
       gl.uniform4fv(p.u.uTint, P.tint);
       gl.uniform1f(p.u.uDim, P.dim);
       gl.uniform1f(p.u.uTilt, P.tilt + P.devTilt);
