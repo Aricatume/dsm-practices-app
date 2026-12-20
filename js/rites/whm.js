@@ -20,13 +20,13 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
   };
-  const CYCLE = { breaths: [20, 30, 40], rounds: [2, 3, 4], pace: ["calm", "std", "fast"], guide: ["sound", "voice"], eyes: [false, true] };
+  const CYCLE = { breaths: [20, 30, 40, 50, 60], rounds: [2, 3, 4], pace: ["calm", "std", "fast"], fullPre: [false, true], recovery: [15, 20, 25, 30], guide: ["sound", "voice"], eyes: [false, true] };
 
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, t, esc } = ctx;
     const V = window.DSMVoice;
     const saved = ls.get("dsm_whm_cfg", {});
-    const cfg = Object.assign({ breaths: 30, rounds: 3, pace: "std", guide: "sound", eyes: false }, saved);
+    const cfg = Object.assign({ breaths: 30, rounds: 3, pace: "std", fullPre: false, recovery: 15, guide: "sound", eyes: false }, saved);
     if (!("guide" in saved)) cfg.guide = "sound"; // the old "voice: on" default read like a robot; sound leads now
     const history = ls.get("dsm_whm_v1", []);
     const last = history[history.length - 1];
@@ -65,7 +65,7 @@
     function surface(el, text) {
       if (el.textContent === text) return;
       if (!el.textContent || !el.animate) { el.textContent = text; if (text && el.animate) el.animate([{ opacity: 0, transform: "translateY(14px)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 700, easing: "cubic-bezier(.2,.7,.2,1)" }); return; }
-      const out = el.animate([{ opacity: 1, transform: "none", filter: "blur(0)", letterSpacing: "0em" }, { opacity: 0, transform: "translateY(-12px)", filter: "blur(5px)", letterSpacing: ".08em" }], { duration: 320, easing: "ease-in", fill: "forwards" });
+      const out = el.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: "translateY(-12px) scale(1.03)", filter: "blur(5px)" }], { duration: 320, easing: "ease-in", fill: "forwards" });
       out.onfinish = () => {
         if (!alive) return;
         el.textContent = text;
@@ -92,29 +92,36 @@
     function optWord(key) {
       const v = cfg[key];
       const label = key === "breaths" ? t("whm.o.breaths", { n: v }) : key === "rounds" ? t("whm.o.rounds", { n: v })
-        : key === "pace" ? t(`whm.o.pace.${v}`) : key === "guide" ? t(`whm.o.guide.${v}`) : t(v ? "whm.o.eyesClosed" : "whm.o.eyesOpen");
-      return `<button type="button" class="wv-opt" data-k="${key}">${esc(label)}</button>`;
+        : key === "pace" ? t(`whm.o.pace.${v}`) : key === "fullPre" ? t(v ? "whm.o.fullPreOn" : "whm.o.fullPreOff")
+        : key === "recovery" ? t("whm.o.recovery", { n: v }) : key === "guide" ? t(`whm.o.guide.${v}`) : t(v ? "whm.o.eyesClosed" : "whm.o.eyesOpen");
+      return `<button type="button" class="wv-opt" data-k="${key}"><span>${esc(label)}</span></button>`;
     }
     function voiceNote() {
       return cfg.guide === "voice" && !goodVoice() ? `<p class="wv-note">${esc(t("whm.o.voiceWeak"))}</p>` : "";
     }
+    // typography for lines that must never break badly: no dash at a line start, no hanging one-letter words
+    const typo = (x) => String(x).replace(/ ([—–-]) /g, "\u00a0$1 ").replace(/(^|[\s(«])([A-Za-zА-Яа-яЁё]{1,2}) /g, "$1$2\u00a0");
     function renderVerses() {
       const v = (cls, html) => `<div class="wv ${cls}">${html}</div>`;
       ui.verses.innerHTML = `
-        ${v("wv-title", `<div class="kicker">${esc(t("whm.kicker"))}</div><h1>${esc(t("rite." + ID))}</h1><p class="wv-sub">${esc(t("whm.vs.sub"))}</p>`)}
-        ${v("", `<p>${esc(t("whm.vs.tide"))}</p>`)}
-        ${v("", `<p>${esc(t("whm.vs.still"))}</p>`)}
-        ${v("", `<p>${esc(t("whm.vs.spring"))}</p>`)}
-        ${v("", `<p>${esc(t("whm.vs.ring"))}</p>`)}
-        ${v("wv-safe", `<p>${esc(t("whm.vs.land"))}</p>`)}
-        ${v("wv-safe", `<p>${esc(t("whm.vs.never"))}</p>`)}
-        ${v("wv-safe", `<p>${esc(t("whm.vs.notfor"))}</p>`)}
-        ${v("wv-safe", `<p>${esc(t("whm.vs.signs"))}</p>`)}
-        ${v("wv-opts", `<p>${optWord("breaths")} · ${optWord("rounds")}<br>${esc(t("whm.o.paceLead"))} ${optWord("pace")}</p>
-          <p>${esc(t("whm.o.guideLead"))} ${optWord("guide")} · ${optWord("eyes")}</p>${voiceNote()}<p class="wv-tiny">${esc(t("whm.o.tapHint"))}</p>`)}
-        ${last && last.holds && last.holds.length ? v("", `<p class="wv-quiet">${esc(t("whm.last"))}: ${last.holds.map(fmt).join(" · ")}</p><p class="wv-tiny">${esc(t("whm.noRace"))}</p>`) : ""}
-        ${v("wv-noise", `<p>${esc(t("whm.vs.noise"))}</p><div class="wv-scale"></div>`)}
-        ${v("wv-end", `<p class="wv-quiet">${esc(t(safeSeen ? "whm.vs.ready" : "whm.vs.readyFirst"))}</p>`)}`;
+        ${v("wv-title", `<div class="kicker">${esc(typo(t("whm.kicker")))}</div><h1>${esc(typo(t("rite." + ID)))}</h1><p class="wv-sub">${esc(typo(t("whm.vs.sub")))}</p><p class="wv-scrollhint">${esc(typo(t("whm.vs.scroll")))}<i>↓</i></p>`)}
+        ${v("", `<p>${esc(typo(t("whm.vs.tide")))}</p>`)}
+        ${v("", `<p>${esc(typo(t("whm.vs.still")))}</p>`)}
+        ${v("", `<p>${esc(typo(t("whm.vs.spring")))}</p>`)}
+        ${v("", `<p>${esc(typo(t("whm.vs.ring")))}</p>`)}
+        ${v("wv-safe", `<p>${esc(typo(t("whm.vs.land")))}</p>`)}
+        ${v("wv-safe", `<p>${esc(typo(t("whm.vs.never")))}</p>`)}
+        ${v("wv-safe", `<p>${esc(typo(t("whm.vs.notfor")))}</p>`)}
+        ${v("wv-safe", `<p>${esc(typo(t("whm.vs.signs")))}</p>`)}
+        ${v("wv-opts", `<p class="wv-tiny wv-lead">${esc(typo(t("whm.o.tapHint")))}</p>
+          <p>${optWord("breaths")} · ${optWord("rounds")}</p>
+          <p>${esc(t("whm.o.paceLead"))} ${optWord("pace")}</p>
+          <p>${esc(t("whm.o.lastLead"))} ${optWord("fullPre")}</p>
+          <p>${esc(t("whm.o.recoveryLead"))} ${optWord("recovery")}</p>
+          <p>${esc(t("whm.o.guideLead"))} ${optWord("guide")} · ${optWord("eyes")}</p>${voiceNote()}`)}
+        ${last && last.holds && last.holds.length ? v("", `<p class="wv-quiet">${esc(t("whm.last"))}: ${last.holds.map(fmt).join(" · ")}</p><p class="wv-tiny">${esc(typo(t("whm.noRace")))}</p>`) : ""}
+        ${v("wv-noise", `<p>${esc(typo(t("whm.vs.noise")))}</p><div class="wv-scale"></div>`)}
+        ${v("wv-end", `<p class="wv-quiet">${esc(typo(t(safeSeen ? "whm.vs.ready" : "whm.vs.readyFirst")))}</p>`)}`;
       ui.verses.querySelectorAll(".wv-opt").forEach((b) => b.addEventListener("click", (ev) => {
         ev.stopPropagation();
         const k = b.dataset.k, list = CYCLE[k];
@@ -124,19 +131,43 @@
         const box = b.closest(".wv");
         const tmp = document.createElement("div");
         tmp.innerHTML = optWord(k);
-        b.textContent = tmp.firstChild.textContent;
+        b.innerHTML = tmp.firstChild.innerHTML;
+        syncUnder(box);
         b.animate && b.animate([{ opacity: 0.2, filter: "blur(3px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 420 });
         const note = box.querySelector(".wv-note");
         if (note) note.remove();
         if (k === "guide") {
-          box.querySelector(".wv-tiny").insertAdjacentHTML("beforebegin", voiceNote());
+          box.querySelector(".wv-a").insertAdjacentHTML("beforeend", voiceNote());
+          syncUnder(box);
           if (cfg.guide === "voice" && goodVoice()) V.say(t("whm.v.begin"), ctx.lang, { force: true, rate: 0.86, pitch: 0.95 });
         }
         if (k === "pace") breath(true, PACE[cfg.pace][0], 0.45);
       }));
+      // each line exists twice: the real one above the surface, and its refracted image below it.
+      // the waterline cuts through the line as it rises, so the words visibly come up out of the water
+      ui.verses.querySelectorAll(".wv").forEach((box) => {
+        const a = document.createElement("div");
+        a.className = "wv-a";
+        while (box.firstChild) a.appendChild(box.firstChild);
+        box.appendChild(a);
+        syncUnder(box);
+      });
       const noise = ui.verses.querySelector(".wv-scale");
       if (ctx.waterScale) ctx.waterScale(noise, ctx.lastNoise ? ctx.lastNoise() : 5, (val) => { noiseVal = val; });
     }
+    function syncUnder(box) {
+      let u = box.querySelector(".wv-u");
+      if (!u) { u = document.createElement("div"); u.className = "wv-u"; u.setAttribute("aria-hidden", "true"); box.appendChild(u); }
+      const a = box.querySelector(".wv-a");
+      u.innerHTML = "";
+      a.childNodes.forEach((n) => { if (n.nodeType === 1 && !n.classList.contains("wv-scale")) u.appendChild(n.cloneNode(true)); });
+      u.querySelectorAll("button").forEach((b) => b.setAttribute("tabindex", "-1"));
+    }
+    // one shared refraction filter for every line under the surface
+    if (!document.getElementById("whm-wave-svg")) {
+      document.body.insertAdjacentHTML("beforeend", `<svg id="whm-wave-svg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="whm-wave" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence id="whm-wave-t" type="fractalNoise" baseFrequency="0.008 0.06" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+    }
+    const waveT = document.getElementById("whm-wave-t");
     let noiseVal = ctx.lastNoise ? ctx.lastNoise() : 5;
     let verseEls = [], rose = new WeakSet(), autoRise = null, userTouched = false;
     function mountVerses() {
@@ -161,37 +192,33 @@
         if (autoRise.t >= autoRise.dur) autoRise = null;
       }
       const vh = window.innerHeight;
-      const water = vh * 0.66, air = vh * 0.2;
+      const water = vh * 0.68, air = vh * 0.2;
+      // the surface breathes: the refraction slowly drifts
+      if (waveT && (Math.floor(clock * 30) % 2 === 0)) waveT.setAttribute("baseFrequency", `${(0.008 + Math.sin(clock * 0.7) * 0.002).toFixed(4)} ${(0.06 + Math.sin(clock * 1.1) * 0.012).toFixed(4)}`);
       for (let i = 0; i < verseEls.length; i++) {
         const el = verseEls[i];
         const r = el.getBoundingClientRect();
-        const cy = r.top + r.height * 0.5;
         if (r.bottom < -40 || r.top > vh + 40) { el.style.opacity = "0"; continue; }
-        let op = 1, blur = 0, ty = 0, tx = 0, sy = 1, ls2 = 0;
-        if (cy > water) {
-          const under = clamp01((cy - water) / (vh * 0.2));
-          op = 1 - under * 0.82;
-          blur = under * 2.6;
-          tx = Math.sin(clock * 1.4 + i * 1.7) * 3.5 * under;
-          sy = 1 - under * 0.14;
-          ty = under * 6;
-        } else if (cy < air + r.height * 0.3) {
-          const up = clamp01((air + r.height * 0.3 - cy) / (vh * 0.22));
-          op = 1 - up;
-          blur = up * 6;
-          ty = -up * 18;
-          ls2 = up * 0.14;
-        }
+        const wl = water - r.top; // waterline inside this line, px from its top
+        el.style.setProperty("--wl", `${wl.toFixed(1)}px`);
+        el.classList.toggle("wet", wl < r.height + 4);
+        el.classList.toggle("dry", wl > 0);
+        const u = el.querySelector(".wv-u");
+        if (u && wl < r.height + 4) u.style.transform = `translate3d(${(Math.sin(clock * 1.3 + i * 1.7) * 2.5).toFixed(2)}px, 0, 0)`;
+        // deep under the surface the image fades into the water
+        const deep = clamp01((r.top - water) / (vh * 0.22));
+        // high in the sky the line thins out and blows away like breath on a cold morning (no reflow: transform only)
+        const cy = r.top + r.height * 0.5;
+        const up = clamp01((air + r.height * 0.3 - cy) / (vh * 0.22));
+        el.style.opacity = ((1 - deep * 0.9) * (1 - up)).toFixed(3);
+        el.style.filter = up > 0.02 ? `blur(${(up * 6).toFixed(2)}px)` : "none";
+        el.style.transform = up > 0.001 ? `translate3d(0, ${(-up * 18).toFixed(2)}px, 0) scale(${(1 + up * 0.04).toFixed(4)})` : "none";
         // the moment a line breaks the surface, the lake answers with a small ring
-        if (cy < water && !rose.has(el) && phase === "setup") {
+        if (wl > r.height * 0.5 && !rose.has(el) && phase === "setup") {
           rose.add(el);
-          const wp = W.screenToWater(window.innerWidth * (0.35 + 0.3 * ((i * 0.37) % 1)), Math.max(water + 30, vh * 0.72));
+          const wp = W.screenToWater(window.innerWidth * (0.35 + 0.3 * ((i * 0.37) % 1)), Math.max(water + 30, vh * 0.74));
           if (wp) W.ripple(wp[0], wp[1], 0.55);
         }
-        el.style.opacity = op.toFixed(3);
-        el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none";
-        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scaleY(${sy.toFixed(3)})`;
-        el.style.letterSpacing = ls2 ? `${ls2.toFixed(3)}em` : "";
       }
     }
     function dissolveVerses() {
@@ -267,7 +294,7 @@
       SN.haptic("medium");
       breath(true, 2.2, 0.55, 0.45);
       surface(ui.word, t("whm.recover"));
-      surface(ui.hint, t("whm.recoverHint"));
+      surface(ui.hint, t("whm.recoverHint", { n: cfg.recovery || 15 }));
       cue("recover");
       const wp = x != null ? W.screenToWater(x, Math.max(y, window.innerHeight * 0.62)) : null;
       W.ripple(wp ? wp[0] : 0, wp ? wp[1] : 8, 1.6);
@@ -323,10 +350,19 @@
         const per = inS + outS;
         const k = Math.floor(e / per);
         if (k >= cfg.breaths) {
+          ui.big.textContent = "";
+          ui.word.style.opacity = "1";
+          surface(ui.hint, "");
+          if (cfg.fullPre) {
+            // legacy option: one last deep breath, 10 s on full lungs, then let go into the hold
+            setPhase("full");
+            surface(ui.word, t("whm.fullIn"));
+            breath(true, 2.2, 0.5, 0.5);
+            cue("recover");
+            return;
+          }
           setPhase("last");
           surface(ui.word, t("whm.lastOut"));
-          surface(ui.hint, "");
-          ui.big.textContent = "";
           cue("last");
           breath(false, 3.2, 0.42, 0.65);
           return;
@@ -358,6 +394,12 @@
         W.set("chop", 0.25 + (1 - b) * 0.9 + prog * 0.4);
         W.set("snow", 0); W.set("mist", 0.08); W.set("wind", 0.35);
         rime.style.opacity = "0";
+      } else if (phase === "full") {
+        const left = 10 - e;
+        ui.big.textContent = String(Math.max(0, Math.ceil(left)));
+        W.set("orb", [0, 1.15, 9, 0.3]);
+        W.set("chop", 0.05);
+        if (left <= 0) { setPhase("last"); ui.big.textContent = ""; surface(ui.word, t("whm.lastOut")); cue("last"); breath(false, 3.2, 0.42, 0.65); }
       } else if (phase === "last") {
         ui.word.style.opacity = "1";
         W.set("orb", [0, 0.8, 9, 0.12]);
@@ -383,7 +425,7 @@
           if (e > 210 && cfg.guide === "voice" && goodVoice()) V.say(t("whm.v.free"), ctx.lang, { force: true, rate: 0.86 });
         }
       } else if (phase === "recover") {
-        const left = 15 - e;
+        const left = (cfg.recovery || 15) - e;
         ui.big.textContent = String(Math.max(0, Math.ceil(left)));
         const burst = Math.min(1, e / 2.5);
         W.set("orb", [0, 1.0 + burst * 0.45, 9, 0.22 + burst * 0.75]);

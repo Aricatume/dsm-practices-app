@@ -370,19 +370,34 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
           mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%); }
 .whm-verses::-webkit-scrollbar { display: none; }
-.wv { max-width: 21em; margin: 0 auto 13vh; text-align: center; will-change: transform, opacity, filter; transform-origin: 50% 100%; }
+.wv { position: relative; max-width: 21em; margin: 0 auto 13vh; text-align: center; will-change: transform, opacity, filter; --wl: 9999px; }
+/* the line above the surface is crisp; its image below is refracted, tinted and wavering */
+.wv.wet .wv-a { -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--wl) - 1px), transparent calc(var(--wl) + 1px));
+                        mask-image: linear-gradient(to bottom, #000 calc(var(--wl) - 1px), transparent calc(var(--wl) + 1px)); }
+.wv-u { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; display: none; opacity: .55; filter: url(#whm-wave) blur(.6px);
+  color: color-mix(in srgb, var(--ink) 55%, #2f6f86); text-shadow: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--wl) - 1px), #000 calc(var(--wl) + 1px), rgba(0,0,0,.35) calc(var(--wl) + 60px), transparent calc(var(--wl) + 140px));
+          mask-image: linear-gradient(to bottom, transparent calc(var(--wl) - 1px), #000 calc(var(--wl) + 1px), rgba(0,0,0,.35) calc(var(--wl) + 60px), transparent calc(var(--wl) + 140px)); }
+.wv.wet .wv-u { display: block; }
+.wv:not(.dry) .wv-a { visibility: hidden; }
+.wv-u p, .wv-u h1, .wv-u .kicker, .wv-u .wv-opt { color: inherit; text-shadow: none; }
+.wv-scrollhint { margin-top: 18px !important; font-family: inherit !important; font-size: 13px !important; letter-spacing: .02em; color: var(--ink-faint) !important; }
+.wv-scrollhint i { display: block; font-style: normal; margin-top: 6px; font-size: 16px; animation: whmNudge 2.4s ease-in-out infinite; }
+@keyframes whmNudge { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(6px); opacity: 1; } }
+.wv-lead { margin-bottom: 10px !important; }
 .wv p { margin: 0; font-family: var(--serif); font-size: clamp(19px, 5.2vw, 24px); line-height: 1.42; color: var(--ink); text-shadow: var(--shadow-text); text-wrap: pretty; }
 .wv p + p { margin-top: .7em; }
-.wv h1 { margin: 8px 0 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 8.6vw, 42px); line-height: 1.12; color: var(--ink); text-shadow: var(--shadow-text); }
+.wv h1 { text-wrap: balance; margin: 8px 0 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 8.6vw, 42px); line-height: 1.12; color: var(--ink); text-shadow: var(--shadow-text); }
 .wv .kicker { color: color-mix(in srgb, var(--ink) 55%, #d98a2b); }
 .wv .wv-sub { font-family: inherit; font-size: 14px; letter-spacing: .04em; color: var(--ink-soft); }
 .wv-safe p { color: color-mix(in srgb, var(--ink) 78%, #d9822b); font-size: clamp(17px, 4.7vw, 21px); font-style: italic; }
 .wv .wv-quiet { font-size: clamp(16px, 4.4vw, 19px); color: var(--ink-soft); }
 .wv .wv-tiny { font-family: inherit; font-size: 12.5px; color: var(--ink-faint); margin-top: 10px; }
 .wv .wv-note { font-family: inherit; font-size: 13px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 70%, #d98a2b); margin-top: 10px; }
-.wv-opt { font: inherit; color: var(--ink); background: none; border: 0; padding: 2px 1px; cursor: pointer;
-  text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(255,255,255,.55); }
-.wv-opt:active { opacity: .6; }
+.wv-opt { font: inherit; color: var(--ink); background: rgba(255,255,255,.16); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 999px; padding: 0 .5em .06em; margin: .12em 0; cursor: pointer; white-space: nowrap; line-height: 1.35;
+  box-shadow: 0 1px 10px rgba(0,0,0,.06); transition: background .3s, transform .2s; }
+.wv-opt:active { transform: scale(.96); background: rgba(255,255,255,.3); }
 .wv-scale { margin-top: 4px; }
 .wv-scale .scale-val { font-family: var(--serif); }
 .rite-whm .whm-foot { position: relative; z-index: 4; }
