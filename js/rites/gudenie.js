@@ -454,7 +454,7 @@
       rings.push({ r: 0, sec: 0, born: clock, live: true, pitch: 0, a: 1, tune: phase === "tune" });
       if (rings.length > 24) rings.shift();
       surface(ui.word, t("hum.mmm"));
-      if (phase === "tune" && !tuneFound) surface(ui.hint, cfg.listen === "mic" ? t("hum.tuneHint") : "");
+      if (phase === "tune" && !tuneFound && ear) surface(ui.hint, t("hum.tuneHint"));
     }
     function humEnd() {
       humOn = false;
