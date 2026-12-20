@@ -497,6 +497,75 @@
     playBreath({ inhale: toFreq >= fromFreq, dur: durSec, level: Math.max(0.15, Math.min(0.8, (gainPeak || 0.03) * 16)) });
   }
 
+  // A stone set down on a stone: a short knock (noise through a few stiff modes), a low body thud,
+  // a touch of the shared space. size 0..1 (bigger = lower), ring 0..1 (basalt rings, pumice doesn't),
+  // soft 0..1 (muffled, like pumice or moss). Small stones on top sound higher, so the count is audible.
+  function playStone(o = {}) {
+    if (!soundEnabled) return;
+    try {
+      const c = ensureContext();
+      if (!c || typeof c.createBiquadFilter !== "function") return;
+      const fire = () => {
+        const now = c.currentTime + 0.005;
+        const size = Math.max(0, Math.min(1, o.size == null ? 0.5 : o.size));
+        const ring = Math.max(0, Math.min(1, o.ring == null ? 0.4 : o.ring));
+        const soft = Math.max(0, Math.min(1, o.soft || 0));
+        const g0 = Math.max(0.005, Math.min(0.2, o.gain || 0.06));
+        const out = c.createGain();
+        out.gain.value = g0;
+        const lp = c.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 7000 - soft * 5600;
+        out.connect(lp);
+        lp.connect(c.destination);
+        const sp = getSpace(c);
+        if (sp) { const sg = c.createGain(); sg.gain.value = 0.18; lp.connect(sg); sg.connect(sp); }
+        // the contact: a few milliseconds of noise
+        const n = Math.floor(c.sampleRate * 0.012);
+        const nb = c.createBuffer(1, n, c.sampleRate);
+        const nd = nb.getChannelData(0);
+        for (let i = 0; i < n; i++) nd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+        const ns = c.createBufferSource();
+        ns.buffer = nb;
+        const bp = c.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = 2600 - size * 900 - soft * 1400;
+        bp.Q.value = 0.9;
+        const ng = c.createGain();
+        ng.gain.value = 0.9 - soft * 0.4;
+        ns.connect(bp); bp.connect(ng); ng.connect(out);
+        ns.start(now);
+        // stiff modes of a small stone (inharmonic, decaying fast)
+        const f0 = (1500 + (1 - size) * 1300) * (1 + (Math.random() - 0.5) * 0.06) * (1 - soft * 0.45);
+        [[1, 0.5], [2.31, 0.28], [3.92, 0.14]].forEach(([r, a], i) => {
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = "sine";
+          osc.frequency.value = f0 * r;
+          const dec = (0.025 + ring * 0.22) * (1 - i * 0.25) * (1 - soft * 0.8);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.0002, a * (1 - soft * 0.7)), now + 0.002);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.004 + dec);
+          osc.connect(g); g.connect(out);
+          osc.start(now); osc.stop(now + dec + 0.05);
+        });
+        // body: the weight of the stone landing
+        const th = c.createOscillator();
+        const tg = c.createGain();
+        th.type = "sine";
+        th.frequency.setValueAtTime(150 - size * 50, now);
+        th.frequency.exponentialRampToValueAtTime(70, now + 0.09);
+        tg.gain.setValueAtTime(0.0001, now);
+        tg.gain.exponentialRampToValueAtTime(0.35 + soft * 0.25, now + 0.004);
+        tg.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        th.connect(tg); tg.connect(out);
+        th.start(now); th.stop(now + 0.14);
+      };
+      if (c.state !== "running") c.resume().then(fire).catch(() => {});
+      else fire();
+    } catch (_) {}
+  }
+
   function playPhaseDoneChime() {
     if (!soundEnabled) return;
     stopBreathGlide();
@@ -564,6 +633,7 @@
     playCue,
     playBreathGlide,
     playBreath,
+    playStone,
     setBreathTexture,
     setAirDensity,
     setBreathSpace,
