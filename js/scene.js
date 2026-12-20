@@ -648,6 +648,7 @@ uniform vec4 uFly;          // pos.xyz, intensity
 uniform vec3 uFlyCol;
 uniform vec4 uFlame;        // pos.xyz, intensity
 uniform vec4 uBand;         // z position, width, intensity, unused
+uniform vec4 uBandX;        // lateral centre, lateral half-width (0 = across the whole lake), warmth 0..1, unused
 uniform vec4 uTint;         // rgb, amount
 uniform float uDim;
 uniform float uTilt;
@@ -898,7 +899,11 @@ void main(){
     // scan band
     if(uBand.z > 0.0){
       float bd = abs(t*dot(rd, vec3(sin(uYaw),0.0,cos(uYaw))) - uBand.x);
-      col += vec3(0.65,0.85,1.0) * exp(-bd*bd/(uBand.y*uBand.y)) * uBand.z * 0.35 * (0.6+0.4*n.y);
+      float bx = t*dot(rd, vec3(cos(uYaw),0.0,-sin(uYaw))) - uBandX.x;
+      float lat = uBandX.y > 0.0 ? exp(-bx*bx/(uBandX.y*uBandX.y)) : 1.0;
+      vec3 bc = mix(vec3(0.65,0.85,1.0), vec3(1.0,0.74,0.46), uBandX.z);
+      float glint = pow(max(dot(n, normalize(vec3(0.0,1.0,0.0)-rd)),0.0), 24.0);
+      col += bc * exp(-bd*bd/(uBand.y*uBand.y)) * lat * uBand.z * (0.35 + 0.5*glint*uBandX.z) * (0.6+0.4*n.y);
     }
     // aerial perspective
     float fog = 1.0 - exp(-t*0.018);
@@ -1297,6 +1302,7 @@ void main(){
         flyCol: [0.75, 0.95, 1.0],
         flame: [0, 0.62, 4.6, 0], flameT: [0, 0.62, 4.6, 0],
         band: [8, 1.2, 0, 0], bandT: [8, 1.2, 0, 0],
+        bandX: [0, 0, 0, 0], bandXT: [0, 0, 0, 0],
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
         sunOverride: null,
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
@@ -1596,6 +1602,7 @@ void main(){
       this.set("fly", [0, 1.1, 6, 0]);
       this.set("flame", [0, 0.62, 4.6, 0]);
       this.set("band", [8, 1.2, 0, 0]);
+      this.set("bandX", [0, 0, 0, 0]);
       this.set("tint", [1, 1, 1, 0]);
       this.set("tilt", 0);
       this.set("camH", 1.5);
@@ -1933,7 +1940,7 @@ void main(){
           P.nextFlash = 7 + Math.random() * 18;
         }
       }
-      for (const k of ["orb", "orbCol", "fly", "flame", "band", "tint"]) {
+      for (const k of ["orb", "orbCol", "fly", "flame", "band", "bandX", "tint"]) {
         const a = P[k], b = P[k + "T"];
         const sp = k === "fly" ? 6 : k === "orb" ? 5 : 2.2;
         for (let i = 0; i < a.length; i++) a[i] = damp(a[i], b[i], sp, dt);
@@ -1976,6 +1983,7 @@ void main(){
       gl.uniform3fv(p.u.uFlyCol, P.flyCol);
       gl.uniform4fv(p.u.uFlame, this._emit.flame);
       gl.uniform4fv(p.u.uBand, P.band);
+      gl.uniform4fv(p.u.uBandX, P.bandX);
       gl.uniform4fv(p.u.uTint, P.tint);
       gl.uniform1f(p.u.uDim, P.dim);
       gl.uniform1f(p.u.uTilt, P.tilt + P.devTilt);
