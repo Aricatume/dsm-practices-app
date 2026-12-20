@@ -644,6 +644,7 @@ uniform float uCloudCover;
 uniform vec4 uRip[8];       // x, z, t0, amp
 uniform vec4 uOrb;          // pos.xyz, radius
 uniform vec4 uOrbCol;       // rgb, intensity
+uniform float uOrbGlint;    // the orb's own glitter path on the water (0 = none)
 uniform vec4 uFly;          // pos.xyz, intensity
 uniform vec3 uFlyCol;
 uniform vec4 uFlame;        // pos.xyz, intensity
@@ -901,6 +902,7 @@ void main(){
     col += vec3(0.85,0.9,1.0) * (pow(max(dot(n, hM),0.0), 400.0) * 4.0 + pow(max(dot(n, hM),0.0), 60.0)*0.08) * smoothstep(-0.02,-0.15,uSun.y) * (1.0-uRain*0.8) * (0.2+0.8*uMoonPhase.x) * step(0.02, uMoon.y);
     // light from emitters onto the water (diffuse pools)
     if(uOrbCol.w>0.0){ float d=distance(p.xz,uOrb.xz); col += uOrbCol.rgb*uOrbCol.w*0.10/(1.0+d*d*1.2); }
+    if(uOrbGlint>0.0){ vec3 hO=normalize(normalize(uOrb.xyz-p)-rd); float gO=max(dot(n,hO),0.0); col += mix(uOrbCol.rgb,vec3(1.0),0.3)*uOrbGlint*(pow(gO,700.0)*3.2 + pow(gO,70.0)*0.06); }
     if(uFlame.w>0.0){ float d=distance(p.xz,uFlame.xz); col += vec3(1.0,0.6,0.3)*uFlame.w*0.12/(1.0+d*d*6.0); }
     // a campfire on the bank beside you: its warm, breathing light on the near water
     if(uFire > 0.0){
@@ -1314,6 +1316,7 @@ void main(){
         reveal: 1, revealT: 1,
         orb: [0, 1.15, 8.5, 0.35], orbT: [0, 1.15, 8.5, 0.35],
         orbCol: [1, 0.86, 0.66, 0], orbColT: [1, 0.86, 0.66, 0],
+        orbGlint: 0,
         fly: [0, 1.1, 6, 0], flyT: [0, 1.1, 6, 0],
         flyCol: [0.75, 0.95, 1.0],
         flame: [0, 0.62, 4.6, 0], flameT: [0, 0.62, 4.6, 0],
@@ -1507,6 +1510,7 @@ void main(){
         gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow));
         gl.uniform4fv(p.u.uOrb, this._emit.orb);
         gl.uniform4fv(p.u.uOrbCol, P.orbCol);
+        gl.uniform1f(p.u.uOrbGlint, P.orbGlint || 0);
         gl.uniform4fv(p.u.uFly, this._emit.fly);
         gl.uniform3fv(p.u.uFlyCol, P.flyCol);
         gl.uniform4fv(p.u.uFlame, this._emit.flame);
@@ -1619,6 +1623,7 @@ void main(){
     }
     resetPractice() {
       this.set("orbCol", [1, 0.86, 0.66, 0]);
+      this.params.orbGlint = 0;
       this.set("fly", [0, 1.1, 6, 0]);
       this.set("flame", [0, 0.62, 4.6, 0]);
       this.set("band", [8, 1.2, 0, 0]);
@@ -2002,6 +2007,7 @@ void main(){
       this._emit = { orb: rot(P.orb), fly: rot(P.fly), flame: rot(P.flame) };
       gl.uniform4fv(p.u.uOrb, this._emit.orb);
       gl.uniform4fv(p.u.uOrbCol, P.orbCol);
+      gl.uniform1f(p.u.uOrbGlint, P.orbGlint || 0);
       gl.uniform4fv(p.u.uFly, this._emit.fly);
       gl.uniform3fv(p.u.uFlyCol, P.flyCol);
       gl.uniform4fv(p.u.uFlame, this._emit.flame);
