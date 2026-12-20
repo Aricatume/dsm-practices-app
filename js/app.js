@@ -1512,7 +1512,7 @@
       } else if (a === "intro") {
         stage.innerHTML = "";
         ST.clearAll();
-        await playArrival(true);
+        await playArrival(true, Promise.resolve());
         return go("home", {}, { clearHistory: true, replace: true, force: true });
       } else if (a === "locate") {
         state.geo = await PL.locate({ tg, timeoutMs: 9000 });
@@ -1605,50 +1605,49 @@
   }
 
   /* ------------------------------------------------------------------ arrival */
-  async function playArrival(full) {
+  // Every launch: the field → the universe → the Earth → here. The app loads behind it,
+  // so the intro is also the loading time. `full` = the long version (first launch, or asked for).
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  async function playArrival(full, appReady) {
     const ui = $("intro-ui");
     const line = $("intro-line"), coords = $("intro-coords");
+    line.textContent = ""; coords.textContent = "";
     ui.classList.remove("hidden", "gone");
-    $("intro-skip").textContent = t("intro.skip");
-    $("intro-skip").onclick = () => W.skipIntro();
+    const skip = $("intro-skip");
+    skip.textContent = t("intro.skip");
+    skip.classList.remove("shown");
+    skip.onclick = () => W.skipIntro();
+    // the skip word appears only once there is somewhere to arrive
+    Promise.resolve(appReady).then(() => skip.classList.add("shown"));
     flora.setMode("none");
-    if (!full) {
-      // short arrival: mist parts over the water
-      ui.classList.add("hidden");
-      W.snap("reveal", 0);
-      W.set("reveal", 1);
-      const g = await Promise.race([PL.locate({ tg, timeoutMs: 4000 }), new Promise((r) => setTimeout(() => r(null), 4500))]);
+    flora.visible = 0; flora.reedK = 0; flora.lilyK = 0; // no reeds over open space
+    const locate = PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
       state.geo = g || PL.cached() || PL.guessFromTimezone();
       W.setGeo(state.geo);
-      return;
-    }
-    line.textContent = t("intro.locating");
-    coords.textContent = "";
-    const intro = W.playIntro({
-      onStage: (st) => {
-        if (st === "approach") {
-          line.style.opacity = "0";
-          setTimeout(() => {
-            line.textContent = t("intro.here");
-            coords.textContent = "";
-            line.style.opacity = "1";
-          }, 600);
-        }
-        if (st === "clouds") { line.style.opacity = "0"; coords.style.opacity = "0"; SN.haptic("soft"); }
-      },
-    });
-    PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
-      state.geo = g;
-      W.setGeo(g);
       W.introGeoReady();
     });
+    if (reducedMotion) {
+      // no flight: the mist simply parts over the water
+      ui.classList.add("hidden");
+      await Promise.race([Promise.all([locate, appReady]), new Promise((r) => setTimeout(r, 6000))]);
+      W.snap("reveal", 0);
+      W.set("reveal", 1);
+      return;
+    }
+    const intro = W.playIntro({
+      full,
+      waitReady: true,
+      onStage: (st) => {
+        if (st === "point") SN.haptic("soft");
+        if (st === "clouds") SN.haptic("soft");
+      },
+    });
+    Promise.resolve(appReady).then(() => W.introAppReady(), () => W.introAppReady());
     await intro;
-    coords.style.opacity = "1";
-    line.style.opacity = "1";
     ui.classList.add("gone");
     setTimeout(() => ui.classList.add("hidden"), 1500);
     lsSet("dsm_intro_seen", "1");
-    track("intro_done", { approx: Boolean(state.geo && state.geo.approx) });
+    track("intro_done", { approx: Boolean(state.geo && state.geo.approx), full: full ? 1 : 0 });
   }
 
   /* ------------------------------------------------------------------ boot */
@@ -1658,7 +1657,9 @@
     state.geo = PL.cached();
     if (state.geo) W.setGeo(state.geo);
     const first = lsGet("dsm_intro_seen", "0") !== "1";
-    const arrival = playArrival(first);
+    let markReady;
+    const appReady = new Promise((r) => { markReady = r; });
+    const arrival = playArrival(first, appReady);
     try {
       state.client = await window.DSMStorage.createClient({ tg, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
       state.catalog = state.client.catalog;
@@ -1667,7 +1668,9 @@
       const prefs = (state.userState && state.userState.prefs) || {};
       if (prefs.sound_enabled === false && lsGet("dsm_snd", null) == null) lsSet("dsm_snd", "0");
       if (AC && AC.setEnabled) AC.setEnabled(lsGet("dsm_snd", "1") === "1");
+      markReady();
     } catch (err) {
+      markReady();
       console.error(err);
       stage.insertAdjacentHTML("beforeend", `<div class="boot-err glass">${esc(t("err.load"))}</div>`);
       return;

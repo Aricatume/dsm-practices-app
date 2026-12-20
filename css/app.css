@@ -279,7 +279,8 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 }
 #intro-ui .i-line { font-family: var(--serif); font-size: 22px; text-shadow: 0 0 20px rgba(0,0,0,.6); min-height: 1.3em; transition: opacity 1.2s ease, filter 1.2s ease; }
 #intro-ui .i-coords { font-size: 12px; letter-spacing: .14em; opacity: .7; margin-top: 8px; min-height: 1.2em; font-variant-numeric: tabular-nums; }
-#intro-ui .i-skip { position: fixed; top: calc(16px + var(--safe-t)); right: 18px; pointer-events: auto; padding: 8px 14px; border-radius: 999px; font-size: 13px; color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.22); }
+#intro-ui .i-skip { position: fixed; top: calc(16px + var(--safe-t)); right: 18px; pointer-events: none; padding: 8px 14px; font-size: 13px; letter-spacing: .04em; color: rgba(255,255,255,.55); opacity: 0; transition: opacity 2.4s ease; }
+#intro-ui .i-skip.shown { opacity: 1; pointer-events: auto; }
 #intro-ui.gone { opacity: 0; transition: opacity 1.4s ease; }
 .boot-err { position: fixed; inset: auto 20px 40px; z-index: 30; padding: 16px; text-align: center; }
 .wind-dust { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 15; pointer-events: none; }

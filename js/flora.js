@@ -41,21 +41,22 @@
     build() {
       const r = rng(7);
       this.reeds = [];
+      // an open shore, not a hide in the reeds: a few low blades at the very edges
       const clusters = [
-        { x: -0.02, side: 1, n: 16 },
-        { x: 1.02, side: -1, n: 13 },
+        { x: -0.02, side: 1, n: 6 },
+        { x: 1.02, side: -1, n: 5 },
       ];
       for (const cl of clusters) {
         for (let i = 0; i < cl.n; i++) {
           const depth = r();
           this.reeds.push({
-            x: cl.x * this.W + cl.side * (r() * 0.24 * this.W) * (0.4 + depth),
-            h: this.H * (0.16 + r() * 0.26) * (0.55 + depth * 0.6),
+            x: cl.x * this.W + cl.side * (r() * 0.13 * this.W) * (0.4 + depth),
+            h: this.H * (0.05 + r() * 0.08) * (0.6 + depth * 0.5),
             w: 2.5 + r() * 4.5 * (0.5 + depth),
             lean: cl.side * (0.05 + r() * 0.25),
             phase: r() * TAU,
             stiff: 0.6 + r() * 0.8,
-            cattail: r() < 0.32,
+            cattail: r() < 0.18,
             grass: r() < 0.35,
             depth,
             hue: r(),
