@@ -104,6 +104,11 @@ uniform float uFade;
 uniform float uNight;
 uniform vec3 uMark;
 uniform float uMarkK;
+// sharp imagery around the person's place (NASA GIBS tiles, Web-Mercator mosaic)
+uniform sampler2D uDet;      // Blue Marble NG, ~600 m per pixel
+uniform sampler2D uDetN;     // Black Marble, night lights
+uniform vec4 uDetBox;        // lon0, lon1 (rad), mercator y top, bottom
+uniform float uDetK;
 const float PI = 3.14159265;
 
 vec2 sphUv(vec3 p){
@@ -167,16 +172,31 @@ void main(){
       float ocean = mix(1.0-lf, aux.b, uTexReady);
       float ndl = dot(n, uSun);
       float dayK = smoothstep(-0.12, 0.18, ndl);
-      // clouds with slow drift + shadow
+      // sharp patch around the place
+      float detW = 0.0; vec3 detN = vec3(0.0);
+      if(uDetK > 0.0){
+        float lat = asin(clamp(n.y,-1.0,1.0));
+        float lon = atan(-n.z, n.x);
+        float my = log(tan(PI*0.25 + lat*0.5));
+        vec2 duv = vec2((lon - uDetBox.x)/(uDetBox.y - uDetBox.x), (uDetBox.z - my)/(uDetBox.z - uDetBox.w));
+        vec2 e = min(duv, 1.0 - duv);
+        detW = smoothstep(0.0, 0.22, min(e.x, e.y))*uDetK;
+        if(detW > 0.0){
+          vec2 dt = clamp(duv, 0.0, 1.0);
+          day = mix(day, texture2D(uDet, dt).rgb, detW);
+          detN = texture2D(uDetN, dt).rgb;
+        }
+      }
+      // clouds with slow drift + shadow (thinned over the sharp patch: the old cloud map is coarse)
       vec2 cuv = tuv + vec2(uTime*0.0016, 0.0);
-      float cl = mix(smoothstep(0.5,0.8,fbm(tuv*vec2(18.0,9.0)+uTime*0.01)), texture2D(uAux, cuv).r, uTexReady);
+      float cl = mix(smoothstep(0.5,0.8,fbm(tuv*vec2(18.0,9.0)+uTime*0.01)), texture2D(uAux, cuv).r, uTexReady)*(1.0 - 0.65*detW);
       float clSh = texture2D(uAux, cuv + uSun.xz*0.004).r*uTexReady;
       vec3 surf = day*(0.035 + 1.05*max(ndl,0.0)) + day*vec3(0.25,0.35,0.6)*0.05*(1.0-dayK) * (1.0 - clSh*0.35*dayK);
       vec3 h = normalize(uSun - rd);
       float spec = pow(max(dot(n,h),0.0), 60.0)*ocean*0.9*dayK;
       surf += vec3(1.0,0.92,0.8)*spec;
       // night lights
-      float lights = aux.g*uTexReady;
+      float lights = mix(smoothstep(0.07, 0.8, aux.g)*uTexReady, smoothstep(0.12, 0.9, max(detN.r, max(detN.g, detN.b))), detW);
       surf += vec3(1.0,0.72,0.38)*pow(lights,1.6)*1.4*(1.0-dayK)*(1.0-cl*0.8);
       vec3 cloudCol = vec3(1.0)*(0.06 + 1.1*max(ndl+0.05,0.0));
       surf = mix(surf, cloudCol, cl*0.92);
@@ -218,6 +238,7 @@ uniform float uFlight;    // distance travelled
 uniform vec4 uGal;        // galaxy: screen xy, size, visibility
 uniform vec4 uSunG;       // sun glow: screen xy, size, visibility
 uniform vec4 uDot;        // the Earth: screen xy, size, visibility
+uniform vec4 uSelf;       // you, the observed quantum: screen xy, size, visibility
 uniform float uAlpha;
 const float PI = 3.14159265;
 
@@ -235,41 +256,51 @@ float starLayer(vec2 p, float scale, float density, float px, out vec3 tint){
   tint = starCol(fract(h*7.13));
   return on*b*exp(-d*d/(px*px));
 }
+// A wavefunction, not a picture of waves: ψ is a superposition of a few wave packets, each with its
+// own momentum. Where they overlap, |ψ|² shows interference fringes. Light never draws |ψ|² as a smooth
+// glow: it arrives as single detections, grain by grain, as in the double-slit experiment, so the
+// fringes only show up as the density of the sparks. Observation (uCollapse) narrows ψ into one point.
+vec2 psiAt(vec2 uv, float t, float c){
+  vec2 psi = vec2(0.0);
+  for(int i=0;i<4;i++){
+    float fi = float(i);
+    vec2 cen = vec2(cos(t*0.045*(1.0+fi*0.37)+fi*1.9), sin(t*0.038*(1.0+fi*0.29)+fi*2.6))*0.55*(1.0-c);
+    float sig = mix(0.42, 0.035, c);
+    float ang = fi*1.5708 + 0.4 + t*0.02;
+    vec2 k = vec2(cos(ang), sin(ang))*mix(34.0, 0.0, c);
+    vec2 d = uv - cen;
+    float amp = exp(-dot(d,d)/(2.0*sig*sig));
+    float ph = dot(k, uv) - t*(1.1+0.2*fi) + fi*2.3;
+    psi += amp*vec2(cos(ph), sin(ph));
+  }
+  return psi;
+}
 vec3 field(vec2 uv, float t){
   float c = uCollapse;
   float r = length(uv);
-  // five slowly wandering sources; observation pulls them into one place
-  // white light: each colour has its own wavelength, so where the waves meet the fringes
-  // split into soft iridescence, as in a soap film
-  vec3 sum = vec3(0.0);
-  for(int i=0;i<5;i++){
-    float fi = float(i);
-    vec2 s = vec2(cos(t*0.05*(1.0+fi*0.31)+fi*1.7), sin(t*0.043*(1.0+fi*0.27)+fi*2.9))*mix(0.95, 0.0, c*c);
-    float k = mix(30.0, 80.0, c);
-    float d = length(uv-s);
-    float ph = - t*(0.9+0.13*fi) + fi*2.1;
-    sum += sin(vec3(k, k*1.012, k*1.026)*d + ph);
-  }
-  vec3 w = sum/5.0;
-  vec3 soft = w*w;                                   // interference intensity
-  vec3 lines = pow(max(1.0-abs(w)*2.2, 0.0), vec3(3.0)); // thin threads where the waves cancel
-  float breath = 0.80 + 0.20*sin(t*0.63);           // ~6 breaths a minute
-  float mist = fbm3(uv*2.2 + vec2(t*0.012, -t*0.009));
-  vec3 L = (0.035 + 0.22*soft*(0.55+0.45*mist) + 0.16*lines*mist)*breath;
-  L = mix(vec3(dot(L, vec3(0.33))), L, 0.55);        // only a hint of colour
-  // virtual particles: sparks that appear and vanish
-  vec2 sq = uv*36.0; vec2 sg = floor(sq); float st = floor(t*0.8 + hash12(sg)*5.0);
-  float sh = hash13(vec3(sg, st));
-  float spark = step(0.985, sh)*exp(-pow(length(fract(sq)-0.5)*7.0,2.0))*sin(fract(t*0.8+hash12(sg)*5.0)*PI);
-  // pearl light, a faint iridescence where the waves meet
-  vec3 pearl = mix(vec3(0.62,0.66,0.92), vec3(1.0,0.95,0.88), 0.5+0.5*sin(mist*3.0+t*0.05));
-  vec3 col = pearl*L + vec3(0.9,0.95,1.0)*spark*0.5*(1.0-c);
-  // contract into the point
-  float reach = mix(1.6, 0.012, pow(c, 1.6));
-  col *= exp(-r*r/(reach*reach));
-  float pt = exp(-r*r*mix(300.0, 9000.0, c))*c*c*1.6 + exp(-r*mix(9.0, 30.0, c))*c*0.35;
-  col += vec3(1.0,0.97,0.92)*pt;
-  return col*(0.25+0.75*(1.0-exp(-r*3.0-0.2)))*uField;  // calm centre, never a flat white
+  vec2 psi = psiAt(uv, t, c);
+  float P = dot(psi, psi)*mix(0.32, 1.0, c*c);          // probability density
+  float phase = atan(psi.y, psi.x);
+  // detections: each tiny cell may light up for a moment, with a chance set by |ψ|²
+  float cell = 2.6/uRes.y;
+  vec2 q = uv/cell; vec2 g = floor(q);
+  float h = hash12(g);
+  float rate = 2.2;
+  float slot = floor(t*rate + h*7.0);
+  float life = fract(t*rate + h*7.0);
+  float hit = step(hash13(vec3(g, slot)), P*0.42);
+  vec2 off = vec2(hash13(vec3(g, slot+0.5)), hash13(vec3(g+1.3, slot)))-0.5;
+  float dot1 = exp(-dot(fract(q)-0.5-off*0.5, fract(q)-0.5-off*0.5)*9.0);
+  float spark = hit*dot1*pow(1.0-life, 2.0);
+  // what the film keeps: the faint sum of all detections so far
+  float film = P*0.11;
+  // phase as a very quiet colour: the part of ψ that cannot be seen directly
+  vec3 hue = 0.5 + 0.5*cos(phase + vec3(0.0, 2.1, 4.2));
+  vec3 tint = mix(vec3(0.80,0.86,1.0), hue, 0.22);
+  vec3 col = tint*(spark*0.75 + film);
+  // the observed quantum: one point
+  col += vec3(1.0,0.97,0.92)*(exp(-r*r*mix(400.0, 12000.0, c))*c*c*1.8 + exp(-r*28.0)*c*c*0.25);
+  return col*uField;
 }
 vec3 galaxy(vec2 uv){
   vec2 q = (uv - uGal.xy)/uGal.z;
@@ -299,9 +330,9 @@ void main(){
     // background: a faint band of the Milky Way
     vec2 bq = mat2(0.86,-0.5,0.5,0.86)*uv;
     float band = exp(-pow(bq.y*2.4,2.0));
-    float bfb = fbm(bq*3.0 + vec2(uFlight*0.004, 0.0));
+    float bfb = fbm3(bq*3.0 + vec2(uFlight*0.004, 0.0));
     sp += mix(vec3(0.10,0.11,0.17), vec3(0.20,0.17,0.14), bfb)*band*bfb*0.55;
-    sp *= 1.0 - 0.7*smoothstep(0.55,0.75,fbm(bq*6.0+3.0))*band;
+    sp *= 1.0 - 0.7*smoothstep(0.55,0.75,fbm3(bq*6.0+3.0))*band;
     vec3 tint; float s;
     s = starLayer(uv, 90.0, 0.35, px*1.0, tint); sp += tint*s*0.6*(0.8+0.2*sin(uTime*3.0+uv.x*300.0));
     // flying through depth: layers come towards us, grow brighter, pass
@@ -313,10 +344,12 @@ void main(){
       vec2 p = uv + vec2(hash12(vec2(fi,1.0)), hash12(vec2(fi,2.0)))*9.0;
       s = starLayer(p, scale, 0.42, px*mix(2.4, 1.0, z), tint);
       sp += tint*s*fade*mix(1.6, 0.5, z);
-      // dust clouds we drift through
-      float n = fbm3(p*scale*0.18 + fi*3.7);
-      float neb = smoothstep(0.52, 0.85, n)*fade*0.10;
-      sp += mix(vec3(0.20,0.32,0.52), vec3(0.55,0.30,0.38), hash12(vec2(fi,5.0)))*neb*(0.6+0.4*z);
+      // dust clouds we drift through (every other layer: half the cost, same feel)
+      if(mod(fi, 2.0) < 0.5 && fade > 0.02){
+        float n = fbm3(p*scale*0.18 + fi*3.7);
+        float neb = smoothstep(0.52, 0.85, n)*fade*0.14;
+        sp += mix(vec3(0.20,0.32,0.52), vec3(0.55,0.30,0.38), hash12(vec2(fi,5.0)))*neb*(0.6+0.4*z);
+      }
     }
     if(uGal.w > 0.001) sp += galaxy(uv);
     // the Sun passing by: warm, round, with a gentle halo
@@ -334,10 +367,22 @@ void main(){
   // the point's light opening
   if(uBloom > 0.001){
     float b = uBloom;
-    col += vec3(1.0,0.96,0.9)*exp(-r*mix(40.0, 9.0, b))*sin(b*PI)*0.8;
+    col += vec3(1.0,0.96,0.9)*exp(-r*mix(40.0, 14.0, b))*sin(b*PI)*0.6;
     // the front of the first light, running outwards
     float front = uSpace*2.2;
     col += vec3(0.85,0.9,1.0)*exp(-pow((r-front)*9.0,2.0))*0.07*(1.0-uSpace);
+  }
+  // you: the quantum that was observed, travelling. Still a little uncertain: a few sparks around it.
+  if(uSelf.w > 0.001){
+    vec2 d = uv - uSelf.xy;
+    float rr = length(d);
+    float core = exp(-rr*rr/(uSelf.z*uSelf.z));
+    float halo = exp(-rr/(uSelf.z*7.0))*0.22;
+    vec2 q = d/(2.4/uRes.y); vec2 g = floor(q);
+    float slot = floor(uTime*3.0 + hash12(g)*5.0);
+    float cloud = exp(-rr*rr/(uSelf.z*uSelf.z*60.0));
+    float sp2 = step(hash13(vec3(g, slot)), cloud*0.10)*exp(-dot(fract(q)-0.5,fract(q)-0.5)*9.0)*(1.0-fract(uTime*3.0+hash12(g)*5.0));
+    col += (vec3(1.0,0.96,0.88)*(core*1.6 + halo) + vec3(0.85,0.9,1.0)*sp2*0.8)*uSelf.w;
   }
   col = aces(col*1.1);
   col = pow(col, vec3(0.94));
@@ -949,6 +994,8 @@ void main(){
       this.t0 = performance.now();
       this.time = 0;
       this.quality = 0.62;   // soft pass scale (× css px × min(dpr,2))
+      this.introQ = (window.devicePixelRatio || 1) >= 2.5 ? 0.6 : 0.72; // intro scale (× css px × min(dpr,3)), adapts to the device
+      this.uploads = [];     // big textures go to the GPU in strips, one per frame
       this.sharpQ = 1;       // crisp pass scale (× css px × min(dpr,3))
       this.frameMs = 16;
       this.ripples = [];
@@ -1046,8 +1093,56 @@ void main(){
         this.texDay = day; this.texAux = aux; this.hiRes = true;
         gl.deleteTexture(oldD); gl.deleteTexture(oldA);
       };
-      const day = loadTex(gl, "./assets/earth-4k.jpg", done);
-      const aux = loadTex(gl, "./assets/earth-aux-4k.jpg", done);
+      const day = this.streamTex("./assets/earth-4k.jpg", done);
+      const aux = this.streamTex("./assets/earth-aux-4k.jpg", done);
+    }
+
+    // Load a large image without a freeze: decode off the main thread (createImageBitmap),
+    // then send it to the GPU in horizontal strips, one strip per frame.
+    streamTex(url, onReady) {
+      const gl = this.gl;
+      const tex = gl.createTexture();
+      const fallback = () => {
+        if (typeof url !== "string") {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, url);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          setTimeout(() => onReady && onReady(), 0);
+          return tex;
+        }
+        return loadTex(gl, url, () => { gl.deleteTexture(tex); onReady && onReady(); });
+      };
+      if (!window.createImageBitmap || !window.fetch) return fallback();
+      const src = typeof url === "string" ? fetch(url).then((r) => r.blob()) : Promise.resolve(url);
+      src.then(async (blob) => {
+        const full = await createImageBitmap(blob);
+        const W = full.width, H = full.height, step = 256;
+        this.uploads.push(() => {
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, W, H, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+          // WebGL1: a non-power-of-two texture must clamp, or it samples as black
+          const pot = (W & (W - 1)) === 0 && (H & (H - 1)) === 0;
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, pot && typeof url === "string" ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        });
+        for (let y = 0; y < H; y += step) {
+          const strip = await createImageBitmap(full, 0, y, W, Math.min(step, H - y));
+          this.uploads.push(() => {
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl.RGB, gl.UNSIGNED_BYTE, strip);
+            strip.close && strip.close();
+          });
+        }
+        full.close && full.close();
+        this.uploads.push(() => onReady && onReady());
+      }).catch((e) => { console.warn("[world] stream", url, e); });
+      return tex;
     }
 
     resize() {
@@ -1065,7 +1160,7 @@ void main(){
       const W = Math.max(1, Math.round(cw * sd)), H = Math.max(1, Math.round(ch * sd));
       if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
       const globe = this.mode === "globe";
-      const k = globe ? Math.min(dprRaw, 3) * 0.72 : Math.min(dprRaw, 2) * this.quality;
+      const k = globe ? Math.min(dprRaw, 3) * this.introQ : Math.min(dprRaw, 2) * this.quality;
       const fw = Math.max(1, Math.round(cw * k)), fh = Math.max(1, Math.round(ch * k));
       if (this.fbW !== fw || this.fbH !== fh) {
         const gl = this.gl;
@@ -1238,10 +1333,13 @@ void main(){
           warm: 0,
         };
         this.mode = "globe";
+        // a remembered place can start streaming its sharp imagery right away
+        if (this.geo && !this.geo.approx && this.geo.source !== "default") this.loadDetail(this.geo.lat, this.geo.lon);
       });
     }
     introGeoReady() {
       if (!this.intro) return;
+      if (this.geo && !this.geo.approx) this.loadDetail(this.geo.lat, this.geo.lon);
       const se = solar(new Date(), this.geo.lat, this.geo.lon).elev;
       this.intro.night = clamp((-se + 0.02) / 0.2, 0, 1);
       if (!this.intro.geoAt) this.intro.geoAt = this.time;
@@ -1292,6 +1390,9 @@ void main(){
       const su = sm(12.4, 15.2, tc);
       const sun = [lerp(0.12, 1.25, su * su), lerp(-0.04, -0.22, su), lerp(0.008, 0.05, su * su), I.short ? 0 : sm(12.4, 13.2, tc) * (1 - sm(14.6, 15.2, tc))];
       const dot = [0, 0, lerp(0.0025, 0.011, sm(13.6, 15.8, tc)), sm(13.4, 14.6, tc)];
+      // you stay a small light ahead; when the Earth appears you merge into it
+      const selfK = sm(6.6, 7.6, tc) * (1 - sm(14.2, 15.2, tc));
+      const self = [0, lerp(0, dot[1], 1), lerp(0.004, 0.0025, sm(13, 15, tc)), selfK];
       const alpha = 1 - sm(14.6, 15.9, tc);
       // the globe takes over underneath
       if (tc >= 14.6 && I.gStart == null) { I.gStart = this.time; I.onStage("earth"); }
@@ -1322,6 +1423,7 @@ void main(){
       gl.uniform4fv(p.u.uGal, gal);
       gl.uniform4fv(p.u.uSunG, sun);
       gl.uniform4fv(p.u.uDot, dot);
+      gl.uniform4fv(p.u.uSelf, self);
       gl.uniform1f(p.u.uAlpha, alpha);
       const blend = I.gStart != null;
       if (blend) { gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); }
@@ -1383,7 +1485,7 @@ void main(){
       // look at center when far, tilt towards the horizon at the end
       const nearK = clamp((2.0 - dist) / 1.0, 0, 1);
       const north = v3.norm(v3.sub([0, 1, 0], v3.scale(camDir, camDir[1])));
-      const target = v3.mix([0, 0, 0], v3.add(camDir, v3.scale(north, 0.25)), Math.pow(nearK, 3) * 0.95);
+      const target = v3.mix([0, 0, 0], v3.add(camDir, v3.scale(north, 0.07)), Math.pow(nearK, 3) * 0.95);
       const F = v3.norm(v3.sub(target, camPos));
       let R = v3.norm(v3.cross(F, [0, 1, 0]));
       if (!isFinite(R[0])) R = [1, 0, 0];
@@ -1409,7 +1511,63 @@ void main(){
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, this.texAux);
       gl.uniform1i(p.u.uAux, 1);
+      const D = this.detail && this.detail.ready ? this.detail : null;
+      this._detK = D ? Math.min(1, (this._detK || 0) + dt * 0.8) : 0;
+      gl.uniform1f(p.u.uDetK, this._detK);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, D ? D.day : this.texDay);
+      gl.uniform1i(p.u.uDet, 2);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, D ? D.night : this.texAux);
+      gl.uniform1i(p.u.uDetN, 3);
+      if (D) gl.uniform4fv(p.u.uDetBox, D.box);
+      gl.activeTexture(gl.TEXTURE0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+
+    // Sharp imagery around the place: a 6×6 mosaic of NASA GIBS tiles at zoom 8 (~600 m/px),
+    // day (Blue Marble NG) and night (Black Marble). Public domain, CORS-enabled.
+    loadDetail(lat, lon) {
+      if (!this.ok || !this.pGlobe) return;
+      const c = navigator.connection || {};
+      if (c.saveData || /(^|-)2g/.test(c.effectiveType || "")) return;
+      const z = 8, N = 6, T = 256, n = 1 << z;
+      const la = (clamp(lat, -84, 84) * Math.PI) / 180;
+      const fx = ((lon + 180) / 360) * n;
+      const fy = ((1 - Math.log(Math.tan(Math.PI / 4 + la / 2)) / Math.PI) / 2) * n;
+      // more tiles to the north: the camera looks a little towards the horizon
+      const x0 = Math.floor(fx - N / 2 + 0.5), y0 = Math.floor(fy) - 4;
+      const key = z + "/" + x0 + "/" + y0;
+      if (this.detail && this.detail.key === key) return;
+      const base = "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/";
+      const layers = [
+        ["BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8", "jpeg"],
+        ["VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8", "png"],
+      ];
+      const mercY = (ty) => Math.PI * (1 - (2 * ty) / n);
+      const box = [((x0 / n) * 360 - 180) * Math.PI / 180, (((x0 + N) / n) * 360 - 180) * Math.PI / 180, mercY(y0), mercY(y0 + N)];
+      const det = { key, box, ready: false };
+      this.detail = det;
+      const build = (layer, ext) => new Promise((resolve, reject) => {
+        const cv = document.createElement("canvas");
+        cv.width = cv.height = N * T;
+        const ctx = cv.getContext("2d");
+        let left = N * N, failed = false;
+        for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => { ctx.drawImage(img, i * T, j * T); if (--left === 0 && !failed) resolve(cv); };
+          img.onerror = () => { if (!failed) { failed = true; reject(new Error("tile")); } };
+          img.src = `${base}${layer}/${z}/${y0 + j}/${((x0 + i) % n + n) % n}.${ext}`;
+        }
+      });
+      Promise.all(layers.map(([l, e]) => build(l, e))).then(([dayCv, nightCv]) => {
+        if (this.detail !== det) return;
+        let k = 0;
+        const done = () => { if (++k === 2 && this.detail === det) det.ready = true; };
+        det.day = this.streamTex(dayCv, done);
+        det.night = this.streamTex(nightCv, done);
+      }).catch((e) => console.warn("[world] detail tiles", e));
     }
 
     _worldFrame(dt) {
@@ -1526,17 +1684,22 @@ void main(){
       if (!this._qCheck) this._qCheck = now;
       if (now - this._qCheck > 1500) {
         this._qCheck = now;
-        const prev = this.quality, prevS = this.sharpQ;
-        if (this.frameMs > 24) {
+        const prev = this.quality, prevS = this.sharpQ, prevI = this.introQ;
+        if (this.mode === "globe" && this.intro) {
+          // the intro: keep it fluid first, sharp second
+          if (this.frameMs > 21) this.introQ = Math.max(0.4, this.introQ - 0.08);
+          else if (this.frameMs < 14.5) this.introQ = Math.min(0.85, this.introQ + 0.04);
+        } else if (this.frameMs > 24) {
           if (this.quality > 0.34) this.quality = Math.max(0.34, this.quality - 0.08);
           else if (this.sharpQ > 0.67) this.sharpQ = Math.max(0.67, this.sharpQ - 0.11);
         } else if (this.frameMs < 15) {
           if (this.sharpQ < 1) this.sharpQ = Math.min(1, this.sharpQ + 0.11);
           else if (this.quality < 0.8) this.quality = Math.min(0.8, this.quality + 0.04);
         }
-        if (prev !== this.quality || prevS !== this.sharpQ) this.resize();
+        if (prev !== this.quality || prevS !== this.sharpQ || prevI !== this.introQ) this.resize();
       }
       for (const fn of this.listeners) { try { fn(dt, this.time); } catch (e) { console.warn(e); } }
+      if (this.ok && this.uploads.length) { try { this.uploads.shift()(); } catch (e) { console.warn(e); } }
       if (this.ok) {
         const gl = this.gl;
         const globe = this.mode === "globe" && this.intro;
