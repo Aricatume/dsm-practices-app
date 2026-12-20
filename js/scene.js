@@ -699,7 +699,8 @@ void main(){
       this.set("camH", 1.5);
       this.set("pitch", 0.12);
     }
-    onFrame(fn) { this.listeners.push(fn); }
+    onFrame(fn) { this.listeners.push(fn); return fn; }
+    offFrame(fn) { this.listeners = this.listeners.filter((f) => f !== fn); }
 
     // --- intro: globe approach -----------------------------------------------
     playIntro(opts = {}) {

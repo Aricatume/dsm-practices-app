@@ -484,6 +484,90 @@
     return "en";
   }
 
+  /* ---- v5.1: needs, shore planes, gates, rites (ru + en; other languages fall back to en) */
+  Object.assign(D.en, {
+    "need.q": "How are you right now?",
+    "need.calm": "Calm down", "need.energy": "Wake up", "need.focus": "Gather focus", "need.ground": "Back to the body",
+    "need.release": "Release tension", "need.sleep": "Fall asleep", "need.eyes": "Rest the eyes", "need.deep": "Silence",
+    "home.now": "for you now", "home.path": "Path of the day", "home.shore": "The shore", "home.shoreSub": "{n} stones · {k} yours",
+    "plane.need": "State", "plane.element": "Element", "plane.depth": "Depth", "plane.mine": "Mine",
+    "el.air": "Wind · breath", "el.light": "Light · sight", "el.echo": "Echo · hearing", "el.earth": "Earth · body", "el.water": "Water · attention", "el.grove": "Grove · movement",
+    "depth.1": "Spring", "depth.2": "Stream", "depth.3": "River", "depth.4": "Depth",
+    "shore.rites": "Living stories", "shore.rite": "living story", "shore.locked": "Under water for now · {s} practices · {d} days to go",
+    "shore.mineEmpty": "Your stones will gather here after the first practice.",
+    "lock.title": "This stone is still under water",
+    "lock.text": "It usually surfaces after {s} more practices and {d} more days of regular practice.",
+    "lock.why": "Deep and intense practices work best on a trained base. If you already have experience, you can lift it consciously.",
+    "lock.open": "Lift it consciously",
+    "set.legacy": "Classic interface",
+    "rite.ciklicheskoe-dyhanie-s-pauzoj": "Wim Hof–style breathing",
+    "whm.kicker": "Breath · a year of the lake in one round",
+    "whm.setupTitle": "Before you begin",
+    "whm.safetyTitle": "Safety — always",
+    "whm.safe1": "Lie down on dry land: a bed or a mat. Never in water, in a bath, in the shower, while driving or standing.",
+    "whm.safe2": "Tingling and light-headedness are normal; darkening vision, cramps or fear — stop and breathe quietly through the nose.",
+    "whm.safe3": "Not for pregnancy, epilepsy, heart disease, a tendency to faint, or panic disorder.",
+    "whm.safe4": "The hold ends when your body asks for air — never for a number.",
+    "whm.breaths": "Breaths", "whm.rounds": "Rounds", "whm.pace": "Pace", "whm.calm": "calm", "whm.std": "steady", "whm.fast": "fast",
+    "whm.voice": "Voice", "whm.eyes": "Eyes closed",
+    "whm.last": "Last time", "whm.rule": "Breathe in fully through belly and chest; let the exhale simply go.",
+    "whm.agree": "I'm lying on dry land — begin", "whm.start": "Begin",
+    "whm.round": "Round {n} of {m}", "whm.roundShort": "round {n}",
+    "whm.breatheHint": "In — full, belly then chest. Out — just let go, not to the end.",
+    "whm.lastOut": "Last exhale — let the air go… and don't breathe in",
+    "whm.hold": "Stillness", "whm.holdHint": "Don't breathe. When your body asks for air by itself — touch the water.",
+    "whm.recover": "Full breath in — and hold", "whm.recoverHint": "15 seconds. Gentle squeeze upward, face soft, no strain.",
+    "whm.rest": "Two easy breaths", "whm.after": "Let the breath go", "whm.afterHint": "Lie still for a minute or two. Breath comes by itself. Notice warmth, quiet, clarity.",
+    "whm.noRace": "Holds usually grow from round to round. It's not a race — not even with yourself.",
+    "whm.done": "Done",
+    "whm.v.begin": "Breathe deeply. Full breath in, and let it go.", "whm.v.again": "Again. Deep breath in, let it go.",
+    "whm.v.last": "Last exhale. Let it all go, and don't breathe in.", "whm.v.hold": "Stillness.",
+    "whm.v.minutes": "{m} minute", "whm.v.free": "If you need air, breathe in.",
+    "whm.v.recover": "Breathe in fully, and hold.", "whm.v.release": "Let it go.", "whm.v.rest": "Two easy breaths.",
+    "whm.v.after": "Let the breath go. Just lie still.",
+  });
+  Object.assign(D.ru, {
+    "need.q": "Как ты сейчас?",
+    "need.calm": "Успокоиться", "need.energy": "Взбодриться", "need.focus": "Собраться", "need.ground": "Вернуться в тело",
+    "need.release": "Снять напряжение", "need.sleep": "Уснуть", "need.eyes": "Разгрузить глаза", "need.deep": "Тишина",
+    "home.now": "сейчас для тебя", "home.path": "Тропа дня", "home.shore": "Берег", "home.shoreSub": "{n} камней · {k} твоих",
+    "plane.need": "Состояние", "plane.element": "Стихия", "plane.depth": "Глубина", "plane.mine": "Мои",
+    "el.air": "Ветер · дыхание", "el.light": "Свет · зрение", "el.echo": "Эхо · слух", "el.earth": "Земля · тело", "el.water": "Вода · внимание", "el.grove": "Роща · движение",
+    "depth.1": "Родник", "depth.2": "Ручей", "depth.3": "Река", "depth.4": "Глубина",
+    "shore.rites": "Живые сюжеты", "shore.rite": "живой сюжет", "shore.locked": "Пока под водой · ещё {s} практик · {d} дн.",
+    "shore.mineEmpty": "Здесь соберутся твои камни после первой практики.",
+    "lock.title": "Этот камень пока под водой",
+    "lock.text": "Обычно он всплывает после ещё {s} практик и {d} дней регулярной практики.",
+    "lock.why": "Глубокие и интенсивные практики лучше работают на натренированной базе. Если опыт уже есть — можно поднять его осознанно.",
+    "lock.open": "Поднять осознанно",
+    "set.legacy": "Старый интерфейс",
+    "rite.ciklicheskoe-dyhanie-s-pauzoj": "Дыхание в стиле Вима Хофа",
+    "whm.kicker": "Дыхание · год озера за один круг",
+    "whm.setupTitle": "Перед началом",
+    "whm.safetyTitle": "Безопасность — всегда",
+    "whm.safe1": "Ляг на суше: кровать или коврик. Никогда в воде, ванне, душе, за рулём или стоя.",
+    "whm.safe2": "Покалывание и лёгкость в голове — норма; потемнение в глазах, судороги или страх — остановись и дыши тихо носом.",
+    "whm.safe3": "Не при беременности, эпилепсии, болезнях сердца, склонности к обморокам и паническом расстройстве.",
+    "whm.safe4": "Задержка заканчивается, когда тело само просит вдох, — не ради цифры.",
+    "whm.breaths": "Вдохов", "whm.rounds": "Кругов", "whm.pace": "Темп", "whm.calm": "спокойно", "whm.std": "ровно", "whm.fast": "быстро",
+    "whm.voice": "Голос", "whm.eyes": "Глаза закрыты",
+    "whm.last": "В прошлый раз", "whm.rule": "Вдох — полный, животом и грудью; выдох просто отпускаешь.",
+    "whm.agree": "Я лежу на суше — начать", "whm.start": "Начать",
+    "whm.round": "Круг {n} из {m}", "whm.roundShort": "круг {n}",
+    "whm.breatheHint": "Вдох — полный, живот, затем грудь. Выдох — просто отпусти, не до конца.",
+    "whm.lastOut": "Последний выдох — отпусти воздух… и не вдыхай",
+    "whm.hold": "Тишина", "whm.holdHint": "Не дыши. Когда тело само попросит вдох — коснись воды.",
+    "whm.recover": "Полный вдох — и держи", "whm.recoverHint": "15 секунд. Мягкое давление вверх, лицо расслаблено, без натуги.",
+    "whm.rest": "Два спокойных вдоха", "whm.after": "Отпусти дыхание", "whm.afterHint": "Полежи минуту-другую. Дыхание идёт само. Заметь тепло, тишину, ясность.",
+    "whm.noRace": "Задержки обычно растут от круга к кругу. Это не соревнование — даже с собой.",
+    "whm.done": "Готово",
+    "whm.v.begin": "Дыши глубоко. Полный вдох — и отпусти.", "whm.v.again": "Снова. Глубокий вдох — отпусти.",
+    "whm.v.last": "Последний выдох. Отпусти всё — и не вдыхай.", "whm.v.hold": "Тишина.",
+    "whm.v.minutes": "{m} мин.", "whm.v.free": "Если нужно — вдыхай.",
+    "whm.v.recover": "Полный вдох — и держи.", "whm.v.release": "Отпусти.", "whm.v.rest": "Два спокойных вдоха.",
+    "whm.v.after": "Отпусти дыхание. Просто полежи.",
+  });
+
   function t(key, vars) {
     let s = (D[current] && D[current][key]) ?? D.en[key] ?? key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
@@ -493,7 +577,7 @@
   async function loadContent(lang) {
     if (lang === "ru" || content[lang] !== undefined) return content[lang];
     try {
-      const r = await fetch(`./i18n/content.${lang}.json?v=500`, { cache: "force-cache" });
+      const r = await fetch(`./i18n/content.${lang}.json?v=510`, { cache: "force-cache" });
       content[lang] = r.ok ? await r.json() : null;
     } catch (_) { content[lang] = null; }
     return content[lang];

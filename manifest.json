@@ -2,7 +2,7 @@
   "mode": "static_serverless_telegram_mini_app",
   "practice_count": 106,
   "program_count": 13,
-  "bundle_sha256": "09dd0c698554c1fbfee369780df632332488e2aa05e771f867def731ea035669",
+  "bundle_sha256": "704007e2f21bb3192c3336ad8bcb5eb7d1284d9ec65f8f6978aa5af582de99e0",
   "files": {
     ".nojekyll": {
       "size_bytes": 0,
@@ -12,9 +12,13 @@
       "size_bytes": 10379,
       "sha256": "f5d67d5a3275d057f4500f173f5c9077cfa97faa1fb5af98cc98deb12c5ec88f"
     },
-    "app.js": {
-      "size_bytes": 116360,
-      "sha256": "0e59a3b7f77a2ea849d492674a07cd2e8619b87d5188fed30acf98719910a303"
+    "assets/earth-aux.jpg": {
+      "size_bytes": 88613,
+      "sha256": "92fe8d939a0aa621b2bcf160ede32a7de5157d0aa209802260813141bfb4e6fe"
+    },
+    "assets/earth.jpg": {
+      "size_bytes": 237376,
+      "sha256": "561fac1b033251aa376b23a0a465a9c0a9b681a707bcb9d0205fd282bcff285a"
     },
     "audio-cue.js": {
       "size_bytes": 11778,
@@ -24,17 +28,101 @@
       "size_bytes": 1944598,
       "sha256": "688edf88983550db36c3c8a58f63da01e0b76ad67c50563d82b38f6f0f94b27c"
     },
-    "design-tokens.json": {
-      "size_bytes": 1620,
-      "sha256": "968f79de5503b0e38f8c43860280c363674ecc3db64205018df40b8f70f9cd36"
+    "css/app.css": {
+      "size_bytes": 27028,
+      "sha256": "6ea746f7ae27724ac40c3d4f450219e59c5cbd836756609f3a01c21b7fee5941"
+    },
+    "css/legacy-viz.css": {
+      "size_bytes": 5065,
+      "sha256": "2084b93c074ce7a687c1bf5448de98c43d4c2472a1590c10d4267273c86e9afe"
+    },
+    "i18n/content.en.json": {
+      "size_bytes": 67936,
+      "sha256": "8a13b69b3359062c4e81a8e279b7b6f2100a37dd35015a0c4e0e7a0929157217"
     },
     "icon.svg": {
       "size_bytes": 1281,
       "sha256": "4423d4ac35ab93d09dac754483c4b0a2da31eb85c6d5f465e9caf6bcea0bb274"
     },
     "index.html": {
-      "size_bytes": 29459,
-      "sha256": "14dbb7a0c7330ca9930fad3652e737fac91d10bbb08ff90cabdda1754c853af9"
+      "size_bytes": 2792,
+      "sha256": "8c9857f9a9bf6cf7ce55563ecea7a9715c701e6df71362eef3c7f67d964db99d"
+    },
+    "js/ambience.js": {
+      "size_bytes": 7715,
+      "sha256": "4fcc93dd6b6ce22e5fb202e8c3d30fbb955e3e010c7c93351cbb3d3d8807e4ab"
+    },
+    "js/app.js": {
+      "size_bytes": 76347,
+      "sha256": "d71afb230f30ffd242993010500e8e5e055f1b12e64e63b1f086dba9b2ff3203"
+    },
+    "js/atlas.js": {
+      "size_bytes": 12831,
+      "sha256": "15862752b72a97db36129b069dda6bcd25e3221af6540650dbf7adec2180d9f8"
+    },
+    "js/flora.js": {
+      "size_bytes": 14185,
+      "sha256": "4b4408e08bc0fe8cdf0816b089e58e1c4c2a88be36eab5c34de0b9d1a651cf60"
+    },
+    "js/frost.js": {
+      "size_bytes": 4454,
+      "sha256": "9e85da63a69b69cf23d50bc48c40aeebfb1dc048f5a410990cd7252ff20a7be3"
+    },
+    "js/i18n.js": {
+      "size_bytes": 87465,
+      "sha256": "188565f5ee6b9e4da7301b5b03dcd5e2955a9cc1bdcd22cb3f8d07b44675770a"
+    },
+    "js/place.js": {
+      "size_bytes": 10231,
+      "sha256": "e0507454001283c6facec304aabfeffaad8bad588cfc41e0b0f248c48e02bb47"
+    },
+    "js/rites/registry.js": {
+      "size_bytes": 613,
+      "sha256": "c8ae68ca94feb38da59b4050ea90558146f2bbd61edaa52a7f83d44526c8794a"
+    },
+    "js/rites/whm.js": {
+      "size_bytes": 14647,
+      "sha256": "c276d924c1f4dcf89627fc2869ace60bb0c8b0ed360f4287026d5607a00e7817"
+    },
+    "js/scene.js": {
+      "size_bytes": 38498,
+      "sha256": "8ae2417289db064abcd27ea37f95f36c75dae509d47104770cfb5e82a88151f3"
+    },
+    "js/sensors.js": {
+      "size_bytes": 7145,
+      "sha256": "f1c0585bca20a4f316adf4671e502a2046d5de91d7e0456002c4e4ad05381133"
+    },
+    "js/stones.js": {
+      "size_bytes": 12046,
+      "sha256": "48719c91f97fcdde3d980dff9c3626bd0d99a018a1f367eaf9f386f78cdaeba2"
+    },
+    "js/voice.js": {
+      "size_bytes": 2311,
+      "sha256": "def1c31d80ccc745e9f62b75e732da036eff158d3d0c72a71712f9b99818f2d2"
+    },
+    "js/wind.js": {
+      "size_bytes": 7550,
+      "sha256": "2b8cade989fbde174adeb0861bb635b9036b0c50e03f5676a5c28c5e966e1a7e"
+    },
+    "legacy/app.js": {
+      "size_bytes": 116360,
+      "sha256": "0e59a3b7f77a2ea849d492674a07cd2e8619b87d5188fed30acf98719910a303"
+    },
+    "legacy/design-tokens.json": {
+      "size_bytes": 1620,
+      "sha256": "968f79de5503b0e38f8c43860280c363674ecc3db64205018df40b8f70f9cd36"
+    },
+    "legacy/index.html": {
+      "size_bytes": 29609,
+      "sha256": "68fc11c99adc02a3bac9c5cef0c090bc5dec3e8bdf28f43f5351b3b5a4f54c9a"
+    },
+    "legacy/style.css": {
+      "size_bytes": 52402,
+      "sha256": "3db1356d5a0c4160eff6a13a7cde7b8e75bd428fc84c63437d81424a97fddee5"
+    },
+    "legacy/tokens.css": {
+      "size_bytes": 7519,
+      "sha256": "b2e1f395ad766c4a1789ad9dca8cc01afb6cd1ff4ef219a884aba2798cea8c04"
     },
     "manifest.webmanifest": {
       "size_bytes": 634,
@@ -43,14 +131,6 @@
     "storage.js": {
       "size_bytes": 33926,
       "sha256": "26c165236a9bc60b52a3a0e846cf906aa8566594d007f574c6aa52286df40468"
-    },
-    "style.css": {
-      "size_bytes": 52058,
-      "sha256": "a587e10efbe8163cdabef19cfdc08a768065ee445f35b0c8234644b6d80607cf"
-    },
-    "tokens.css": {
-      "size_bytes": 7519,
-      "sha256": "b2e1f395ad766c4a1789ad9dca8cc01afb6cd1ff4ef219a884aba2798cea8c04"
     },
     "visualizer.js": {
       "size_bytes": 86571,

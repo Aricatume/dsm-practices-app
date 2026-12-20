@@ -171,6 +171,7 @@
     const old = stage.querySelector(".screen:not(.leaving)");
     if (old && !opts.replace) state.history.push({ name: state.screen, params: state.params });
     if (opts.clearHistory) state.history = [];
+    if (state.rite && name !== "run") { try { state.rite.destroy(); } catch (_) {} state.rite = null; }
     state.screen = name;
     state.params = params;
     if (old) {
@@ -252,7 +253,16 @@
   /* ------------------------------------------------------------------ SCREENS */
   const SCREENS = {};
 
-  // ---- HOME
+  // ---- HOME: one warm stone "now", a question "how are you?", the path of the day, the shore
+  const NEED_ICON = { calm: "〰", energy: "☀", focus: "◎", ground: "▽", release: "◍", sleep: "☾", eyes: "◉", deep: "◌" };
+  const EL_MINERAL = { air: "slate", light: "quartz", echo: "basalt", earth: "granite", water: "jade", grove: "river" };
+  function currentNeed() {
+    const saved = lsGet("dsm_need", "");
+    const ts = Number(lsGet("dsm_need_ts", "0"));
+    if (saved && Date.now() - ts < 3 * 3600 * 1000) return saved;
+    return window.DSMAtlas.defaultNeed(window.DSMAtlas.timeNow());
+  }
+  function itemTitle(it) { return pTitle(it.p); }
   SCREENS.home = (scr) => {
     flora.setMode("full");
     W.resetPractice();
@@ -269,44 +279,87 @@
       <div class="home-place meta-air" id="home-place"><span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span>${wxStr ? `<span>· ${esc(wxStr)}</span>` : ""}</div>`;
     scr.appendChild(top);
 
+    const A = state.atlas;
+    let need = currentNeed();
+    const ask = document.createElement("div");
+    ask.className = "needs layer";
+    ask.innerHTML = `<div class="needs-q">${esc(t("need.q"))}</div><div class="needs-row">${window.DSMAtlas.NEEDS.map((n) => `<button type="button" data-n="${n}" class="leaf ${n === need ? "on" : ""}"><i>${NEED_ICON[n]}</i>${esc(t(`need.${n}`))}</button>`).join("")}</div>`;
+    scr.appendChild(ask);
+
     const field = document.createElement("div");
     field.className = "home-stones";
     scr.appendChild(field);
-    const H = field.clientHeight || window.innerHeight * 0.6;
+    const H = field.clientHeight || window.innerHeight * 0.55;
     const Wd = field.clientWidth || window.innerWidth;
-    const q = quickForNow();
+    const sc = clamp(Wd / 390, 0.82, 1.25);
+    const big = (w, h) => [Math.round(w * sc), Math.round(h * sc)];
+    const place = (el, x, y, wh) => {
+      el.style.left = `${clamp(x * Wd - wh[0] / 2, 4, Wd - wh[0] - 4)}px`;
+      el.style.top = `${clamp(y * H, 0, H - wh[1])}px`;
+    };
+    let nowEl = null, altEl = null;
+    function renderNow(animate) {
+      const recs = A.recommend(need, { n: 3, maxSec: need === "sleep" || need === "deep" ? 16 * 60 : 9 * 60 });
+      const it = recs[0];
+      if (!it) return;
+      if (nowEl) { ST.clearAll(nowEl); nowEl.remove(); }
+      const wh = big(212, 132);
+      nowEl = stoneEl({ seed: 17 + it.id.length, w: wh[0], h: wh[1], mineral: EL_MINERAL[it.element] || "jade",
+        label: itemTitle(it), sub: `${t("home.now")} · ${minLabel(it.sec)}`, fs: 17, cls: "now-stone" });
+      place(nowEl, 0.5, 0.0, wh);
+      field.appendChild(nowEl);
+      liveStone(nowEl, () => go("arrive", { practiceId: it.id, quick: true, need }), { delay: animate ? 0 : 0.25 });
+      if (altEl) altEl.remove();
+      altEl = document.createElement("div");
+      altEl.className = "alt-line meta-air";
+      altEl.style.top = `${clamp(wh[1] + 6, 0, H)}px`;
+      altEl.innerHTML = recs.slice(1).map((r) => `<button type="button" data-id="${esc(r.id)}">${esc(itemTitle(r))}</button>`).join(`<span>·</span>`);
+      altEl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { SN.haptic("light"); go("arrive", { practiceId: b.dataset.id, need }); }));
+      field.appendChild(altEl);
+    }
+    renderNow(false);
+    ask.querySelectorAll(".leaf").forEach((b) => b.addEventListener("click", () => {
+      need = b.dataset.n;
+      lsSet("dsm_need", need); lsSet("dsm_need_ts", String(Date.now()));
+      ask.querySelectorAll(".leaf").forEach((x) => x.classList.toggle("on", x === b));
+      SN.haptic("select");
+      const r = b.getBoundingClientRect();
+      const wp = W.screenToWater(r.left + r.width / 2, Math.max(r.bottom + 80, window.innerHeight * 0.6));
+      if (wp) W.ripple(wp[0], wp[1], 0.9);
+      track("need_pick", { need });
+      renderNow(true);
+    }));
+
     const pr = programForNow();
     const run = state.userState && state.userState.active_program_run;
     const runPr = run && findProgram(run.program_id);
-    const sc = clamp(Wd / 390, 0.82, 1.25);
-    const big = (w, h) => [Math.round(w * sc), Math.round(h * sc)];
+    const cnt = A.counts();
     const items = [
-      { id: "program", seed: 31, mineral: "jade", wh: big(176, 112), x: 0.70, y: 0.05, label: t("home.program"),
+      { seed: 31, mineral: "slate", wh: big(168, 100), x: 0.74, y: 0.42, label: t("home.path"),
         sub: runPr ? t("resume.text", { t: prTitle(runPr) }) : `${prTitle(pr)} · ${pr.duration_min} ${t("min")}`,
         tap: () => (runPr ? resumeProgram(run, runPr) : go("arrive", { programId: pr.id })) },
-      { id: "quick", seed: 17, mineral: "slate", wh: big(160, 104), x: 0.27, y: 0.22, label: t("home.quick"),
-        sub: `${pTitle(q)} · ${minLabel(q.total_sec || q.duration_min * 60)}`, tap: () => go("arrive", { practiceId: q.id, quick: true }) },
-      { id: "choose", seed: 47, mineral: "granite", wh: big(208, 128), x: 0.55, y: 0.5, label: t("home.choose"), fs: 19,
-        sub: `${state.catalog.practices.length} · ${state.catalog.programs.length}`, tap: () => go("choose", { tab: "practices" }) },
-      { id: "rhythm", seed: 61, mineral: "basalt", wh: big(96, 64), x: 0.13, y: 0.72, label: t("nav.rhythm"), cls: "small", tap: () => go("rhythm") },
-      { id: "support", seed: 73, mineral: "amber", wh: big(80, 60), x: 0.88, y: 0.78, label: "♡", fs: 20, cls: "small", tap: () => go("support") },
-      { id: "settings", seed: 89, mineral: "river", wh: big(108, 62), x: 0.33, y: 0.86, label: t("nav.settings"), cls: "small", tap: () => go("settings") },
+      { seed: 47, mineral: "granite", wh: big(168, 104), x: 0.28, y: 0.52, label: t("home.shore"), fs: 18,
+        sub: t("home.shoreSub", { n: cnt.total, k: cnt.touched }), tap: () => go("choose", { tab: "practices" }) },
+      { seed: 61, mineral: "basalt", wh: big(96, 64), x: 0.13, y: 0.84, label: t("nav.rhythm"), cls: "small", tap: () => go("rhythm") },
+      { seed: 73, mineral: "amber", wh: big(80, 60), x: 0.88, y: 0.86, label: "♡", fs: 20, cls: "small", tap: () => go("support") },
+      { seed: 89, mineral: "river", wh: big(108, 62), x: 0.5, y: 0.9, label: t("nav.settings"), cls: "small", tap: () => go("settings") },
     ];
     items.forEach((it, i) => {
       const el = stoneEl({ seed: it.seed, w: it.wh[0], h: it.wh[1], mineral: it.mineral, label: it.label, sub: it.sub, cls: it.cls, fs: it.fs });
-      el.style.left = `${clamp(it.x * Wd - it.wh[0] / 2, 4, Wd - it.wh[0] - 4)}px`;
-      el.style.top = `${clamp(it.y * H, 0, H - it.wh[1])}px`;
+      place(el, it.x, it.y, it.wh);
       field.appendChild(el);
-      liveStone(el, it.tap, { delay: 0.15 * i + 0.3 });
+      liveStone(el, it.tap, { delay: 0.15 * i + 0.45 });
     });
-    const hint = document.createElement("div");
-    hint.className = "home-hint";
-    hint.textContent = t("home.hint");
-    if (Number(lsGet("dsm_home_visits", "0")) < 4) scr.appendChild(hint);
+    const legacy = document.createElement("a");
+    legacy.className = "legacy-link home-legacy";
+    legacy.href = "./legacy/";
+    legacy.textContent = t("set.legacy");
+    legacy.addEventListener("click", () => track("legacy_open", { from: "home" }));
+    scr.appendChild(legacy);
     lsSet("dsm_home_visits", String(Number(lsGet("dsm_home_visits", "0")) + 1));
   };
 
-  // ---- CHOOSE
+  // ---- SHORE (all practices, on several planes) & PATHS (programs)
   SCREENS.choose = (scr, params) => {
     flora.setMode("soft");
     scr.classList.add("scroll");
@@ -324,50 +377,85 @@
       go("choose", { ...params, tab: b.dataset.t }, { replace: true });
     }));
     if (tab === "programs") return renderPrograms(scr, params);
+    const A = state.atlas;
+    const plane = params.plane || "need";
+    const planes = document.createElement("div");
+    planes.className = "seg planes layer";
+    planes.innerHTML = ["need", "element", "depth", "mine"].map((k) => `<button data-p="${k}" class="${k === plane ? "on" : ""}">${esc(t(`plane.${k}`))}</button>`).join("");
+    scr.appendChild(planes);
+    planes.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.p === plane) return;
+      SN.haptic("select");
+      go("choose", { ...params, plane: b.dataset.p, val: null }, { replace: true });
+    }));
+    const vals = plane === "need" ? window.DSMAtlas.NEEDS : plane === "element" ? window.DSMAtlas.ELEMENTS : plane === "depth" ? [1, 2, 3, 4] : [];
+    let val = params.val ?? (plane === "need" ? currentNeed() : plane === "element" ? "air" : plane === "depth" ? 1 : null);
+    const chips = document.createElement("div");
+    chips.className = "needs-row chips-row layer";
+    const label = (v) => (plane === "need" ? `${NEED_ICON[v]} ${t(`need.${v}`)}` : plane === "element" ? t(`el.${v}`) : t(`depth.${v}`));
+    chips.innerHTML = vals.map((v) => `<button type="button" class="leaf ${String(v) === String(val) ? "on" : ""}" data-v="${v}">${esc(label(v))}</button>`).join("");
+    if (vals.length) scr.appendChild(chips);
     const search = document.createElement("input");
     search.className = "search layer";
     search.type = "search";
     search.placeholder = t("choose.search");
     search.value = params.q || "";
     scr.appendChild(search);
-    const cats = document.createElement("div");
-    cats.className = "cats layer";
-    scr.appendChild(cats);
-    let sel = params.cat || "дыхание";
-    const catStones = {};
-    CAT_ORDER.forEach((c, i) => {
-      const m = CAT[c];
-      const el = stoneEl({ seed: 200 + i, w: 92, h: 70, mineral: m.mineral, label: t(`cat.${m.key}`), icon: m.icon, cls: `small ${c === sel ? "on" : ""}`, ring: false, reflect: false, dpr: 1.25 });
-      catStones[c] = el;
-      cats.appendChild(el);
-      liveStone(el, () => { sel = c; search.value = ""; Object.entries(catStones).forEach(([k, e]) => e.classList.toggle("on", k === sel)); fill(); }, { delay: 0.05 * i, bob: 0.4 });
-    });
+    // living stories — practices already re-imagined as their own scene
+    const rites = Object.keys((window.DSMRites && window.DSMRites.list) || {});
+    if (rites.length && !search.value) {
+      const row = document.createElement("div");
+      row.className = "rites layer";
+      row.innerHTML = `<div class="kicker">${esc(t("shore.rites"))}</div>`;
+      rites.forEach((id) => {
+        const it = A.byId[id];
+        if (!it) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "rite-chip";
+        const rn = t(`rite.${id}`);
+        b.innerHTML = `<i>✦</i><span>${esc(rn !== `rite.${id}` ? rn : itemTitle(it))}</span>`;
+        b.addEventListener("click", () => { SN.haptic("light"); go("arrive", { practiceId: id }); });
+        row.appendChild(b);
+      });
+      scr.appendChild(row);
+    }
     const river = document.createElement("div");
     river.className = "river layer";
     scr.appendChild(river);
     function fill() {
-      const q = search.value.trim().toLowerCase();
-      const list = state.catalog.practices.filter((p) => {
-        if (q) return (pTitle(p) + " " + p.title + " " + (p.summary || "")).toLowerCase().includes(q);
-        return catOf(p) === sel;
-      });
-      river.innerHTML = list.length ? "" : `<div class="empty">${esc(t("choose.empty"))}</div>`;
-      list.forEach((p, i) => {
+      const q = search.value.trim();
+      const query = q ? { q } : plane === "need" ? { need: val } : plane === "element" ? { element: val } : plane === "depth" ? { depth: Number(val) } : { mine: true };
+      A.items.forEach((it) => (it.titleI18n = pTitle(it.p)));
+      const list = A.query(query);
+      river.innerHTML = list.length ? "" : `<div class="empty">${esc(plane === "mine" && !q ? t("shore.mineEmpty") : t("choose.empty"))}</div>`;
+      list.forEach((it, i) => {
+        const p = it.p;
+        const open = A.isOpen(it);
+        const per = A.personal.per[it.id];
+        const gl = A.gateLeft(it);
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "pebble-card";
-        card.innerHTML = `<span class="pc-ico">${esc(p.emoji || "•")}</span>
-          <span class="pc-main"><div class="pc-title">${esc(pTitle(p))}</div><div class="pc-sub">${esc(pSummary(p) || "")}</div></span>
-          <span class="pc-dur">${esc(minLabel(p.total_sec || p.duration_min * 60))}</span>`;
-        card.addEventListener("click", () => {
-          SN.haptic("light");
-          go("arrive", { practiceId: p.id });
-        });
+        card.className = `pebble-card ${open ? "" : "locked"} ${per ? "touched" : ""}`;
+        const sub = open ? (pSummary(p) || "") : t("shore.locked", { s: gl.sessions, d: gl.days });
+        const marks = `${per ? `<em class="pc-mark">${"•".repeat(Math.min(5, per.count))}</em>` : ""}${window.DSMRites && window.DSMRites.list[p.id] ? '<em class="pc-mark rite">✦</em>' : ""}`;
+        card.innerHTML = `<span class="pc-ico">${open ? esc(p.emoji || "•") : "◌"}</span>
+          <span class="pc-main"><div class="pc-title">${esc(pTitle(p))} ${marks}</div><div class="pc-sub">${esc(sub)}</div></span>
+          <span class="pc-dur">${esc(minLabel(it.sec))}<small>${esc(t(`depth.${it.depth}`))}</small></span>`;
+        card.addEventListener("click", () => { SN.haptic("light"); go("arrive", { practiceId: p.id }); });
         river.appendChild(card);
-        paintPebble(card, CAT[catOf(p)] ? CAT[catOf(p)].mineral : "river", i);
+        paintPebble(card, open ? EL_MINERAL[it.element] || "river" : "basalt", i);
         card.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: Math.min(i, 12) * 50, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
       });
     }
+    chips.querySelectorAll(".leaf").forEach((b) => b.addEventListener("click", () => {
+      val = b.dataset.v;
+      chips.querySelectorAll(".leaf").forEach((x) => x.classList.toggle("on", x === b));
+      SN.haptic("select");
+      search.value = "";
+      state.params = { ...params, plane, val };
+      fill();
+    }));
     let deb = 0;
     search.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(fill, 160); });
     fill();
@@ -476,7 +564,7 @@
       head.innerHTML = `
         <div class="kicker">${esc(t(`cat.${m.key}`))} · ${esc(minLabel(p.total_sec || p.duration_min * 60))}</div>
         <h1 class="h-air sm">${esc(p.emoji || "")} ${esc(pTitle(p))}</h1>
-        <p class="p-air">${esc(pSummary(p))}</p>
+        <p class="p-air clamp" tabindex="0">${esc(pSummary(p))}</p>
         ${langNote(I.pick("practices", p.id, "summary", null).v ? I.pick("practices", p.id, "summary", null).lang : "ru")}
         <details class="steps"><summary>${esc(t("arrive.steps"))} · ${phases.length}</summary>
           <div class="steps-body glass">${phases.map((ph) => `<h4>${esc(ph.title)}</h4><ul>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`).join("")}
@@ -491,6 +579,22 @@
         <div class="path">${pr.steps.map((s, i) => `${i ? '<span class="arr">→</span>' : ""}<span class="pp">${esc(stepTitle(pr, s, i))} · ${Math.max(1, Math.round(s.duration_sec / 60))}′</span>`).join("")}</div>`;
     }
     scr.appendChild(head);
+    scr.classList.add("scroll");
+    head.querySelectorAll(".clamp").forEach((el) => el.addEventListener("click", () => el.classList.toggle("open")));
+    const it = p && state.atlas ? state.atlas.byId[p.id] : null;
+    if (p && window.DSMRites && window.DSMRites.has(p.id)) head.querySelector(".kicker").insertAdjacentHTML("afterbegin", `<span class="rite-badge">✦ ${esc(t("shore.rite"))}</span> `);
+    if (it && !state.atlas.isOpen(it)) {
+      const gl = state.atlas.gateLeft(it);
+      const lock = document.createElement("div");
+      lock.className = "arrive-body layer";
+      lock.innerHTML = `<div class="lock-card glass"><div class="rp-title">◌ ${esc(t("lock.title"))}</div>
+        <p>${esc(t("lock.text", { s: gl.sessions, d: gl.days }))}</p><p class="guidance">${esc(t("lock.why"))}</p></div><div class="go-row"></div>`;
+      scr.appendChild(lock);
+      const open = stoneEl({ seed: 405, w: 190, h: 96, mineral: "basalt", label: t("lock.open"), cls: "big", fs: 15 });
+      lock.querySelector(".go-row").appendChild(open);
+      liveStone(open, () => { state.atlas.openConsciously(p.id); track("gate_open", { practice_id: p.id }); go("arrive", params, { replace: true }); }, { delay: 0.3 });
+      return;
+    }
     const body = document.createElement("div");
     body.className = "arrive-body layer";
     body.innerHTML = `<div class="p-air" style="text-align:center;margin:0 auto">${esc(t("arrive.state"))}</div>`;
@@ -565,6 +669,7 @@
   SCREENS.run = (scr) => {
     flora.setMode("practice");
     const p = state.practice;
+    if (p && p.id && !p.custom && window.DSMRites && window.DSMRites.has(p.id)) return mountRite(scr, p);
     const ph = p.custom ? { phases: p.phases, lang: I.lang } : pPhases(p);
     state.phases = ph.phases;
     state.phaseIdx = 0;
@@ -630,6 +735,24 @@
     AMB.duck(0.45);
     preparePhase(0, true);
   };
+  function mountRite(scr, p) {
+    W.resetPractice();
+    AMB.duck(0.3);
+    if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
+    state.rite = window.DSMRites.mount(p.id, scr, {
+      W, SN, AC, AMB, t, esc, lang: I.lang, title: pTitle(p), practice: p,
+      stoneEl, liveStone, track,
+      soundOn: () => lsGet("dsm_snd", "1") === "1",
+      setEyes, addTime: (dt) => { state.totalElapsed += dt; },
+      restoreWeather: () => { applyWeather(); },
+      finish: (completed) => {
+        state.completed = Boolean(completed);
+        state.rite = null;
+        if (document.documentElement.dataset.blackout === "true") setEyes(false);
+        finishPracticeOrStep(!completed);
+      },
+    });
+  }
   function setMainLabel(txt) {
     const b = state.ui && state.ui.main && state.ui.main.querySelector(".stone-label b");
     if (b) b.textContent = txt;
@@ -733,7 +856,7 @@
     SN.haptic("medium");
     syncChrome();
   }
-  $("eyes-veil").addEventListener("click", () => setEyes(false));
+  $("eyes-veil").addEventListener("click", () => { if (document.documentElement.dataset.riteTap === "1") return; setEyes(false); });
 
   // the practice "frame": drive time + nature per engine
   function easeSine(u) { return 0.5 - 0.5 * Math.cos(Math.PI * clamp(u, 0, 1)); }
@@ -887,6 +1010,40 @@
     W.set("chop", 0.3);
   }
 
+  // stepping stones across the water: a program is a path you walk, stone by stone
+  function pathStones(scr, pr, cur, { z0 = 5.5, dz = 2.7 } = {}) {
+    const box = document.createElement("div");
+    box.className = "path-water";
+    scr.appendChild(box);
+    const items = pr.steps.map((st, k) => {
+      const el = document.createElement("div");
+      el.className = `ps ${k < cur ? "done" : k === cur ? "cur" : ""}`;
+      const url = ST.renderStone({ seed: 950 + k * 7, w: 120, h: 64, mineral: k < cur ? "jade" : k === cur ? "river" : "slate", wet: 0.6, flat: 0.75, dpr: 1, light: [sunSide() * 0.45, -0.6, 0.66] });
+      el.innerHTML = `<i style="background-image:url(${url})"></i><span>${k < cur ? "✓" : k + 1}</span>`;
+      box.appendChild(el);
+      const rel = k - cur;
+      return { el, x: Math.sin(rel * 0.95) * 0.85 + rel * 0.08, z: rel < 0 ? Math.max(3.2, z0 + rel * dz * 0.45) : z0 + rel * dz, hide: rel < -1 };
+    });
+    items.forEach((it) => { if (it.hide) it.el.style.display = "none"; });
+    const fr = () => {
+      if (!box.isConnected) { W.offFrame(fr); return; }
+      const H = window.innerHeight;
+      items.forEach((it, k) => {
+        const bob = Math.sin(performance.now() / 1000 * 0.9 + k) * 0.012;
+        const sp = W.waterToScreen(it.x, bob, it.z);
+        if (!sp) { it.el.style.opacity = "0"; return; }
+        const zf = it.z;
+        const px = (0.72 / zf) * 1.45 * H;
+        const sc = px / 120;
+        it.el.style.transform = `translate(${sp[0] - 60}px, ${sp[1] - 46}px) scale(${sc.toFixed(3)})`;
+        it.el.style.zIndex = String(100 - k);
+      });
+    };
+    W.onFrame(fr);
+    fr();
+    return box;
+  }
+
   // ---- BETWEEN program steps
   SCREENS.between = (scr) => {
     flora.setMode("soft");
@@ -898,10 +1055,10 @@
       <div class="layer" style="margin-top:18vh;text-align:center">
         <div class="kicker">${esc(prTitle(pr))} · ${esc(t("prog.step", { n: i + 1, m: pr.steps.length }))}</div>
         <h1 class="h-air">${esc(t("prog.done"))}</h1>
-        <div class="path" style="justify-content:center">${pr.steps.map((s, k) => `${k ? '<span class="arr">→</span>' : ""}<span class="pp ${k === i ? "on" : ""}">${esc(stepTitle(pr, s, k))}</span>`).join("")}</div>
         <p class="p-air" style="margin:14px auto 0">${esc(step.emoji || "")} ${esc(stepTitle(pr, step, i))} · ${Math.max(1, Math.round(step.duration_sec / 60))} ${esc(t("min"))}</p>
       </div>
       <div class="run-foot layer"><div class="row go-row"></div></div>`);
+    pathStones(scr, pr, i, { z0: 6, dz: 2.4 });
     const row = scr.querySelector(".go-row");
     const nx = stoneEl({ seed: 707, w: 172, h: 108, mineral: "jade", label: t("prog.next"), cls: "big", fs: 19 });
     const ps = stoneEl({ seed: 708, w: 110, h: 72, mineral: "basalt", label: t("run.pause"), cls: "small" });
@@ -1107,7 +1264,9 @@
       <button class="opt" data-a="intro">${esc(t("set.intro"))}<span class="v">🌍</span></button>
       <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">${esc(PL.formatCoords(state.geo))}</span></button>
       <button class="opt" data-a="export">${esc(t("set.export"))}<span class="v">JSON</span></button>
-      <button class="opt" data-a="reset">${esc(t("set.reset"))}<span class="v">↺</span></button>`;
+      <button class="opt" data-a="voice">${esc(t("whm.voice"))}<span class="v">${esc(onoff(window.DSMVoice ? window.DSMVoice.enabled() : false))}</span></button>
+      <button class="opt" data-a="reset">${esc(t("set.reset"))}<span class="v">↺</span></button>
+      <button class="opt" data-a="legacy">${esc(t("set.legacy"))}<span class="v">↗</span></button>`;
     scr.appendChild(opts);
     scr.insertAdjacentHTML("beforeend", `<div class="note layer">${esc(t("set.privacy"))}<br>${esc(t("set.storage", { s: state.client ? state.client.storageLabel : "—" }))}</div>`);
     opts.addEventListener("click", async (e) => {
@@ -1125,6 +1284,12 @@
         lsSet("dsm_snd", v ? "1" : "0");
         if (AC && AC.setEnabled) AC.setEnabled(v);
         try { await state.client.updatePrefs({ sound_enabled: v }); } catch (_) {}
+      } else if (a === "voice") {
+        if (window.DSMVoice) window.DSMVoice.setEnabled(!window.DSMVoice.enabled());
+      } else if (a === "legacy") {
+        track("legacy_open", {});
+        window.location.href = "./legacy/";
+        return;
       } else if (a === "amb") {
         const v = lsGet("dsm_amb", "1") !== "1";
         lsSet("dsm_amb", v ? "1" : "0");
@@ -1224,6 +1389,10 @@
 
   async function refreshUserState() {
     try { state.userState = await state.client.getState(); } catch (_) {}
+    try {
+      const snap = await state.client.exportSnapshot();
+      if (state.atlas) state.atlas.setSessions((snap && snap.sessions) || []);
+    } catch (_) {}
   }
 
   /* ------------------------------------------------------------------ arrival */
@@ -1284,6 +1453,7 @@
     try {
       state.client = await window.DSMStorage.createClient({ tg, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
       state.catalog = state.client.catalog;
+      state.atlas = new window.DSMAtlas.Atlas(state.catalog);
       await refreshUserState();
       const prefs = (state.userState && state.userState.prefs) || {};
       if (prefs.sound_enabled === false && lsGet("dsm_snd", null) == null) lsSet("dsm_snd", "0");

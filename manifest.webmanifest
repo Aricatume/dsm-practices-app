@@ -1,17 +1,17 @@
 {
-  "name": "ДСМ-Практики · Чистый воздух",
+  "name": "ДСМ-Практики · Живая вода",
   "short_name": "ДСМ-Практики",
-  "description": "60 практик внимания, дыхания и 13 маршрутов для снижения внутреннего шума. Работает без сервера.",
+  "description": "106 практик внимания, дыхания и тела и 13 программ — в живом мире воды, света и погоды твоего места. Работает без сервера.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#edf2fb",
-  "theme_color": "#edf2fb",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
   "lang": "ru",
   "icons": [
     {
-      "src": "./icon.svg?v=402",
+      "src": "./icon.svg?v=510",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
