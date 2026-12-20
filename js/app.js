@@ -14,6 +14,7 @@
   const PL = window.DSMPlace;
   const AMB = window.DSMAmbience;
   const AC = window.DSMAudioCue;
+  const TT = window.DSMTouch;
   const SPECS = (window.DSMVisualizer && window.DSMVisualizer.SPECS) || {};
 
   const TRIBUTE_TG_URL = "https://t.me/tribute/app?startapp=dUHt";
@@ -179,11 +180,12 @@
         if (!armed || el.closest(".screen.leaving") || !el.isConnected) return;
         armed = false;
         setTimeout(() => { armed = true; }, opts.repeatMs || 700);
-        SN.haptic("medium");
         const r = el.getBoundingClientRect();
+        // a bigger stone knocks lower and heavier (js/touch.js: sound + vibration in the same frame)
+        if (TT) TT.tap("stone", { mass: clamp((r.width * r.height) / 26000, 0.15, 1), wet: 0.35 });
+        else SN.haptic("medium");
         const wp = W.screenToWater(r.left + r.width / 2, r.bottom - r.height * 0.15);
         if (wp) W.ripple(wp[0], wp[1], 1.1);
-        if (AC && AC.playCue && lsGet("dsm_snd", "1") === "1") AC.playCue(330 + Math.random() * 60, 0.12, 0.03);
         setTimeout(() => { if (onTap && el.isConnected && !el.closest(".screen.leaving")) onTap(s); }, 160);
       },
       onDrop: () => SN.haptic("soft"),
@@ -197,7 +199,7 @@
         const cx = clamp(r.left + r.width / 2, 8, window.innerWidth - 8), cy = clamp(r.top + r.height / 2, window.innerHeight * 0.45, window.innerHeight - 8);
         const wp = W.screenToWater(cx, cy);
         if (wp) W.ripple(wp[0], wp[1], 1.4);
-        SN.haptic("soft");
+        if (TT) TT.tap("water", { size: 0.95 }); else SN.haptic("soft");
         setTimeout(() => { st.destroy(); el.remove(); }, 900);
         if (opts.onGone) opts.onGone(st);
       },
@@ -302,14 +304,30 @@
   function waterTap(scr, fn) {
     const wt = document.createElement("div");
     wt.className = "water-tap";
+    // touch the water: a plip; draw a finger through it: a smooth hush, small bubbles, a wake of ripples
+    let st = null, lastRip = null;
     wt.addEventListener("pointerdown", (e) => {
       const wp = W.screenToWater(e.clientX, e.clientY);
       if (wp) {
         W.ripple(wp[0], wp[1], 1);
-        SN.haptic("soft");
+        if (TT) TT.tap("water", { size: 0.35 + Math.random() * 0.2 }); else SN.haptic("soft");
+        if (TT) { st = TT.stroke("water"); st.move(e.clientX, e.clientY); lastRip = [e.clientX, e.clientY]; try { wt.setPointerCapture(e.pointerId); } catch (_) {} }
         if (fn) fn(e, wp);
       }
     });
+    wt.addEventListener("pointermove", (e) => {
+      if (!st) return;
+      st.move(e.clientX, e.clientY);
+      if (Math.hypot(e.clientX - lastRip[0], e.clientY - lastRip[1]) > 34) {
+        lastRip = [e.clientX, e.clientY];
+        const wp = W.screenToWater(e.clientX, e.clientY);
+        if (wp) W.ripple(wp[0], wp[1], 0.35 + Math.min(0.5, st.speed * 0.3));
+      }
+    });
+    const endStroke = () => { if (st) { st.end(); st = null; } };
+    wt.addEventListener("pointerup", endStroke);
+    wt.addEventListener("pointercancel", endStroke);
+    wt.addEventListener("pointerleave", endStroke);
     scr.appendChild(wt);
     return wt;
   }
@@ -687,9 +705,10 @@
       const r = sc.getBoundingClientRect();
       return ((e.clientX - r.left - 34) / (r.width - 68)) * 10;
     };
-    sc.addEventListener("pointerdown", (e) => { drag = true; try { sc.setPointerCapture(e.pointerId); } catch (_) {} set(fromEvent(e), true); });
-    sc.addEventListener("pointermove", (e) => { if (drag) set(fromEvent(e), true); });
-    const end = () => { if (!drag) return; drag = false; set(Math.round(v), false); SN.haptic("light"); };
+    let gl = null; // the finger glides over the scale: fine grain under it (ticks stay on whole steps)
+    sc.addEventListener("pointerdown", (e) => { drag = true; try { sc.setPointerCapture(e.pointerId); } catch (_) {} if (TT) { gl = TT.stroke("glide", { haptic: false }); gl.move(e.clientX, e.clientY); } set(fromEvent(e), true); });
+    sc.addEventListener("pointermove", (e) => { if (drag) { if (gl) gl.move(e.clientX, e.clientY); set(fromEvent(e), true); } });
+    const end = () => { if (!drag) return; drag = false; if (gl) { gl.end(); gl = null; } set(Math.round(v), false); SN.haptic("light"); };
     sc.addEventListener("pointerup", end);
     sc.addEventListener("pointercancel", end);
     requestAnimationFrame(() => set(v, false));

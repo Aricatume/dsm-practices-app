@@ -311,6 +311,8 @@
       this._move = this.onMove.bind(this);
       this._up = this.onUp.bind(this);
       el.addEventListener("pointerdown", this._down);
+      // iPhone Safari: the finger's own tap gives a system tick (no vibration API there)
+      if (window.DSMTouch && opts.tapHaptic !== false) window.DSMTouch.attachTapHaptic(el, { when: () => !this.flying });
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.activate(); }
       });
@@ -327,7 +329,9 @@
       window.addEventListener("pointermove", this._move);
       window.addEventListener("pointerup", this._up);
       window.addEventListener("pointercancel", this._up);
-      if (navigator.vibrate) try { navigator.vibrate(4); } catch (_) {}
+      // the finger meets the stone: a soft contact; moving it starts a grain stroke (js/touch.js)
+      const T = window.DSMTouch;
+      if (T) { T.buzz("soft"); this.stroke = T.stroke(this.opts.surface || "stone", { level: 0.8 }); this.stroke.move(e.clientX, e.clientY); }
     }
     onMove(e) {
       if (!this.drag || e.pointerId !== this.drag.id) return;
@@ -342,6 +346,7 @@
       const h0 = hist[0], span = Math.max(8, now - h0[0]);
       this.vx = hist.length > 1 ? ((e.clientX - h0[1]) / span) * 1000 : ((e.clientX - this.drag.lx) / dtm) * 1000;
       this.vy = hist.length > 1 ? ((e.clientY - h0[2]) / span) * 1000 : ((e.clientY - this.drag.ly) / dtm) * 1000;
+      if (this.stroke) this.stroke.move(e.clientX, e.clientY, now);
       this.drag.px = e.clientX; this.drag.py = e.clientY;
       this.drag.lx = e.clientX; this.drag.ly = e.clientY; this.drag.t = now;
       // heavy feel: resistance grows with distance (stones that can be put anywhere follow the finger)
@@ -363,6 +368,7 @@
       const atEdge = px != null && (px < m || py < m || px > window.innerWidth - m || py > window.innerHeight - m);
       this.drag = null;
       this.pressT = 0;
+      if (this.stroke) { this.stroke.end(); this.stroke = null; }
       if (tap) { this.activate(); return; }
       let sp = stale ? 0 : Math.hypot(this.vx, this.vy);
       if (atEdge && sp < 1100) {
@@ -375,7 +381,7 @@
         this.flying = true;
         this.flyT = 0;
         this.vr += (this.vx > 0 ? 1 : -1) * Math.min(6, sp / 500);
-        if (navigator.vibrate) try { navigator.vibrate([6, 30, 4]); } catch (_) {}
+        if (window.DSMTouch) window.DSMTouch.buzz("light");
         return;
       }
       if (this.opts.free) {
@@ -383,12 +389,13 @@
         if (this.opts.clamp) { const c = this.opts.clamp(this.hx, this.hy); this.hx = c[0]; this.hy = c[1]; }
         this.vx *= 0.15; this.vy *= 0.15;
         if (this.opts.onPlace) this.opts.onPlace(this);
+        // set down where it was carried: a heavy, damp knock
+        if (window.DSMTouch && this.moved > 24) window.DSMTouch.tap("stone", { mass: 0.85, level: 0.55, wet: 0.6, haptic: "medium" });
       }
       if (this.opts.onDrop) this.opts.onDrop(this);
     }
     activate() {
       this.press = 1.2;
-      if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
       if (this.opts.onTap) this.opts.onTap(this);
     }
     sinkAway(delay = 0) {
@@ -434,6 +441,7 @@
     }
     destroy() {
       living.delete(this);
+      if (this.stroke) { this.stroke.end(); this.stroke = null; }
       this.el.removeEventListener("pointerdown", this._down);
     }
   }
