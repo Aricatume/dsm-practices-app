@@ -173,7 +173,12 @@
         .map((l) => ({ l, s: W.worldToScreen(l.x + Math.sin(t * 0.21 + l.phase) * 0.05, 0, l.z + Math.cos(t * 0.17 + l.phase) * 0.05) }))
         .filter((o) => o.s)
         .sort((a, b) => (W.worldToCam(a.l.x, a.l.z)[1] < W.worldToCam(b.l.x, b.l.z)[1] ? 1 : -1));
+      // in mist the pads sink into the haze with distance, like everything else on the water
+      const mist = W.params.mist || 0;
+      const fogD = mist > 0.3 ? Math.min(1, (mist - 0.3) / 0.65) : 0;
+      const a0Alpha = ctx.globalAlpha;
       for (const { l, s } of list) {
+        if (fogD > 0) ctx.globalAlpha = a0Alpha * (1 - fogD * Math.min(0.92, 0.3 + W.worldToCam(l.x, l.z)[1] / 14));
         const near = W.worldToScreen(l.x + l.r, 0, l.z);
         if (!near) continue;
         const rx = Math.abs(near[0] - s[0]) * this.lilyK;
@@ -220,6 +225,7 @@
         }
         if (l.flower) this.drawLotus(ctx, x, y - ry * 0.15, rx * 0.55, ry, l, t, day);
       }
+      ctx.globalAlpha = a0Alpha;
     }
 
     drawLotus(ctx, x, y, size, ry, l, t, day) {
