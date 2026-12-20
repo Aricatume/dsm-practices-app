@@ -104,20 +104,26 @@
     return true;
   }
 
+  let dropBuf = null;
   function drop() {
     if (!ctx || state.rain < 0.05) return;
+    if (!dropBuf) dropBuf = noiseBuffer(ctx, "white");
     const t = ctx.currentTime;
-    const o = ctx.createOscillator();
-    o.type = "sine";
-    const f = 1800 + Math.random() * 2600;
-    o.frequency.setValueAtTime(f, t);
-    o.frequency.exponentialRampToValueAtTime(f * 0.45, t + 0.05);
+    // a drop on water/leaves is a tiny filtered noise tick, not a tone
+    const s = ctx.createBufferSource();
+    s.buffer = dropBuf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 900 + Math.random() * 3200;
+    bp.Q.value = 2 + Math.random() * 4;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.02 * state.rain, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.05 * state.rain * (0.3 + Math.random()), t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03 + Math.random() * 0.05);
+    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    s.connect(bp); bp.connect(g);
+    if (pan) { pan.pan.value = Math.random() * 2 - 1; g.connect(pan); pan.connect(master); } else g.connect(master);
+    s.start(t, Math.random() * 3); s.stop(t + 0.1);
   }
 
   function bird() {
@@ -136,7 +142,10 @@
       o.frequency.exponentialRampToValueAtTime(base * 0.85, t + 0.09);
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.012, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.006, t + 0.012);
+      const vib = ctx.createOscillator(); const vg = ctx.createGain();
+      vib.frequency.value = 28 + Math.random() * 20; vg.gain.value = base * 0.04;
+      vib.connect(vg); vg.connect(o.frequency); vib.start(t); vib.stop(t + 0.12);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
       o.connect(g); g.connect(pan || master);
       o.start(t); o.stop(t + 0.12);
@@ -172,7 +181,7 @@
     apply();
     setInterval(() => { if (enabled && Math.random() < state.rain * 0.9) drop(); }, 70);
     const sched = () => {
-      birdTimer = setTimeout(() => { if (enabled && Math.random() < 0.7) bird(); sched(); }, 5000 + Math.random() * 11000);
+      birdTimer = setTimeout(() => { if (enabled && Math.random() < 0.55) bird(); sched(); }, 9000 + Math.random() * 16000);
     };
     sched();
   }

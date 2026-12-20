@@ -145,6 +145,8 @@
     return soundEnabled;
   }
 
+  // soft singing-bowl strike: inharmonic sine partials, slow exponential decay, no harsh attack
+  const BOWL = [[1, 1, 1], [2.76, 0.42, 0.62], [5.4, 0.16, 0.38], [8.93, 0.06, 0.24]];
   function playCue(freq = 432, dur = 0.11, gainPeak = 0.055, force = false) {
     if (!force && !soundEnabled) return;
     try {
@@ -152,30 +154,42 @@
       if (!c) return;
       const fire = () => {
         const now = c.currentTime;
-        const osc = c.createOscillator();
-        const over = c.createOscillator();
-        const gain = c.createGain();
-        const gOver = c.createGain();
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        over.type = "triangle";
-        over.frequency.setValueAtTime(freq * 2, now);
-        gOver.gain.setValueAtTime(0.14, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(Math.max(0.002, gainPeak), now + 0.022);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-        osc.connect(gain);
-        over.connect(gOver);
-        gOver.connect(gain);
-        gain.connect(c.destination);
-
-        osc.start(now);
-        over.start(now);
-        osc.stop(now + dur + 0.03);
-        over.stop(now + dur + 0.03);
+        const f0 = Math.max(140, Math.min(900, freq * 0.5));
+        const ring = Math.max(1.6, Math.min(5, dur * 14));
+        const peak = Math.max(0.004, gainPeak * 0.9);
+        const out = c.createGain();
+        out.gain.value = 1;
+        let lp = null;
+        if (typeof c.createBiquadFilter === "function") {
+          lp = c.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 3200;
+          out.connect(lp);
+          lp.connect(c.destination);
+        } else out.connect(c.destination);
+        BOWL.forEach(([r, a, d], i) => {
+          const o = c.createOscillator();
+          const g = c.createGain();
+          o.type = "sine";
+          const f = f0 * r * (1 + (Math.random() - 0.5) * 0.004);
+          o.frequency.setValueAtTime(f, now);
+          // slight beating between two close modes gives the bowl its shimmer
+          if (i < 2) {
+            const o2 = c.createOscillator();
+            o2.type = "sine";
+            o2.frequency.setValueAtTime(f * 1.0035, now);
+            o2.connect(g);
+            o2.start(now);
+            o2.stop(now + ring * d + 0.1);
+          }
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * a * (i < 2 ? 0.5 : 1)), now + 0.012 + i * 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + ring * d);
+          o.connect(g);
+          g.connect(out);
+          o.start(now);
+          o.stop(now + ring * d + 0.1);
+        });
       };
       if (c.state !== "running") {
         c.resume().then(fire).catch(() => {});
@@ -194,8 +208,11 @@
     try {
       const buf = c.createBuffer(1, Math.floor(c.sampleRate * 2.0), c.sampleRate);
       const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
       for (let i = 0; i < data.length; i++) {
-        data[i] = (Math.random() * 2 - 1) * 0.35;
+        const w = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
+        data[i] = (b0 + b1 + b2 + w * 0.1848) * 0.11;
       }
       breathNoiseBuf = buf;
       return buf;
@@ -237,6 +254,7 @@
     } catch (_) {}
   }
 
+  // a breath is air, not a tone: pink noise through a moving "throat" formant + nasal/airflow layers
   function playBreathGlide(fromFreq = 220, toFreq = 310, durSec = 4.0, gainPeak = 0.032) {
     if (!soundEnabled) return;
     stopBreathGlide();
@@ -244,70 +262,56 @@
       const c = ensureContext();
       if (!c) return;
       const dur = Math.max(0.6, Math.min(12.0, Number(durSec || 4.0)));
-      const peak = Math.max(0.002, Number(gainPeak || 0.032));
+      const peak = Math.max(0.004, Number(gainPeak || 0.032)) * 2.4;
       const isInhale = toFreq >= fromFreq;
+      const nBuf = getBreathNoiseBuffer(c);
+      if (!nBuf || typeof c.createBiquadFilter !== "function") return;
       const fire = () => {
         try {
           const now = c.currentTime;
-          const osc = c.createOscillator();
+          const end = now + dur;
           const gain = c.createGain();
-          const over = c.createOscillator();
-          const gOver = c.createGain();
-
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(Math.max(110, fromFreq), now);
-          osc.frequency.exponentialRampToValueAtTime(Math.max(110, toFreq), now + dur * 0.92);
-
-          over.type = "sine";
-          over.frequency.setValueAtTime(Math.max(165, fromFreq * 1.5), now);
-          over.frequency.exponentialRampToValueAtTime(Math.max(165, toFreq * 1.5), now + dur * 0.92);
-
-          gOver.gain.setValueAtTime(0.18, now);
-
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.linearRampToValueAtTime(peak, now + Math.min(0.55, dur * 0.28));
-          gain.gain.setValueAtTime(Math.max(0.001, peak * 0.82), now + dur * 0.74);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-          osc.connect(gain);
-          over.connect(gOver);
-          gOver.connect(gain);
-          gain.connect(c.destination);
-
-          activeGlideNodes.push(osc, over);
-
-          const nBuf = getBreathNoiseBuffer(c);
-          if (nBuf && typeof c.createBiquadFilter === "function") {
-            const noiseSrc = c.createBufferSource();
-            noiseSrc.buffer = nBuf;
-            noiseSrc.loop = true;
-            const filter = c.createBiquadFilter();
-            filter.type = "bandpass";
-            filter.Q.setValueAtTime(1.8, now);
-            if (isInhale) {
-              filter.frequency.setValueAtTime(280, now);
-              filter.frequency.exponentialRampToValueAtTime(540, now + dur * 0.92);
-            } else {
-              filter.frequency.setValueAtTime(500, now);
-              filter.frequency.exponentialRampToValueAtTime(240, now + dur * 0.92);
-            }
-            const noiseGain = c.createGain();
-            noiseGain.gain.setValueAtTime(0.16, now);
-            noiseSrc.connect(filter);
-            filter.connect(noiseGain);
-            noiseGain.connect(gain);
-            activeGlideNodes.push(noiseSrc);
-            noiseSrc.start(now);
-            noiseSrc.stop(now + dur + 0.06);
+          if (isInhale) {
+            // inhale: quick-ish onset, swells, closes softly
+            gain.gain.linearRampToValueAtTime(peak * 0.7, now + Math.min(0.45, dur * 0.2));
+            gain.gain.linearRampToValueAtTime(peak, now + dur * 0.6);
+            gain.gain.linearRampToValueAtTime(peak * 0.5, now + dur * 0.9);
+          } else {
+            // exhale: strongest at the start, long tapering sigh
+            gain.gain.linearRampToValueAtTime(peak * 1.05, now + Math.min(0.3, dur * 0.12));
+            gain.gain.exponentialRampToValueAtTime(peak * 0.35, now + dur * 0.75);
           }
-
-          activeGlideOsc = osc;
+          gain.gain.exponentialRampToValueAtTime(0.0001, end);
+          const lp = c.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(isInhale ? 2400 : 1800, now);
+          lp.frequency.linearRampToValueAtTime(isInhale ? 3400 : 900, end);
+          gain.connect(lp);
+          lp.connect(c.destination);
+          // two layers: a body formant (throat) and a higher airflow hiss (nose/lips)
+          const layers = isInhale
+            ? [[500, 900, 1.4, 1], [1900, 2600, 0.9, 0.55]]
+            : [[700, 420, 1.2, 1], [1500, 1100, 0.8, 0.45]];
+          layers.forEach(([f1, f2, q, amt]) => {
+            const src = c.createBufferSource();
+            src.buffer = nBuf;
+            src.loop = true;
+            const bp = c.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.Q.setValueAtTime(q, now);
+            bp.frequency.setValueAtTime(f1, now);
+            bp.frequency.exponentialRampToValueAtTime(f2, now + dur * 0.9);
+            const g = c.createGain();
+            g.gain.value = amt;
+            src.connect(bp);
+            bp.connect(g);
+            g.connect(gain);
+            src.start(now, Math.random() * 1.5);
+            src.stop(end + 0.06);
+            activeGlideNodes.push(src);
+          });
           activeGlideGain = gain;
-
-          osc.start(now);
-          over.start(now);
-          osc.stop(now + dur + 0.06);
-          over.stop(now + dur + 0.06);
         } catch (_) {}
       };
       if (c.state !== "running") c.resume().then(fire).catch(() => {});
@@ -318,8 +322,7 @@
   function playPhaseDoneChime() {
     if (!soundEnabled) return;
     stopBreathGlide();
-    playCue(432, 0.16, 0.06);
-    setTimeout(() => playCue(528, 0.24, 0.05), 145);
+    playCue(432, 0.2, 0.05);
   }
 
   function playTestTone() {

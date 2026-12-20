@@ -2,7 +2,7 @@
   "mode": "static_serverless_telegram_mini_app",
   "practice_count": 106,
   "program_count": 13,
-  "bundle_sha256": "704007e2f21bb3192c3336ad8bcb5eb7d1284d9ec65f8f6978aa5af582de99e0",
+  "bundle_sha256": "5b62363d402a169b1c1f1500167ae9a5faea518e9c655977bd61e33cc26d0518",
   "files": {
     ".nojekyll": {
       "size_bytes": 0,
@@ -20,17 +20,21 @@
       "size_bytes": 237376,
       "sha256": "561fac1b033251aa376b23a0a465a9c0a9b681a707bcb9d0205fd282bcff285a"
     },
+    "assets/moon.jpg": {
+      "size_bytes": 244521,
+      "sha256": "05172a53fac63339de7c166a3288112d2d4708fad96460978362e79a534b896a"
+    },
     "audio-cue.js": {
-      "size_bytes": 11778,
-      "sha256": "462096f91a712b33a8911e6767f47d650d22224d3599db393476508e121062cb"
+      "size_bytes": 12675,
+      "sha256": "e5d31e06dfc91d1cd015f5aac6c7ade466e9b43ac4c42511df673739d648c147"
     },
     "catalog.json": {
       "size_bytes": 1944598,
       "sha256": "688edf88983550db36c3c8a58f63da01e0b76ad67c50563d82b38f6f0f94b27c"
     },
     "css/app.css": {
-      "size_bytes": 27028,
-      "sha256": "6ea746f7ae27724ac40c3d4f450219e59c5cbd836756609f3a01c21b7fee5941"
+      "size_bytes": 27212,
+      "sha256": "5a0f2674e27be2de36afb28275f1368dcbac513d0418dac2b606ad3a9165ca04"
     },
     "css/legacy-viz.css": {
       "size_bytes": 5065,
@@ -46,23 +50,23 @@
     },
     "index.html": {
       "size_bytes": 2792,
-      "sha256": "8c9857f9a9bf6cf7ce55563ecea7a9715c701e6df71362eef3c7f67d964db99d"
+      "sha256": "cd932d5565df979f3a1b7379685de9cbb34e2ea1055380a4934658b619f4eacf"
     },
     "js/ambience.js": {
-      "size_bytes": 7715,
-      "sha256": "4fcc93dd6b6ce22e5fb202e8c3d30fbb955e3e010c7c93351cbb3d3d8807e4ab"
+      "size_bytes": 8372,
+      "sha256": "2369f1ad71668b90464bfe3d7361f15cf433a1bbd8babb2e7a83464d48209991"
     },
     "js/app.js": {
-      "size_bytes": 76347,
-      "sha256": "d71afb230f30ffd242993010500e8e5e055f1b12e64e63b1f086dba9b2ff3203"
+      "size_bytes": 77277,
+      "sha256": "a34d3b8c8ea6262ab81d673a80ac7ed0c9dd13b2a7bfc4f1b8b4509d0f99f441"
     },
     "js/atlas.js": {
-      "size_bytes": 12831,
-      "sha256": "15862752b72a97db36129b069dda6bcd25e3221af6540650dbf7adec2180d9f8"
+      "size_bytes": 13015,
+      "sha256": "ef39dd63a7b2142f3e875f74d164ce415717c9ca86306add8987c78e19831614"
     },
     "js/flora.js": {
-      "size_bytes": 14185,
-      "sha256": "4b4408e08bc0fe8cdf0816b089e58e1c4c2a88be36eab5c34de0b9d1a651cf60"
+      "size_bytes": 14657,
+      "sha256": "231454b5df8778a72a7770e74ace13b0f8e3517cf43a20ff79b78320ff7c9de9"
     },
     "js/frost.js": {
       "size_bytes": 4454,
@@ -70,7 +74,7 @@
     },
     "js/i18n.js": {
       "size_bytes": 87465,
-      "sha256": "188565f5ee6b9e4da7301b5b03dcd5e2955a9cc1bdcd22cb3f8d07b44675770a"
+      "sha256": "99a741de4376580663761c57f2d5192c9637c9ab566be225ee256d3737ccd644"
     },
     "js/place.js": {
       "size_bytes": 10231,
@@ -85,12 +89,12 @@
       "sha256": "c276d924c1f4dcf89627fc2869ace60bb0c8b0ed360f4287026d5607a00e7817"
     },
     "js/scene.js": {
-      "size_bytes": 38498,
-      "sha256": "8ae2417289db064abcd27ea37f95f36c75dae509d47104770cfb5e82a88151f3"
+      "size_bytes": 52876,
+      "sha256": "1cb8e0134fe7c70008bbc223926b77813e61db275074ce48542ef8cbf7ec1c03"
     },
     "js/sensors.js": {
-      "size_bytes": 7145,
-      "sha256": "f1c0585bca20a4f316adf4671e502a2046d5de91d7e0456002c4e4ad05381133"
+      "size_bytes": 9018,
+      "sha256": "964268fc9b94a4f5fc75aeaa0c47296584cebda1794d5f309af01b31bf1c1517"
     },
     "js/stones.js": {
       "size_bytes": 12046,
@@ -125,8 +129,8 @@
       "sha256": "b2e1f395ad766c4a1789ad9dca8cc01afb6cd1ff4ef219a884aba2798cea8c04"
     },
     "manifest.webmanifest": {
-      "size_bytes": 634,
-      "sha256": "4769499e4f3f1325e2590366fa85729196d28cef3f9bd10a57630b24dfc5f614"
+      "size_bytes": 670,
+      "sha256": "f12675169f5c7ff6c4128e90ad34d7052eca1e3fdad4c8d5e2c28e29f7def3b6"
     },
     "storage.js": {
       "size_bytes": 33926,

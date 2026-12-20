@@ -179,10 +179,12 @@ uniform float uRain;
 uniform float uSnow;
 uniform float uMist;
 uniform float uWind;
+uniform float uSplit;       // 1 = sharp elements are drawn by the native-resolution pass
 
 const float PI = 3.14159265;
 
-vec3 skyCol(vec3 rd, bool withClouds){
+vec3 skyCol(vec3 rd, bool withClouds, float direct){
+  float sk = 1.0 - uSplit*direct;
   float s = uSun.y;
   float over = max(uRain, uSnow*0.85);
   float dayK = smoothstep(-0.12, 0.22, s);
@@ -197,13 +199,13 @@ vec3 skyCol(vec3 rd, bool withClouds){
   // sun
   float sd = max(dot(rd, uSun), 0.0);
   vec3 sunC = mix(vec3(1.0,0.55,0.3), vec3(1.0,0.95,0.86), smoothstep(0.0,0.35,s));
-  col += (1.0-over*0.85)*sunC*(pow(sd, 1600.0)*18.0 + pow(sd, 90.0)*0.45 + pow(sd, 8.0)*0.16) * smoothstep(-0.06, 0.02, s);
+  col += (1.0-over*0.85)*sunC*(pow(sd, 1600.0)*18.0*sk + pow(sd, 90.0)*0.45 + pow(sd, 8.0)*0.16) * smoothstep(-0.06, 0.02, s);
   // night: stars + moon
   float nightK = (1.0 - dayK);
   if(nightK > 0.01){
     float st = starField(rd, 170.0, 0.93)*(0.65+0.35*sin(uTime*1.7+rd.x*517.0))*smoothstep(0.0,0.25,rd.y);
     float starK = smoothstep(-0.04, -0.2, s);
-    col += vec3(0.9,0.93,1.0)*st*starK*1.6*uStarK;
+    col += vec3(0.9,0.93,1.0)*st*starK*1.6*uStarK*sk;
     col += vec3(0.10,0.12,0.22)*fbm3(rd.xy*5.0+2.0)*starK*exp(-pow(rd.x*1.4-rd.y+0.3,2.0)*3.0)*0.5;
     float md = max(dot(rd, uMoon), 0.0);
     vec3 mr = normalize(cross(vec3(0.0,1.0,0.0), uMoon));
@@ -211,7 +213,7 @@ vec3 skyCol(vec3 rd, bool withClouds){
     vec2 mp = vec2(dot(rd, mr), dot(rd, mu)) / 0.019;
     float r2m = dot(mp, mp);
     float moonVis = smoothstep(-0.02,-0.15,s) * step(0.0, md);
-    if(r2m < 1.0){
+    if(r2m < 1.0 && sk > 0.5){
       vec3 N = vec3(mp, sqrt(1.0 - r2m));
       float ci = clamp(2.0*uMoonPhase.x - 1.0, -1.0, 1.0);
       vec3 Lm = vec3(uMoonPhase.y*sqrt(1.0-ci*ci), 0.0, ci);
@@ -223,11 +225,11 @@ vec3 skyCol(vec3 rd, bool withClouds){
       col = mix(col, mc*(lit*2.3 + 0.035), edge*moonVis);
     }
     float glowK = 0.25 + 0.75*uMoonPhase.x;
-    col += vec3(0.85,0.88,0.95)*(pow(md, 900.0)*0.4 + pow(md,40.0)*0.08)*glowK*moonVis*step(1.0, r2m);
+    col += vec3(0.85,0.88,0.95)*(pow(md, 900.0)*0.4*sk + pow(md,40.0)*0.08)*glowK*moonVis*mix(1.0, step(1.0, r2m), sk);
   }
   // clouds on a high plane
   if(withClouds && rd.y > 0.0){
-    vec2 cp = rd.xz/(rd.y+0.08)*1.2 + vec2(uTime*0.006 + uYaw*1.5, uTime*0.002);
+    vec2 cp = rd.xz/(rd.y+0.08)*1.2 + vec2(uTime*0.006, uTime*0.002);
     float d = fbm(cp*0.9);
     float cov = mix(0.60, 0.36, uCloudCover);
     float c = smoothstep(cov, cov+0.22, d) * smoothstep(0.0, 0.18, rd.y);
@@ -306,20 +308,21 @@ float glowAlong(vec3 ro, vec3 rd, vec3 c, float r, out float tc){
   return r*r/(d*d + r*r*0.25);
 }
 
-vec3 emissive(vec3 ro, vec3 rd, float maxT){
+vec3 emissive(vec3 ro, vec3 rd, float maxT, float direct){
   vec3 add = vec3(0.0);
+  float sk = 1.0 - uSplit*direct;
   float tc;
   if(uOrbCol.w > 0.0){
     float g = glowAlong(ro, rd, uOrb.xyz, uOrb.w, tc);
     if(tc < maxT){
       float core = smoothstep(1.2, 3.6, g);
       vec3 deepC = uOrbCol.rgb*uOrbCol.rgb;
-      add += (deepC * g*0.22 + mix(uOrbCol.rgb, vec3(1.0), 0.35) * core*1.5) * uOrbCol.w;
+      add += (deepC * g*0.22 + mix(uOrbCol.rgb, vec3(1.0), 0.35) * core*1.5*sk) * uOrbCol.w;
     }
   }
   if(uFly.w > 0.0){
     float g = glowAlong(ro, rd, uFly.xyz, 0.05, tc);
-    if(tc < maxT) add += uFlyCol * (g*0.22 + smoothstep(2.0,4.0,g)*1.6) * uFly.w;
+    if(tc < maxT) add += uFlyCol * (g*0.22 + smoothstep(2.0,4.0,g)*1.6*sk) * uFly.w;
   }
   if(uFlame.w > 0.0){
     vec3 oc = uFlame.xyz - ro;
@@ -332,7 +335,7 @@ vec3 emissive(vec3 ro, vec3 rd, float maxT){
       float d = length(q) ;
       float body = exp(-d*d*260.0);
       float halo = 0.012/(dot(cp,cp)+0.012);
-      add += (vec3(1.0,0.82,0.45)*body*2.2 + vec3(1.0,0.55,0.22)*halo*0.35) * uFlame.w;
+      add += (vec3(1.0,0.82,0.45)*body*2.2*sk + vec3(1.0,0.55,0.22)*halo*0.35) * uFlame.w;
     }
   }
   return add;
@@ -348,6 +351,7 @@ void main(){
   vec3 up = vec3(0.0, cp, sp);
   vec3 rt = vec3(1.0, 0.0, 0.0);
   vec3 rd = normalize(fw*1.45 + rt*uv.x + up*uv.y);
+  { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
 
   vec3 col;
   if(rd.y < -0.0005){
@@ -358,8 +362,8 @@ void main(){
     float fres = 0.02 + 0.98*pow(1.0 - ndv, 5.0);
     vec3 rr = reflect(rd, n);
     rr.y = abs(rr.y);
-    vec3 refl = skyCol(rr, true);
-    refl += emissive(p, rr, 100.0);
+    vec3 refl = skyCol(rr, true, 0.0);
+    refl += emissive(p, rr, 100.0, 0.0);
     float dayK = smoothstep(-0.12, 0.22, uSun.y);
     vec3 deep = mix(vec3(0.006,0.016,0.035), vec3(0.03,0.11,0.15), dayK);
     vec3 shallow = mix(vec3(0.01,0.03,0.05), vec3(0.10,0.24,0.26), dayK);
@@ -382,24 +386,25 @@ void main(){
     if(uFlame.w>0.0){ float d=distance(p.xz,uFlame.xz); col += vec3(1.0,0.6,0.3)*uFlame.w*0.12/(1.0+d*d*6.0); }
     // scan band
     if(uBand.z > 0.0){
-      float bd = abs(t*rd.z - uBand.x);
+      float bd = abs(t*dot(rd, vec3(sin(uYaw),0.0,cos(uYaw))) - uBand.x);
       col += vec3(0.65,0.85,1.0) * exp(-bd*bd/(uBand.y*uBand.y)) * uBand.z * 0.35 * (0.6+0.4*n.y);
     }
     // aerial perspective
     float fog = 1.0 - exp(-t*0.018);
-    col = mix(col, skyCol(normalize(vec3(rd.x, 0.02, rd.z)), false), fog);
+    col = mix(col, skyCol(normalize(vec3(rd.x, 0.02, rd.z)), false, 0.0), fog);
   } else {
-    col = skyCol(rd, true);
+    col = skyCol(rd, true, 1.0);
   }
-  col += emissive(ro, rd, 1e5);
+  col += emissive(ro, rd, 1e5, 1.0);
   // low mist hugging the water
   float dayK2 = smoothstep(-0.12, 0.22, uSun.y);
   vec3 mistC = mix(vec3(0.10,0.12,0.18), vec3(0.86,0.88,0.90), dayK2);
   float hz = exp(-abs(rd.y)*mix(40.0, 6.0, uMist));
   float mf = hz * (0.55 + 0.45*fbm3(vec2(rd.x/(abs(rd.y)+0.05)*0.3 + uTime*0.03*(0.4+uWind), rd.y*8.0)));
-  col = mix(col, mistC, clamp(mf*(0.25 + uMist*0.8), 0.0, 0.92));
+  float mistA = clamp(mf*(0.25 + uMist*0.8), 0.0, 0.92);
+  col = mix(col, mistC, mistA);
   // falling snow: three parallax layers
-  if(uSnow > 0.01){
+  if(uSnow > 0.01 && uSplit < 0.5){
     for(int k=0;k<3;k++){
       float fk = float(k);
       float sc = 4.0 + fk*4.0;
@@ -414,7 +419,7 @@ void main(){
     }
   }
   // rain streaks
-  if(uRain > 0.01){
+  if(uRain > 0.01 && uSplit < 0.5){
     for(int k=0;k<2;k++){
       float fk = float(k);
       vec2 ruv = uv; ruv.x += ruv.y*(0.12+uWind*0.25);
@@ -439,6 +444,203 @@ void main(){
   float vig = 1.0 - 0.28*dot(uv*vec2(0.8,1.0), uv);
   col *= mix(1.0, vig, 0.8);
   col *= (1.0 - uDim);
+  // alpha = how much of the sharp layer shows through (mist, reveal veil, vignette, dim)
+  float veil = (1.0 - mistA) * (1.0 - clamp(m,0.0,1.0)) * mix(1.0, vig, 0.8) * (1.0 - uDim);
+  gl_FragColor = vec4(col, veil);
+}`;
+
+  // ------------------------------------------------- SHARP pass (native resolution)
+  // Upscales the soft water/sky with Catmull-Rom and draws everything that must be crisp:
+  // the sun disc (limb darkening), the real Moon (photographic map, true phase, earthshine),
+  // stars, glowing orbs, fireflies, the candle flame, snowflakes and rain.
+  const SHARP_FRAG = COMMON + `
+uniform sampler2D uScene;
+uniform vec2 uSceneRes;
+uniform float uSharpOn;
+uniform sampler2D uMoonTex;
+uniform float uMoonReady;
+uniform vec3 uSun;
+uniform vec3 uMoon;
+uniform vec2 uMoonPhase;
+uniform float uYaw;
+uniform float uCloudCover;
+uniform vec4 uOrb;
+uniform vec4 uOrbCol;
+uniform vec4 uFly;
+uniform vec3 uFlyCol;
+uniform vec4 uFlame;
+uniform vec4 uTint;
+uniform float uTilt;
+uniform float uCamH;
+uniform float uPitch;
+uniform float uStarK;
+uniform float uRain;
+uniform float uSnow;
+uniform float uWind;
+const float PI = 3.14159265;
+
+vec4 sampleCR(vec2 uv){
+  vec2 ts = uSceneRes;
+  vec2 sp = uv*ts;
+  vec2 t1 = floor(sp - 0.5) + 0.5;
+  vec2 f = sp - t1;
+  vec2 w0 = f*(-0.5 + f*(1.0 - 0.5*f));
+  vec2 w1 = 1.0 + f*f*(-2.5 + 1.5*f);
+  vec2 w2 = f*(0.5 + f*(2.0 - 1.5*f));
+  vec2 w3 = f*f*(-0.5 + 0.5*f);
+  vec2 w12 = w1 + w2;
+  vec2 t12 = (t1 + w2/w12)/ts;
+  vec2 t0 = (t1 - 1.0)/ts;
+  vec2 t3 = (t1 + 2.0)/ts;
+  vec4 r = texture2D(uScene, vec2(t12.x, t0.y))*w12.x*w0.y
+         + texture2D(uScene, vec2(t0.x, t12.y))*w0.x*w12.y
+         + texture2D(uScene, vec2(t12.x, t12.y))*w12.x*w12.y
+         + texture2D(uScene, vec2(t3.x, t12.y))*w3.x*w12.y
+         + texture2D(uScene, vec2(t12.x, t3.y))*w12.x*w3.y;
+  float wsum = w12.x*w0.y + w0.x*w12.y + w12.x*w12.y + w3.x*w12.y + w12.x*w3.y;
+  return clamp(r / wsum, 0.0, 1.0);
+}
+float cloudAt(vec3 rd){
+  vec2 cp = rd.xz/(rd.y+0.08)*1.2 + vec2(uTime*0.006, uTime*0.002);
+  float d = fbm(cp*0.9);
+  float cov = mix(0.60, 0.36, uCloudCover);
+  return smoothstep(cov, cov+0.22, d) * smoothstep(0.0, 0.18, rd.y) * 0.85;
+}
+float glowAlong(vec3 ro, vec3 rd, vec3 c, float r, out float tc){
+  vec3 oc = c - ro;
+  tc = max(dot(oc, rd), 0.0);
+  vec3 cp = ro + rd*tc;
+  float d = length(cp - c);
+  return r*r/(d*d + r*r*0.25);
+}
+void main(){
+  vec2 suv = gl_FragCoord.xy / uRes;
+  vec4 sc = sampleCR(suv);
+  vec3 col = sc.rgb;
+  float veil = sc.a;
+  if(uSharpOn < 0.5){ gl_FragColor = vec4(col, 1.0); return; }
+  vec2 uv = (gl_FragCoord.xy - 0.5*uRes)/uRes.y;
+  float ct = cos(uTilt), st = sin(uTilt);
+  uv = vec2(ct*uv.x - st*uv.y, st*uv.x + ct*uv.y);
+  vec3 ro = vec3(0.0, uCamH, 0.0);
+  float cpp = cos(uPitch), spp = sin(uPitch);
+  vec3 fw = vec3(0.0, -spp, cpp);
+  vec3 up = vec3(0.0, cpp, spp);
+  vec3 rd = normalize(fw*1.45 + vec3(1.0,0.0,0.0)*uv.x + up*uv.y);
+  { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
+  float px = 1.0/(1.45*uRes.y);           // one screen pixel in radians
+  float s = uSun.y;
+  float over = max(uRain, uSnow*0.85);
+  float dayK = smoothstep(-0.12, 0.22, s);
+  vec3 add = vec3(0.0);
+  if(rd.y > 0.0){
+    // sun disc with limb darkening
+    float cs = dot(rd, uSun);
+    if(cs > 0.98){
+      float ang = sqrt(max(0.0, 2.0*(1.0-cs)));
+      float R = 0.0095;
+      float disc = smoothstep(R + px*1.2, R - px*1.2, ang);
+      vec3 sunC = mix(vec3(1.0,0.42,0.18), vec3(1.0,0.95,0.86), smoothstep(0.0,0.35,s));
+      float occ = cloudAt(rd);
+      float vis = (1.0-over*0.9)*(1.0-occ*0.9)*smoothstep(-0.03, 0.01, s);
+      float mu = sqrt(max(0.0, 1.0 - min(1.0, (ang*ang)/(R*R))));
+      float limb = 0.42 + 0.58*pow(mu, 0.55);         // limb darkening (I(mu) ≈ 1 − 0.6(1 − mu))
+      float dOut = max(ang - R, 0.0);
+      float corona = exp(-dOut/0.0035)*0.55 + exp(-dOut/0.018)*0.14;
+      add += sunC*(disc*limb*3.2 + (1.0-disc)*corona)*vis;
+    }
+    float nightK = 1.0 - dayK;
+    if(nightK > 0.01){
+      // stars
+      float stv = starField(rd, 170.0, 0.93)*(0.65+0.35*sin(uTime*1.7+rd.x*517.0))*smoothstep(0.0,0.25,rd.y);
+      float starK = smoothstep(-0.04, -0.2, s);
+      if(stv*starK > 0.002) add += vec3(0.9,0.93,1.0)*stv*starK*1.9*uStarK*(1.0-cloudAt(rd));
+      // the Moon
+      float md = dot(rd, uMoon);
+      if(md > 0.99 && uMoon.y > -0.02){
+        float Rm = 0.0165;
+        vec3 mr = normalize(cross(vec3(0.0,1.0,0.0), uMoon));
+        vec3 mu = cross(uMoon, mr);
+        vec2 mp = vec2(dot(rd, mr), dot(rd, mu)) / Rm;
+        float rr = length(mp);
+        float aa = px/Rm*1.2;
+        float edge = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, rr);
+        if(edge > 0.0){
+          vec2 q = mp/max(rr, 1.0);
+          vec3 N = vec3(q, sqrt(max(0.0, 1.0 - dot(q,q))));
+          float ci = clamp(2.0*uMoonPhase.x - 1.0, -1.0, 1.0);
+          vec3 Lm = vec3(uMoonPhase.y*sqrt(1.0-ci*ci), 0.0, ci);
+          float ndl = dot(N, Lm);
+          float lit = smoothstep(-0.015, 0.05, ndl) * (0.35 + 0.65*clamp(ndl*1.6+0.25, 0.0, 1.0));
+          float lon = atan(N.x, N.z);
+          float lat = asin(clamp(N.y, -1.0, 1.0));
+          vec2 tuv = vec2(0.5 + lon/(2.0*PI), 0.5 - lat/PI);
+          float alb = mix(0.62 + 0.25*fbm3(mp*3.0), texture2D(uMoonTex, tuv).r*1.15, uMoonReady);
+          float earthshine = 0.045*(1.0 - uMoonPhase.x);
+          vec3 mc = vec3(0.98,0.97,0.93)*alb*(lit*1.55 + earthshine);
+          float vis = smoothstep(-0.02,-0.15,s) * smoothstep(-0.02, 0.02, uMoon.y);
+          float occ = cloudAt(rd);
+          float a = edge*vis*(1.0 - occ*0.92)*(1.0 - over*0.9)*veil;
+          float litK = clamp(lit*1.4, 0.0, 1.0);
+          col = mix(col, aces(mc*1.05), a*mix(0.22, 1.0, litK));
+        }
+      }
+    }
+  }
+  // emitters: crisp cores (halos are in the soft pass)
+  float tc;
+  if(uOrbCol.w > 0.0){
+    float g = glowAlong(ro, rd, uOrb.xyz, uOrb.w, tc);
+    float core = smoothstep(1.2, 3.6, g);
+    add += mix(uOrbCol.rgb, vec3(1.0), 0.35) * core*1.5 * uOrbCol.w;
+  }
+  if(uFly.w > 0.0){
+    float g = glowAlong(ro, rd, uFly.xyz, 0.05, tc);
+    add += uFlyCol * smoothstep(2.0,4.0,g)*1.6 * uFly.w;
+  }
+  if(uFlame.w > 0.0){
+    vec3 oc = uFlame.xyz - ro;
+    float t2 = max(dot(oc, rd), 0.0);
+    vec3 cp = ro + rd*t2 - uFlame.xyz;
+    float fl = sin(uTime*7.0)*0.012 + sin(uTime*13.0)*0.006;
+    cp.x += fl*(cp.y+0.05)*6.0;
+    vec2 q = vec2(cp.x*5.2, (cp.y-0.06)*2.1);
+    float d = length(q);
+    float inner = exp(-d*d*900.0);
+    add += (vec3(1.0,0.82,0.45)*exp(-d*d*260.0)*2.2 + vec3(1.0,0.97,0.9)*inner*1.4) * uFlame.w;
+  }
+  add = mix(add, add*uTint.rgb*1.4, uTint.w);
+  col += aces(add*1.05)*veil;
+  // falling snow (crisp)
+  if(uSnow > 0.01){
+    for(int k=0;k<3;k++){
+      float fk = float(k);
+      float scl = 4.0 + fk*4.0;
+      vec2 q = uv*scl + vec2(uTime*(0.25+uWind*0.6)*(1.0+fk*0.3) + sin(uTime*0.6+fk)*0.3, uTime*(0.9 - fk*0.18));
+      vec2 cell = floor(q); vec2 f = fract(q) - 0.5;
+      float h = hash12(cell + fk*31.0);
+      vec2 o = vec2(hash12(cell+1.3), hash12(cell+2.9)) - 0.5;
+      o.x += sin(uTime*1.3 + h*20.0)*0.15;
+      float d = length(f - o*0.7);
+      float rad = 0.075 - fk*0.018;
+      float aa2 = scl/uRes.y*1.5;
+      float flake = smoothstep(rad + aa2, rad - aa2, d) * step(h, uSnow*0.95);
+      float soft = smoothstep(rad*2.2, 0.0, d)*0.25*step(h, uSnow*0.95);
+      col = mix(col, vec3(0.97,0.98,1.0)*mix(0.35,1.0,dayK), clamp(flake*(0.9 - fk*0.2) + soft*(1.0-fk*0.3), 0.0, 1.0)*mix(0.6,1.0,veil));
+    }
+  }
+  if(uRain > 0.01){
+    for(int k=0;k<2;k++){
+      float fk = float(k);
+      vec2 ruv = uv; ruv.x += ruv.y*(0.12+uWind*0.25);
+      vec2 q = ruv*vec2(70.0 + fk*40.0, 3.0 + fk) + vec2(0.0, uTime*(9.0+fk*4.0));
+      vec2 cell = floor(q); vec2 f = fract(q);
+      float h = hash12(cell + fk*11.0);
+      float streak = smoothstep(0.5, 0.0, abs(f.x-0.5)*(6.0)) * smoothstep(0.0, 0.3, f.y)*smoothstep(1.0, 0.6, f.y);
+      col = mix(col, vec3(0.8,0.84,0.9)*mix(0.3,0.9,dayK), streak*step(h, uRain*0.35)*0.22);
+    }
+  }
+  col += (hash12(gl_FragCoord.xy + fract(uTime)*91.0) - 0.5)/255.0*1.5;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -538,7 +740,8 @@ void main(){
       this.mode = "world";
       this.t0 = performance.now();
       this.time = 0;
-      this.quality = 0.62;
+      this.quality = 0.62;   // soft pass scale (× css px × min(dpr,2))
+      this.sharpQ = 1;       // crisp pass scale (× css px × min(dpr,3))
       this.frameMs = 16;
       this.ripples = [];
       this.ripIdx = 0;
@@ -577,6 +780,17 @@ void main(){
         gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         this.pWorld = program(gl, WORLD_FRAG);
         this.ok = true;
+        // two-pass: soft world in an offscreen buffer, crisp layer at native resolution
+        try {
+          this.pSharp = program(gl, SHARP_FRAG);
+          this.fbTex = gl.createTexture();
+          this.fb = gl.createFramebuffer();
+          this.texMoon = loadTex(gl, "./assets/moon.jpg", () => { this.moonReady = 1; });
+          this.moonReady = 0;
+        } catch (err) {
+          console.warn("[world] sharp pass unavailable", err);
+          this.pSharp = null;
+        }
       } catch (err) {
         console.warn("[world] WebGL unavailable", err);
         this.ok = false;
@@ -610,13 +824,77 @@ void main(){
     }
 
     resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(1, Math.round(window.innerWidth * dpr * this.quality));
-      const h = Math.max(1, Math.round(window.innerHeight * dpr * this.quality));
-      if (this.canvas.width !== w || this.canvas.height !== h) {
-        this.canvas.width = w;
-        this.canvas.height = h;
+      const dprRaw = window.devicePixelRatio || 1;
+      const cw = window.innerWidth, ch = window.innerHeight;
+      if (!this.pSharp) {
+        const dpr = Math.min(dprRaw, 2);
+        const w = Math.max(1, Math.round(cw * dpr * this.quality));
+        const h = Math.max(1, Math.round(ch * dpr * this.quality));
+        if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; }
+        return;
       }
+      // canvas at native resolution (up to 3× — iPhone), soft buffer smaller
+      const sd = Math.min(dprRaw, 3) * this.sharpQ;
+      const W = Math.max(1, Math.round(cw * sd)), H = Math.max(1, Math.round(ch * sd));
+      if (this.canvas.width !== W || this.canvas.height !== H) { this.canvas.width = W; this.canvas.height = H; }
+      const globe = this.mode === "globe";
+      const k = globe ? Math.min(dprRaw, 3) * 0.72 : Math.min(dprRaw, 2) * this.quality;
+      const fw = Math.max(1, Math.round(cw * k)), fh = Math.max(1, Math.round(ch * k));
+      if (this.fbW !== fw || this.fbH !== fh) {
+        const gl = this.gl;
+        gl.bindTexture(gl.TEXTURE_2D, this.fbTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fw, fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.fbTex, 0);
+        const okFb = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        if (!okFb) { console.warn("[world] framebuffer incomplete — single pass"); this.pSharp = null; return this.resize(); }
+        this.fbW = fw; this.fbH = fh;
+      }
+    }
+    _sharpFrame() {
+      const gl = this.gl, P = this.params, p = this.pSharp;
+      const world = this.mode !== "globe" || !this.intro;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+      gl.useProgram(p.p);
+      gl.uniform2f(p.u.uRes, this.canvas.width, this.canvas.height);
+      gl.uniform2f(p.u.uSceneRes, this.fbW, this.fbH);
+      gl.uniform1f(p.u.uTime, this.time);
+      gl.uniform1f(p.u.uSharpOn, world ? 1 : 0);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, this.fbTex);
+      gl.uniform1i(p.u.uScene, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, this.texMoon);
+      gl.uniform1i(p.u.uMoonTex, 1);
+      gl.uniform1f(p.u.uMoonReady, this.moonReady || 0);
+      if (world && this._frameU) {
+        const f = this._frameU;
+        gl.uniform3fv(p.u.uSun, f.sun);
+        gl.uniform3fv(p.u.uMoon, f.moon);
+        gl.uniform2fv(p.u.uMoonPhase, P.moonPhase);
+        gl.uniform1f(p.u.uYaw, this._yaw || 0);
+        gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow));
+        gl.uniform4fv(p.u.uOrb, this._emit.orb);
+        gl.uniform4fv(p.u.uOrbCol, P.orbCol);
+        gl.uniform4fv(p.u.uFly, this._emit.fly);
+        gl.uniform3fv(p.u.uFlyCol, P.flyCol);
+        gl.uniform4fv(p.u.uFlame, this._emit.flame);
+        gl.uniform4fv(p.u.uTint, P.tint);
+        gl.uniform1f(p.u.uTilt, P.tilt + P.devTilt);
+        gl.uniform1f(p.u.uCamH, P.camH);
+        gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
+        gl.uniform1f(p.u.uStarK, 1 - Math.max(P.rain, P.snow));
+        gl.uniform1f(p.u.uRain, P.rain);
+        gl.uniform1f(p.u.uSnow, P.snow);
+        gl.uniform1f(p.u.uWind, P.wind);
+      }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
     setGeo(geo) {
@@ -628,9 +906,10 @@ void main(){
       let elev = s.elev;
       if (this.params.sunOverride != null) elev = this.params.sunOverride;
       let az;
-      if (this.params.heading != null) {
-        // real compass: the sun stands where it really is relative to where the phone looks
-        az = s.az - (this.params.heading * Math.PI) / 180;
+      const SN = window.DSMSensors;
+      if (SN && SN.hasCompass && this.params.heading != null) {
+        // real compass: the world is north-aligned, the sun stands where it really is
+        az = s.az;
       } else {
         // no compass: compose the sun into the frame, keeping its side (east/west) truthful
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
@@ -642,7 +921,12 @@ void main(){
     }
 
     // --- interaction API -------------------------------------------------
+    camToWorld(x, z) { const y = this._yaw || 0, c = Math.cos(y), s = Math.sin(y); return [x * c + z * s, -x * s + z * c]; }
+    worldToCam(x, z) { const y = this._yaw || 0, c = Math.cos(y), s = Math.sin(y); return [x * c - z * s, x * s + z * c]; }
+    /** world-anchored point (lilies, landmarks) → screen */
+    worldToScreen(x, y, z) { const q = this.worldToCam(x, z); return this.waterToScreen(q[0], y, q[1]); }
     ripple(x, z, amp = 1) {
+      [x, z] = this.camToWorld(x, z);
       this.ripples[this.ripIdx] = [x, z, this.time, amp];
       this.ripIdx = (this.ripIdx + 1) % 8;
     }
@@ -793,7 +1077,7 @@ void main(){
       const U = v3.cross(R, F);
       const p = this.pGlobe;
       gl.useProgram(p.p);
-      gl.uniform2f(p.u.uRes, this.canvas.width, this.canvas.height);
+      gl.uniform2f(p.u.uRes, this.pSharp ? this.fbW : this.canvas.width, this.pSharp ? this.fbH : this.canvas.height);
       gl.uniform1f(p.u.uTime, this.time);
       gl.uniform3fv(p.u.uCamPos, camPos);
       gl.uniform3fv(p.u.uCamF, F);
@@ -823,8 +1107,8 @@ void main(){
       if (SN) {
         SN.step(dt);
         P.devTilt = SN.hasMotion ? -clamp(SN.roll, -0.6, 0.6) * 0.85 : 0;
-        P.devPitch = SN.hasMotion ? clamp(SN.pitch * 0.22, -0.1, 0.16) : 0;
-        if (SN.hasCompass && SN.heading != null) {
+        P.devPitch = SN.hasMotion ? -clamp(SN.pitch, -0.5, 0.6) : 0;
+        if (SN.hasYaw && SN.heading != null) {
           const h = P.heading == null ? SN.heading : P.heading;
           let dh = ((SN.heading - h + 540) % 360) - 180;
           P.heading = h + dh * (1 - Math.exp(-dt * 3));
@@ -848,8 +1132,14 @@ void main(){
       this._sun = sun;
       let moon;
       const md = P.moonDir;
-      if (md && P.heading != null) {
-        const az = md.az - (P.heading * Math.PI) / 180;
+      // camera yaw: absolute (compass → north-aligned world) or relative (gyro only → turns from where you started)
+      if (SN && SN.hasYaw && P.heading != null) {
+        if (!SN.hasCompass && this._yaw0 == null) this._yaw0 = P.heading;
+        if (SN.hasCompass) this._yaw0 = null;
+        this._yaw = ((P.heading - (this._yaw0 || 0)) * Math.PI) / 180;
+      } else this._yaw = 0;
+      if (md && SN && SN.hasCompass && P.heading != null) {
+        const az = md.az;
         const ce = Math.cos(md.alt);
         moon = v3.norm([Math.sin(az) * ce, Math.sin(md.alt), Math.cos(az) * ce]);
       } else {
@@ -858,7 +1148,9 @@ void main(){
       }
       const p = this.pWorld;
       gl.useProgram(p.p);
-      gl.uniform2f(p.u.uRes, this.canvas.width, this.canvas.height);
+      gl.uniform2f(p.u.uRes, this.pSharp ? this.fbW : this.canvas.width, this.pSharp ? this.fbH : this.canvas.height);
+      gl.uniform1f(p.u.uSplit, this.pSharp ? 1 : 0);
+      this._frameU = { sun: sun.dir, moon };
       gl.uniform1f(p.u.uTime, this.time);
       gl.uniform3fv(p.u.uSun, sun.dir);
       gl.uniform3fv(p.u.uMoon, moon);
@@ -866,17 +1158,19 @@ void main(){
       const flat = new Float32Array(32);
       for (let i = 0; i < 8; i++) flat.set(this.ripples[i], i * 4);
       gl.uniform4fv(p.u.uRip, flat);
-      gl.uniform4fv(p.u.uOrb, P.orb);
+      const rot = (v) => { const q = this.camToWorld(v[0], v[2]); return [q[0], v[1], q[1], v[3]]; };
+      this._emit = { orb: rot(P.orb), fly: rot(P.fly), flame: rot(P.flame) };
+      gl.uniform4fv(p.u.uOrb, this._emit.orb);
       gl.uniform4fv(p.u.uOrbCol, P.orbCol);
-      gl.uniform4fv(p.u.uFly, P.fly);
+      gl.uniform4fv(p.u.uFly, this._emit.fly);
       gl.uniform3fv(p.u.uFlyCol, P.flyCol);
-      gl.uniform4fv(p.u.uFlame, P.flame);
+      gl.uniform4fv(p.u.uFlame, this._emit.flame);
       gl.uniform4fv(p.u.uBand, P.band);
       gl.uniform4fv(p.u.uTint, P.tint);
       gl.uniform1f(p.u.uDim, P.dim);
       gl.uniform1f(p.u.uTilt, P.tilt + P.devTilt);
       gl.uniform2fv(p.u.uMoonPhase, P.moonPhase);
-      gl.uniform1f(p.u.uYaw, P.heading == null ? 0 : (P.heading * Math.PI) / 180);
+      gl.uniform1f(p.u.uYaw, this._yaw || 0);
       gl.uniform1f(p.u.uCamH, P.camH);
       gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
       gl.uniform1f(p.u.uReveal, P.reveal);
@@ -904,17 +1198,28 @@ void main(){
       if (!this._qCheck) this._qCheck = now;
       if (now - this._qCheck > 1500) {
         this._qCheck = now;
-        const prev = this.quality;
-        if (this.frameMs > 24 && this.quality > 0.34) this.quality = Math.max(0.34, this.quality - 0.08);
-        else if (this.frameMs < 15 && this.quality < 0.8) this.quality = Math.min(0.8, this.quality + 0.04);
-        if (prev !== this.quality) this.resize();
+        const prev = this.quality, prevS = this.sharpQ;
+        if (this.frameMs > 24) {
+          if (this.quality > 0.34) this.quality = Math.max(0.34, this.quality - 0.08);
+          else if (this.sharpQ > 0.67) this.sharpQ = Math.max(0.67, this.sharpQ - 0.11);
+        } else if (this.frameMs < 15) {
+          if (this.sharpQ < 1) this.sharpQ = Math.min(1, this.sharpQ + 0.11);
+          else if (this.quality < 0.8) this.quality = Math.min(0.8, this.quality + 0.04);
+        }
+        if (prev !== this.quality || prevS !== this.sharpQ) this.resize();
       }
       for (const fn of this.listeners) { try { fn(dt, this.time); } catch (e) { console.warn(e); } }
       if (this.ok) {
         const gl = this.gl;
-        gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-        if (this.mode === "globe" && this.intro) this._globeFrame(dt);
+        const globe = this.mode === "globe" && this.intro;
+        if (this._lastMode !== this.mode) { this._lastMode = this.mode; this.resize(); }
+        if (this.pSharp) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, this.fb);
+          gl.viewport(0, 0, this.fbW, this.fbH);
+        } else gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+        if (globe) this._globeFrame(dt);
         else this._worldFrame(dt);
+        if (this.pSharp) this._sharpFrame();
       }
       requestAnimationFrame(this._loop);
     }

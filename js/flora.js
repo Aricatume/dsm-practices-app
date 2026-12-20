@@ -30,7 +30,7 @@
       world.onFrame((dt, t) => this.frame(dt, t));
     }
     resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       this.dpr = dpr;
       this.W = window.innerWidth;
       this.H = window.innerHeight;
@@ -66,7 +66,11 @@
       // lilies on the water (world coords)
       const lr = rng(42);
       this.lilies = [];
-      const spots = [[0.25, 11.5], [-1.1, 15], [1.5, 8.2], [-1.9, 6.2], [2.6, 17], [-0.6, 21]];
+      const base = [[0.25, 11.5], [-1.1, 15], [1.5, 8.2], [-1.9, 6.2], [2.6, 17], [-0.6, 21]];
+      // the pond surrounds you: when you turn with the phone, other lily groups drift into view
+      const spots = base.slice();
+      [[2.1, [[0.4, 9], [-1.2, 13.5], [1.7, 18]]], [3.4, [[-0.3, 10.5], [1.4, 7.4], [-2.2, 16]]], [4.6, [[0.9, 12], [-1.6, 8.6]]]]
+        .forEach(([a, pts]) => pts.forEach(([x, z]) => spots.push([x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)])));
       for (const [x, z] of spots) {
         this.lilies.push({
           x, z, r: 0.22 + lr() * 0.16, rot: lr() * TAU, notch: lr() * TAU,
@@ -165,15 +169,15 @@
     drawLilies(ctx, t, day) {
       const W = this.world;
       const list = this.lilies
-        .map((l) => ({ l, s: W.waterToScreen(l.x + Math.sin(t * 0.21 + l.phase) * 0.05, 0, l.z + Math.cos(t * 0.17 + l.phase) * 0.05) }))
+        .map((l) => ({ l, s: W.worldToScreen(l.x + Math.sin(t * 0.21 + l.phase) * 0.05, 0, l.z + Math.cos(t * 0.17 + l.phase) * 0.05) }))
         .filter((o) => o.s)
-        .sort((a, b) => a.l.z < b.l.z ? 1 : -1);
+        .sort((a, b) => (W.worldToCam(a.l.x, a.l.z)[1] < W.worldToCam(b.l.x, b.l.z)[1] ? 1 : -1));
       for (const { l, s } of list) {
-        const near = W.waterToScreen(l.x + l.r, 0, l.z);
+        const near = W.worldToScreen(l.x + l.r, 0, l.z);
         if (!near) continue;
         const rx = Math.abs(near[0] - s[0]) * this.lilyK;
         const camH = W.params.camH;
-        const ry = rx * Math.min(0.55, (camH / Math.hypot(l.z, camH)) * 1.25);
+        const ry = rx * Math.min(0.55, (camH / Math.hypot(W.worldToCam(l.x, l.z)[1], camH)) * 1.25);
         if (rx < 1.2) continue;
         const bob = Math.sin(t * 0.9 + l.phase) * rx * 0.02;
         const [x, y] = [s[0], s[1] + bob];

@@ -138,7 +138,7 @@
     if (o.aria) el.setAttribute("aria-label", o.aria);
     const url = ST.renderStone({
       seed: o.seed || 1, w, h, mineral: o.mineral || "river", wet: o.wet ?? 0.4, flat: o.flat ?? 0.35,
-      dpr: Math.min(window.devicePixelRatio || 1, o.dpr || 1.5), light: [sunSide() * 0.45, -0.6, 0.66],
+      dpr: Math.min(window.devicePixelRatio || 1, o.dpr || 2.5), light: [sunSide() * 0.45, -0.6, 0.66],
     });
     el.innerHTML = `
       ${o.ring === false ? "" : '<span class="stone-ring"></span><span class="stone-ring r2"></span>'}
@@ -340,6 +340,9 @@
         tap: () => (runPr ? resumeProgram(run, runPr) : go("arrive", { programId: pr.id })) },
       { seed: 47, mineral: "granite", wh: big(168, 104), x: 0.28, y: 0.52, label: t("home.shore"), fs: 18,
         sub: t("home.shoreSub", { n: cnt.total, k: cnt.touched }), tap: () => go("choose", { tab: "practices" }) },
+      ...Object.keys((window.DSMRites && window.DSMRites.list) || {}).slice(0, 1).filter((id) => A.byId[id]).map((id) => ({
+        seed: 101, mineral: "river", wh: big(150, 70), x: 0.72, y: 0.67, label: `✦ ${t(`rite.${id}`)}`, fs: 13.5,
+        tap: () => go("arrive", { practiceId: id }) })),
       { seed: 61, mineral: "basalt", wh: big(96, 64), x: 0.13, y: 0.84, label: t("nav.rhythm"), cls: "small", tap: () => go("rhythm") },
       { seed: 73, mineral: "amber", wh: big(80, 60), x: 0.88, y: 0.86, label: "♡", fs: 20, cls: "small", tap: () => go("support") },
       { seed: 89, mineral: "river", wh: big(108, 62), x: 0.5, y: 0.9, label: t("nav.settings"), cls: "small", tap: () => go("settings") },
@@ -781,10 +784,18 @@
     u.ready.innerHTML = `<div class="rp-title">${esc(ph.title)}</div><ol>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
       ${g ? `<div class="guidance">${[g.eyes, g.attention, g.body].filter(Boolean).map(esc).join("<br>")}</div>` : ""}
       <div class="guidance">${esc(t("run.ready"))}</div>`;
+    // the instructions card replaces the visualizer while waiting, so the stones never leave the screen
+    u.legacy.classList.add("hidden");
+    if (state.legacyViz && state.legacyViz.setPaused) try { state.legacyViz.setPaused(true); } catch (_) {}
     u.ready.classList.remove("hidden");
     u.center.style.opacity = "0";
     setMainLabel(t("run.go"));
     WIND.settleIn(u.ready);
+  }
+  // mechanics that only the classic visualizer draws faithfully (until each gets its own living rite)
+  const LEGACY_EYE = new Set(["cross", "fixation", "fixation_head"]);
+  function usesLegacyViz(s) {
+    return s.engine === "neuro" || s.engine === "path" || (s.engine === "attention" && s.mode !== "orbit_attn") || (s.engine === "eye" && LEGACY_EYE.has(s.mode));
   }
   function beginPhase() {
     const u = state.ui;
@@ -796,7 +807,7 @@
     SN.haptic("medium");
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
     const s = state.spec;
-    const legacy = s.engine === "neuro" || s.engine === "path" || (s.engine === "attention" && s.mode !== "orbit_attn");
+    const legacy = usesLegacyViz(s);
     if (legacy && window.DSMVisualizer) {
       u.legacy.classList.remove("hidden");
       if (!state.legacyViz) {
@@ -805,8 +816,9 @@
       } else {
         state.legacyViz.setPhase(state.phaseIdx, state.phases[state.phaseIdx]);
         state.legacyViz.startFromZero();
+        if (state.legacyViz.setPaused) state.legacyViz.setPaused(false);
       }
-      u.center.style.top = "15%";
+      u.center.style.opacity = "0";
     }
   }
   function setPaused(p) {
@@ -935,7 +947,7 @@
     u.word.textContent = "";
     u.count.textContent = "";
     const pace = s.defaultPaceSec || 1.4;
-    if (s.engine === "eye") {
+    if (s.engine === "eye" && !usesLegacyViz(s)) {
       let fx = 0, fy = 1.05, fz = 6, k = 1;
       if (s.mode === "smooth") { fx = Math.sin(e * 0.55) * 1.5; fy = 1.05 + Math.sin(e * 0.37) * 0.32; }
       else if (s.mode === "saccade") {

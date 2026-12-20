@@ -5,7 +5,7 @@
   "use strict";
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   const S = {
-    roll: 0, pitch: 0, heading: null, hasMotion: false, hasCompass: false,
+    roll: 0, pitch: 0, heading: null, hasMotion: false, hasCompass: false, hasYaw: false, elev: 0,
     _rollT: 0, _pitchT: 0, listeners: [],
   };
   const deg = Math.PI / 180;
@@ -49,28 +49,59 @@
     const so = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
     return Number(so) || 0;
   }
-  function onEuler(alpha, beta, gamma, absHeading) {
+  /* The screen is a window: where the back of the phone points is where you look.
+   * From the full rotation (W3C Z-X'-Y'' Euler → matrix) we take the back-camera direction:
+   * its compass bearing turns the world, its elevation tilts the view between sky and water.
+   * No gimbal lock when the phone is upright (unlike using alpha alone). */
+  function camFromEuler(alpha, beta, gamma) {
+    const a = alpha * deg, b = beta * deg, g = gamma * deg;
+    const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b), cg = Math.cos(g), sg = Math.sin(g);
+    // third column of R = Rz(a)·Rx(b)·Ry(g); back camera looks along −Z (earth frame x=east, y=north, z=up)
+    const vx = -(ca * sg + sa * sb * cg);
+    const vy = -(sa * sg - ca * sb * cg);
+    const vz = -(cb * cg);
+    const yaw = Math.atan2(vx, vy) / deg; // degrees clockwise from the alpha reference (north when absolute)
+    const elev = Math.asin(Math.max(-1, Math.min(1, vz)));
+    return { yaw: (yaw + 360) % 360, elev, horiz: Math.hypot(vx, vy) };
+  }
+  function onEuler(alpha, beta, gamma, absolute, compass) {
     if (beta == null || gamma == null) return;
     S.hasMotion = true;
     const sa = screenAngle();
-    let roll = gamma, pitch = beta;
-    if (sa === 90) { roll = -beta; pitch = gamma; }
-    else if (sa === -90 || sa === 270) { roll = beta; pitch = -gamma; }
+    let roll = gamma;
+    if (sa === 90) roll = -beta;
+    else if (sa === -90 || sa === 270) roll = beta;
     S._rollT = Math.max(-35, Math.min(35, roll)) * deg;
-    // phone held upright (beta ~ 75–90) looks at the horizon
-    S._pitchT = Math.max(-40, Math.min(60, 80 - pitch)) * deg;
-    if (absHeading != null && !isNaN(absHeading)) {
+    const c = camFromEuler(alpha || 0, beta, gamma);
+    S.elev = c.elev;
+    // view tilt: relative to a relaxed hold (~35° below the horizon), looking up shows sky, down shows water
+    S._pitchT = Math.max(-0.5, Math.min(0.6, (c.elev + 0.6) * 0.85));
+    if (alpha == null || c.horiz < 0.15) return; // pointing straight up/down: bearing undefined, keep last
+    let yaw = c.yaw;
+    if (absolute) {
       S.hasCompass = true;
-      S.heading = ((absHeading + sa) % 360 + 360) % 360;
+    } else if (typeof compass === "number" && !isNaN(compass)) {
+      // iOS: alpha is relative; calibrate it to the compass while the phone is fairly flat (compass is reliable then)
+      if (S._calib == null || Math.abs(beta) < 55) {
+        const off = ((compass - c.yaw + 540) % 360) - 180;
+        S._calib = S._calib == null ? off : S._calib + (((off - S._calib + 540) % 360) - 180) * 0.05;
+      }
+      yaw = c.yaw + S._calib;
+      S.hasCompass = true;
+    } else {
+      S.hasCompass = false; // relative turning only (gyro): the world still turns with you
     }
+    S.hasYaw = true;
+    S.heading = ((yaw % 360) + 360) % 360;
   }
 
   function startWeb() {
+    let gotAbs = false;
     const handler = (e) => {
-      let h = null;
-      if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading; // iOS: degrees from north
-      else if (e.absolute && typeof e.alpha === "number") h = (360 - e.alpha) % 360;
-      onEuler(e.alpha, e.beta, e.gamma, h);
+      if (e.type === "deviceorientation" && gotAbs) return;
+      if (e.type === "deviceorientationabsolute") gotAbs = true;
+      const compass = typeof e.webkitCompassHeading === "number" ? e.webkitCompassHeading : null;
+      onEuler(e.alpha, e.beta, e.gamma, Boolean(e.absolute) && compass == null, compass);
     };
     if ("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute", handler);
     window.addEventListener("deviceorientation", handler);
@@ -84,8 +115,7 @@
         const d = tg.DeviceOrientation;
         // Telegram reports radians
         const a = d.alpha, b = d.beta, g = d.gamma;
-        const abs = d.absolute ? ((360 - (a / deg)) % 360) : null;
-        onEuler(a / deg, b / deg, g / deg, abs);
+        onEuler(a == null ? null : a / deg, b / deg, g / deg, Boolean(d.absolute), null);
       });
       return true;
     } catch (_) { return false; }

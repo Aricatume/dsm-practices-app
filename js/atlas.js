@@ -13,6 +13,10 @@
  * with a per-device daily seed so two people (or two days) never see exactly the same shore. */
 (function (root) {
   "use strict";
+  // search aliases: names people actually type
+  const ALIAS = {
+    "ciklicheskoe-dyhanie-s-pauzoj": "вим хоф вима хофа хоф wim hof whm",
+  };
 
   const NEEDS = ["calm", "energy", "focus", "ground", "release", "sleep", "eyes", "deep"];
   const ELEMENTS = ["air", "light", "echo", "earth", "water", "grove"];
@@ -233,7 +237,7 @@
       if (need) list = list.filter((it) => (it.needs[need] || 0) >= 0.45);
       if (q) {
         const qq = q.toLowerCase();
-        list = list.filter((it) => `${it.p.title} ${it.p.summary || ""} ${it.titleI18n || ""} ${((it.p.info || {}).historical_names || []).join(" ")}`.toLowerCase().includes(qq));
+        list = list.filter((it) => `${it.p.title} ${it.p.summary || ""} ${it.titleI18n || ""} ${((it.p.info || {}).historical_names || []).join(" ")} ${ALIAS[it.id] || ""}`.toLowerCase().includes(qq));
       }
       const key = need || defaultNeed(tm);
       return list
