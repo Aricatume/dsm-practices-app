@@ -390,6 +390,249 @@ void main(){
   gl_FragColor = vec4(col, uAlpha);
 }`;
 
+  // ------------------------------------------------- PLACE (what surrounds the water)
+  const LAND = `
+uniform float uPlace;     // 0 open shore, 1 forest lake, 2 quiet courtyard, 3 city rooftop
+uniform float uFire;      // campfire beside you (forest), 0..1
+uniform float uConifer;   // share of conifers in the forest (by latitude)
+// The far side of the water: what surrounds the person's place of solitude. Everything is placed
+// at a real distance and height in metres, so it sits at true scale, hazes with distance and
+// mirrors in the water. az = bearing (rad), e = tangent of elevation (0 = the eye's horizon).
+float placeEdge(){                 // metres from you to where the water ends
+  if(uPlace < 0.5) return 1e5;
+  if(uPlace < 1.5) return 175.0;   // forest lake: the far shore
+  if(uPlace < 2.5) return 26.0;    // courtyard pond
+  return 26.0;                     // rooftop pool, an infinity edge
+}
+float treeLayer(float az, float e, float n, float seed, float D, float hMin, float hVar, float con, float dens, float px, out float topK){
+  float u = az*(n/6.2831853) + seed*0.37;
+  float c = floor(u);
+  float y = e*D + uCamH;           // metres above the water at that distance
+  float pxm = px*D;
+  float cov = 0.0; topK = 0.0;
+  for(int k=-1;k<=1;k++){
+    float ci = c + float(k);
+    float h = hash12(vec2(ci, seed));
+    float h2 = hash12(vec2(ci, seed+3.7));
+    if(hash12(vec2(ci, seed+5.3)) > dens) continue;
+    float x = (u - ci - 0.5 - (h2-0.5)*0.8)*(6.2831853/n)*D;   // metres from the trunk
+    float Ht = hMin + hVar*h;
+    float dy = Ht - y;
+    if(dy < -pxm) continue;
+    float hw0;
+    if(hash12(vec2(ci, seed+9.1)) < con){
+      // spruce: a narrow cone of drooping tiers
+      float tier = fract(dy*0.85 + h*5.0);
+      hw0 = max(dy, 0.0)*0.27*(0.70 + 0.30*tier) + 0.12;
+    } else {
+      // broadleaf: a lumpy round crown on a trunk
+      float r = Ht*(0.36 + 0.12*h2);
+      float cy = Ht - r;
+      float dyc = y - cy;
+      float wob = (fbm3(vec2(x*0.7, y*0.7) + ci*3.1) - 0.5)*r*0.6;
+      hw0 = sqrt(max(r*r - dyc*dyc, 0.0)) + wob*step(-r, dyc);
+      if(y < cy - r*0.5) hw0 = max(hw0, 0.22);
+    }
+    float a = smoothstep(hw0 + pxm, hw0 - pxm, abs(x));
+    if(a > cov){ cov = a; topK = clamp(1.0 - dy/Ht, 0.0, 1.0); }
+  }
+  return cov;
+}
+vec4 placeLand(vec3 rd, float px, float dayK, vec3 haze, float mistK, out vec3 glow){
+  glow = vec3(0.0);
+  if(uPlace < 0.5) return vec4(0.0);
+  float hz = max(length(rd.xz), 1e-4);
+  float e = rd.y/hz;
+  float az = atan(rd.x, rd.z);
+  vec2 d2 = rd.xz/hz;
+  float nightK = 1.0 - dayK;
+  float fogk = 0.0005 + 0.007*mistK;
+  vec4 outc = vec4(0.0);
+  if(uPlace < 1.5){
+    // ---------------- FOREST LAKE: a wall of trees on the far shore, a hill line behind
+    if(e > 0.16) return vec4(0.0);
+    float ridge = (35.0 + 85.0*fbm3(d2*3.0 + 4.0))/1400.0;
+    vec3 amb = mix(vec3(0.010,0.013,0.018), vec3(0.17,0.23,0.20), dayK);
+    if(e < ridge){
+      outc = vec4(mix(amb*0.8, haze, 0.78), smoothstep(ridge + px, ridge - px, e));
+    }
+    float tk1, tk2;
+    float back = treeLayer(az, e, 230.0, 7.0, 215.0, 15.0, 13.0, uConifer, 1.0, px, tk2);
+    float front = treeLayer(az, e, 190.0, 3.0, 178.0, 12.0, 12.0, uConifer, 1.0, px, tk1);
+    // the forest floor is a continuous mass under the crowns
+    float y1 = e*178.0 + uCamH;
+    float mass = smoothstep(px*178.0, -px*178.0, y1 - (7.5 + 3.0*fbm3(d2*40.0)));
+    front = max(front, mass);
+    vec3 green = mix(vec3(0.006,0.009,0.010), mix(vec3(0.030,0.055,0.038), vec3(0.05,0.07,0.04), 1.0-uConifer), dayK);
+    vec3 cb = mix(green*1.15 + amb*0.15, haze, 1.0 - exp(-215.0*fogk) + 0.12);
+    outc.rgb = mix(outc.rgb, cb, back); outc.a = max(outc.a, back);
+    vec3 cf = green*(0.75 + 0.6*tk1*(0.4 + 0.6*dayK))*(0.75 + 0.5*fbm3(vec2(az, e)*320.0)) + amb*0.08*tk1;
+    cf = mix(cf, haze, 1.0 - exp(-178.0*fogk));
+    // snow settles on the branches
+    cf = mix(cf, mix(vec3(0.05,0.06,0.08), vec3(0.62,0.66,0.70), dayK), uSnow*0.35*tk1);
+    outc.rgb = mix(outc.rgb, cf, front); outc.a = max(outc.a, front);
+    // the strip of shore under the trees
+    float shore = smoothstep(-1.5/175.0 - px, -1.5/175.0 + px, e)*step(e, 0.0);
+    outc.rgb = mix(outc.rgb, mix(green*0.7, haze, 0.25), shore*(1.0-front));
+    outc.a = max(outc.a, shore);
+    return outc;
+  }
+  if(uPlace < 2.5){
+    // ---------------- QUIET COURTYARD: low houses around, trees, a lamp, warm windows
+    if(e > 0.24) return vec4(0.0);
+    float yardD = 125.0;
+    float n = 28.0;
+    float u = az*(n/6.2831853) + 0.31;
+    float c = floor(u);
+    float h = hash12(vec2(c, 51.0)), h2 = hash12(vec2(c, 52.0)), h3 = hash12(vec2(c, 53.0));
+    float D = yardD + (h - 0.5)*50.0;
+    float xn = (fract(u) - 0.5)*2.0;                    // -1..1 across the building
+    float xm = (fract(u) - 0.5)*(6.2831853/n)*D;         // metres across
+    float y = e*D + uCamH;
+    float floors = 2.0 + floor(h2*5.0);
+    float H = floors*3.1 + 0.5;
+    // low houses have pitched roofs; blocks have flat roofs with a stair hut here and there
+    float roof = H + step(floors, 3.5)*step(0.4, h3)*3.4*(1.0 - abs(xn))
+               + step(3.5, floors)*step(0.6, h3)*3.0*step(abs(xn - (h3 - 0.8)*2.0), 0.16);
+    float pxm = px*D;
+    float gap = smoothstep(0.955, 0.935, abs(xn));     // narrow passages between houses
+    float wall = smoothstep(roof + pxm, roof - pxm, y)*gap;
+    vec3 plaster = mix(vec3(0.46,0.40,0.33), vec3(0.42,0.43,0.45), h3);
+    vec3 wc = plaster*mix(0.020, 0.62, dayK);
+    // windows: a grid of panes on every floor
+    float fl = floor(y/3.1);
+    float fy = y - fl*3.1;
+    float ci = floor((xm + 200.0)/3.3);
+    float fx = (xm + 200.0) - ci*3.3;
+    float win = smoothstep(0.9 - pxm, 0.9 + pxm, fy)*smoothstep(2.35 + pxm, 2.35 - pxm, fy)
+              * smoothstep(1.0 - pxm, 1.0 + pxm, fx)*smoothstep(2.35 + pxm, 2.35 - pxm, fx)
+              * step(y, H - 0.6) * step(abs(xm), (6.2831853/n)*D*0.5 - 2.2);
+    float hw = hash12(vec2(ci*7.0 + c*131.0, fl));
+    float slowT = floor(uTime/90.0 + hw*13.0);
+    float lit = step(hash12(vec2(hw*91.0, slowT)), 0.38*nightK);
+    vec3 warm = mix(vec3(1.0,0.66,0.34), vec3(0.70,0.78,1.0)*0.75, step(0.86, hw));
+    vec3 glass = mix(vec3(0.004,0.005,0.008), haze*0.45, dayK);
+    vec3 pane = mix(glass, warm*(0.55 + 0.45*hw), lit);
+    wc = mix(wc, pane, win);
+    // where the roof meets the sky
+    wc = mix(wc, haze, 1.0 - exp(-D*fogk));
+    outc = vec4(wc, wall);
+    // trees in the yard, in front of the houses
+    float tk;
+    float tr = treeLayer(az, e, 80.0, 21.0, 78.0, 6.5, 5.0, 0.06, 0.5, px, tk);
+    vec3 leaf = mix(vec3(0.016,0.020,0.020), vec3(0.06,0.09,0.05), dayK);
+    leaf *= 0.8 + 0.4*tk;
+    // the lamp lights the crowns from below
+    leaf *= 0.7 + 0.6*fbm3(vec2(az, e)*160.0);      // clumps of leaves in light and shade
+    outc.rgb = mix(outc.rgb, mix(leaf, haze, 1.0 - exp(-78.0*fogk)), tr);
+    outc.a = max(outc.a, tr);
+    // ground between the pond and the houses: grass and paving in the dark
+    float g0 = -uCamH/26.0;
+    float gD = uCamH/max(-e, 1e-4);
+    float ground = step(g0, e)*step(e, 0.0)*(1.0 - outc.a);
+    vec3 gc = mix(vec3(0.008,0.010,0.010), vec3(0.10,0.13,0.08), dayK);
+    outc.rgb = mix(outc.rgb, gc, ground); outc.a = max(outc.a, ground);
+    // one street lamp across the yard
+    float la = 0.05, lD = 48.0, lH = 4.5;
+    vec2 lp = vec2((az - la)*lD, e*lD + uCamH - lH);
+    float lr = length(lp);
+    float post = smoothstep(0.09 + px*lD, 0.09 - px*lD, abs(lp.x))*step(lp.y, 0.0)*step(-lH, lp.y);
+    outc.rgb = mix(outc.rgb, vec3(0.01), post*0.9); outc.a = max(outc.a, post);
+    float bulb = nightK*(exp(-lr*lr*40.0)*2.4 + 0.10/(1.0 + lr*lr*0.9));
+    glow += vec3(1.0,0.72,0.40)*bulb;
+    // the town's glow on low clouds
+    glow += vec3(0.30,0.20,0.12)*0.05*exp(-max(e, 0.0)*10.0)*nightK*step(0.0, e);
+    return outc;
+  }
+  // ---------------- CITY ROOFTOP: the city below, towers around, a pool at your feet
+  float edgeE = -uCamH/26.0;
+  if(e > 0.20 || e < edgeE - px) return vec4(0.0);
+  float yG = 92.0;                                     // the roof is this high above the streets
+  vec3 sodium = vec3(1.0,0.58,0.24), led = vec3(0.85,0.90,1.0);
+  // towers
+  float n = 150.0;
+  float u = az*(n/6.2831853) + 0.13;
+  float c = floor(u);
+  float bestD = 1e5; float tA = 0.0; vec3 tC = vec3(0.0);
+  for(int k=-1;k<=1;k++){
+    float ci = c + float(k);
+    float h = hash12(vec2(ci, 71.0));
+    if(h > 0.36) continue;
+    float h2 = hash12(vec2(ci, 72.0)), h3 = hash12(vec2(ci, 73.0));
+    float D = 380.0 + 1300.0*h2;
+    if(D > bestD) continue;
+    float Ht = 18.0 + 210.0*h3*h3;                     // above your eye
+    float wm = 16.0 + 30.0*hash12(vec2(ci, 74.0));
+    float xm = (u - ci - 0.5 - (h - 0.18)*1.6)*(6.2831853/n)*D;
+    float yE = e*D;
+    float pxm = px*D;
+    float a = smoothstep(wm*0.5 + pxm, wm*0.5 - pxm, abs(xm))*smoothstep(Ht + pxm, Ht - pxm, yE);
+    if(a < 0.01) continue;
+    bestD = D; tA = a;
+    // windows: floors of 3.6 m, bays of 3 m; far away they melt into an even glow
+    float fl = floor((yE + yG)/3.6);
+    float bay = floor((xm + 100.0)/3.0);
+    float hw = hash12(vec2(bay + ci*17.0, fl));
+    float litF = 0.30*nightK;
+    float lit = step(hash12(vec2(hw*53.0, floor(uTime/120.0 + hw*9.0))), litF*1.4);
+    float fy = fract((yE + yG)/3.6), fx = fract((xm + 100.0)/3.0);
+    float pane = step(0.25, fy)*step(fy, 0.85)*step(0.12, fx)*step(fx, 0.88);
+    float far = smoothstep(0.7, 1.8, pxm);
+    float lum = mix(pane*lit, 0.42*litF, far);
+    float side = 0.75 + 0.5*step(0.0, xm)*step(0.0, uSun.x*rd.z - uSun.z*rd.x);   // the face turned to the sun
+    vec3 skin = mix(vec3(0.008,0.009,0.013), vec3(0.045,0.060,0.080)*(0.75 + 0.5*h2)*side*mix(1.0, 1.5, pane), dayK);
+    vec3 wc = mix(skin, mix(vec3(1.0,0.74,0.46), vec3(0.82,0.9,1.0), step(0.7, hw)), clamp(lum, 0.0, 1.0)*0.85);
+    // the aircraft warning light on tall towers
+    if(Ht > 120.0){
+      float bl = length(vec2(xm, yE - Ht - 0.8))/max(pxm*1.4, 0.8);
+      glow += vec3(1.0,0.12,0.06)*exp(-bl*bl)*(0.5 + 0.5*step(0.5, fract(uTime*0.55 + h*3.0)))*1.4;
+    }
+    tC = mix(wc, haze, (1.0 - exp(-D*fogk*0.4))*mix(0.35, 0.7, dayK));
+  }
+  // the city spread out below the horizon
+  vec3 city = vec3(0.0); float ca = 0.0;
+  if(e < 0.0){
+    float dist = (yG + uCamH)/(-e);
+    float hzK = 1.0 - exp(-dist*(0.00012 + 0.0015*mistK));
+    // a myriad of points; the farther, the denser and fainter
+    vec2 q = vec2(az, e)/(px*2.4);
+    vec2 cl = floor(q); vec2 f = fract(q) - 0.5;
+    float hp = hash12(cl);
+    vec2 o = vec2(hash12(cl + 1.3), hash12(cl + 2.9)) - 0.5;
+    float pt = smoothstep(0.45, 0.0, length(f - o*0.6))*step(hp, mix(0.35, 0.8, hzK));
+    vec3 pc = mix(sodium, led, step(0.62, hash12(cl + 5.1)))*(0.35 + 1.4*pow(hash12(cl + 7.7), 3.0));
+    // avenues: straight rows of lamps running away from you, and cross streets
+    float av = 0.0;
+    float ua = az*(26.0/6.2831853);
+    float ai = floor(ua);
+    float aoff = (hash12(vec2(ai, 3.0)) - 0.5)*0.5;
+    float da = abs(fract(ua) - 0.5 - aoff)*(6.2831853/26.0);
+    av += smoothstep(px*1.2 + 9.0/dist, 0.0, da)*step(0.35, hash12(vec2(ai, 4.0)));
+    // cross streets every ~180 m, drawn only while they are more than a few pixels apart
+    float kS = floor(dist/180.0 + 0.5);
+    float eS = -(yG + uCamH)/max(kS*180.0, 1.0);
+    float sep = (yG + uCamH)*180.0/(dist*dist);
+    float lampRow = 0.5 + 0.5*step(0.5, fract(az*dist/28.0));
+    av += smoothstep(px*1.1, 0.0, abs(e - eS))*smoothstep(px*3.0, px*8.0, sep)*step(0.45, hash12(vec2(kS, 9.0)))*0.7*lampRow;
+    float gl = (0.05 + 0.10*hzK)*nightK;
+    city = vec3(0.30,0.16,0.07)*gl + (pc*pt*0.55 + sodium*av*0.65)*nightK*(1.0 - hzK*0.65);
+    // by day: roofs and streets in the haze
+    vec2 gp = d2*dist;
+    vec3 dayC = mix(vec3(0.36,0.35,0.33), vec3(0.26,0.30,0.27), fbm3(gp*0.004))*(0.75 + 0.35*vnoise(gp*0.03));
+    city = mix(city, dayC*0.5, dayK);
+    city = mix(city, haze, hzK*mix(0.55, 0.75, dayK));
+    ca = smoothstep(edgeE - px, edgeE + px, e);
+    // the stone edge of the pool, catching the light
+    float lip = exp(-pow((e - edgeE)/(px*1.2), 2.0));
+    city = mix(city, mix(vec3(0.05,0.05,0.06), vec3(0.62,0.60,0.56), dayK), lip*0.7);
+  }
+  outc = vec4(mix(city, tC, tA), max(ca, tA));
+  // the city's light on the underside of the air
+  glow += vec3(0.55,0.32,0.16)*0.075*exp(-max(e, 0.0)*7.0)*nightK*step(0.0, e)*(1.0 - tA);
+  return outc;
+}
+`;
+
   // ---------------------------------------------------------------- WORLD (sky + water)
   const WORLD_FRAG = COMMON + `
 uniform vec3 uSun;          // sun direction (y = elevation)
@@ -418,6 +661,7 @@ uniform float uMist;
 uniform float uWind;
 uniform float uSplit;       // 1 = sharp elements are drawn by the native-resolution pass
 uniform vec3 uFlash;        // lightning: intensity, screen-x of the bolt's cloud, unused
+` + LAND + `
 
 const float PI = 3.14159265;
 
@@ -599,7 +843,12 @@ void main(){
 
   vec3 col;
   float tHit = 1e4;
-  if(rd.y < -0.0005){
+  float pxr = 1.0/(1.45*uRes.y);
+  float dayL = smoothstep(-0.12, 0.22, uSun.y);
+  // the colour of the air at the horizon (without the sun's disc) for aerial perspective on the land
+  vec3 haze = uPlace > 0.5 ? skyCol(normalize(vec3(rd.x, 0.02, rd.z)), false, 1.0) : vec3(0.0);
+  float edgeD = placeEdge();
+  if(rd.y < -0.0005 && -ro.y/rd.y < edgeD){
     float t = -ro.y/rd.y;
     tHit = t;
     vec3 p = ro + rd*t;
@@ -608,7 +857,15 @@ void main(){
     float fres = 0.02 + 0.98*pow(1.0 - ndv, 5.0);
     vec3 rr = reflect(rd, n);
     rr.y = abs(rr.y);
-    vec3 refl = skyCol(rr, true, 0.0);
+    // the sun behind the trees or houses casts no glitter and no mirror image on the water
+    float sunOpen = 1.0;
+    if(uPlace > 0.5 && uSun.y < 0.3){ vec3 gs; sunOpen = 1.0 - placeLand(uSun, pxr*3.0, dayL, haze, 0.0, gs).a; }
+    vec3 refl = skyCol(rr, true, (1.0 - sunOpen)*uSplit);
+    if(uPlace > 0.5){
+      vec3 gr;
+      vec4 lr = placeLand(rr, pxr*1.6, dayL, haze, uMist, gr);
+      refl = mix(refl + gr, lr.rgb, lr.a);
+    }
     refl += emissive(p, rr, 100.0, 0.0);
     float dayK = smoothstep(-0.12, 0.22, uSun.y);
     vec3 deep = mix(vec3(0.006,0.016,0.035), vec3(0.03,0.11,0.15), dayK);
@@ -622,7 +879,7 @@ void main(){
     vec3 hS = normalize(uSun - rd);
     float sunVis = smoothstep(-0.05, 0.03, uSun.y);
     float lowSun = 1.0 - smoothstep(0.15, 0.6, uSun.y);
-    float clear = 1.0 - max(uRain, uSnow*0.8)*0.9;
+    float clear = (1.0 - max(uRain, uSnow*0.8)*0.9)*sunOpen;
     col += vec3(1.0,0.9,0.75) * pow(max(dot(n, hS),0.0), mix(2400.0, 900.0, lowSun)) * mix(2.5, 9.0, lowSun) * sunVis * clear;
     col += vec3(1.0,0.85,0.7) * pow(max(dot(n, hS),0.0), 90.0) * 0.18 * sunVis * clear;
     vec3 hM = normalize(uMoon - rd);
@@ -630,6 +887,14 @@ void main(){
     // light from emitters onto the water (diffuse pools)
     if(uOrbCol.w>0.0){ float d=distance(p.xz,uOrb.xz); col += uOrbCol.rgb*uOrbCol.w*0.10/(1.0+d*d*1.2); }
     if(uFlame.w>0.0){ float d=distance(p.xz,uFlame.xz); col += vec3(1.0,0.6,0.3)*uFlame.w*0.12/(1.0+d*d*6.0); }
+    // a campfire on the bank beside you: its warm, breathing light on the near water
+    if(uFire > 0.0){
+      float fl = 0.78 + 0.14*sin(uTime*9.1) + 0.08*sin(uTime*23.7 + 1.3) + 0.1*(vnoise(vec2(uTime*6.0, 0.5)) - 0.5);
+      float d = distance(p.xz, vec2(-1.7, 0.9));
+      col += vec3(1.0,0.46,0.16)*uFire*fl*0.30/(1.0 + d*d*0.55)*(0.55 + 0.45*(1.0 - dayL));
+      vec3 hF = normalize(normalize(vec3(-1.7, 0.5, 0.9) - p) - rd);
+      col += vec3(1.0,0.55,0.25)*pow(max(dot(n, hF), 0.0), 300.0)*uFire*fl*1.6*(1.0 - dayL*0.7);
+    }
     // scan band
     if(uBand.z > 0.0){
       float bd = abs(t*dot(rd, vec3(sin(uYaw),0.0,cos(uYaw))) - uBand.x);
@@ -639,7 +904,15 @@ void main(){
     float fog = 1.0 - exp(-t*0.018);
     col = mix(col, skyCol(normalize(vec3(rd.x, 0.02, rd.z)), false, 0.0), fog);
   } else {
-    col = skyCol(rd, true, 1.0);
+    col = rd.y > 0.0 || uPlace < 0.5 ? skyCol(rd, true, 1.0) : haze;
+  }
+  float landA = 0.0;
+  if(uPlace > 0.5 && (rd.y >= -0.0005 || -ro.y/rd.y >= edgeD)){
+    vec3 gl;
+    vec4 ld = placeLand(rd, pxr, dayL, haze, uMist, gl);
+    col = mix(col + gl, ld.rgb, ld.a);
+    if(ld.a > 0.5) tHit = min(edgeD*1.5, 400.0);
+    landA = ld.a;
   }
   col += emissive(ro, rd, 1e5, 1.0);
   // low mist hugging the water
@@ -647,7 +920,7 @@ void main(){
   vec3 mistC = mix(vec3(0.10,0.12,0.18), vec3(0.86,0.88,0.90), dayK2);
   float hz = exp(-abs(rd.y)*mix(40.0, 6.0, uMist));
   float mf = hz * (0.55 + 0.45*fbm3(vec2(rd.x/(abs(rd.y)+0.05)*0.3 + uTime*0.03*(0.4+uWind), rd.y*8.0)));
-  float mistA = clamp(mf*(0.25 + uMist*0.8), 0.0, 0.92);
+  float mistA = clamp(mf*(0.25 + uMist*0.8), 0.0, 0.92)*(1.0 - landA*0.85);
   // real fog: a volume lying on the water. Light is lost with distance (Beer–Lambert), the far
   // shore and the sky dissolve, and the sun or moon glows through it as a pale disc. Density is
   // patchy and drifts with the wind, so banks of fog slowly cross the water.
@@ -732,6 +1005,7 @@ uniform float uStarK;
 uniform float uRain;
 uniform float uSnow;
 uniform float uWind;
+` + LAND + `
 const float PI = 3.14159265;
 
 vec4 sampleCR(vec2 uv){
@@ -788,7 +1062,10 @@ void main(){
   float over = max(uRain, uSnow*0.85);
   float dayK = smoothstep(-0.12, 0.22, s);
   vec3 add = vec3(0.0);
-  if(rd.y > 0.0){
+  // the place's trees, houses and towers stand in front of the sky
+  float open = 1.0;
+  if(uPlace > 0.5 && rd.y > 0.0){ vec3 gl; open = 1.0 - placeLand(rd, px, dayK, vec3(0.0), 0.0, gl).a; }
+  if(rd.y > 0.0 && open > 0.0){
     // sun disc with limb darkening
     float cs = dot(rd, uSun);
     if(cs > 0.98){
@@ -802,14 +1079,14 @@ void main(){
       float limb = 0.42 + 0.58*pow(mu, 0.55);         // limb darkening (I(mu) ≈ 1 − 0.6(1 − mu))
       float dOut = max(ang - R, 0.0);
       float corona = exp(-dOut/0.0035)*0.55 + exp(-dOut/0.018)*0.14;
-      add += sunC*(disc*limb*3.2 + (1.0-disc)*corona)*vis;
+      add += sunC*(disc*limb*3.2 + (1.0-disc)*corona)*vis*open;
     }
     float nightK = 1.0 - dayK;
     if(nightK > 0.01){
       // stars
       float stv = starField(rd, 170.0, 0.93)*(0.65+0.35*sin(uTime*1.7+rd.x*517.0))*smoothstep(0.0,0.25,rd.y);
       float starK = smoothstep(-0.04, -0.2, s);
-      if(stv*starK > 0.002) add += vec3(0.9,0.93,1.0)*stv*starK*1.9*uStarK*(1.0-cloudAt(rd));
+      if(stv*starK > 0.002) add += vec3(0.9,0.93,1.0)*stv*starK*1.9*uStarK*(1.0-cloudAt(rd))*open;
       // the Moon
       float md = dot(rd, uMoon);
       if(md > 0.99 && uMoon.y > -0.02){
@@ -835,7 +1112,7 @@ void main(){
           vec3 mc = vec3(0.98,0.97,0.93)*alb*(lit*1.55 + earthshine);
           float vis = smoothstep(-0.02,-0.15,s) * smoothstep(-0.02, 0.02, uMoon.y);
           float occ = cloudAt(rd);
-          float a = edge*vis*(1.0 - occ*0.92)*(1.0 - over*0.9)*veil;
+          float a = edge*vis*(1.0 - occ*0.92)*(1.0 - over*0.9)*veil*open;
           // the unlit limb is not a dark disc: the sky's own glow lies in front of it,
           // so moonlight only ever adds to the sky (plus the faint earthshine).
           vec3 m = aces(mc*1.05);
@@ -986,6 +1263,10 @@ void main(){
   }
 
   // ---------------------------------------------------------------- World class
+  const PLACES = ["shore", "forest", "yard", "roof"];
+  const PLACE_EDGE = [1e5, 175, 26, 26];
+  // a city's own light washes out the faint stars
+  const STAR_K = [1, 1, 0.72, 0.3];
   class LivingWorld {
     constructor(canvas) {
       this.canvas = canvas;
@@ -1019,6 +1300,7 @@ void main(){
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
         sunOverride: null,
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
+        place: 0, fire: 0, fireT: 0, conifer: 0.7,
         rain: 0, rainT: 0, snow: 0, snowT: 0, storm: 0, flash: 0, flashX: 0, nextFlash: 4, mist: 0.15, mistT: 0.15, wind: 0.3, windT: 0.3,
       };
       this.intro = null;
@@ -1211,13 +1493,29 @@ void main(){
         gl.uniform1f(p.u.uTilt, P.tilt + P.devTilt);
         gl.uniform1f(p.u.uCamH, P.camH);
         gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
-        gl.uniform1f(p.u.uStarK, 1 - Math.max(P.rain, P.snow));
+        gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place]);
+      gl.uniform1f(p.u.uPlace, P.place);
+      gl.uniform1f(p.u.uFire, P.fire);
+      gl.uniform1f(p.u.uConifer, P.conifer);
         gl.uniform1f(p.u.uRain, P.rain);
         gl.uniform1f(p.u.uSnow, P.snow);
         gl.uniform1f(p.u.uWind, P.wind);
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
+
+    // the place around the water: "shore" | "forest" | "yard" | "roof"
+    setPlace(kind, opts = {}) {
+      const i = Math.max(0, PLACES.indexOf(kind));
+      this.params.place = i;
+      this.place = PLACES[i];
+      // spruce and pine in the north, broadleaf crowns towards the tropics
+      const lat = Math.abs(typeof opts.lat === "number" ? opts.lat : this.geo.lat);
+      this.params.conifer = clamp((lat - 28) / 26, 0.05, 0.92);
+      this.set("fire", kind === "forest" ? 1 : 0);
+    }
+    // where the water ends, in metres (stones and lilies stay on the water)
+    waterEdge() { return PLACE_EDGE[this.params.place] || 1e5; }
 
     setGeo(geo) {
       if (geo && typeof geo.lat === "number") this.geo = geo;
@@ -1594,6 +1892,7 @@ void main(){
       P.snow = damp(P.snow, P.snowT, 0.6, dt);
       P.mist = damp(P.mist, P.mistT, 0.6, dt);
       P.wind = damp(P.wind, P.windT, 0.8, dt);
+      P.fire = damp(P.fire, P.fireT, 0.7, dt);
       // storm: irregular flashes (a main stroke and 1–3 return strokes), thunder arrives later
       P.flash *= Math.exp(-dt * 9);
       if (P.storm > 0.5 && P.rain > 0.5) {
@@ -1659,7 +1958,10 @@ void main(){
       gl.uniform1f(p.u.uCamH, P.camH);
       gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
       gl.uniform1f(p.u.uReveal, P.reveal);
-      gl.uniform1f(p.u.uStarK, 1 - Math.max(P.rain, P.snow));
+      gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place]);
+      gl.uniform1f(p.u.uPlace, P.place);
+      gl.uniform1f(p.u.uFire, P.fire);
+      gl.uniform1f(p.u.uConifer, P.conifer);
       gl.uniform1f(p.u.uRain, P.rain);
       gl.uniform1f(p.u.uSnow, P.snow);
       gl.uniform1f(p.u.uMist, P.mist);
