@@ -551,3 +551,39 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
 .scan-glint.quiet::after { background: linear-gradient(to bottom, rgba(170, 205, 245, .3), rgba(170, 205, 245, 0)); }
 .scan-glint.past { opacity: .28; }
 @keyframes scanTwinkle { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+
+/* ---- programs as one walk: the path on the arrive screen, steps without cards, the stones between */
+.path { gap: 4px 2px; }
+.path .pp { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 2px 4px; font-size: 13px; color: var(--ink-soft); text-shadow: var(--shadow-text); }
+.path .arr { width: 9px; height: 6px; border-radius: 50%; margin: 0 3px; opacity: .55;
+  background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.75), rgba(150,165,170,.55) 55%, rgba(60,70,75,.5)); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+/* inside a program the water was measured once before the first step */
+.in-prog .wv-noise { display: none; }
+/* steps that still use the classic run screen: instructions in the air, not in a framed card */
+.in-prog .ready-panel.glass { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: var(--shadow-text); padding-left: 6px; padding-right: 6px; }
+.in-prog .ready-panel ol { color: var(--ink); }
+.between .bt-air { margin-top: 8vh; text-align: center; }
+.between .bt-onward { margin-top: 18px; font-size: 13px; letter-spacing: .14em; text-transform: lowercase; color: var(--ink-faint); text-shadow: var(--shadow-text); }
+.between .bt-air .h-air { margin-top: 6px; }
+.between .bt-lead { margin: 12px auto 0; max-width: 22em; text-align: center; }
+.between .bt-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding-bottom: 8px; pointer-events: none; }
+.between .bt-walk { min-height: 1.3em; text-align: center; max-width: 22em; font-size: 13.5px; text-shadow: var(--shadow-text); }
+.between .bt-stop { pointer-events: auto; padding: 10px 16px; font-size: 13px; opacity: .8; text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 4px; }
+.between .ps.cur i { animation: psBreath 4.2s ease-in-out infinite; }
+@keyframes psBreath { 0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 230, 180, .45)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 230, 180, .9)); } }
+
+/* ---- «Тишина» / намерение дня / что отпускаю: the program's quiet steps */
+.rite-tishina .ti-kick { font-size: 12px; letter-spacing: .08em; }
+.rite-tishina .rite-center { top: 15%; }
+.rite-tishina .ti-title { font-family: var(--serif); font-size: 26px; color: var(--ink); text-shadow: var(--shadow-text); padding: 0 24px; }
+.rite-tishina .rite-word { margin-top: 18px; font-family: var(--serif); font-size: 21px; padding: 0 24px; }
+.ti-words { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+.ti-w { position: absolute; left: 0; top: 0; pointer-events: auto; transform-origin: 50% 100%; white-space: nowrap; padding: 10px 14px 6px; font-family: var(--serif); font-size: 24px; color: var(--ink); text-shadow: var(--shadow-text); background: none; border: 0; will-change: transform, opacity; opacity: 0; }
+.ti-w.chosen { color: #ffe3b0; text-shadow: 0 0 18px rgba(255, 200, 120, .8), var(--shadow-text); pointer-events: none; }
+.ti-light { position: absolute; left: 0; top: 0; width: 64px; height: 44px; transform-origin: 50% 100%; will-change: transform, opacity; }
+.ti-light i { position: absolute; left: 16px; top: 0; width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 205, 1) 0, rgba(255, 196, 120, .8) 30%, rgba(255, 170, 90, 0) 70%); animation: tiFlick 2.6s ease-in-out infinite; }
+.ti-light b { position: absolute; left: 2px; right: 2px; top: 28px; height: 14px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 200, 130, .55), rgba(255, 200, 130, 0) 70%); filter: blur(1.5px); }
+@keyframes tiFlick { 0%, 100% { opacity: .9; transform: scale(1); } 40% { opacity: 1; transform: scale(1.08); } 70% { opacity: .82; transform: scale(.96); } }
+.in-prog .scan-opt { display: none; } /* the program step sets the scan length */

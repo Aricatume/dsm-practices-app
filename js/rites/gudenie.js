@@ -250,7 +250,7 @@
       const v = (cls, html) => `<div class="wv ${cls}">${html}</div>`;
       const best = last && last.hums && last.hums.length ? Math.max(...last.hums) : 0;
       ui.verses.innerHTML = `
-        ${v("wv-title", `<div class="kicker">${esc(typo(ctx.kicker || t("hum.kicker")))}</div><h1>${esc(t("rite." + ID))}</h1><p class="wv-sub">${esc(typo(t("hum.sub")))}</p><p class="wv-scrollhint">${esc(typo(t("hum.scroll")))}<i>↓</i></p>`)}
+        ${v("wv-title", `<div class="kicker">${esc(typo(ctx.kicker || t("hum.kicker")))}</div><h1>${esc(t("rite." + ID))}</h1><p class="wv-sub">${esc(typo(ctx.stepSec ? t("hum.sub").replace(/^\S+ \S+/, `${Math.max(1, Math.round(ctx.stepSec / 60))} ${t("min")}`) : t("hum.sub")))}</p><p class="wv-scrollhint">${esc(typo(t("hum.scroll")))}<i>↓</i></p>`)}
         ${v("", `<p>${esc(typo(t("hum.vs.how")))}</p>`)}
         ${v("", `<p>${esc(typo(t("hum.vs.water")))}</p>`)}
         ${v("", `<p>${esc(typo(t("hum.vs.rings")))}</p>`)}
@@ -440,7 +440,7 @@
       }
       ctx.track("hum_done", { n: all.length, first: Math.round(first), best: Math.round(best) });
       ui.ctl.innerHTML = "";
-      const done = ctx.stoneEl({ seed: 641, w: 150, h: 88, mineral: "jade", label: t("hum.done"), cls: "main", fs: 17 });
+      const done = ctx.stoneEl({ seed: 641, w: 150, h: 88, mineral: "jade", label: ctx.doneLabel || t("hum.done"), cls: "main", fs: 17 });
       ui.ctl.appendChild(done);
       ctx.liveStone(done, () => leave(true), { delay: 1.2 });
       SN.haptic("success");

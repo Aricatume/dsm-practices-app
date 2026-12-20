@@ -756,7 +756,7 @@
       ls.set("dsm_try_v1", history.slice(-40));
       ctx.track("try_done", { still: Math.round(still), sensor: sensorLast > 0 ? 1 : 0 });
       ui.ctl.innerHTML = "";
-      const done = ctx.stoneEl({ seed: 623, w: 150, h: 88, mineral: "jade", label: t("try.done"), cls: "main", fs: 17 });
+      const done = ctx.stoneEl({ seed: 623, w: 150, h: 88, mineral: "jade", label: ctx.doneLabel || t("try.done"), cls: "main", fs: 17 });
       ui.ctl.appendChild(done);
       ctx.liveStone(done, () => leave(true), { delay: 1.2 });
       SN.haptic("success");

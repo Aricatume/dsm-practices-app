@@ -322,7 +322,7 @@
       ls.set("dsm_whm_v1", history.slice(-40));
       ctx.track("whm_done", { holds: holds.map((h) => Math.round(h)).join(","), rounds: cfg.rounds });
       ui.ctl.innerHTML = "";
-      const done = ctx.stoneEl({ seed: 613, w: 150, h: 88, mineral: "jade", label: t("whm.done"), cls: "main", fs: 17 });
+      const done = ctx.stoneEl({ seed: 613, w: 150, h: 88, mineral: "jade", label: ctx.doneLabel || t("whm.done"), cls: "main", fs: 17 });
       ui.ctl.appendChild(done);
       ctx.liveStone(done, () => leave(true), { delay: 1.2 });
       SN.haptic("success");
