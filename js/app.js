@@ -302,6 +302,16 @@
     scr.appendChild(row);
     return row;
   }
+  // a drifting row of words keeps the chosen one in sight (it would otherwise hide past the faded edge)
+  function revealOn(row) {
+    if (!row) return;
+    requestAnimationFrame(() => {
+      const on = row.querySelector(".on");
+      if (!on || row.scrollWidth <= row.clientWidth) return;
+      const r = row.getBoundingClientRect(), o = on.getBoundingClientRect();
+      if (o.right > r.right - 48 || o.left < r.left + 22) row.scrollLeft += o.left - r.left - (r.width - o.width) / 2;
+    });
+  }
   function waterTap(scr, fn) {
     const wt = document.createElement("div");
     wt.className = "water-tap";
@@ -384,6 +394,7 @@
     ask.className = "needs layer";
     ask.innerHTML = `<div class="needs-q">${esc(t("need.q"))}</div><div class="needs-row">${window.DSMAtlas.NEEDS.map((n) => `<button type="button" data-n="${n}" class="leaf ${n === need ? "on" : ""}"><i>${NEED_ICON[n]}</i>${esc(t(`need.${n}`))}</button>`).join("")}</div>`;
     scr.appendChild(ask);
+    revealOn(ask.querySelector(".needs-row"));
 
     const field = document.createElement("div");
     field.className = "home-stones";
@@ -505,14 +516,18 @@
   SCREENS.choose = (scr, params) => {
     flora.setMode("soft");
     scr.classList.add("scroll");
-    navRow(scr);
+    const nav = navRow(scr);
     const tab = params.tab || "practices";
+    // the two shores are words hanging between the back and home stones, not a segmented control
     const wrap = document.createElement("div");
-    wrap.className = "layer";
-    wrap.innerHTML = `
-      <div class="seg"><button data-t="practices" class="${tab === "practices" ? "on" : ""}">${esc(t("choose.practices"))}</button>
-      <button data-t="programs" class="${tab === "programs" ? "on" : ""}">${esc(t("choose.programs"))}</button></div>`;
-    scr.appendChild(wrap);
+    wrap.className = "seg seg-main";
+    wrap.innerHTML = `<button data-t="practices" class="${tab === "practices" ? "on" : ""}">${esc(t("choose.practices"))}</button><button data-t="programs" class="${tab === "programs" ? "on" : ""}">${esc(t("choose.programs"))}</button>`;
+    nav.insertBefore(wrap, nav.lastChild);
+    // long names (Vietnamese, German) shrink a little instead of touching the stones
+    requestAnimationFrame(() => {
+      let fs = parseFloat(getComputedStyle(wrap.firstChild).fontSize) || 20;
+      while (wrap.scrollWidth > wrap.clientWidth + 1 && fs > 13) { fs -= 1; wrap.querySelectorAll("button").forEach((b) => (b.style.fontSize = `${fs}px`)); }
+    });
     wrap.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.t === tab) return;
       SN.haptic("select");
@@ -536,7 +551,7 @@
     chips.className = "needs-row chips-row layer";
     const label = (v) => (plane === "need" ? `${NEED_ICON[v]} ${t(`need.${v}`)}` : plane === "element" ? t(`el.${v}`) : t(`depth.${v}`));
     chips.innerHTML = vals.map((v) => `<button type="button" class="leaf ${String(v) === String(val) ? "on" : ""}" data-v="${v}">${esc(label(v))}</button>`).join("");
-    if (vals.length) scr.appendChild(chips);
+    if (vals.length) { scr.appendChild(chips); revealOn(chips); }
     const search = document.createElement("input");
     search.className = "search layer";
     search.type = "search";
