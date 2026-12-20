@@ -14752,7 +14752,7 @@
       "sort_order": 15,
       "title": "Нейроперезагрузка и координация",
       "emoji": "🧠",
-      "duration_min": 40,
+      "duration_min": 31,
       "time_of_day": "в любое время",
       "frequency": "по желанию",
       "group": "deep",
@@ -14812,8 +14812,8 @@
           "practice_id": "fiziologicheskij-vzdoh",
           "title": "Физиологический вздох",
           "emoji": "🌬️",
-          "duration_sec": 600,
-          "note": "+  — 10 мин"
+          "duration_sec": 60,
+          "note": "1 мин"
         },
         {
           "kind": "custom",

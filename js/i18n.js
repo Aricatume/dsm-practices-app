@@ -662,6 +662,26 @@
   Object.assign(D.ja, { "two.gaze": "視線", "two.attn": "注意", "two.e.orbit": "円を時計回りにたどる", "two.e.center": "中心にやわらかくとどまる", "two.e.soft": "やわらかく、中心の向こうを見る", "two.e.still": "閉じるか、中心で静止", "two.a.with": "視線と一緒に動く", "two.a.center": "中心で静かにとどまる", "two.a.cw": "円を時計回りにすべる", "two.a.ccw": "反時計回りにすべる", "two.a.field": "視野全体を同時に受けとる", "two.a.here": "今どこにあるかに気づく", "two.a.small": "目の前の小さな円", "two.a.snag": "大きな円：どこで引っかかるかに気づく", "two.a.home": "からだへ戻って落ち着く" });
   Object.assign(D.ko, { "two.gaze": "시선", "two.attn": "주의", "two.e.orbit": "원을 시계 방향으로 따라간다", "two.e.center": "중심에 부드럽게 머문다", "two.e.soft": "부드럽게, 중심을 통과해 본다", "two.e.still": "감거나 중심에 고요히", "two.a.with": "시선과 함께 움직인다", "two.a.center": "중심에 고요히 머문다", "two.a.cw": "원을 따라 시계 방향으로 미끄러진다", "two.a.ccw": "반시계 방향으로 미끄러진다", "two.a.field": "시야 전체를 한꺼번에 담는다", "two.a.here": "지금 어디 있는지 알아차린다", "two.a.small": "눈앞 가까이 작은 원", "two.a.snag": "큰 원: 어디서 걸리는지 알아차린다", "two.a.home": "몸으로 다시 내려앉는다" });
 
+  // «Туман над водой» — physiological sigh
+  Object.assign(D.en, { "rite.fiziologicheskij-vzdoh": "Physiological sigh", "sigh.kicker": "Breath · mist over the water", "sigh.vs.sub": "one minute · five sighs",
+    "sigh.vs.how": "Breathe in through the nose. Without breathing out, take one more short sip of air, to the very top. Then breathe out slowly through the mouth, until it's all gone.",
+    "sigh.vs.touch": "A finger on the water is the inhale. Lift it and press again — the top-up sip. Let go — the long exhale. Or don't touch at all: the sound and the water will lead.",
+    "sigh.vs.safe": "Sit or stand, nothing tight on the belly. Dizzy or short of air — breathe normally for a minute, then without the top-up.",
+    "sigh.vs.noise": "How wound up are you right now, 0 to 10? The water will show it.",
+    "sigh.o.min": "{n} min", "sigh.o.micOff": "don't listen", "sigh.o.micOn": "listen to my exhale",
+    "sigh.last": "last time your exhale reached {s} s",
+    "sigh.hint1": "finger on the water — inhale", "sigh.in": "in through the nose", "sigh.sip": "a little more", "sigh.out": "slowly out through the mouth",
+    "sigh.longer": "the exhale may grow longer by itself", "sigh.after": "clear water", "sigh.outs": "exhale: {a} s → {b} s" });
+  Object.assign(D.ru, { "rite.fiziologicheskij-vzdoh": "Физиологический вздох", "sigh.kicker": "Дыхание · туман над водой", "sigh.vs.sub": "одна минута · пять вздохов",
+    "sigh.vs.how": "Вдох носом. Не выдыхая, ещё один короткий глоток воздуха — доверху. И медленный выдох ртом, до конца.",
+    "sigh.vs.touch": "Палец на воде — вдох. Оторви и сразу прижми снова — дозахват. Отпусти — долгий выдох. Можно не касаться вовсе: поведут звук и вода.",
+    "sigh.vs.safe": "Сидя или стоя, живот свободен. Закружилась голова или не хватает воздуха — минуту дыши обычно, дальше без дозахвата.",
+    "sigh.vs.noise": "Насколько ты сейчас взведён, от 0 до 10? Вода покажет.",
+    "sigh.o.min": "{n} мин", "sigh.o.micOff": "не слушать", "sigh.o.micOn": "слушать мой выдох",
+    "sigh.last": "в прошлый раз выдох дошёл до {s} с",
+    "sigh.hint1": "палец на воду — вдох", "sigh.in": "вдох носом", "sigh.sip": "ещё чуть-чуть", "sigh.out": "медленно выдыхай ртом",
+    "sigh.longer": "выдох может стать длиннее сам", "sigh.after": "ясная вода", "sigh.outs": "выдох: {a} с → {b} с" });
+
   function t(key, vars) {
     let s = (D[current] && D[current][key]) ?? D.en[key] ?? key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
