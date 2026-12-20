@@ -529,6 +529,7 @@
 
   return {
     unlock,
+    getContext: ensureContext,
     enableIOSPlaybackSession,
     setEnabled,
     isEnabled,
