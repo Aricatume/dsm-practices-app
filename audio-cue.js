@@ -215,7 +215,7 @@
           const w = Math.random() * 2 - 1;
           b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
           br = (br + 0.02 * w) / 1.02;
-          d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.07 + br * 1.6;
+          d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.11 + w * 0.05 + br * 0.25;
         }
         // seamless loop: crossfade the tail into the head
         const xf = Math.floor(c.sampleRate * 0.08);
@@ -234,13 +234,13 @@
       let v;
       if (isInhale) {
         // soft onset, fuller towards the top, gentle close
-        const rise = Math.sin(Math.min(1, u / 0.78) * Math.PI * 0.5);
+        const rise = Math.sin(Math.min(1, u / 0.72) * Math.PI * 0.5);
         const close = u > 0.78 ? Math.cos(((u - 0.78) / 0.22) * Math.PI * 0.5) : 1;
         v = Math.pow(rise, 1.6) * close;
       } else {
         // a let-go: quick opening, long sigh that fades to nothing
-        const open = Math.sin(Math.min(1, u / 0.14) * Math.PI * 0.5);
-        v = open * Math.pow(1 - u, 1.35) * (1 + 0.25 * Math.exp(-u * 6));
+        const open = Math.sin(Math.min(1, u / 0.32) * Math.PI * 0.5);
+        v = Math.pow(open, 1.4) * Math.pow(1 - u, 1.1);
       }
       wv += (Math.sin(seed + i * 0.9) * 0.5 + (Math.random() - 0.5)) * 0.08;
       wv *= 0.85; wob += wv; wob *= 0.9;
@@ -284,23 +284,23 @@
           const now = c.currentTime + 0.01;
           const src = c.createBufferSource();
           src.buffer = buf; src.loop = true;
-          const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 140; hp.Q.value = 0.5;
+          const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 420; hp.Q.value = 0.5;
           const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.35;
-          const top = (isInhale ? 1500 : 1150) * (1.15 - warmth * 0.45);
+          const top = (isInhale ? 4200 : 3300) * (1.1 - warmth * 0.3);
           if (isInhale) {
-            lp.frequency.setValueAtTime(top * 0.6, now);
+            lp.frequency.setValueAtTime(top * 0.75, now);
             lp.frequency.linearRampToValueAtTime(top, now + dur * 0.8);
           } else {
             lp.frequency.setValueAtTime(top, now);
-            lp.frequency.exponentialRampToValueAtTime(top * 0.45, now + dur);
+            lp.frequency.exponentialRampToValueAtTime(top * 0.6, now + dur);
           }
           // a very wide, barely moving "mouth" resonance — body, not whistle
-          const pk = c.createBiquadFilter(); pk.type = "peaking"; pk.Q.value = 0.7; pk.gain.value = 4;
+          const pk = c.createBiquadFilter(); pk.type = "peaking"; pk.Q.value = 0.5; pk.gain.value = -5;
           pk.frequency.setValueAtTime(isInhale ? 520 : 620, now);
           pk.frequency.linearRampToValueAtTime(isInhale ? 640 : 480, now + dur);
           const gain = c.createGain();
           gain.gain.setValueAtTime(0, now);
-          const peak = 0.04 + level * 0.11;
+          const peak = 0.03 + level * 0.07;
           const curve = breathCurve(isInhale, 96, Math.random() * 10).map((v) => v * peak);
           gain.gain.setValueCurveAtTime(curve, now, dur);
           const fader = c.createGain();
