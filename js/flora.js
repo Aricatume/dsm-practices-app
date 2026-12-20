@@ -343,7 +343,7 @@
       for (const f of this.fireflies) {
         f.x += Math.sin(t * f.sp + f.ph) * 10 * dt;
         f.y += Math.cos(t * f.sp * 1.3 + f.ph) * 8 * dt;
-        const a = Math.max(0, Math.sin(t * 1.3 * f.sp + f.ph)) * night;
+        const a = Math.max(0, Math.sin(t * 1.3 * f.sp + f.ph)) * night * (this.world.params.floraFlies == null ? 1 : this.world.params.floraFlies); // a rite can quiet them
         if (a < 0.02) continue;
         const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 14);
         g.addColorStop(0, `rgba(230,255,170,${a})`);
