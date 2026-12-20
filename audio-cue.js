@@ -202,29 +202,28 @@
   // A breath is air, not a tone. Soft, close, unhurried: brown+pink air through a wide, barely moving
   // "mouth" filter, an asymmetric human envelope with tiny irregularities, and no pitch that climbs.
   // Consecutive breaths overlap by a few hundred ms instead of being cut, so nothing clicks.
-  let airBuf = null;
-  function getAirBuffer(c) {
-    if (airBuf && airBuf.sampleRate === c.sampleRate) return airBuf;
+  // Rarefied air: instead of a solid sheet of noise, sparse random grains ("velvet" noise).
+  // Through a soft band they read as moving air; fewer grains per second = thinner, lighter air.
+  const airBufs = {};
+  let airDensity = 800;
+  function getAirBuffer(c, density) {
+    const dens = Math.max(40, Math.min(20000, density || airDensity));
+    const key = `${c.sampleRate}:${dens}`;
+    if (airBufs[key]) return airBufs[key];
     try {
       const len = Math.floor(c.sampleRate * 3.0);
       const buf = c.createBuffer(2, len, c.sampleRate);
+      const p = dens / c.sampleRate;
+      const amp = 0.7 * Math.sqrt(c.sampleRate / dens); // ≈ same loudness as the old pink air, a bit lighter
       for (let ch = 0; ch < 2; ch++) {
         const d = buf.getChannelData(ch);
-        let b0 = 0, b1 = 0, b2 = 0, br = 0;
-        for (let i = 0; i < len; i++) {
-          const w = Math.random() * 2 - 1;
-          b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
-          br = (br + 0.02 * w) / 1.02;
-          d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.2; // pure pink, the same air as the lake's wind
-        }
-        // seamless loop: crossfade the tail into the head
-        const xf = Math.floor(c.sampleRate * 0.08);
-        for (let i = 0; i < xf; i++) { const k = i / xf; d[len - xf + i] = d[len - xf + i] * (1 - k) + d[i] * k; }
+        for (let i = 0; i < len; i++) d[i] = Math.random() < p ? (Math.random() * 2 - 1) * amp : 0;
       }
-      airBuf = buf;
+      airBufs[key] = buf;
       return buf;
     } catch (_) { return null; }
   }
+  function setAirDensity(n) { airDensity = Number(n) || 800; }
   // human-ish breath envelope, 0..1 over the breath, with slow irregularity
   function breathCurve(isInhale, n, seed) {
     const a = new Float32Array(n);
@@ -274,7 +273,7 @@
     try {
       const c = ensureContext();
       if (!c || typeof c.createBiquadFilter !== "function") return;
-      const buf = getAirBuffer(c);
+      const buf = getAirBuffer(c, o.density);
       if (!buf) return;
       const isInhale = o.inhale !== false;
       const dur = Math.max(0.6, Math.min(12, Number(o.dur || 3)));
@@ -418,6 +417,7 @@
     playBreathGlide,
     playBreath,
     setBreathTexture,
+    setAirDensity,
     stopBreathGlide,
     playPhaseDoneChime,
     playTestTone,
