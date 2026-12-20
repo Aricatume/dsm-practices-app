@@ -641,6 +641,8 @@
 
   window.DSMi18n = {
     LANGS, LANG_NAMES, detect, t, setLang, txt, pick,
+    /** rites bring their own words: extend("ru", {...}) — missing languages fall back to English */
+    extend(lang, dict) { D[lang] = Object.assign(D[lang] || {}, dict); },
     get lang() { return current; },
     has: (lang) => Boolean(D[lang]),
   };

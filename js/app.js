@@ -768,11 +768,15 @@
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
     state.rite = window.DSMRites.mount(p.id, scr, {
       W, SN, AC, AMB, t, esc, lang: I.lang, title: pTitle(p), practice: p,
+      phases: pPhases(p).phases,
+      // in a program the step has its own length (e.g. body scan "short — 3 min"); rites fit their story into it
+      stepSec: state.runMode === "program" && state.program && state.program.steps[state.programStep] ? state.program.steps[state.programStep].duration_sec : null,
+      kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}` : null,
       stoneEl, liveStone, track, waterScale,
       lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
       setNoiseBefore: (v) => { state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
       soundOn: () => lsGet("dsm_snd", "1") === "1",
-      setEyes, addTime: (dt) => { state.totalElapsed += dt; },
+      setEyes, addTime: (dt) => { state.totalElapsed += dt; state.stepElapsed = (state.stepElapsed || 0) + dt; },
       restoreWeather: () => { applyWeather(); },
       finish: (completed) => {
         state.completed = Boolean(completed);
