@@ -223,6 +223,50 @@
       return buf;
     } catch (_) { return null; }
   }
+  // A shared "space" the breath dissolves into: a soft synthetic hall (long, dark, smooth tail)
+  // plus a gentle stereo echo — the grains smear into air instead of sounding like pixels.
+  let space = null;
+  function getSpace(c) {
+    if (space && space.c === c) return space.input;
+    try {
+      const input = c.createGain();
+      // hall: decaying, slowly darkening noise as an impulse response
+      const sec = 3.2, len = Math.floor(c.sampleRate * sec);
+      const ir = c.createBuffer(2, len, c.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const tt = i / c.sampleRate;
+          const k = 0.35 + 0.6 * Math.exp(-tt / 0.5); // brighter at first, darker later
+          lp += k * ((Math.random() * 2 - 1) - lp);
+          const fadeIn = Math.min(1, tt / 0.04);
+          d[i] = lp * Math.exp(-tt / 0.85) * fadeIn;
+        }
+      }
+      const conv = c.createConvolver();
+      conv.normalize = true;
+      conv.buffer = ir;
+      const hallG = c.createGain(); hallG.gain.value = 0.9;
+      input.connect(conv); conv.connect(hallG); hallG.connect(c.destination);
+      // echo: two delays, crossing left/right, each repeat darker and quieter
+      const merger = c.createChannelMerger(2);
+      const dl = c.createDelay(2), dr = c.createDelay(2);
+      dl.delayTime.value = 0.29; dr.delayTime.value = 0.43;
+      const fbL = c.createGain(), fbR = c.createGain(); fbL.gain.value = 0.38; fbR.gain.value = 0.38;
+      const lpL = c.createBiquadFilter(), lpR = c.createBiquadFilter();
+      lpL.type = lpR.type = "lowpass"; lpL.frequency.value = lpR.frequency.value = 1600;
+      const echoIn = c.createGain(); echoIn.gain.value = 0.45;
+      input.connect(echoIn); echoIn.connect(dl);
+      dl.connect(lpL); lpL.connect(fbL); fbL.connect(dr);
+      dr.connect(lpR); lpR.connect(fbR); fbR.connect(dl);
+      lpL.connect(merger, 0, 0); lpR.connect(merger, 0, 1);
+      const echoOut = c.createGain(); echoOut.gain.value = 0.5;
+      merger.connect(echoOut); echoOut.connect(conv); echoOut.connect(c.destination);
+      space = { c, input };
+      return input;
+    } catch (_) { return null; }
+  }
   function setAirDensity(n) { airDensity = Number(n) || 800; }
   // human-ish breath envelope, 0..1 over the breath, with slow irregularity
   function breathCurve(isInhale, n, seed) {
@@ -233,13 +277,13 @@
       let v;
       if (isInhale) {
         // soft onset, fuller towards the top, gentle close
-        const rise = Math.sin(Math.min(1, u / 0.72) * Math.PI * 0.5);
-        const close = u > 0.78 ? Math.cos(((u - 0.78) / 0.22) * Math.PI * 0.5) : 1;
-        v = Math.pow(rise, 1.6) * close;
+        const rise = Math.sin(Math.min(1, u / 0.7) * Math.PI * 0.5);
+        const close = u > 0.62 ? Math.cos(((u - 0.62) / 0.38) * Math.PI * 0.5) : 1;
+        v = Math.pow(rise, 2.2) * Math.pow(close, 1.4);
       } else {
         // a let-go: quick opening, long sigh that fades to nothing
-        const open = Math.sin(Math.min(1, u / 0.32) * Math.PI * 0.5);
-        v = Math.pow(open, 1.4) * Math.pow(1 - u, 1.1);
+        const open = Math.sin(Math.min(1, u / 0.4) * Math.PI * 0.5);
+        v = Math.pow(open, 1.8) * Math.pow(1 - u, 1.6);
       }
       wv += (Math.sin(seed + i * 0.9) * 0.5 + (Math.random() - 0.5)) * 0.08;
       wv *= 0.85; wob += wv; wob *= 0.9;
@@ -295,7 +339,11 @@
           gain.gain.setValueCurveAtTime(curve, now, d);
           const fader = c.createGain();
           fader.gain.value = 1;
-          gain.connect(fader); fader.connect(c.destination);
+          // mostly air: a little of the breath reaches you directly, most of it through the space
+          const dry = c.createGain(); dry.gain.value = 0.38;
+          gain.connect(fader); fader.connect(dry); dry.connect(c.destination);
+          const sp = getSpace(c);
+          if (sp) { const wet = c.createGain(); wet.gain.value = 1.3; fader.connect(wet); wet.connect(sp); }
           const nodes = [];
           // whisper of air: narrow band, no hiss on top, no weight below
           const src = c.createBufferSource();
