@@ -352,7 +352,7 @@
   const liveBreaths = new Set();
   let breathTexture = "whisper";
   let breathSpace = 0.5;
-  let breathSoft = 0.78; // < 1 = darker, softer
+  let breathSoft = 0.6; // < 1 = darker, softer
   function setBreathSoft(v) { breathSoft = Math.max(0.4, Math.min(1.2, Number(v))); }
   function setBreathSpace(v) { breathSpace = Math.max(0, Math.min(2, Number(v))); }
   function setBreathTexture(t) { breathTexture = ["glass", "air", "whisper"].includes(t) ? t : "whisper"; }
