@@ -292,29 +292,30 @@
     const pre = c.createGain(); pre.gain.value = 1;
     // flow-driven brightness: the tract opens up and the turbulence brightens with the flow
     const tilt = c.createBiquadFilter(); tilt.type = "lowpass"; tilt.Q.value = 0.4;
-    const lo = isInhale ? 1200 : 1000, hi = (isInhale ? 4200 : 3800) * (1.05 - warmth * 0.25);
+    const lo = isInhale ? 900 : 800, hi = (isInhale ? 2600 : 2200) * (1.05 - warmth * 0.25);
     tilt.frequency.setValueCurveAtTime(env.map((v) => lo + (hi - lo) * Math.sqrt(v)), now, d);
     const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = isInhale ? 380 : 260; hp.Q.value = 0.6;
     src.connect(hp); hp.connect(tilt); tilt.connect(pre);
-    const F = isInhale ? [[480, 5, 0.6], [1450, 6, 0.8], [2450, 7, 0.45], [3400, 6, 0.18]] : [[650, 5, 1], [1150, 6, 0.7], [2500, 7, 0.35], [3300, 6, 0.15]];
+    // low Q and weak upper formants: a soft, relaxed tract — high Q sounded hollow and raspy ("a mummy breathing")
+    const F = isInhale ? [[520, 2.2, 0.7], [1400, 2.6, 0.55], [2400, 3, 0.18]] : [[600, 2, 1], [1100, 2.4, 0.5], [2300, 3, 0.12]];
     const sum = c.createGain(); sum.gain.value = 1;
     F.forEach(([f, q, a], i) => {
       const bp = c.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = q;
       // the tract drifts a little during the breath (jaw/tongue settling)
       bp.frequency.setValueAtTime(f * (isInhale ? 0.96 : 1.03), now);
       bp.frequency.linearRampToValueAtTime(f * (isInhale ? 1.04 : 0.95), now + d);
-      const g = c.createGain(); g.gain.value = a * (1 + i * 0.15);
+      const g = c.createGain(); g.gain.value = a;
       pre.connect(bp); bp.connect(g); g.connect(sum);
     });
     // a little unfiltered aspiration on top (lips/nostrils), very quiet
-    const asp = c.createGain(); asp.gain.value = isInhale ? 0.12 : 0.07; pre.connect(asp); asp.connect(sum);
+    const asp = c.createGain(); asp.gain.value = isInhale ? 0.05 : 0.03; pre.connect(asp); asp.connect(sum);
     // unsteady flow: slow wobble of the level
-    const wob = c.createOscillator(); wob.frequency.value = 3 + Math.random() * 2.5;
-    const wobG = c.createGain(); wobG.gain.value = 0.07; const flow = c.createGain(); flow.gain.value = 1;
+    const wob = c.createOscillator(); wob.frequency.value = 1.2 + Math.random() * 1.2;
+    const wobG = c.createGain(); wobG.gain.value = 0.035; const flow = c.createGain(); flow.gain.value = 1;
     wob.connect(wobG); wobG.connect(flow.gain);
     sum.connect(flow);
     const gain = c.createGain();
-    const peak = (0.11 + level * 0.12) * (isInhale ? 0.8 : 1);
+    const peak = (0.12 + level * 0.1) * (isInhale ? 0.75 : 1);
     gain.gain.setValueAtTime(0, now);
     gain.gain.setValueCurveAtTime(env.map((v) => v * peak), now, d);
     flow.connect(gain); gain.connect(out);
