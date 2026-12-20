@@ -739,7 +739,7 @@
         ctx.track("emo_done", { n: rec.n == null ? -1 : rec.n, words: rec.words.length, zone: rec.at ? 1 : 0 });
         bowl(392, 0.8, 0.024);
         SN.haptic("success");
-        stone(L("done"), () => leave(true), { delay: 1.0, w: 140, h: 82, fs: 17, seed: 737 });
+        stone(ctx.doneLabel || L("done"), () => leave(true), { delay: 1.0, w: 140, h: 82, fs: 17, seed: 737 });
       });
     }
 

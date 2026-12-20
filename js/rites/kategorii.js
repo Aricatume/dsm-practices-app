@@ -427,7 +427,7 @@
         surface(ui.sub, T.total(total).replace(/^\d+\s*/, ""));
         if (prev && prev.counts) later(1.2, () => surface(ui.hint, T.last(prev.counts.reduce((a, b) => a + (b || 0), 0))));
         if (ctx.track) ctx.track("kategorii_done", { total, counts: counts.join(",") });
-        later(1.4, () => stone(T.done, () => end(true), { mineral: "jade" }));
+        later(1.4, () => stone(ctx.doneLabel || T.done, () => end(true), { mineral: "jade" }));
       });
     }
     function offerNext() {

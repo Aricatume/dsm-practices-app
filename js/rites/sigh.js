@@ -293,7 +293,7 @@
       ls.set("dsm_sigh_v1", history.slice(-60));
       ctx.track("sigh_done", { cycles: k, sips: sipped, out_first: r(outs[0] || 0), out_last: r(outs[outs.length - 1] || 0) });
       SN.haptic("success");
-      const done = ctx.stoneEl({ seed: 643, w: 150, h: 88, mineral: "jade", label: t("whm.done"), cls: "main", fs: 17 });
+      const done = ctx.stoneEl({ seed: 643, w: 150, h: 88, mineral: "jade", label: ctx.doneLabel || t("whm.done"), cls: "main", fs: 17 });
       ui.ctl.appendChild(done);
       ctx.liveStone(done, () => leave(true), { delay: 1.2 });
     }

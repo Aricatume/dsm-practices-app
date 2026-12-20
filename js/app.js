@@ -759,7 +759,7 @@
         <div class="kicker">${esc(t("arrive.program"))} · ${pr.duration_min} ${esc(t("min"))}</div>
         <h1 class="h-air sm">${esc(pr.emoji || "")} ${esc(prTitle(pr))}</h1>
         <p class="p-air">${esc(prGoal(pr))}</p>
-        <div class="path">${pr.steps.map((s, i) => `${i ? '<span class="arr">→</span>' : ""}<span class="pp">${esc(stepTitle(pr, s, i))} · ${Math.max(1, Math.round(s.duration_sec / 60))}′</span>`).join("")}</div>`;
+        <div class="path">${pr.steps.map((s, i) => `${i ? '<span class="arr" aria-hidden="true"></span>' : ""}<span class="pp">${esc(stepTitle(pr, s, i))} · ${Math.max(1, Math.round(s.duration_sec / 60))}′</span>`).join("")}</div>`;
     }
     scr.appendChild(head);
     scr.classList.add("scroll");
@@ -876,7 +876,11 @@
   SCREENS.run = (scr) => {
     flora.setMode("practice");
     const p = state.practice;
-    if (p && p.id && !p.custom && window.DSMRites && window.DSMRites.has(p.id)) return mountRite(scr, p);
+    if (state.runMode === "program") scr.classList.add("in-prog");
+    if (p && p.id && !p.custom && window.DSMRites && window.DSMRites.has(p.id)) return mountRite(scr, p, p.id);
+    // the program's own quiet steps (silence, the day's intention, letting go) have their own small story
+    const quiet = p && p.custom && state.program && window.DSMRites && window.DSMRites.tishinaFor ? window.DSMRites.tishinaFor(state.program.steps[state.programStep]) : null;
+    if (quiet && window.DSMRites.has("__tishina")) return mountRite(scr, p, "__tishina", { variant: quiet });
     const ph = p.custom ? { phases: p.phases, lang: I.lang } : pPhases(p);
     state.phases = ph.phases;
     state.phaseIdx = 0;
@@ -944,20 +948,27 @@
     AMB.duck(0.45);
     preparePhase(0, true);
   };
-  function mountRite(scr, p) {
+  function mountRite(scr, p, riteId, extra = {}) {
     W.resetPractice();
     AMB.duck(0.3);
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
-    state.rite = window.DSMRites.mount(p.id, scr, {
-      W, SN, AC, AMB, t, esc, lang: I.lang, title: pTitle(p), practice: p,
-      phases: pPhases(p).phases,
+    const inProg = state.runMode === "program" && state.program;
+    const lastStep = !inProg || state.programStep >= state.program.steps.length - 1;
+    state.rite = window.DSMRites.mount(riteId, scr, {
+      ...extra,
+      W, SN, AC, AMB, t, esc, lang: I.lang, title: p.custom ? p.title : pTitle(p), practice: p,
+      phases: p.custom ? p.phases : pPhases(p).phases,
+      // inside a program the last stone of a step leads on along the path; the one completion is at the end
+      doneLabel: inProg && !lastStep ? t("prog.next") : null,
+      addReturn: () => { state.focusReturns += 1; },
       // in a program the step has its own length (e.g. body scan "short — 3 min"); rites fit their story into it
       stepSec: state.runMode === "program" && state.program && state.program.steps[state.programStep] ? state.program.steps[state.programStep].duration_sec : null,
       programId: state.runMode === "program" && state.program ? state.program.id : null,
       kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}` : null,
       stoneEl, liveStone, track, waterScale,
       lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
-      setNoiseBefore: (v) => { state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
+      // a program measured the water once, before its first step: a step inside it does not overwrite that
+      setNoiseBefore: (v) => { if (inProg) return; state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
       soundOn: () => lsGet("dsm_snd", "1") === "1",
       setEyes, addTime: (dt) => { state.totalElapsed += dt; state.stepElapsed = (state.stepElapsed || 0) + dt; },
       restoreWeather: () => { applyWeather(); },
@@ -1409,8 +1420,9 @@
     W.set("chop", 0.3);
   }
 
-  // stepping stones across the water: a program is a path you walk, stone by stone
-  function pathStones(scr, pr, cur, { z0 = 5.5, dz = 2.7 } = {}) {
+  // stepping stones across the water: a program is a path you walk, stone by stone.
+  // `from` (optional) = the stone you were on: the camera walks from it to `cur` (one step across the water)
+  function pathStones(scr, pr, cur, { z0 = 5.5, dz = 2.7, from = null, walk = 1.7, onStep = null, maxAhead = 99 } = {}) {
     const box = document.createElement("div");
     box.className = "path-water";
     scr.appendChild(box);
@@ -1420,19 +1432,31 @@
       const url = ST.renderStone({ seed: 950 + k * 7, w: 120, h: 64, mineral: k < cur ? "jade" : k === cur ? "river" : "slate", wet: 0.6, flat: 0.75, dpr: 1, light: [sunSide() * 0.45, -0.6, 0.66] });
       el.innerHTML = `<i style="background-image:url(${url})"></i><span>${k < cur ? "✓" : k + 1}</span>`;
       box.appendChild(el);
-      const rel = k - cur;
-      return { el, x: Math.sin(rel * 0.95) * 0.85 + rel * 0.08, z: rel < 0 ? Math.max(3.2, z0 + rel * dz * 0.45) : z0 + rel * dz, hide: rel < -1 };
+      return { el };
     });
-    items.forEach((it) => { if (it.hide) it.el.style.display = "none"; });
+    const at = (k, c) => {
+      const rel = k - c;
+      // behind you one stone stays in view, ahead only the next few (the far ones would sit in the words)
+      return { x: Math.sin(rel * 0.95) * 0.85 + rel * 0.08, z: rel < 0 ? Math.max(3.2, z0 + rel * dz * 0.45) : z0 + rel * dz, vis: clamp(1 + (rel + 1) * 1.5, 0, 1) * clamp(maxAhead + 1 - rel, 0, 1) };
+    };
+    const t0 = performance.now();
+    let stepped = from == null;
     const fr = () => {
       if (!box.isConnected) { W.offFrame(fr); return; }
       const H = window.innerHeight;
+      const now = performance.now();
+      // the walk: ease from the old stone to the new one, the new one answers with a soft knock
+      const u = from == null ? 1 : clamp((now - t0) / 1000 / walk, 0, 1);
+      const e = u * u * (3 - 2 * u);
+      const c = from == null ? cur : from + (cur - from) * e;
+      if (!stepped && u >= 1) { stepped = true; if (onStep) onStep(items[cur] && items[cur].el); }
       items.forEach((it, k) => {
-        const bob = Math.sin(performance.now() / 1000 * 0.9 + k) * 0.012;
-        const sp = W.waterToScreen(it.x, bob, it.z);
-        if (!sp) { it.el.style.opacity = "0"; return; }
-        const zf = it.z;
-        const px = (0.72 / zf) * 1.45 * H;
+        const g = at(k, c);
+        const bob = Math.sin(now / 1000 * 0.9 + k) * 0.012;
+        const sp = W.waterToScreen(g.x, bob, g.z);
+        if (!sp || g.vis <= 0) { it.el.style.opacity = "0"; return; }
+        it.el.style.opacity = g.vis.toFixed(2);
+        const px = (0.72 / g.z) * 1.45 * H;
         const sc = px / 120;
         it.el.style.transform = `translate(${sp[0] - 60}px, ${sp[1] - 46}px) scale(${sc.toFixed(3)})`;
         it.el.style.zIndex = String(100 - k);
@@ -1443,27 +1467,48 @@
     return box;
   }
 
-  // ---- BETWEEN program steps
+  // ---- BETWEEN program steps: no "step complete" card. You step onto the next stone of the path,
+  // the next practice's name rises from the water, and the path leads on by itself after a few breaths.
   SCREENS.between = (scr) => {
     flora.setMode("soft");
-    waterTap(scr);
     const pr = state.program;
     const i = state.programStep + 1;
     const step = pr.steps[i];
+    const p = step.kind === "practice" && step.practice_id ? findPractice(step.practice_id) : null;
+    const mins = Math.max(1, Math.round(step.duration_sec / 60));
+    const lead = p ? String(pSummary(p) || "").split(/(?<=[.!?…])\s/)[0] : "";
+    scr.classList.add("between");
     scr.insertAdjacentHTML("beforeend", `
-      <div class="layer" style="margin-top:18vh;text-align:center">
+      <div class="layer bt-air">
         <div class="kicker">${esc(prTitle(pr))} · ${esc(t("prog.step", { n: i + 1, m: pr.steps.length }))}</div>
-        <h1 class="h-air">${esc(t("prog.done"))}</h1>
-        <p class="p-air" style="margin:14px auto 0">${esc(step.emoji || "")} ${esc(stepTitle(pr, step, i))} · ${Math.max(1, Math.round(step.duration_sec / 60))} ${esc(t("min"))}</p>
+        <div class="bt-onward">${esc(t("prog.onward"))}</div>
+        <h1 class="h-air">${esc(stepTitle(pr, step, i))}</h1>
+        <p class="p-air bt-lead">${esc(mins)} ${esc(t("min"))}${lead && lead.length < 96 ? ` · ${esc(lead)}` : ""}</p>
       </div>
-      <div class="run-foot layer"><div class="row go-row"></div></div>`);
-    pathStones(scr, pr, i, { z0: 6, dz: 2.4 });
-    const row = scr.querySelector(".go-row");
-    const nx = stoneEl({ seed: 707, w: 172, h: 108, mineral: "jade", label: t("prog.next"), cls: "big", fs: 19 });
-    const ps = stoneEl({ seed: 708, w: 110, h: 72, mineral: "basalt", label: t("run.pause"), cls: "small" });
-    row.append(ps, nx);
-    liveStone(nx, () => { state.stepElapsed = 0; launchProgramStep(i); }, { delay: 0.3 });
-    liveStone(ps, () => go("home", {}, { clearHistory: true, replace: true }), { delay: 0.45 });
+      <div class="run-foot layer bt-foot"><div class="bt-walk meta-air"></div><button type="button" class="bt-stop meta-air">${esc(t("prog.stop"))}</button></div>`);
+    let gone = false;
+    const onward = () => {
+      if (gone || !scr.isConnected || scr.classList.contains("leaving")) return;
+      gone = true;
+      state.stepElapsed = 0;
+      launchProgramStep(i);
+    };
+    pathStones(scr, pr, i, {
+      z0: 4.4, dz: 1.9, from: i - 1, walk: 1.8, maxAhead: 2,
+      onStep: () => {
+        // the foot lands on the next stone: a soft knock you can feel
+        if (TT) TT.tap("stone", { mass: 0.45, wet: 0.5 }); else SN.haptic("light");
+        const wp = W.screenToWater(window.innerWidth / 2, window.innerHeight * 0.78);
+        if (wp) W.ripple(wp[0], wp[1], 0.9);
+      },
+    });
+    // a touch on the water or on the path = go now
+    waterTap(scr, () => setTimeout(onward, 260));
+    const walkEl = scr.querySelector(".bt-walk");
+    setTimeout(() => { if (walkEl.isConnected) { walkEl.textContent = t("prog.walk"); WIND.settleIn(walkEl); } }, 2200);
+    // three slow breaths, then the path leads on by itself
+    const auto = setTimeout(onward, 11000);
+    scr.querySelector(".bt-stop").addEventListener("click", () => { clearTimeout(auto); gone = true; go("home", {}, { clearHistory: true, replace: true, dir: -1 }); });
   };
 
   // ---- FINISH (measure again)
@@ -1937,5 +1982,5 @@
   boot();
 
   // debugging handle for development
-  window.__dsm = { state, W, go, setPlace: (k, now) => (now ? applyPlace(k) : dissolveTo(k)) };
+  window.__dsm = { state, W, go, stepDone: () => finishPracticeOrStep(false), setPlace: (k, now) => (now ? applyPlace(k) : dissolveTo(k)) };
 })();

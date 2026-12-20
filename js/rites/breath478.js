@@ -493,7 +493,7 @@
       ls.set("dsm_478_v1", history.slice(-60));
       ctx.track("b478_done", { rounds: round, touched: touchedRounds, rhythm: cfg.rhythm });
       ui.ctl.innerHTML = "";
-      const done = ctx.stoneEl({ seed: 479, w: 150, h: 84, mineral: "jade", label: tx("done"), cls: "main", fs: 17 });
+      const done = ctx.stoneEl({ seed: 479, w: 150, h: 84, mineral: "jade", label: ctx.doneLabel || tx("done"), cls: "main", fs: 17 });
       ui.ctl.appendChild(done);
       ctx.liveStone(done, () => leave(true), { delay: 1.2 });
       SN.haptic("success");
