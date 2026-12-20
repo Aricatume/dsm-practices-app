@@ -136,15 +136,39 @@
     el.style.setProperty("--h", `${h}px`);
     if (o.fs) el.style.setProperty("--fs", `${o.fs}px`);
     if (o.aria) el.setAttribute("aria-label", o.aria);
-    const url = ST.renderStone({
+    const small = /\bsmall\b/.test(o.cls || "");
+    const spec = (label, sub) => ({
       seed: o.seed || 1, w, h, mineral: o.mineral || "river", wet: o.wet ?? 0.4, flat: o.flat ?? 0.35,
       dpr: Math.min(window.devicePixelRatio || 1, o.dpr || 2.5), light: [sunSide() * 0.45, -0.6, 0.66],
+      // the label is raised out of the stone itself (see stones.js); the DOM text stays for screen readers
+      text: label || sub || o.icon ? { label, sub, icon: o.icon, fs: o.fs, small } : null,
     });
+    el.classList.add("raised");
     el.innerHTML = `
       ${o.ring === false ? "" : '<span class="stone-ring"></span><span class="stone-ring r2"></span>'}
-      ${o.reflect === false ? "" : `<span class="stone-reflect" style="background-image:url(${url})"></span>`}
-      <span class="stone-body" style="background-image:url(${url})"></span>
+      ${o.reflect === false ? "" : '<span class="stone-reflect"></span>'}
+      <span class="stone-body"></span>
       <span class="stone-label">${o.icon ? `<i>${o.icon}</i>` : ""}${o.label ? `<b>${esc(o.label)}</b>` : ""}${o.sub ? `<small>${esc(o.sub)}</small>` : ""}</span>`;
+    let want = 0;
+    const paint = (label, sub) => {
+      const my = ++want;
+      let sync = true;
+      ST.renderLater(spec(label, sub), (u) => {
+        if (my !== want || !u) return;
+        el.querySelectorAll(".stone-body,.stone-reflect").forEach((x) => { x.style.backgroundImage = `url(${u})`; });
+        if (!sync) el.querySelector(".stone-body").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
+      });
+      sync = false;
+    };
+    paint(o.label, o.sub);
+    // labels that change later (pause ↔ resume) are re-carved
+    const lab = el.querySelector(".stone-label");
+    if (typeof MutationObserver !== "undefined") {
+      new MutationObserver(() => {
+        const b = lab.querySelector("b"), sm = lab.querySelector("small");
+        paint(b ? b.textContent : "", sm ? sm.textContent : "");
+      }).observe(lab, { subtree: true, childList: true, characterData: true });
+    }
     return el;
   }
   function liveStone(el, onTap, opts = {}) {
@@ -165,7 +189,49 @@
       onDrop: () => SN.haptic("soft"),
       enterDelay: opts.delay || 0,
       bob: opts.bob,
+      free: opts.free, hx: opts.hx, hy: opts.hy, clamp: opts.clamp,
+      onPlace: opts.onPlace, onThrow: opts.onThrow,
+      onGone: (st) => {
+        // a thrown stone leaves a splash where it leaves the screen
+        const r = el.getBoundingClientRect();
+        const cx = clamp(r.left + r.width / 2, 8, window.innerWidth - 8), cy = clamp(r.top + r.height / 2, window.innerHeight * 0.45, window.innerHeight - 8);
+        const wp = W.screenToWater(cx, cy);
+        if (wp) W.ripple(wp[0], wp[1], 1.4);
+        SN.haptic("soft");
+        setTimeout(() => { st.destroy(); el.remove(); }, 900);
+        if (opts.onGone) opts.onGone(st);
+      },
     });
+  }
+
+  /* ---- the home shore is the person's own: stones stay where they were put, favourite practices
+   * can be laid there (hold a stone on the shore list), and a stone thrown off the screen is let go. */
+  const PIN_KEY = "dsm_home_pins_v1", LAYOUT_KEY = "dsm_home_layout_v1";
+  const lsJSON = (k, d) => { try { const v = JSON.parse(lsGet(k, "")); return v == null ? d : v; } catch (_) { return d; } };
+  // a short line that rises from an element and dissolves in the air (no toast windows)
+  function airLine(anchor, text) {
+    const r = anchor.getBoundingClientRect();
+    const d = document.createElement("div");
+    d.className = "air-line";
+    d.textContent = text;
+    d.style.left = `${clamp(r.left + r.width / 2, 90, window.innerWidth - 90)}px`;
+    d.style.top = `${Math.max(40, r.top - 6)}px`;
+    document.body.appendChild(d);
+    d.animate([
+      { opacity: 0, transform: "translate(-50%, 8px)", filter: "blur(3px)" },
+      { opacity: 1, transform: "translate(-50%, -6px)", filter: "blur(0)", offset: 0.25 },
+      { opacity: 0, transform: "translate(-50%, -34px)", filter: "blur(6px)" },
+    ], { duration: 2400, easing: "ease-out", fill: "forwards" }).onfinish = () => d.remove();
+  }
+  function homePins() { return lsJSON(PIN_KEY, []).filter((id) => findPractice(id)); }
+  function isPinned(id) { return homePins().includes(id); }
+  function setPinned(id, on) {
+    let pins = homePins().filter((x) => x !== id);
+    if (on) pins = [id, ...pins].slice(0, 6);
+    lsSet(PIN_KEY, JSON.stringify(pins));
+    if (!on) { const L = lsJSON(LAYOUT_KEY, {}); delete L[`pin:${id}`]; lsSet(LAYOUT_KEY, JSON.stringify(L)); }
+    track(on ? "pin_add" : "pin_remove", { practice_id: id });
+    return pins;
   }
 
   /* ------------------------------------------------------------------ navigation */
@@ -283,15 +349,13 @@
     W.resetPractice();
     W.set("chop", chopFor(Number(lsGet("dsm_last_noise", "4"))));
     waterTap(scr);
-    const wx = state.wx;
-    const tempStr = wx && typeof wx.temp === "number" ? ` · ${Math.round(wx.temp)}°` : "";
-    const wxStr = wx ? t(`wx.${wx.kind}`) + tempStr : "";
     const top = document.createElement("div");
     top.className = "home-top layer";
     top.innerHTML = `
       <div class="kicker">${esc(t("brand"))}</div>
-      <h1 class="h-air">${esc(t(greetKey()))}</h1>
-      <div class="home-place meta-air" id="home-place"><span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span>${wxStr ? `<span>· ${esc(wxStr)}</span>` : ""}</div>`;
+      <h1 class="h-air">${esc(t(greetKey()))}</h1>`;
+    // where the person is and what the weather is shows only as the world itself (light, sky, rain),
+    // never as coordinates or numbers: presence, not telemetry
     scr.appendChild(top);
 
     const A = state.atlas;
@@ -313,8 +377,26 @@
       el.style.top = `${clamp(y * H, 0, H - wh[1])}px`;
     };
     let nowEl = null, altEl = null;
+    const skipped = new Set();
+    const layout = lsJSON(LAYOUT_KEY, {});
+    // keep a moved stone fully on the field
+    const clampIn = (el) => (x, y) => {
+      const l = parseFloat(el.style.left) || 0, tp = parseFloat(el.style.top) || 0;
+      const w = el.offsetWidth || 100, h = el.offsetHeight || 60;
+      return [clamp(x, -l + 2, Wd - w - l - 2), clamp(y, -tp - H * 0.25, H - h - tp + 4)];
+    };
+    const arrange = (el, key) => {
+      const p = layout[key];
+      const o = { free: true, clamp: clampIn(el), onPlace: (st) => {
+        const L = lsJSON(LAYOUT_KEY, {});
+        L[key] = [+(st.hx / Wd).toFixed(4), +(st.hy / H).toFixed(4)];
+        lsSet(LAYOUT_KEY, JSON.stringify(L));
+      } };
+      if (p) { const c = clampIn(el)(p[0] * Wd, p[1] * H); o.hx = c[0]; o.hy = c[1]; }
+      return o;
+    };
     function renderNow(animate) {
-      const recs = A.recommend(need, { n: 3, maxSec: need === "sleep" || need === "deep" ? 16 * 60 : 9 * 60 });
+      const recs = A.recommend(need, { n: 3 + skipped.size, maxSec: need === "sleep" || need === "deep" ? 16 * 60 : 9 * 60 }).filter((r) => !skipped.has(r.id)).slice(0, 3);
       const it = recs[0];
       if (!it) return;
       if (nowEl) { ST.clearAll(nowEl); nowEl.remove(); }
@@ -323,7 +405,13 @@
         label: itemTitle(it), sub: `${t("home.now")} · ${minLabel(it.sec)}`, fs: 17, cls: "now-stone" });
       place(nowEl, 0.5, 0.0, wh);
       field.appendChild(nowEl);
-      liveStone(nowEl, () => go("arrive", { practiceId: it.id, quick: true, need }), { delay: animate ? 0 : 0.25 });
+      const ne = nowEl;
+      liveStone(nowEl, () => go("arrive", { practiceId: it.id, quick: true, need }), {
+        delay: animate ? 0 : 0.25,
+        // "not this one": thrown away, the water offers the next stone
+        onThrow: () => { skipped.add(it.id); track("now_throw", { practice_id: it.id }); return true; },
+        onGone: () => { if (nowEl === ne) { nowEl = null; setTimeout(() => renderNow(true), 350); } },
+      });
       if (altEl) altEl.remove();
       altEl = document.createElement("div");
       altEl.className = "alt-line meta-air";
@@ -366,7 +454,23 @@
       const el = stoneEl({ seed: it.seed, w: it.wh[0], h: it.wh[1], mineral: it.mineral, label: it.label, sub: it.sub, cls: it.cls, fs: it.fs });
       place(el, it.x, it.y, it.wh);
       field.appendChild(el);
-      liveStone(el, it.tap, { delay: 0.15 * i + 0.45 });
+      liveStone(el, it.tap, { delay: 0.15 * i + 0.45, ...arrange(el, `core:${it.seed}`) });
+    });
+    // favourite practices laid by the person on their shore
+    const SPOTS = [[0.18, 0.31], [0.5, 0.31], [0.83, 0.29], [0.5, 0.75], [0.24, 0.75], [0.5, 0.6]];
+    homePins().forEach((id, i) => {
+      const it = A.byId[id];
+      if (!it) return;
+      const wh = big(122, 66);
+      const el = stoneEl({ seed: 1400 + id.length * 7 + i, w: wh[0], h: wh[1], mineral: EL_MINERAL[it.element] || "river", label: itemTitle(it), fs: 13, ring: false });
+      el.classList.add("pinned");
+      const sp = SPOTS[i % SPOTS.length];
+      place(el, sp[0], sp[1], wh);
+      field.appendChild(el);
+      liveStone(el, () => go("arrive", { practiceId: id }), {
+        delay: 0.12 * i + 0.9, ...arrange(el, `pin:${id}`),
+        onThrow: () => { setPinned(id, false); return true; },
+      });
     });
     const legacy = document.createElement("a");
     legacy.className = "legacy-link home-legacy";
@@ -419,6 +523,10 @@
     search.placeholder = t("choose.search");
     search.value = params.q || "";
     scr.appendChild(search);
+    if (Number(lsGet("dsm_pin_hint", "0")) < 3) {
+      lsSet("dsm_pin_hint", String(Number(lsGet("dsm_pin_hint", "0")) + 1));
+      scr.insertAdjacentHTML("beforeend", `<div class="pin-hint meta-air layer">${esc(t("pin.hint"))}</div>`);
+    }
     // living stories — practices already re-imagined as their own scene
     const rites = Object.keys((window.DSMRites && window.DSMRites.list) || {});
     if (rites.length && !search.value) {
@@ -460,7 +568,28 @@
         card.innerHTML = `<span class="pc-ico">${open ? esc(p.emoji || "•") : "◌"}</span>
           <span class="pc-main"><div class="pc-title">${esc(pTitle(p))} ${marks}</div><div class="pc-sub">${esc(sub)}</div></span>
           <span class="pc-dur">${esc(minLabel(it.sec))}<small>${esc(t(`depth.${it.depth}`))}</small></span>`;
-        card.addEventListener("click", () => { SN.haptic("light"); go("arrive", { practiceId: p.id }); });
+        if (open && isPinned(p.id)) card.classList.add("pinned");
+        let holdT = 0, held = false, sx = 0, sy = 0;
+        const cancelHold = () => { clearTimeout(holdT); holdT = 0; card.classList.remove("holding"); };
+        card.addEventListener("pointerdown", (e) => {
+          if (!open) return;
+          held = false; sx = e.clientX; sy = e.clientY;
+          card.classList.add("holding");
+          holdT = setTimeout(() => {
+            held = true; holdT = 0;
+            card.classList.remove("holding");
+            const on = !isPinned(p.id);
+            setPinned(p.id, on);
+            card.classList.toggle("pinned", on);
+            card.animate([{ transform: "none" }, { transform: "translateY(-10px) scale(1.02)" }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)" });
+            SN.haptic(on ? "success" : "soft");
+            airLine(card, t(on ? "pin.added" : "pin.removed"));
+          }, 520);
+        });
+        card.addEventListener("pointermove", (e) => { if (holdT && Math.hypot(e.clientX - sx, e.clientY - sy) > 9) cancelHold(); });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) => card.addEventListener(ev, cancelHold));
+        card.addEventListener("contextmenu", (e) => e.preventDefault());
+        card.addEventListener("click", (e) => { if (held) { held = false; e.preventDefault(); return; } SN.haptic("light"); go("arrive", { practiceId: p.id }); });
         river.appendChild(card);
         paintPebble(card, open ? EL_MINERAL[it.element] || "river" : "basalt", i);
         card.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: Math.min(i, 12) * 50, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
@@ -600,6 +729,21 @@
     scr.classList.add("scroll");
     head.querySelectorAll(".clamp").forEach((el) => el.addEventListener("click", () => el.classList.toggle("open")));
     const it = p && state.atlas ? state.atlas.byId[p.id] : null;
+    if (p && it && state.atlas.isOpen(it)) {
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "pin-word";
+      const paintPin = () => { pin.textContent = `⌂ ${t(isPinned(p.id) ? "pin.remove" : "pin.add")}`; };
+      paintPin();
+      pin.addEventListener("click", () => {
+        const on = !isPinned(p.id);
+        setPinned(p.id, on);
+        SN.haptic(on ? "success" : "soft");
+        paintPin();
+        airLine(pin, t(on ? "pin.added" : "pin.removed"));
+      });
+      head.querySelector("h1").insertAdjacentElement("afterend", pin);
+    }
     if (p && window.DSMRites && window.DSMRites.has(p.id)) head.querySelector(".kicker").insertAdjacentHTML("afterbegin", `<span class="rite-badge">✦ ${esc(t("shore.rite"))}</span> `);
     if (it && !state.atlas.isOpen(it)) {
       const gl = state.atlas.gateLeft(it);
@@ -1328,7 +1472,7 @@
       <div class="opt" style="display:block">${esc(t("set.weather"))}
         <div class="wxs">${["auto", "clear", "partly", "fog", "rain", "storm", "snow"].map((k) => `<button data-wx="${k}" class="${wxMode === k ? "on" : ""}">${esc(k === "auto" ? t("set.wx.auto") : t(`wx.${k}`))}</button>`).join("")}</div></div>
       <button class="opt" data-a="intro">${esc(t("set.intro"))}<span class="v">🌍</span></button>
-      <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">${esc(PL.formatCoords(state.geo))}</span></button>
+      <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">↻</span></button>
       <button class="opt" data-a="export">${esc(t("set.export"))}<span class="v">JSON</span></button>
       <button class="opt" data-a="voice">${esc(t("whm.voice"))}<span class="v">${esc(onoff(window.DSMVoice ? window.DSMVoice.enabled() : false))}</span></button>
       <button class="opt" data-a="reset">${esc(t("set.reset"))}<span class="v">↺</span></button>
@@ -1433,13 +1577,8 @@
     W.set("mist", wx.mist);
     W.set("wind", wx.wind);
     W.params.cloud = wx.cloud;
+    W.params.storm = wx.kind === "storm" ? 1 : 0;
     AMB.setWeather({ wind: wx.wind, rain: wx.rain, snow: wx.snow, day: W.daylight() });
-    const hp = document.getElementById("home-place");
-    if (hp) {
-      const temp = typeof wx.temp === "number" ? ` · ${Math.round(wx.temp)}°` : "";
-      const pr = wx.pressure ? ` · ${wx.pressure} hPa` : "";
-      hp.innerHTML = `<span class="dot"></span><span>${esc(PL.formatCoords(state.geo))}</span><span>· ${esc(t(`wx.${wx.kind}`) + temp + pr)}</span>`;
-    }
     return wx;
   }
   function updateSkyBodies() {
@@ -1487,7 +1626,7 @@
           line.style.opacity = "0";
           setTimeout(() => {
             line.textContent = t("intro.here");
-            coords.textContent = PL.formatCoords(state.geo) + (state.geo && state.geo.approx ? ` · ${t("intro.approx")}` : "");
+            coords.textContent = "";
             line.style.opacity = "1";
           }, 600);
         }

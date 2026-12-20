@@ -35,6 +35,57 @@ float starField(vec3 rd, float dens, float thr){
   float d = length(fq - off*0.6);
   return smoothstep(thr,1.0,h) * smoothstep(0.16, 0.0, d);
 }
+
+// Falling snow, seen through a lens. Eight depth layers: far flakes are sub-pixel specks,
+// mid flakes are small lumpy crystals that tumble and drift, the nearest are out of focus
+// (large, faint, soft) like snow passing right in front of the camera. Shapes are measured in
+// real screen pixels; a short motion streak follows each flake's velocity. Returns coverage 0..1.
+float snowFall(vec2 uv, float snow, float wind, float tm, float resY){
+  float pxu = 1.0/resY;                    // one pixel in uv
+  float keep = 1.0;
+  for(int k=0;k<8;k++){
+    float fk = float(k);
+    float z = 0.45*pow(1.42, fk);          // depth (near 0.45 … far 5.4)
+    float scl = 5.5*z;                      // cells per screen height
+    float fall = 0.50/z;                    // screen heights per second
+    float drift = (0.06 + wind*0.55)/z;
+    vec2 q = uv*scl + vec2(-tm*drift*scl, tm*fall*scl);
+    vec2 cell = floor(q);
+    float h = hash12(cell + fk*37.1);
+    float dens = snow*mix(0.10, 0.85, smoothstep(0.0, 5.0, fk));
+    if(h > dens) continue;
+    float h2 = hash12(cell + 11.7 + fk);
+    float h3 = hash12(cell + 23.3 + fk);
+    vec2 f = fract(q) - 0.5;
+    vec2 o = (vec2(h2, h3) - 0.5)*0.5;
+    // flutter: every flake its own slow swing and spin
+    o.x += sin(tm*(0.6 + h2*0.9) + h*40.0)*0.14;
+    o.y += sin(tm*(0.9 + h3*0.7) + h*17.0)*0.05;
+    vec2 d = (f - o)/scl;                   // uv offset from the flake centre
+    vec2 dp = d/pxu;                        // ... in pixels
+    float rpx = (0.7 + 1.9*h2*h2) * (2.2/z) * resY/844.0;   // physical size
+    float focus = 1.9;                      // depth that is in focus
+    float blur = abs(1.0/z - 1.0/focus) * 5.5 * resY/844.0;   // circle of confusion, px
+    // motion streak along velocity (short shutter)
+    vec2 vel = vec2(drift + cos(tm*(0.6+h2*0.9)+h*40.0)*0.16*(0.6+h2*0.9)/scl, -fall);
+    vec2 vpx = vel*resY/60.0*0.45;
+    float vl = length(vpx);
+    vec2 vd = vl > 0.01 ? vpx/vl : vec2(0.0,1.0);
+    float along = clamp(dot(dp, vd), -vl*0.5, vl*0.5);
+    vec2 cp = dp - vd*along;
+    // lumpy, tumbling silhouette (only visible on the larger flakes)
+    float ang = atan(cp.y, cp.x) + tm*(h3-0.5)*2.0;
+    float lump = 1.0 + 0.10*sin(ang*3.0 + h*31.0) + 0.06*sin(ang*5.0 + h2*17.0);
+    float r = max(rpx*lump, 0.6);
+    float dist = length(cp);
+    float edge = max(blur, 0.75);
+    float a = smoothstep(r + edge, r - edge*0.6, dist);
+    // energy is conserved: a defocused flake spreads the same light over a larger disc
+    a *= min(1.0, (rpx*rpx + 0.4)/((rpx + blur)*(rpx + blur) + 0.4)) * mix(0.55, 1.0, h3);
+    keep *= 1.0 - clamp(a, 0.0, 1.0);
+  }
+  return 1.0 - keep;
+}
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); }
 `;
 
@@ -180,6 +231,7 @@ uniform float uSnow;
 uniform float uMist;
 uniform float uWind;
 uniform float uSplit;       // 1 = sharp elements are drawn by the native-resolution pass
+uniform vec3 uFlash;        // lightning: intensity, screen-x of the bolt's cloud, unused
 
 const float PI = 3.14159265;
 
@@ -242,6 +294,12 @@ vec3 skyCol(vec3 rd, bool withClouds, float direct){
   // overcast / weather
   vec3 grey = mix(vec3(0.05,0.06,0.08), mix(vec3(0.55,0.58,0.62), vec3(0.80,0.82,0.86), uSnow), dayK);
   col = mix(col, grey*(0.85+0.15*fbm3(rd.xz/(rd.y+0.1)*0.6+uTime*0.02)), over*0.85);
+  // lightning inside the clouds: the whole cloud deck lights from within, brightest around the bolt
+  if(uFlash.x > 0.001){
+    float az = exp(-pow((rd.x - uFlash.y)*2.2, 2.0));
+    float deck = (0.25 + 0.75*fbm3(rd.xz/(rd.y+0.12)*0.8 + uFlash.y*7.0)) * smoothstep(-0.02, 0.25, rd.y);
+    col += vec3(0.62,0.66,0.85)*uFlash.x*(0.18 + 0.9*az)*deck;
+  }
   return col;
 }
 
@@ -354,8 +412,10 @@ void main(){
   { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
 
   vec3 col;
+  float tHit = 1e4;
   if(rd.y < -0.0005){
     float t = -ro.y/rd.y;
+    tHit = t;
     vec3 p = ro + rd*t;
     vec3 n = waveNormal(p.xz, t);
     float ndv = max(dot(n, -rd), 0.0);
@@ -402,21 +462,30 @@ void main(){
   float hz = exp(-abs(rd.y)*mix(40.0, 6.0, uMist));
   float mf = hz * (0.55 + 0.45*fbm3(vec2(rd.x/(abs(rd.y)+0.05)*0.3 + uTime*0.03*(0.4+uWind), rd.y*8.0)));
   float mistA = clamp(mf*(0.25 + uMist*0.8), 0.0, 0.92);
+  // real fog: a volume lying on the water. Light is lost with distance (Beer–Lambert), the far
+  // shore and the sky dissolve, and the sun or moon glows through it as a pale disc. Density is
+  // patchy and drifts with the wind, so banks of fog slowly cross the water.
+  float fogD = smoothstep(0.35, 1.0, uMist);
+  float fogA = 0.0;
+  if(fogD > 0.001){
+    float path = rd.y < -0.0005 ? tHit : min((5.0 - ro.y)/max(rd.y, 0.02), 80.0);
+    vec3 pm = ro + rd*min(path*0.5, 14.0);
+    float bank = fbm3(pm.xz*0.16 + vec2(uTime*0.045*(0.3+uWind), uTime*0.012));
+    float sigma = fogD*0.13*(0.55 + 0.9*bank);
+    fogA = (1.0 - exp(-path*sigma)) * mix(0.0, 0.97, fogD);
+    float sdir = max(dot(rd, uSun), 0.0);
+    float mdir = max(dot(rd, uMoon), 0.0);
+    vec3 fogC = mistC*(0.9 + 0.2*bank)
+      + vec3(1.0,0.92,0.8)*pow(sdir, 10.0)*0.45*dayK2
+      + vec3(0.55,0.6,0.7)*pow(mdir, 12.0)*0.25*(1.0-dayK2)*uMoonPhase.x;
+    col = mix(col, fogC, fogA);
+  }
   col = mix(col, mistC, mistA);
-  // falling snow: three parallax layers
+  mistA = 1.0 - (1.0 - mistA)*(1.0 - fogA*0.9);
+  // falling snow (fallback when the crisp pass is unavailable)
   if(uSnow > 0.01 && uSplit < 0.5){
-    for(int k=0;k<3;k++){
-      float fk = float(k);
-      float sc = 4.0 + fk*4.0;
-      vec2 q = uv*sc + vec2(uTime*(0.25+uWind*0.6)*(1.0+fk*0.3) + sin(uTime*0.6+fk)*0.3, uTime*(0.9 - fk*0.18));
-      vec2 cell = floor(q); vec2 f = fract(q) - 0.5;
-      float h = hash12(cell + fk*31.0);
-      vec2 o = vec2(hash12(cell+1.3), hash12(cell+2.9)) - 0.5;
-      o.x += sin(uTime*1.3 + h*20.0)*0.15;
-      float d = length(f - o*0.7);
-      float flake = smoothstep(0.10 - fk*0.02, 0.01, d) * step(h, uSnow*0.95);
-      col = mix(col, vec3(0.97,0.98,1.0)*mix(0.35,1.0,dayK2), flake*(0.9 - fk*0.2));
-    }
+    float sa = snowFall(uv, uSnow, uWind, uTime, uRes.y);
+    col = mix(col, mix(vec3(0.30,0.33,0.40), vec3(0.93,0.95,0.98), dayK2), sa*0.85);
   }
   // rain streaks
   if(uRain > 0.01 && uSplit < 0.5){
@@ -581,8 +650,10 @@ void main(){
           float vis = smoothstep(-0.02,-0.15,s) * smoothstep(-0.02, 0.02, uMoon.y);
           float occ = cloudAt(rd);
           float a = edge*vis*(1.0 - occ*0.92)*(1.0 - over*0.9)*veil;
-          float litK = clamp(lit*1.4, 0.0, 1.0);
-          col = mix(col, aces(mc*1.05), a*mix(0.22, 1.0, litK));
+          // the unlit limb is not a dark disc: the sky's own glow lies in front of it,
+          // so moonlight only ever adds to the sky (plus the faint earthshine).
+          vec3 m = aces(mc*1.05);
+          col = mix(col, max(col, m + col*0.12), a);
         }
       }
     }
@@ -611,23 +682,11 @@ void main(){
   }
   add = mix(add, add*uTint.rgb*1.4, uTint.w);
   col += aces(add*1.05)*veil;
-  // falling snow (crisp)
+  // falling snow (crisp, native pixels)
   if(uSnow > 0.01){
-    for(int k=0;k<3;k++){
-      float fk = float(k);
-      float scl = 4.0 + fk*4.0;
-      vec2 q = uv*scl + vec2(uTime*(0.25+uWind*0.6)*(1.0+fk*0.3) + sin(uTime*0.6+fk)*0.3, uTime*(0.9 - fk*0.18));
-      vec2 cell = floor(q); vec2 f = fract(q) - 0.5;
-      float h = hash12(cell + fk*31.0);
-      vec2 o = vec2(hash12(cell+1.3), hash12(cell+2.9)) - 0.5;
-      o.x += sin(uTime*1.3 + h*20.0)*0.15;
-      float d = length(f - o*0.7);
-      float rad = 0.075 - fk*0.018;
-      float aa2 = scl/uRes.y*1.5;
-      float flake = smoothstep(rad + aa2, rad - aa2, d) * step(h, uSnow*0.95);
-      float soft = smoothstep(rad*2.2, 0.0, d)*0.25*step(h, uSnow*0.95);
-      col = mix(col, vec3(0.97,0.98,1.0)*mix(0.35,1.0,dayK), clamp(flake*(0.9 - fk*0.2) + soft*(1.0-fk*0.3), 0.0, 1.0)*mix(0.6,1.0,veil));
-    }
+    float sa = snowFall(uv, uSnow, uWind, uTime, uRes.y);
+    vec3 flakeC = mix(vec3(0.30,0.33,0.40), vec3(0.93,0.95,0.98), dayK) + vec3(0.10,0.11,0.13)*uMoonPhase.x*(1.0-dayK);
+    col = mix(col, flakeC, sa*0.9);
   }
   if(uRain > 0.01){
     for(int k=0;k<2;k++){
@@ -713,7 +772,7 @@ void main(){
     return { subLat, subLon, elev, az };
   }
 
-  function loadTex(gl, url, onReady) {
+  function loadTex(gl, url, onReady, mip) {
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([10, 30, 60, 255]));
@@ -724,7 +783,15 @@ void main(){
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      const pot = (n) => (n & (n - 1)) === 0;
+      if (mip && pot(img.width) && pot(img.height)) {
+        // the Moon map is shrunk ~8× onto a small disc: without mipmaps every pixel samples one
+        // random texel and the surface sparkles like sand. Trilinear + anisotropic sampling keeps it smooth.
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        const an = gl.getExtension("EXT_texture_filter_anisotropic") || gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");
+        if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      } else gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       onReady && onReady();
     };
@@ -764,7 +831,7 @@ void main(){
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
         sunOverride: null,
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
-        rain: 0, rainT: 0, snow: 0, snowT: 0, mist: 0.15, mistT: 0.15, wind: 0.3, windT: 0.3,
+        rain: 0, rainT: 0, snow: 0, snowT: 0, storm: 0, flash: 0, flashX: 0, nextFlash: 4, mist: 0.15, mistT: 0.15, wind: 0.3, windT: 0.3,
       };
       this.intro = null;
       this.listeners = [];
@@ -785,7 +852,7 @@ void main(){
           this.pSharp = program(gl, SHARP_FRAG);
           this.fbTex = gl.createTexture();
           this.fb = gl.createFramebuffer();
-          this.texMoon = loadTex(gl, "./assets/moon.jpg", () => { this.moonReady = 1; });
+          this.texMoon = loadTex(gl, "./assets/moon.jpg", () => { this.moonReady = 1; }, true);
           this.moonReady = 0;
         } catch (err) {
           console.warn("[world] sharp pass unavailable", err);
@@ -1123,6 +1190,20 @@ void main(){
       P.snow = damp(P.snow, P.snowT, 0.6, dt);
       P.mist = damp(P.mist, P.mistT, 0.6, dt);
       P.wind = damp(P.wind, P.windT, 0.8, dt);
+      // storm: irregular flashes (a main stroke and 1–3 return strokes), thunder arrives later
+      P.flash *= Math.exp(-dt * 9);
+      if (P.storm > 0.5 && P.rain > 0.5) {
+        P.nextFlash -= dt;
+        if (P.nextFlash <= 0) {
+          const strokes = 1 + Math.floor(Math.random() * 3);
+          P.flashX = (Math.random() - 0.5) * 1.6;
+          const peak = 0.6 + Math.random() * 0.9;
+          for (let i = 0; i < strokes; i++) setTimeout(() => { P.flash = Math.max(P.flash, peak * (i ? 0.55 + Math.random() * 0.4 : 1)); }, i * (60 + Math.random() * 110));
+          const delay = 1.5 + Math.random() * 6;   // distance: ~340 m per second of delay
+          if (window.DSMAmbience && window.DSMAmbience.thunder) setTimeout(() => window.DSMAmbience.thunder(1 / (0.6 + delay * 0.25)), delay * 1000);
+          P.nextFlash = 7 + Math.random() * 18;
+        }
+      }
       for (const k of ["orb", "orbCol", "fly", "flame", "band", "tint"]) {
         const a = P[k], b = P[k + "T"];
         const sp = k === "fly" ? 6 : k === "orb" ? 5 : 2.2;
@@ -1179,6 +1260,7 @@ void main(){
       gl.uniform1f(p.u.uSnow, P.snow);
       gl.uniform1f(p.u.uMist, P.mist);
       gl.uniform1f(p.u.uWind, P.wind);
+      gl.uniform3f(p.u.uFlash, P.flash, P.flashX, 0);
       gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
