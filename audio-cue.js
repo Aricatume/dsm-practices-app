@@ -250,6 +250,8 @@
     return a;
   }
   const liveBreaths = new Set();
+  let breathTexture = "glass";
+  function setBreathTexture(t) { breathTexture = t === "air" ? "air" : "glass"; }
   function stopBreathGlide(fade = 0.12) {
     try {
       if (!ctx) { liveBreaths.clear(); return; }
@@ -278,36 +280,59 @@
       const dur = Math.max(0.6, Math.min(12, Number(o.dur || 3)));
       const level = Math.max(0, Math.min(1, o.level == null ? 0.5 : o.level));
       const warmth = Math.max(0, Math.min(1, o.warmth == null ? 0.5 : o.warmth));
+      // texture: "glass" = a soft, sparse tonal swell with only a whisper of air (default);
+      //          "air"   = a thin breeze, narrow band, with gaps between breaths
+      const texture = o.texture || breathTexture;
       const fire = () => {
         try {
           // the previous breath simply finishes its own tail underneath this one
           const now = c.currentTime + 0.01;
-          const src = c.createBufferSource();
-          src.buffer = buf; src.loop = true;
-          const hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 420; hp.Q.value = 0.5;
-          const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 0.35;
-          const top = (isInhale ? 4200 : 3300) * (1.1 - warmth * 0.3);
-          if (isInhale) {
-            lp.frequency.setValueAtTime(top * 0.75, now);
-            lp.frequency.linearRampToValueAtTime(top, now + dur * 0.8);
-          } else {
-            lp.frequency.setValueAtTime(top, now);
-            lp.frequency.exponentialRampToValueAtTime(top * 0.6, now + dur);
-          }
-          // a very wide, barely moving "mouth" resonance — body, not whistle
-          const pk = c.createBiquadFilter(); pk.type = "peaking"; pk.Q.value = 0.5; pk.gain.value = -5;
-          pk.frequency.setValueAtTime(isInhale ? 520 : 620, now);
-          pk.frequency.linearRampToValueAtTime(isInhale ? 640 : 480, now + dur);
+          // breaths don't fill the whole phase: leave air between them so the sound stays sparse
+          const d = Math.max(0.5, dur * (isInhale ? 0.72 : 0.62));
           const gain = c.createGain();
           gain.gain.setValueAtTime(0, now);
-          const peak = 0.03 + level * 0.07;
+          const peak = (texture === "air" ? 0.05 : 0.035) + level * 0.05;
           const curve = breathCurve(isInhale, 96, Math.random() * 10).map((v) => v * peak);
-          gain.gain.setValueCurveAtTime(curve, now, dur);
+          gain.gain.setValueCurveAtTime(curve, now, d);
           const fader = c.createGain();
           fader.gain.value = 1;
-          src.connect(hp); hp.connect(lp); lp.connect(pk); pk.connect(gain); gain.connect(fader); fader.connect(c.destination);
-          src.start(now, Math.random() * 2.5);
-          src.stop(now + dur + 0.1);
+          gain.connect(fader); fader.connect(c.destination);
+          const nodes = [];
+          // whisper of air: narrow band, no hiss on top, no weight below
+          const src = c.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          const bp = c.createBiquadFilter(); bp.type = "bandpass";
+          bp.Q.value = texture === "air" ? 1.6 : 2.2;
+          const f0 = (isInhale ? 900 : 1100) * (1.1 - warmth * 0.3);
+          bp.frequency.setValueAtTime(f0, now);
+          bp.frequency.linearRampToValueAtTime(isInhale ? f0 * 1.25 : f0 * 0.75, now + d);
+          const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1900; lp.Q.value = 0.3;
+          const airG = c.createGain(); airG.gain.value = texture === "air" ? 1 : 0.22;
+          // gusts: the air thins and returns, so it never sounds like a sheet of sand
+          const gust = c.createOscillator(); gust.frequency.value = 0.7 + Math.random() * 0.6;
+          const gustG = c.createGain(); gustG.gain.value = texture === "air" ? 0.35 : 0.2;
+          gust.connect(gustG); gustG.connect(airG.gain);
+          src.connect(bp); bp.connect(lp); lp.connect(airG); airG.connect(gain);
+          src.start(now, Math.random() * 2.5); src.stop(now + d + 0.1);
+          gust.start(now); gust.stop(now + d + 0.1);
+          nodes.push(src, gust);
+          if (texture !== "air") {
+            // the breath itself as a soft glassy swell: a low tone and its fifth, gently gliding
+            const base = isInhale ? 196 : 233;
+            const to = isInhale ? 233 : 185;
+            [[1, 0.6], [1.5, 0.25], [2.003, 0.12]].forEach(([r, amt]) => {
+              const os = c.createOscillator(); os.type = "sine";
+              os.frequency.setValueAtTime(base * r, now);
+              os.frequency.exponentialRampToValueAtTime(to * r, now + d);
+              const vib = c.createOscillator(); vib.frequency.value = 0.25 + Math.random() * 0.2;
+              const vibG = c.createGain(); vibG.gain.value = base * r * 0.004;
+              vib.connect(vibG); vibG.connect(os.frequency);
+              const g = c.createGain(); g.gain.value = amt;
+              os.connect(g); g.connect(gain);
+              os.start(now); os.stop(now + d + 0.1); vib.start(now); vib.stop(now + d + 0.1);
+              nodes.push(os, vib);
+            });
+          }
           const rec = { src, gain, fader };
           liveBreaths.add(rec);
           src.onended = () => liveBreaths.delete(rec);
@@ -388,6 +413,7 @@
     playCue,
     playBreathGlide,
     playBreath,
+    setBreathTexture,
     stopBreathGlide,
     playPhaseDoneChime,
     playTestTone,
