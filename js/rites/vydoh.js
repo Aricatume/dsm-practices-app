@@ -256,7 +256,7 @@
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, esc } = ctx;
     const lang = (ctx.lang || "en").slice(0, 2);
-    const D = TX[lang] || TX.en;
+    const D = window.DSMi18n.riteText(ID, TX, lang);
     const tx = (k, vars) => String(D[k] != null ? D[k] : (TX.en[k] != null ? TX.en[k] : k)).replace(/\{(\w+)\}/g, (_, v) => (vars && vars[v] != null ? vars[v] : ""));
 
     if (!document.getElementById("vd-style")) {

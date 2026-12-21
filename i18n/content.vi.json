@@ -1,0 +1,948 @@
+{
+"practices": {
+"fiziologicheskij-vzdoh": {
+"title": "Tiếng thở dài sinh lý",
+"summary": "Cách nhanh nhất để hạ bớt căng thẳng. Hai lần hít vào liên tiếp, không thở ra ở giữa, mở phổi hoàn toàn, và một hơi thở ra dài, chậm kích hoạt phanh của hệ thần kinh. Một chu kỳ chưa đến một phút, có thể làm ngay khi căng thẳng ập đến."
+},
+"krest-razvyazki": {
+"title": "Tách ánh nhìn khỏi sự chú ý",
+"summary": "Từng bước tách hai kênh ra: chuyển động của mắt và tia sáng của sự chú ý. Khi sự chú ý học được cách di chuyển độc lập với ánh nhìn, tiếng nói trong đầu lắng xuống nhanh và việc điều khiển tiêu điểm trở nên bình thản, chính xác."
+},
+"tryaska": {
+"title": "Rung lắc",
+"summary": "Rung lắc mạnh toàn thân giải phóng căng cơ và rũ bỏ sự kích động tích tụ, giống như loài vật rũ cả người sau một lần hoảng sợ hay giao tranh."
+},
+"kategorii": {
+"title": "Phân loại",
+"summary": "Bạn tìm quanh mình những đồ vật thuộc các nhóm cho sẵn, và não chuyển từ kịch bản, độc thoại bên trong sang những gì thật sự ở trước mặt. Đây không phải thiền nhắm mắt: mắt mở, bạn nhìn quanh và gọi tên từng thứ kèm một chi tiết. Ba phút chú ý hướng ra ngoài."
+},
+"nazyvanie-emocij": {
+"title": "Gọi tên cảm xúc",
+"summary": "Khi bạn gọi tên một cảm xúc bằng từ chính xác, hoạt động của hạch hạnh nhân, vùng kích hoạt lo âu và phản ứng chiến hay chạy, giảm xuống. Cảm xúc đã được gọi tên không còn điều khiển bạn từ trong bóng tối: khi chưa có tên, nó là một nền ngầm kéo lệch quyết định và tâm trạng. Đặt tên cho nó, nó chỉ còn là một trải nghiệm mà bạn có thể ở bên, không chạy trốn cũng không chìm vào.\n\nĐây không phải kỹ thuật kìm nén hay cách «xua đi» cảm xúc. Bạn không thay đổi gì trong cảm xúc, chỉ gọi tên nó cho đúng, và chỉ vậy cũng đủ để nó nới lỏng vòng siết."
+},
+"kvadratnoe-dyhanie": {
+"title": "Thở hình vuông",
+"summary": "Bạn thở theo nhịp đều «bốn, bốn, bốn, bốn»: hít vào bốn nhịp, giữ khi đầy bốn nhịp, thở ra bốn nhịp, giữ khi rỗng bốn nhịp. Việc đếm giữ cho tâm có việc làm, còn hơi thở ra chậm đều kích hoạt nhánh làm dịu của hệ thần kinh. Một hành động đơn giản làm hai việc cùng lúc: cho tâm một điểm neo và làm chậm hơi thở."
+},
+"panorama": {
+"title": "Toàn cảnh",
+"summary": "Bạn giữ mắt ở một điểm và đồng thời mở rộng cảm nhận ra tới mép trường nhìn. Sự chú ý lấp đầy cả trường nhìn, và tiếng độc thoại bên trong tự lặng đi."
+},
+"lokalizaciya-zvuka": {
+"title": "Định vị âm thanh",
+"summary": "Bạn giữ sự chú ý trên một nguồn âm nhỏ. Đây là người anh em của việc định thị bằng mắt, nhưng qua tai: như mắt học cách không nhảy theo mọi thứ, tai học cách không chộp lấy mọi âm thanh mà giữ một âm đã chọn. Không cần trạng thái đặc biệt, chỉ nhận ra chú ý đã đi đâu và đưa nó về."
+},
+"dyhanie-4-7-8": {
+"title": "Thở 4-7-8",
+"summary": "Hơi thở ra dài với khoảng giữ sau khi hít vào, một sự thả lỏng sâu cho cơ thể. Cách kinh điển để tắt máy trước khi ngủ và làm dịu lo âu: hít vào 4 nhịp, giữ 7, thở ra 8. Hơi thở ra dài gần gấp đôi hơi hít vào, và chính điều đó làm bạn dịu lại."
+},
+"skanirovanie-tela": {
+"title": "Quét cơ thể",
+"summary": "Đưa sự chú ý từ đỉnh đầu xuống bàn chân, từng vùng một. Ở mỗi vùng bạn chỉ ghi nhận điều đang cảm thấy, không phán xét và không cố sửa gì. Giúp bạn vững lại, hạ kích động và học cách nghe cơ thể như nó đang là, chứ không như bạn nghĩ về nó."
+},
+"gudenie": {
+"title": "Ngân",
+"summary": "Khi thở ra, bạn khép môi và kéo dài một tiếng «ừm» trầm. Tiếng ngân rung ở môi, thanh quản và ngực, và hơi thở ra tự dài hơn sau mỗi lần, không cần cố, chỉ nhờ độ rung. Hơi thở chậm lại và cơ thể lắng dịu."
+},
+"holod": {
+"title": "Lạnh",
+"summary": "Nước lạnh lên mặt hoặc cổ tay kích hoạt phản xạ lặn có sẵn trong cơ thể: tim chậm lại vài giây và hơi thở tự lắng xuống. Đây là cách nhanh nhất bằng cơ thể để tắt tình trạng quá tải, không thuốc, không chuẩn bị lâu, chỉ cần nước và da."
+},
+"progressivnaya-relaksaciya": {
+"title": "Thư giãn cơ tiến dần",
+"summary": "Bạn lần lượt căng từng nhóm cơ trong 5–7 giây rồi buông ra đột ngột. Sự tương phản giữa căng và buông dạy cơ thể nhận ra nơi nó đang giữ chặt và thả ra. Toàn bộ mất 8 phút, nằm hoặc ngồi."
+},
+"5-4-3-2-1": {
+"title": "5-4-3-2-1: neo lại qua năm giác quan",
+"summary": "Neo mình qua năm kênh giác quan kéo sự chú ý ra khỏi cơn bão bên trong về với ở đây và bây giờ. Công cụ tiêu chuẩn cho cơn hoảng loạn, hồi tưởng ám ảnh và suy nghĩ xâm nhập, khi bạn cảm thấy bị cuốn đi bên trong. Bạn không thay đổi hoàn cảnh, chỉ đưa chú ý về với những gì cơ thể đang thật sự cảm nhận."
+},
+"vrashchenie-vnimaniya": {
+"title": "Xoay vòng sự chú ý",
+"summary": "Bạn nhìn vào một điểm đứng yên, trong khi sự chú ý đi vòng quanh căn phòng và gọi tên những gì gặp: màu tường, hình dáng cửa sổ, ánh sáng trên sàn. Mắt không động, chỉ chú ý di chuyển. Rèn khả năng dẫn chú ý tách khỏi ánh nhìn, một phiên bản nhẹ nhàng không mỏi mắt."
+},
+"rasfokus": {
+"title": "Thả tiêu điểm",
+"summary": "Khi nhìn lâu vào một nền phẳng đều, vỏ não thị giác không nhận được những «móc» quen thuộc và bắt đầu tự vẽ thêm: một làn sương nhẹ, «nhiễu», đốm sáng, chuyển động. Đây là hoạt động bình thường của hệ thị giác (hiệu ứng Ganzfeld). Bài tập rèn cách «nhìn mà không nắm»: giữ ánh nhìn mềm, nhận ra điều xuất hiện và không bám vào nó."
+},
+"pole-zvuka": {
+"title": "Trường âm thanh",
+"summary": "Lắng nghe rộng mở toàn bộ trường âm thanh cùng lúc, không bám vào nguồn nào. Người anh em của chú ý rộng («toàn cảnh») qua tai: bạn không chọn nghe gì, bạn nghe tất cả như một khối. Nhanh chóng kéo bạn ra khỏi độc thoại bên trong, vì lời nói thầm cũng là «một âm thanh trong đầu», và bạn thôi bắt sóng nó."
+},
+"vydoh-dlinnee": {
+"title": "Thở ra dài hơn hít vào",
+"summary": "Bạn thở sao cho hơi thở ra dài hơn hẳn hơi hít vào: hít vào 4 nhịp, thở ra 6–8, không ngừng ở giữa. Nhịp này nhẹ nhàng phanh sự kích động của thân và tâm, làm được gần như ở bất cứ đâu, không cần yên lặng hay nhắm mắt."
+},
+"zazemlenie-stopy": {
+"title": "Neo qua bàn chân",
+"summary": "Bạn đưa chú ý xuống bàn chân và cách chúng chạm đất, và trong vài phút bạn trở về cơ thể từ những suy nghĩ quay cuồng. Kỹ thuật cơ bản khi lo âu, khi chú ý tản mát và «mọi thứ đều ở trong đầu»."
+},
+"blizhnij-dalnij": {
+"title": "Nhìn gần, nhìn xa",
+"summary": "Bạn luân phiên lấy nét một vật gần (20–30 cm) và một vật xa ngoài cửa sổ. Rèn độ linh hoạt của tiêu điểm, khả năng mắt chuyển nhanh từ gần sang xa, và làm mới chú ý thị giác sau thời gian dài làm việc với màn hình. Không gắng sức: bạn không «kéo» hình ảnh, chỉ cho mắt thời gian tự làm rõ nét."
+},
+"otslezhivanie": {
+"title": "Dõi theo",
+"summary": "Bạn dạy mắt di chuyển mượt và đều, dõi theo một ngón tay trôi chậm. Đầu giữ yên, chỉ ánh nhìn làm việc. Khi mắt đi cùng mục tiêu không giật, không trượt, sự chú ý trở nên bình thản và vững, nền tảng của «mắt tĩnh», cách giữ ánh nhìn bình thản mà vận động viên dùng trước một cú đánh chính xác."
+},
+"trataka": {
+"title": "Định thị mềm",
+"summary": "Rèn luyện chú ý thị giác từng bước: khởi động mắt nhẹ → nhìn bình thản vào một nguồn sáng ấm → giữ dư ảnh khi nhắm mắt → thả tiêu điểm rộng. Tăng độ vững của ánh nhìn và trí nhớ làm việc thị giác."
+},
+"tri-kruga-zvuka": {
+"title": "Ba vòng âm thanh",
+"summary": "Mở rộng thính giác từng bước qua ba vòng: gần (cơ thể và căn phòng), giữa (ngôi nhà và con phố), xa (thành phố và thiên nhiên). Trước hết nghe từng vòng riêng; cuối cùng giữ cả ba cùng lúc như một trường. Rèn việc đổi tầm của chú ý và nghe được cả nền âm chứ không chỉ từng tiếng lẻ."
+},
+"serijnye-semyorki": {
+"title": "Trừ dần bảy",
+"summary": "Trừ nhẩm liên tiếp là một tải nhận thức chiếm trọn trí nhớ làm việc. Khi bạn giữ một con số và tính bước tiếp theo, không còn chỗ cho việc tua lại kịch bản lo âu. Đây không phải «làm sạch tâm» hay tự nó làm dịu, mà là tạm thời đẩy suy nghĩ lặp lại ra ngoài bằng việc đếm."
+},
+"drop-anchor": {
+"title": "Thả neo",
+"summary": "Kỹ thuật «thả neo»: thừa nhận rằng bên trong đang có bão, lo âu, suy nghĩ quay cuồng, căng cứng trong người, rồi trở về cơ thể và gắn kết với những gì đang diễn ra quanh mình. Suy nghĩ không bị tắt tiếng, chỉ được đặt ra phía sau trong khi bạn hành động. Ba bước ngắn liên tiếp: thừa nhận cơn bão → trở về cơ thể → gắn với thế giới."
+},
+"krest-ruk": {
+"title": "Tay xoay ngược chiều",
+"summary": "Hai tay vẽ vòng theo hai hướng ngược nhau, trong khi bạn giữ cả hai kiểu chuyển động cùng lúc. Một bài phối hợp ngắn: đánh thức chú ý qua cơ thể và giúp chuyển hướng khi đầu óc bị kẹt hay tản mát."
+},
+"palcevaya-gimnastika": {
+"title": "Thể dục ngón tay",
+"summary": "Những chuỗi ngón tay lệch nhịp của hai bàn tay: nâng từng ngón một, lúc đồng bộ, lúc như hai con sóng chạy về phía nhau. Phối hợp tinh, nơi tay phải và tay trái học làm hai việc khác nhau cùng lúc. Khởi động ngắn hai phút, ở bàn làm việc hoặc đặt tay trên gối."
+},
+"perekryostnye-shagi": {
+"title": "Bước chéo",
+"summary": "Bước tại chỗ, chạm khuỷu tay vào đầu gối đối diện: tay phải về chân trái, tay trái về chân phải. Đây là phối hợp chéo lớn giữa tay và chân. Đánh thức cơ thể, gom chú ý và giúp vào việc nhẹ nhàng. Toàn bộ mất ba phút."
+},
+"lenivye-vosmyorki": {
+"title": "Số tám lười",
+"summary": "Mắt dõi theo ngón cái vẽ một số tám nằm ngang trước mặt. Nhẹ nhàng kéo giãn cơ mắt, nối ánh nhìn với chuyển động của tay và xua mệt khi nhìn lâu một chỗ, màn hình hay trang sách. Không cần sức hay tốc độ, chỉ cần dõi theo mượt mà."
+},
+"dvuruchnoe-risovanie": {
+"title": "Vẽ hai tay",
+"summary": "Hai tay cùng vẽ hình trên giấy, trước theo kiểu gương, rồi giống nhau cùng chiều. Mục tiêu không phải kết quả đẹp mà là để cơ thể giữ hai đường cùng lúc trong khi bạn quan sát. Trong 3 phút, bài tập nhẹ nhàng rèn phối hợp mắt và tay và sự hợp tác của hai bàn tay."
+},
+"kasina-prostranstva": {
+"title": "Khoảng không rộng mở (nền không biên)",
+"summary": "Đối tượng của chú ý là khối không gian giữa các vật, không phải chính các vật. Chuyển cảm nhận từ tiêu điểm hẹp vào đồ vật sang sự hiện diện bình thản và rộng."
+},
+"tishina-bez-obekta": {
+"title": "Tĩnh lặng không đối tượng",
+"summary": "Chú ý không có điểm tựa, an trú trong chính sự biết rằng mình đang biết. Các điểm tựa được gỡ dần từng lớp: hơi thở → cơ thể → không gian."
+},
+"kasina-sveta": {
+"title": "Đốm sáng (giữ hình ảnh)",
+"summary": "Làm việc với hình ảnh thị giác từng bước: nhìn mềm vào nguồn sáng ấm → bình thản quan sát dư ảnh khi nhắm mắt."
+},
+"sozercanie-neba": {
+"title": "Ngắm trời",
+"summary": "Đôi mắt yên lặng nghỉ trên bầu trời mở: trường sáng đều giúp hệ thị giác nhẹ gánh, và suy nghĩ tự lắng xuống."
+},
+"zevok": {
+"title": "Ngáp",
+"summary": "Ngáp là một hơi hít sâu theo phản xạ kèm duỗi và buông. Bài tập: mời một cái ngáp đến và nhận ra nó làm gì với cơ thể."
+},
+"myagkoe-dyhanie": {
+"title": "Thở mềm",
+"summary": "Thở như người đang ngủ: lặng, nhẹ, lấy ít không khí hơn thường lệ và không gắng sức. Điều có tác dụng không phải là lượng mà là sự nhẹ nhàng."
+},
+"dyhanie-volna": {
+"title": "Hơi thở sóng",
+"summary": "Hơi thở đi qua cơ thể như một con sóng: hít vào từ dưới lên, thở ra từ trên xuống. Chú ý đi cùng hơi thở."
+},
+"kogerentnoe-dyhanie": {
+"title": "Thở nhịp nhàng",
+"summary": "Thở chậm, đều theo nhịp đếm: hít vào và thở ra dài bằng nhau, mỗi lần khoảng 5–6 giây, chừng năm hơi một phút."
+},
+"nablyudenie-dyhaniya": {
+"title": "Quan sát hơi thở",
+"summary": "Nhận ra hơi hít vào và thở ra mà không thay đổi gì. Không phải điều khiển hơi thở mà là rèn chú ý."
+},
+"nadi-shodhana": {
+"title": "Thở luân phiên hai lỗ mũi (trái ↔ phải)",
+"summary": "Thở luân phiên qua lỗ mũi trái và phải theo nhịp chậm đều (hít = thở). Một sự chuyển đổi và cân bằng nhẹ nhàng."
+},
+"pauza-posle-vydoha": {
+"title": "Khoảng lặng sau hơi thở ra",
+"summary": "Bạn chỉ nhận ra khoảng im lặng ngắn tự đến sau hơi thở ra, khi không khí đã ra hết và hơi hít mới chưa bắt đầu."
+},
+"svyaznoe-dyhanie": {
+"title": "Thở liền mạch",
+"summary": "Thở liên tục không ngừng: hít vào chuyển ngay thành thở ra và thở ra thành hít vào, như một vòng tròn."
+},
+"sakkady": {
+"title": "Giật mắt (saccade)",
+"summary": "Những bước nhảy nhanh, chính xác của mắt giữa hai điểm. Rèn hệ saccade, nền tảng của việc quét thị giác."
+},
+"vizualnaya-fiksaciya": {
+"title": "Định thị",
+"summary": "Giữ ánh nhìn trên một điểm nhỏ theo từng loạt: rèn «tia» chú ý hẹp, mặt kia của toàn cảnh."
+},
+"utrennij-svet": {
+"title": "Ánh sáng buổi sáng",
+"summary": "10 phút ánh sáng ngoài trời trong những giờ đầu sau khi thức dậy. Bạn chỉ ở nơi sáng với mắt mở."
+},
+"uderzhanie-zvuka": {
+"title": "Giữ một âm thanh",
+"summary": "Bạn giữ chú ý trên một nguồn âm như giữ ánh nhìn trên một điểm. Âm thanh là điểm neo, không phải thứ để phân tích."
+},
+"medlennoe-dvizhenie": {
+"title": "Chuyển động chậm",
+"summary": "Một hành động bình thường, nâng tay, đứng dậy khỏi ghế, kéo dài thành một phút. Chú ý sống ngay bên trong chuyển động."
+},
+"glubokij-otdyh": {
+"title": "Nghỉ sâu (NSDR)",
+"summary": "Nghỉ sâu mà không ngủ: nằm xuống, dẫn chú ý bình thản qua cơ thể, buông từng vùng, rồi nghỉ tự do."
+},
+"dvojnaya-zadacha": {
+"title": "Hai việc cùng lúc",
+"summary": "Hai nhiệm vụ cùng lúc: đi + đếm, nghe + ngón tay. Không phải làm cả hai hoàn hảo mà là nhận ra chú ý chia đôi thế nào."
+},
+"dekoncentraciya-vnimaniya": {
+"title": "Phân tán chú ý",
+"summary": "Bạn dạy chú ý không bám một điểm mà trải đều: trước trên mặt phẳng trước mắt, rồi khắp không gian."
+},
+"kolca": {
+"title": "Vòng ngón tay",
+"summary": "Ngón cái lần lượt chạm đầu từng ngón: tiến, lùi, hai tay cùng lúc và lệch nhịp."
+},
+"kulak-rebro-ladon": {
+"title": "Nắm tay – cạnh tay – lòng bàn tay",
+"summary": "Bạn đổi tư thế bàn tay theo thứ tự: nắm tay → cạnh tay → lòng bàn tay → nắm tay, nhịp đều. Trước một tay, rồi cả hai."
+},
+"ritm-tepping": {
+"title": "Gõ nhịp",
+"summary": "Gõ một nhịp và đổi mẫu nhịp. Rèn thời điểm vận động, khả năng cơ thể bắt đúng phách và chuyển đổi."
+},
+"sustavnaya-tochnost": {
+"title": "Độ chính xác khớp",
+"summary": "Bạn học cảm nhận khớp đang ở đâu mà không nhìn: nhớ một tư thế, rời khỏi nó, rồi quay lại khi nhắm mắt."
+},
+"nevedushchaya-ruka": {
+"title": "Tay không thuận",
+"summary": "Làm việc thường ngày bằng tay không thuận: vẽ, khuấy trà, đánh răng, kéo khóa áo."
+},
+"motornaya-posledovatelnost": {
+"title": "Chuỗi động tác",
+"summary": "Học một chuỗi năm động tác và làm xuôi, ngược, rồi nhanh hơn. Rèn cách não lập kế hoạch vận động."
+},
+"balans": {
+"title": "Thăng bằng",
+"summary": "Đứng một chân với điểm tựa khó dần: trước mở mắt, rồi nhắm mắt."
+},
+"stabilizaciya-vzglyada": {
+"title": "Ổn định ánh nhìn",
+"summary": "Bạn nhìn một điểm đứng yên trong khi đầu và thân chuyển động. Một nhiệm vụ: điểm đó phải luôn rõ nét."
+},
+"zhonglirovanie": {
+"title": "Tung bóng",
+"summary": "Hai quả bóng mềm bay theo đường cong trên tầm mắt trong khi ánh nhìn hướng thẳng, bóng được dõi bằng thị giác ngoại vi."
+},
+"vzglyad-za-celyu": {
+"title": "Theo mục tiêu",
+"summary": "Bạn dẫn một mục tiêu bằng tay (ngón tay hoặc bút chì), đầu và ánh nhìn cùng xoay theo."
+},
+"dyhanie-mehami": {
+"title": "Thở cơ hoành chủ động («ống bễ»)",
+"summary": "Ngồi thẳng trên chỗ vững, bạn làm ba loạt ngắn, mỗi loạt 20–25 hơi thở nhịp nhàng, chủ động đều."
+},
+"rezkij-vydoh-zhivotom": {
+"title": "Thở ra dứt khoát bằng bụng theo nhịp",
+"summary": "Ngực yên và mở thoải mái, bạn làm ba loạt 30–50 hơi thở ra ngắn, gọn do bụng đẩy."
+},
+"levostoronnee-dyhanie": {
+"title": "Hít vào bên trái làm mát",
+"summary": "Trong sự yên tĩnh buổi tối, bạn dẫn hơi thở theo một lộ trình một bên cố định, giúp lắng xuống."
+},
+"pauza-na-pustom-vydohe": {
+"title": "Ngừng trên hơi thở ra rỗng",
+"summary": "Hít vào bằng mũi bình thản, không gắng; thở ra mềm đến hết, và ở lại trong khoảng lặng với phổi rỗng."
+},
+"pravostoronnee-dyhanie": {
+"title": "Hít vào bên phải làm ấm",
+"summary": "Hơi thở chảy nghiêm theo một hướng cố định, không đổi lộ trình giữa các chu kỳ."
+},
+"zvukovoj-rezonans-v-tishine": {
+"title": "Cộng hưởng âm khi khép giác quan",
+"summary": "Ngồi thẳng, bạn dùng ngón cái khẽ bịt ống tai và ngân, lắng nghe tiếng vang bên trong."
+},
+"dyhanie-s-zaderzhkami": {
+"title": "Thở với khoảng giữ",
+"summary": "Bạn ngồi yên và thở theo đếm: hít vào, giữ, thở ra. Cả bài tập nằm trong khoảng giữ."
+},
+"stupenchatoe-dyhanie": {
+"title": "Thở bậc thang",
+"summary": "Thay vì một hơi hít hay thở liền, bạn chia hơi thở thành ba hoặc bốn bậc bằng nhau với những khoảng ngừng nhỏ."
+},
+"ciklicheskoe-dyhanie-s-pauzoj": {
+"title": "Thở sâu theo chu kỳ với khoảng ngừng sau thở ra",
+"summary": "Nằm phẳng trên thảm hoặc giường khô, bạn qua ba vòng rõ ràng của hơi thở sâu, kết thúc bằng khoảng ngừng sau khi thở ra."
+},
+"poperechnoe-dyhanie-s-pauzoj": {
+"title": "Thở luân phiên có khoảng giữ (1:2:2)",
+"summary": "Ngồi thẳng, bạn dùng ngón tay phải khẽ khép lỗ mũi và thở luân phiên trái, phải."
+},
+"shipyaschee-dyhanie": {
+"title": "Hơi thở rít với cổ họng hẹp lại",
+"summary": "Chỉ thở bằng mũi, môi khép, khẽ thu hẹp thanh môn để tạo âm thanh mềm như tiếng biển."
+},
+"umenshennoe-tihoe-dyhanie": {
+"title": "Thở nhẹ giảm thiểu và khoảng ngừng kiểm tra",
+"summary": "Bạn ngồi thẳng và thở nghiêm bằng mũi, ở chế độ lặng nhất và tiết kiệm không khí nhất."
+},
+"dvizhenie-na-fazah-dyhaniya": {
+"title": "Chuyển động theo pha hơi thở",
+"summary": "Ngồi, bạn làm ba chuỗi động tác tay và ngực đối xứng đơn giản, khớp mỗi đường đi với một pha của hơi thở."
+},
+"pauza-mezhdu-vdohom-i-vydohom": {
+"title": "Điểm chuyển giữa hít vào và thở ra",
+"summary": "Mỗi hơi thở tự nhiên như một con lắc tự do: trước khi chuyển động này đổi thành chuyển động kia có một khoảnh khắc tĩnh lặng."
+},
+"teplo-v-centre-zhivota": {
+"title": "Giữ hơi ấm ở giữa bụng",
+"summary": "Sau một hơi thở ra buông nhẹ, bạn hít vào mềm, đầy xuống bụng dưới và để chú ý nghỉ ở đó như một hơi ấm."
+},
+"vertikal-vnimaniya-k-makushke": {
+"title": "Chú ý theo trục dọc lên đỉnh đầu",
+"summary": "Ngồi, bạn dựng một trục dọc bên trong rõ ràng của cơ thể, từ tâm ấm ở bụng dưới lên đến đỉnh đầu."
+},
+"chetyre-stupeni-sobrannosti": {
+"title": "Bốn bậc của sự thu nhiếp",
+"summary": "Bài tập ngồi trong đó bạn để tâm tự gom lại, từng bậc, từ tản mạn thường ngày đến tĩnh lặng."
+},
+"dyhanie-po-osi-pozvonochnika": {
+"title": "Thở dọc cột sống",
+"summary": "Ngồi với cột sống vững và thẳng tự nhiên, bạn nối hơi thở bình thản, kéo dài với chú ý di chuyển dọc theo nó."
+},
+"holodnaya-voda": {
+"title": "Nước lạnh và sự minh mẫn",
+"summary": "Nước lạnh không phải để chịu đựng mà là điều xảy ra khi cơ thể phải gom toàn bộ mình vào một khoảnh khắc."
+},
+"malyj-krug-vnimaniya": {
+"title": "Vòng nhỏ của chú ý dọc lưng và ngực",
+"summary": "Cho người đã ngồi lâu: chú ý chậm rãi đi lên theo lưng và xuống phía trước cơ thể cùng hơi thở."
+},
+"molitva-serdca-na-dyhanii": {
+"title": "Một câu lặng theo nhịp tim và hơi thở",
+"summary": "Bạn lặp lại thầm một câu ngắn và đặt nó lên hơi thở, như đặt giai điệu lên nhịp."
+},
+"obraznaya-peresborka-na-dyhanii": {
+"title": "Hình dung theo hơi thở để thay một thói quen",
+"summary": "Hơi thở bình thản và hình ảnh sống động giúp tập dượt một phản ứng mới thay cho thói quen tự động."
+},
+"odnorodnoe-pole-vospriyatiya": {
+"title": "Trường ánh sáng và âm thanh đồng nhất",
+"summary": "Trong hai mươi phút bạn tạo một trường hoàn toàn đồng đều cho đôi mắt mở và đôi tai, không biên, không bóng, không sự kiện."
+},
+"osoznannoe-snovidenie-vhod": {
+"title": "Thức dậy với ý định nhận ra giấc mơ",
+"summary": "Bạn thức dậy sau 4,5–6 giờ ngủ, tỉnh táo bình thản 15–20 phút trong ánh sáng mờ, rồi ngủ lại cùng một ý định."
+},
+"otmechanie": {
+"title": "Ghi nhận: thấy mọi thứ sinh và diệt",
+"summary": "Mọi thứ bạn nhận ra đều xuất hiện và biến mất. Bạn nhẹ nhàng ghi nhận từng trải nghiệm và nhìn nó trôi qua."
+},
+"ritmicheskoe-dyhanie-so-slovom": {
+"title": "Thở theo nhịp với từ neo",
+"summary": "Bạn nối ba yếu tố đơn giản thành một con lắc: hơi thở liền mạch bình thản, nhịp đều và một từ neo."
+},
+"shag-navstrechu-strahu": {
+"title": "Một bước về phía nỗi sợ: nới lỏng phòng thủ",
+"summary": "Khi lo âu, xấu hổ hay sợ hãi trỗi dậy, cơ thể dựng phòng thủ trong tích tắc. Ở đây bạn nhẹ nhàng làm mềm nó và ở lại hiện diện."
+},
+"stoyanie-stolbom": {
+"title": "Đứng như cây",
+"summary": "Đứng yên như một cái cây và không làm gì, nhưng làm trọn vẹn bằng cơ thể và chú ý. Chân như rễ, đỉnh đầu vươn lên."
+},
+"svyaznoe-dyhanie-otpuskanie": {
+"title": "Thở liền mạch và buông căng thẳng",
+"summary": "Nằm ngửa, bạn tạo một vòng thở liên tục, mềm qua mũi và để căng thẳng tan đi."
+},
+"vzglyad-sverhu": {
+"title": "Nhìn từ trên cao",
+"summary": "Khi một chuyện nhỏ bóp nghẹt bạn, nó lớn lên chiếm hết mọi thứ. Bạn bay lên cao trong tưởng tượng cho đến khi nó trở về đúng kích thước."
+},
+"yasnost-na-poroge-sna": {
+"title": "Minh mẫn ở ngưỡng cửa giấc ngủ",
+"summary": "Trên giường, tắt đèn, bạn buông hết sức nặng của cơ, và với sự rõ ràng mềm mại nhìn sự tỉnh thức chuyển thành giấc ngủ."
+},
+"pamyat-o-smerti": {
+"title": "Buổi sáng nhớ về sự hữu hạn",
+"summary": "Một bài tập sáng ngắn: trước khi ngày cuốn bạn đi, dừng lại và để cơ thể cảm nhận rằng thời gian có hạn."
+},
+"kto-sejchas-smotrit": {
+"title": "Ai đang nhìn: xem xét người quan sát",
+"summary": "Có vẻ hiển nhiên rằng một «chủ nhân» nhỏ riêng biệt ngồi sau đôi mắt. Ở đây bạn tìm nó thật kỹ."
+},
+"pustota-veschej": {
+"title": "Tháo rời một vật đến tính không",
+"summary": "Bạn lấy một vật bình thường, cái cốc, hòn đá, đồng xu, và khám phá nó bằng cơ thể và chú ý cho đến khi nó tan thành các phần và các mối quan hệ."
+},
+"nastavlenie-starshego": {
+"title": "Lá thư từ chính bạn khi lớn tuổi hơn",
+"summary": "Bạn viết cho mình một lá thư từ người mà bạn đang trở thành, chính bạn lớn tuổi hơn, người đã đi qua những gì ở phía trước."
+},
+"nepreryvnoe-svyaznoe-dyhanie": {
+"title": "Thở liền mạch không ngắt (chu kỳ dài)",
+"summary": "Nằm ngửa trên tấm thảm phẳng, trong pha chính bạn duy trì một làn sóng thở liền mạch không đứt."
+},
+"peshij-vyhod-bez-svyazi": {
+"title": "Đi bộ ra ngoài không kết nối",
+"summary": "Ban ngày, bạn đi theo một lộ trình thiên nhiên rõ ràng dài 10–15 km, không có thông báo từ điện thoại."
+},
+"slovo-na-dyhanii": {
+"title": "Một từ trên hơi thở",
+"summary": "Một từ hai âm tiết và hơi thở: một âm khi hít vào, âm kia khi thở ra, không gì khác."
+},
+"sozercanie-tela-i-brennosti": {
+"title": "Cơ thể như nó là: quán vô thường",
+"summary": "Bạn nhìn thẳng vào cơ thể, như nó là, không như bạn quen hình dung, và thấy sự thay đổi không ngừng của nó."
+},
+"svecha-i-vnutrennij-otpechatok": {
+"title": "Ngọn nến và dấu sáng bên trong",
+"summary": "Trong căn phòng mờ và tĩnh, bạn đặt ngọn nến đang cháy ngang tầm mắt, nhìn nó, rồi giữ dấu ấn bên trong khi nhắm mắt."
+},
+"nochnoe-bdenie": {
+"title": "Thức đêm trong tĩnh lặng",
+"summary": "Ban đêm, khi nhà và phố đã yên, bạn dậy và đứng trong bóng tối, im lặng 20–40 phút."
+},
+"den-tishiny-i-posta": {
+"title": "Một ngày im lặng và ăn nhẹ",
+"summary": "Một ngày, từ lúc thức đến lúc ngủ, bạn sống trong im lặng và ăn nhẹ: không nói, không nhắn tin, không lướt."
+},
+"predelnoe-zatihanie-vospriyatiya": {
+"title": "Lắng cảm nhận đến tận cùng (điểm tựa vi tế)",
+"summary": "Khi chú ý đã có thể nghỉ lâu trong sự thu nhiếp lặng, bạn chuyển sang những điểm tựa ngày càng vi tế."
+},
+"pyat-sloev-vnimaniya-lyozha": {
+"title": "Không đồng nhất khi nằm: năm lớp trải nghiệm",
+"summary": "Nằm hoàn toàn bất động, bạn dẫn chú ý qua năm lớp trải nghiệm nối tiếp nhau."
+},
+"zhar-i-ochischenie": {
+"title": "Hơi nóng và thanh lọc: buổi xông nóng",
+"summary": "Bạn chủ ý để cơ thể ấm lên hoàn toàn, trong bồn nước nóng, phòng xông khô hay xông hơi mà bạn đã quen."
+},
+"chas-polnoj-temnoty": {
+"title": "Một giờ hoàn toàn tối và im lặng",
+"summary": "Bạn ở đúng sáu mươi phút tỉnh táo với mắt mở trong căn phòng tối hoàn toàn và yên tĩnh."
+}
+},
+"programs": {
+"утро": {
+"title": "Buổi sáng trong trẻo",
+"goal": "Đánh thức cơ thể và đôi mắt, xua sương mù buổi sáng và đặt một tiêu điểm bình thản cho ngày mới.",
+"custom": {
+"5": "Tĩnh lặng + ý định cho ngày"
+}
+},
+"день": {
+"title": "Làm mới giữa ngày",
+"goal": "Tắt cuộc đua công việc trong 10 phút và lấy lại cái đầu tươi tỉnh, không cần cà phê."
+},
+"вечер": {
+"title": "Khép lại ngày",
+"goal": "Buông căng thẳng tích tụ và những suy nghĩ còn dang dở trước khi đêm xuống.",
+"custom": {
+"3": "«Điều tôi buông bỏ hôm nay»"
+}
+},
+"перед-сном": {
+"title": "Nhẹ nhàng vào giấc ngủ",
+"goal": "Đưa hệ thần kinh sang chế độ lắng dịu để ngủ mà không tua lại suy nghĩ."
+},
+"тяжёлый-день": {
+"title": "Xả căng thẳng",
+"goal": "Nhanh chóng hạ kích động cơ thể, quá tải và những suy nghĩ lặp lại."
+},
+"дистальный-ум": {
+"title": "Góc nhìn rộng",
+"goal": "Bước ra khỏi đường hầm căng thẳng, đến một góc nhìn rộng và bình thản về tình huống."
+},
+"глубокая-суббота": {
+"title": "Thở sâu và lắng dịu",
+"goal": "Làm đều nhịp tim, làm sâu hơi thở ra và xây một nguồn bình an vững vàng.",
+"custom": {
+"6": "Tĩnh lặng"
+}
+},
+"глубокая-вторник": {
+"title": "Gỡ căng cứng cơ thể",
+"goal": "Buông căng cứng mãn tính ở vai, hàm và lưng, và cảm nhận lại điểm tựa của mình.",
+"custom": {
+"5": "Tĩnh lặng"
+}
+},
+"глубокая-воскресенье": {
+"title": "Nghỉ cho mắt và tâm",
+"goal": "Giảm mỏi mắt vì màn hình, mở rộng thị giác ngoại vi và dừng sự bận rộn.",
+"custom": {
+"6": "Tĩnh lặng nhắm mắt"
+}
+},
+"глубокая-среда": {
+"title": "Tĩnh lặng qua đôi tai",
+"goal": "Tắt độc thoại bên trong qua sự lắng nghe rộng mở.",
+"custom": {
+"4": "Tĩnh lặng"
+}
+},
+"глубокая-понедельник": {
+"title": "Thu nhiếp và minh mẫn",
+"goal": "Lấy lại sự chú ý vững vàng mà không phải chống lại suy nghĩ hay nhảy giữa các việc.",
+"custom": {
+"6": "Tĩnh lặng"
+}
+},
+"глубокая-четверг": {
+"title": "Làm mới thần kinh và phối hợp",
+"goal": "Thoát khỏi lối nghĩ bế tắc qua chuyển động chính xác và phối hợp.",
+"custom": {
+"6": "Tĩnh lặng"
+}
+},
+"глубокая-пятница": {
+"title": "Hợp nhất trọn vẹn",
+"goal": "Nhẹ nhàng nối hơi thở, cơ thể, giác quan và chú ý thành một trạng thái trọn vẹn, vững vàng.",
+"custom": {
+"1": "Mỗi nhóm chọn một bài (hơi thở, thị giác, thính giác, cơ thể, chú ý, thần kinh)",
+"3": "Viết lại nhìn lại tuần qua"
+}
+}
+},
+"ui": {
+"need.q": "Lúc này bạn thế nào?",
+"need.calm": "Bình tâm",
+"need.energy": "Tỉnh táo",
+"need.focus": "Tập trung",
+"need.ground": "Về với cơ thể",
+"need.release": "Buông căng thẳng",
+"need.sleep": "Đi vào giấc ngủ",
+"need.eyes": "Nghỉ mắt",
+"need.deep": "Tĩnh lặng",
+"home.now": "cho bạn lúc này",
+"home.path": "Lối đi trong ngày",
+"home.shore": "Bờ nước",
+"home.shoreSub": "{n} viên đá · {k} của bạn",
+"plane.need": "Trạng thái",
+"plane.element": "Nguyên tố",
+"plane.depth": "Độ sâu",
+"plane.mine": "Của tôi",
+"el.air": "Gió · hơi thở",
+"el.light": "Ánh sáng · thị giác",
+"el.echo": "Tiếng vọng · thính giác",
+"el.earth": "Đất · cơ thể",
+"el.water": "Nước · chú ý",
+"el.grove": "Rừng · chuyển động",
+"depth.1": "Mạch nguồn",
+"depth.2": "Suối",
+"depth.3": "Sông",
+"depth.4": "Vực sâu",
+"shore.rites": "Câu chuyện sống",
+"shore.rite": "câu chuyện sống",
+"shore.locked": "Còn dưới nước · còn {s} buổi tập · {d} ngày",
+"shore.mineEmpty": "Những viên đá của bạn sẽ tụ lại đây sau buổi tập đầu tiên.",
+"lock.title": "Viên đá này vẫn còn dưới nước",
+"lock.text": "Thường nó nổi lên sau {s} buổi tập nữa và {d} ngày tập đều đặn nữa.",
+"lock.why": "Những bài sâu và mạnh hiệu quả nhất trên một nền đã luyện. Nếu bạn đã có kinh nghiệm, bạn có thể nâng nó lên một cách có ý thức.",
+"lock.open": "Nâng lên có ý thức",
+"set.legacy": "Giao diện cổ điển",
+"rite.ciklicheskoe-dyhanie-s-pauzoj": "Thở theo kiểu Wim Hof",
+"whm.kicker": "Hơi thở · một năm của hồ trong một vòng",
+"whm.setupTitle": "Trước khi bắt đầu",
+"whm.safetyTitle": "An toàn, luôn luôn",
+"whm.safe1": "Nằm trên chỗ khô: giường hoặc thảm. Không bao giờ ở dưới nước, trong bồn tắm, dưới vòi sen, khi lái xe hay khi đứng.",
+"whm.safe2": "Tê rần và nhẹ đầu là bình thường; mắt tối sầm, chuột rút hay sợ hãi: dừng lại và thở nhẹ qua mũi.",
+"whm.safe3": "Không dành cho người mang thai, động kinh, bệnh tim, dễ ngất hoặc rối loạn hoảng sợ.",
+"whm.safe4": "Khoảng nín kết thúc khi cơ thể đòi không khí, không bao giờ vì một con số.",
+"whm.breaths": "Hơi thở",
+"whm.rounds": "Vòng",
+"whm.pace": "Nhịp",
+"whm.calm": "chậm rãi",
+"whm.std": "đều",
+"whm.fast": "nhanh",
+"whm.voice": "Giọng dẫn",
+"whm.eyes": "Nhắm mắt",
+"whm.last": "Lần trước",
+"whm.rule": "Hít vào trọn bằng bụng rồi ngực; hơi thở ra cứ để nó đi.",
+"whm.agree": "Tôi đang ở chỗ khô, bắt đầu",
+"whm.start": "Bắt đầu",
+"whm.round": "Vòng {n} / {m}",
+"whm.roundShort": "vòng {n}",
+"whm.breatheHint": "Vào: trọn, bụng rồi ngực. Ra: chỉ buông, không cần hết.",
+"whm.lastOut": "Hơi thở ra cuối: để không khí đi… và đừng hít vào",
+"whm.hold": "Tĩnh lặng",
+"whm.holdHint": "Đừng thở. Khi cơ thể tự đòi không khí, chạm vào mặt nước.",
+"whm.recover": "Hít vào trọn, và giữ",
+"whm.recoverHint": "{n} giây. Siết nhẹ lên trên, mặt thả lỏng, không gắng.",
+"whm.rest": "Hai hơi thở thoải mái",
+"whm.after": "Buông hơi thở",
+"whm.afterHint": "Nằm yên một hai phút. Hơi thở tự đến. Nhận ra hơi ấm, sự yên, sự trong.",
+"whm.noRace": "Khoảng nín thường dài dần qua các vòng. Không phải cuộc đua, kể cả với chính mình.",
+"whm.done": "Xong",
+"whm.v.begin": "Thở sâu. Hít vào trọn, và buông.",
+"whm.v.again": "Lần nữa. Hít sâu, buông.",
+"whm.v.last": "Hơi thở ra cuối. Buông hết, và đừng hít vào.",
+"whm.v.hold": "Tĩnh lặng.",
+"whm.v.minutes": "Phút thứ {m}.",
+"whm.v.free": "Nếu cần không khí, hãy hít vào.",
+"whm.v.recover": "Hít vào trọn, và giữ.",
+"whm.v.release": "Buông.",
+"whm.v.rest": "Hai hơi thở thoải mái.",
+"whm.v.after": "Buông hơi thở. Chỉ nằm yên.",
+"whm.vs.sub": "Ba vòng · khoảng 12 phút · nằm",
+"whm.vs.tide": "Đầu tiên là nước lên. Ba mươi hơi thở sâu: hít vào trọn, bụng rồi ngực. Thở ra, bạn chỉ buông.",
+"whm.vs.still": "Rồi nước rút. Một hơi thở ra cuối, và tĩnh lặng. Hồ đóng băng. Bạn không thở cho đến khi cơ thể tự đòi không khí.",
+"whm.vs.spring": "Rồi chạm vào mặt nước. Một hơi hít vào trọn, giữ nó trong khi băng tan.",
+"whm.vs.ring": "Buông. Một vòng sóng lan trên mặt nước. Ba lần như vậy.",
+"whm.vs.land": "Chỉ ở chỗ khô: nằm trên giường hoặc thảm.",
+"whm.vs.never": "Không bao giờ ở dưới nước, trong bồn tắm hay dưới vòi sen, không khi lái xe hay đứng: ở đây bạn có thể ngất mà không có dấu hiệu báo trước.",
+"whm.vs.notfor": "Không dành cho người mang thai, động kinh, bệnh tim, dễ ngất hoặc rối loạn hoảng sợ.",
+"whm.vs.signs": "Tê rần và nhẹ đầu là bình thường. Nếu mắt tối sầm, có gì đó co cứng hay nỗi sợ đến, hãy dừng lại và thở nhẹ qua mũi.",
+"whm.vs.noise": "Lúc này trong đầu bạn ồn đến mức nào?",
+"whm.vs.readyFirst": "Nếu bạn đang nằm ở chỗ khô và mọi điều trên đúng với bạn, hãy chạm vào viên đá.",
+"whm.vs.ready": "Khi sẵn sàng, hãy chạm vào viên đá.",
+"whm.o.breaths": "{n} hơi thở",
+"whm.o.rounds": "{n} vòng",
+"whm.o.paceLead": "nhịp",
+"whm.o.pace.calm": "thong thả",
+"whm.o.pace.std": "đều đặn",
+"whm.o.pace.fast": "nhanh nhẹn",
+"whm.o.guideLead": "dẫn bởi",
+"whm.o.guide.sound": "hơi thở và chuông",
+"whm.o.guide.voice": "giọng nói",
+"whm.o.eyesOpen": "mắt mở",
+"whm.o.eyesClosed": "mắt nhắm",
+"whm.o.tapHint": "Buổi tập của bạn. Chạm vào từ được tô sáng để đổi.",
+"whm.vs.scroll": "Cuộn xuống: chuẩn bị và cài đặt buổi tập ở bên dưới",
+"whm.o.lastLead": "hơi thở cuối:",
+"whm.o.fullPreOff": "vào khoảng nín ngay",
+"whm.o.fullPreOn": "trước tiên 10 giây với phổi đầy",
+"whm.o.recoveryLead": "giữ hơi thở hồi phục",
+"whm.o.recovery": "{n} giây",
+"whm.fullIn": "Hơi hít vào cuối: trọn, và giữ",
+"whm.o.voiceWeak": "Thiết bị này chỉ có giọng máy, nên hơi thở và chuông sẽ dẫn bạn. Để có giọng sống trên iPhone: Cài đặt → Trợ năng → Nội dung được đọc → Giọng nói → chọn giọng Nâng cao hoặc Cao cấp.",
+"rite.fiziologicheskij-vzdoh": "Tiếng thở dài sinh lý",
+"sigh.kicker": "Hơi thở · sương trên mặt nước",
+"sigh.vs.sub": "một phút · năm tiếng thở dài",
+"sigh.vs.how": "Hít vào bằng mũi. Chưa thở ra, hít thêm một ngụm ngắn nữa, cho đầy tới đỉnh. Rồi thở ra chậm bằng miệng, cho đến hết.",
+"sigh.vs.touch": "Ngón tay trên mặt nước là hít vào. Nhấc lên rồi chạm lại: ngụm thêm. Buông ra: hơi thở ra dài. Hoặc không chạm gì: âm thanh và mặt nước sẽ dẫn.",
+"sigh.vs.safe": "Ngồi hoặc đứng, bụng không bị bó. Chóng mặt hay hụt hơi: thở bình thường một phút, rồi tiếp mà không ngụm thêm.",
+"sigh.vs.noise": "Lúc này bạn căng đến mức nào, từ 0 đến 10? Mặt nước sẽ cho thấy.",
+"sigh.o.min": "{n} phút",
+"sigh.o.micOff": "không nghe",
+"sigh.o.micOn": "nghe hơi thở ra của tôi",
+"sigh.last": "lần trước hơi thở ra đạt {s} giây",
+"sigh.hint1": "ngón tay trên mặt nước: hít vào",
+"sigh.in": "hít vào bằng mũi",
+"sigh.sip": "thêm chút nữa",
+"sigh.out": "chậm rãi thở ra bằng miệng",
+"sigh.longer": "hơi thở ra có thể tự dài thêm",
+"sigh.after": "nước trong",
+"sigh.outs": "thở ra: {a} giây → {b} giây",
+"scan.breath": "Hơi thở: {a} → {b} lần mỗi phút",
+"scan.title": "Quét cơ thể",
+"scan.kicker": "Cơ thể · ánh sáng đi trên mặt nước từ bạn tới chân trời",
+"scan.v1": "Nằm ngửa, tay dọc theo thân.",
+"scan.v2": "Hồ nước là bạn: đỉnh đầu ở bờ, bàn chân ở chân trời.",
+"scan.v3": "Một ánh sáng ấm sẽ đi qua mặt nước từng vùng. Chỉ nhận ra điều gì đang ở đó.",
+"scan.v4": "Cảm thấy gì thì chạm vào nước. Không có gì cũng là một câu trả lời.",
+"scan.v5": "Đặt ngón tay trên mặt nước và ánh sáng sẽ chờ.",
+"scan.v6": "Bạn có thể đặt điện thoại lên ngực: nó sẽ cảm nhận hơi thở.",
+"scan.go": "nằm xuống",
+"scan.len3": "3 phút",
+"scan.len5": "5 phút",
+"scan.len10": "10 phút",
+"scan.arrive": "Cơ thể trên điểm tựa",
+"scan.arriveHint": "Vài hơi thở ra bình thường. Nhắm mắt nếu bạn muốn.",
+"scan.all": "Toàn thân, một trường",
+"scan.allHint": "Đỉnh đầu, bàn chân và mọi thứ ở giữa, cùng lúc.",
+"scan.out": "Mở mắt khi bạn muốn",
+"scan.stay": "Ánh sáng đợi. Ấn vùng đó vào chỗ tựa hoặc cử động nó một chút.",
+"scan.done": "xong",
+"scan.back": "Tiếp tục: {z}",
+"scan.z.crown": "Đỉnh đầu",
+"scan.z.skull": "Hộp sọ",
+"scan.z.brow": "Trán",
+"scan.z.lids": "Mí mắt",
+"scan.z.eyes": "Đôi mắt",
+"scan.z.temples": "Thái dương",
+"scan.z.ears": "Tai",
+"scan.z.nose": "Không khí ở lỗ mũi",
+"scan.z.jaw": "Hàm",
+"scan.z.mouth": "Lưỡi, môi",
+"scan.z.nape": "Gáy và cổ",
+"scan.z.throat": "Cổ họng",
+"scan.z.shoulders": "Vai. So sánh hai bên",
+"scan.z.armR": "Tay phải",
+"scan.z.handR": "Bàn tay phải",
+"scan.z.fingersR": "Các ngón, từng ngón một",
+"scan.z.armL": "Tay trái",
+"scan.z.handL": "Bàn tay trái",
+"scan.z.fingersL": "Các ngón. Tay nào ấm hơn?",
+"scan.z.chest": "Ngực tự nâng lên",
+"scan.z.ribs": "Xương sườn phải và trái",
+"scan.z.belly": "Bụng",
+"scan.z.lowback": "Thắt lưng trên chỗ tựa",
+"scan.z.upperback": "Giữa hai bả vai",
+"scan.z.spine": "Cột sống thành một đường",
+"scan.z.pelvis": "Xương chậu trên chỗ tựa",
+"scan.z.legR": "Chân phải",
+"scan.z.footR": "Bàn chân phải: gót, vòm, ngón",
+"scan.z.legL": "Chân trái",
+"scan.z.footL": "Bàn chân trái",
+"scan.z.head": "Đầu",
+"scan.z.arms": "Vai và tay",
+"scan.z.torso": "Thân mình",
+"scan.z.legs": "Chân và bàn chân",
+"rite.skanirovanie-tela": "Quét cơ thể",
+"rite.gudenie": "Hơi thở ngân",
+"hum.kicker": "Hơi thở · tiếng ngân trên mặt nước đêm",
+"hum.sub": "5 phút · ngồi · tốt nhất vào buổi tối",
+"hum.scroll": "Cuộn xuống: cách ngân và cài đặt",
+"hum.vs.how": "Hít vào bằng mũi. Khi thở ra, môi khép, răng hơi hé, kéo dài một tiếng «ừm» trầm.",
+"hum.vs.water": "Mặt nước sẽ nghe bạn. Những vòng sóng mảnh chạy trên mặt nước từ tiếng ngân, và ánh sáng chìm thấp hơn khi giọng bạn trầm hơn.",
+"hum.vs.rings": "Mỗi hơi thở ra để lại một vòng riêng trên mặt nước. Đừng cố cho dài: hãy để chúng tự lớn lên.",
+"hum.vs.ears": "Nếu muốn, dùng lòng bàn tay che tai: ngón tay đặt sau gáy, khuỷu tay hạ xuống. Tiếng ngân chuyển vào bên trong.",
+"hum.vs.safe": "Môi hơi nhột là bình thường. Đau hoặc rát họng, chóng mặt, thiếu hơi: dừng lại và thở bình thường.",
+"hum.o.tapHint": "Chạm vào từ được tô sáng để đổi.",
+"hum.o.listenLead": "tiếng ngân được nghe bởi:",
+"hum.o.listen.mic": "micro",
+"hum.o.listen.touch": "ngón tay trên mặt nước",
+"hum.o.eyesOpen": "mắt mở",
+"hum.o.eyesClosed": "mắt nhắm",
+"hum.o.micNote": "Micro chỉ nghe ở đây và lúc này. Không ghi lại, không gửi đi đâu.",
+"hum.o.touchNote": "Giữ ngón tay trên mặt nước khi ngân, nhấc lên khi hơi thở ra hết.",
+"hum.vs.last": "Lần trước hơi thở ra dài nhất là {s} giây.",
+"hum.vs.ready": "Khi đã ngồi thoải mái, hãy chạm vào viên đá.",
+"hum.start": "Bắt đầu",
+"hum.p.arrive": "Đến nơi",
+"hum.p.tune": "Tìm cao độ",
+"hum.p.series": "Chuỗi hơi thở ra",
+"hum.p.last": "Hơi thở ra cuối",
+"hum.p.silence": "Tĩnh lặng",
+"hum.arrive": "Hít vào bằng mũi… và thở ra nhẹ, không thành tiếng",
+"hum.arriveHint": "Chỉ nhận ra lúc này bạn đang thở thế nào.",
+"hum.in": "Hít vào bằng mũi",
+"hum.mmm": "ừm…",
+"hum.tuneHint": "Hạ giọng cho đến khi giọng bắt đầu run, rồi lên lại một bậc.",
+"hum.tuneFound": "Đó là cao độ của bạn. Nó chảy ra không cần gắng sức.",
+"hum.shaky": "Giọng run, lên thêm một bậc.",
+"hum.where": "Tiếng ngân vang ở đâu: môi, vòm miệng, cổ họng, ngực?",
+"hum.a.lips": "Lắng nghe đôi môi: nhột nhẹ, rung mảnh.",
+"hum.a.chest": "Giờ đến ngực: tiếng ngân dưới lòng bàn tay, nếu bạn đặt tay ở đó.",
+"hum.a.head": "Giờ đến đầu: tiếng ngân bên trong, không phải bên ngoài.",
+"hum.a.fade": "Nghe tiếng ngân nhạt dần ở cuối hơi thở ra.",
+"hum.a.nopush": "Đừng ép hơi ra. Hơi thở ra tự dài thêm.",
+"hum.a.miss": "Lạc nhịp hay thở bằng miệng: không sao cả. Hơi thở ra tiếp theo lại là «ừm».",
+"hum.lastWord": "Lần cuối, dài nhất",
+"hum.lastHint": "Dài bao nhiêu tùy, miễn không gắng.",
+"hum.silence": "Tĩnh lặng",
+"hum.silenceHint": "Lắng nghe điều còn lại ở môi và ngực sau âm thanh.",
+"hum.after": "Hơi thở ra đã dài hơn",
+"hum.afterEven": "Hơi thở đã đều hơn",
+"hum.afterHint": "Hơi thở ra đầu {a} giây, dài nhất {b} giây. Không phải cuộc đua: cơ thể tự chậm lại như thế.",
+"hum.n": "hơi thở ra {n}",
+"hum.sec": "{s} giây",
+"hum.noMic": "Không có micro: giữ ngón tay trên mặt nước khi ngân.",
+"hum.notHeard": "Tôi không nghe thấy tiếng ngân. Bạn có thể giữ ngón tay trên mặt nước khi ngân.",
+"hum.done": "Xong"
+},
+"rites": {
+"dyhanie-4-7-8": {
+"kicker": "hơi thở · buổi tối và giấc ngủ",
+"title": "Thở 4-7-8",
+"sub": "mặt nước hóa gương, bầu trời vào đêm",
+"scroll": "cuộn xuống",
+"v1": "Nằm hoặc ngồi như trước khi ngủ. Đầu lưỡi đặt ngay sau răng cửa trên, và để yên ở đó.",
+"v2": "Hít vào bằng mũi trong bốn. Giữ trong bảy. Thở ra bằng miệng với tiếng «xì» nhẹ trong tám.",
+"v3": "Đặt ngón tay lên mặt nước: đó là hít vào. Giữ nguyên: mặt nước hóa gương. Buông ra: thở ra, và một vòng sóng đi về chân trời.",
+"v4": "Không cần chạm: âm thanh và rung nhẹ sẽ giữ nhịp. Bạn có thể nhắm mắt.",
+"safe": "Nếu chóng mặt, hãy thở bình thường, hoặc chọn nhịp mềm hơn: 4-4-6.",
+"tap": "Buổi tối của bạn. Chạm vào từ được tô sáng để đổi.",
+"rounds": "{n} vòng",
+"rounds5": "{n} vòng",
+"roundsLocked": "6 và 8 vòng mở ra sau {n} buổi tối",
+"tempoLead": "đếm",
+"tempo_calm": "thong thả",
+"tempo_std": "đều",
+"tempo_quick": "nhanh hơn chút",
+"rhythmLead": "nhịp",
+"rhythm_full": "4-7-8",
+"rhythm_soft": "mềm hơn · 4-4-6",
+"eyesLead": "mắt",
+"eyes_open": "mở",
+"eyes_closed": "nhắm",
+"last": "lần trước: {when} · {n}",
+"noise": "Lúc này mặt nước bên trong xao động đến đâu?",
+"ready": "Khi sẵn sàng, hãy chạm vào viên đá.",
+"start": "Bắt đầu",
+"enter1": "lưỡi sau răng cửa trên",
+"enter2": "nhắm mắt nếu bạn muốn",
+"enter3": "thở ra hết bằng miệng: xì",
+"round": "vòng {n} / {m}",
+"inhale": "hít vào",
+"hold": "giữ",
+"exhale": "thở ra · xì",
+"hintTouch": "ngón tay trên nước: hít · buông: thở ra",
+"hintNoTouch": "không cần ngón tay: theo âm thanh",
+"notice1": "cổ họng và ngực: êm, hay bị đè?",
+"notice4": "mí mắt, vai: chỗ nào nặng hơn?",
+"release": "buông",
+"resume": "ta tiếp tục từ hơi hít vào",
+"soft": "mềm hơn",
+"full": "4-7-8",
+"free1": "buông việc đếm",
+"free2": "thở như hơi thở muốn",
+"free3": "hơi thở ra giờ tự đi",
+"free4": "cơ thể lắng xuống theo mỗi hơi thở ra",
+"exit1": "một hơi thở ra chậm bằng miệng",
+"exit2": "mở mắt khi bạn muốn",
+"mirror": "mặt nước đã thành gương",
+"done": "xong",
+"today": "hôm nay, {t}",
+"yesterday": "hôm qua, {t}"
+},
+"nazyvanie-emocij": {
+"kicker": "hai phút · chữ trôi trên mặt nước",
+"o1": "Những từ ngữ sẽ trôi trên mặt nước, như lá.",
+"o2": "Chạm vào những từ khiến bên trong bạn đáp lại. Chính xác hơn «tệ» hay «ổn».",
+"o3": "Rồi bạn sẽ tìm xem cảm xúc ở đâu trong cơ thể, và mạnh đến mức nào.",
+"begin": "Bắt đầu",
+"last": "Lần trước",
+"stop": "Dừng lại.",
+"stopHint": "Một hơi thở ra chậm. Cảm nhận điều đang đỡ bạn.",
+"ask": "Lúc này mình đang cảm thấy gì?",
+"askHint": "Đừng trả lời vội. Lắng nghe điều gì nổi lên trước.",
+"pick": "Chạm vào những từ đáp lại",
+"pickHint": "Tối đa ba. Một là đủ.",
+"more": "Thêm, nếu có",
+"back": "Chạm vào từ trên không để trả nó về mặt nước",
+"stuck": "Không ra từ? Đi một vòng: giận? buồn? sợ? xấu hổ? vui?",
+"stuck2": "«Trống», «phẳng», «lặng» cũng là trạng thái, và chúng có tên.",
+"next": "Tiếp",
+"quiet": "Đang lặng",
+"where": "Nó sống ở đâu trong cơ thể?",
+"whereHint": "Chạm vào chỗ đó. Mặt ở phía chân trời, chân ở phía bạn.",
+"what": "Nó như thế nào?",
+"whatHint": "Chỉ nhận ra. Không thay đổi gì.",
+"how": "Mạnh đến đâu?",
+"howHint": "Vuốt ngón tay lên hoặc xuống trên mặt nước",
+"dunno": "Không chắc",
+"let": "Không làm gì với cảm xúc.",
+"letHint": "Nó chỉ đơn giản đã được gọi tên. Một hơi hít vào và thở ra bình thản.",
+"quietLet": "Đang lặng.",
+"quietLetHint": "Đó cũng là một trạng thái. Không cần vắt ra gì cả.",
+"done": "Xong",
+"of10": "trên 10"
+},
+"nazyvanie-emocij.lex": {
+"fam": [
+[
+"giận",
+"bực bội",
+"khó chịu",
+"tủi thân",
+"nóng ruột",
+"phẫn nộ"
+],
+[
+"buồn",
+"u sầu",
+"nhớ nhung",
+"thất vọng",
+"cô đơn",
+"tiếc nuối"
+],
+[
+"sợ",
+"lo âu",
+"bồn chồn",
+"bối rối",
+"căng thẳng",
+"bất an"
+],
+[
+"xấu hổ",
+"ngượng",
+"tội lỗi",
+"lúng túng"
+],
+[
+"vui",
+"nhẹ nhõm",
+"biết ơn",
+"trìu mến",
+"thư thái",
+"hào hứng"
+],
+[
+"quan tâm",
+"tò mò",
+"háo hức chờ",
+"phấn chấn"
+],
+[
+"mệt mỏi",
+"trống rỗng",
+"uể oải",
+"quá tải"
+],
+[
+"bình yên",
+"lặng",
+"phẳng lặng",
+"trống",
+"chán"
+]
+],
+"zones": [
+[
+"mặt",
+"ở mặt"
+],
+[
+"hàm",
+"ở hàm"
+],
+[
+"cổ họng",
+"ở cổ họng"
+],
+[
+"vai",
+"ở vai"
+],
+[
+"ngực",
+"ở ngực"
+],
+[
+"bụng",
+"ở bụng"
+],
+[
+"tay",
+"ở tay"
+],
+[
+"chân",
+"ở chân"
+],
+[
+"toàn thân",
+"khắp người"
+]
+],
+"qual": [
+"thắt lại",
+"đè nặng",
+"ấm",
+"lạnh",
+"nặng",
+"run",
+"nghẹn",
+"trống rỗng",
+"râm ran",
+"nóng"
+]
+}
+}
+}

@@ -398,7 +398,7 @@
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, t, esc } = ctx;
     const lang = (ctx.lang || "en").slice(0, 2);
-    const T = TX[lang] || TX.en;
+    const T = window.DSMi18n.riteText(ID, TX, lang);
     const history = ls.get("dsm_cold_v1", []);
     const cfg = Object.assign({ mode: "face", seen: false }, ls.get("dsm_cold_cfg", {}));
     const inProgram = Boolean(ctx.stepSec);

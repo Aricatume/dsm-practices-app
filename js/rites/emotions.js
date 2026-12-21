@@ -122,9 +122,10 @@
 
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, esc } = ctx;
-    const lang = TX[ctx.lang] ? ctx.lang : "en";
-    const L = (k) => (TX[lang][k] != null ? TX[lang][k] : TX.en[k]);
-    const lex = LEX[lang] || LEX.en;
+    const lang = String(ctx.lang || "en").slice(0, 2);
+    const TT = window.DSMi18n.riteText(ID, TX, lang);
+    const L = (k) => (TT[k] != null ? TT[k] : TX.en[k]);
+    const lex = window.DSMi18n.riteText(ID + ".lex", LEX, lang);
     const history = ls.get("dsm_emo_v1", []);
     const prev = history[history.length - 1];
     let alive = true, ended = false, phase = "open", pe = 0, clock = 0, starting = false;

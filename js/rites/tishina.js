@@ -117,7 +117,7 @@
 
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, esc } = ctx;
-    const L = S[ctx.lang] || S.en;
+    const L = window.DSMi18n.riteText(ID, S, ctx.lang);
     const variant = ctx.variant || "silence";
     let total = Math.max(60, ctx.stepSec || 180);
     try { const d = Number(localStorage.getItem("dsm_tishina_demo")); if (d > 0) total = d; } catch (_) {} // short run for recording

@@ -58,7 +58,7 @@
     for (const l of lines) {
       if (ctx.measureText(l).width <= maxW * 1.04) { out.push(l); continue; }
       let c = "";
-      for (const ch of Array.from(l)) {
+      for (const ch of (typeof Intl !== "undefined" && Intl.Segmenter ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(l), (x) => x.segment) : Array.from(l))) {
         if (c && ctx.measureText(c + ch).width > maxW) { out.push(c); c = ch; } else c += ch;
       }
       if (c) out.push(c);

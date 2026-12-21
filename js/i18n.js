@@ -693,7 +693,7 @@
   async function loadContent(lang) {
     if (lang === "ru" || content[lang] !== undefined) return content[lang];
     try {
-      const r = await fetch(`./i18n/content.${lang}.json?v=520`, { cache: "force-cache" });
+      const r = await fetch(`./i18n/content.${lang}.json?v=590`, { cache: "force-cache" });
       content[lang] = r.ok ? await r.json() : null;
     } catch (_) { content[lang] = null; }
     return content[lang];
@@ -704,6 +704,9 @@
     try { localStorage.setItem("dsm_lang_v1", current); } catch (_) {}
     document.documentElement.lang = current;
     await Promise.all([loadContent(current), current !== "en" && current !== "ru" ? loadContent("en") : null]);
+    // interface words that live in the content overlay fill whatever the code doesn't carry yet
+    const ui = content[current] && content[current].ui;
+    if (ui) for (const k in ui) if (D[current][k] == null) D[current][k] = ui[k];
     return current;
   }
 
@@ -719,8 +722,33 @@
   }
   function txt(kind, id, field, ruValue) { return pick(kind, id, field, ruValue).v; }
 
+  // A rite's words: its English base <- its own language block <- content.<lang>.json "rites"[id].
+  // A string in the overlay may stand in for a function of the base: {0}, {1}… take its arguments.
+  function overlay(base, over) {
+    if (over == null) return base;
+    if (typeof base === "function") {
+      if (typeof over === "function") return over;
+      if (typeof over !== "string") return base;
+      return (...a) => over.replace(/\{(\d)\}/g, (_, i) => (a[i] != null ? a[i] : ""));
+    }
+    if (Array.isArray(base) && Array.isArray(over)) return over.map((v, i) => (v === null ? null : overlay(base[i], v)));
+    if (base && typeof base === "object" && over && typeof over === "object" && !Array.isArray(over)) {
+      const o = Object.assign({}, base);
+      for (const k in over) o[k] = overlay(base[k], over[k]);
+      return o;
+    }
+    return over;
+  }
+  function riteText(id, TX, lang) {
+    const l = String(lang || current || "en").slice(0, 2);
+    let T = overlay(TX.en, TX[l]);
+    const c = content[l] && content[l].rites && content[l].rites[id];
+    if (c) T = overlay(T, c);
+    return T;
+  }
+
   window.DSMi18n = {
-    LANGS, LANG_NAMES, detect, t, setLang, txt, pick,
+    LANGS, LANG_NAMES, detect, t, setLang, txt, pick, riteText,
     /** rites bring their own words: extend("ru", {...}) — missing languages fall back to English */
     extend(lang, dict) { D[lang] = Object.assign(D[lang] || {}, dict); },
     get lang() { return current; },
