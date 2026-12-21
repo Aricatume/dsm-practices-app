@@ -943,6 +943,1169 @@
 "karıncalanma",
 "yanma"
 ]
+},
+"drop-anchor": {
+"open": [
+"Olduğun yerde dur.",
+"Ayaklar kalça genişliğinde, ağırlık iki bacakta.",
+"Yavaş bir nefes al… ve ver.",
+"Kendine söyle: «Demir atıyorum»."
+],
+"openShort": [
+"Ayaklar yerde. Yavaş bir nefes ver. «Demir atıyorum»."
+],
+"begin": "Başla",
+"next": "İleri",
+"done": "Tamam",
+"ack": "Fırtınayı kabul et",
+"ackSub": "içinde olanı kendi sözcüklerinle adlandır",
+"ackLines": [
+"«işte kaygı», «işte baş edemeyeceğim düşüncesi»",
+"adlandırdığın her şey için suya bir dokunuş",
+"tartışma, itme: yağmur yağmurdur"
+],
+"ackMore": "dalgalar dinmedi: sadece görüldüler",
+"body": "Bedene dön",
+"bodySub": "parmağını suya koy ve orada tut: bu çapa",
+"chain": "çapa iniyor",
+"held": "çapa tutuyor",
+"bodyLines": [
+"Ayaklarını yere bastır: tabanlar, zemin.",
+"Başın tepesi yukarı, omuzlar aşağı.",
+"Çeneni gevşet. Karnını bırak.",
+"Nefesi bul: burun deliklerinde, göğüste ya da karında.",
+"Üç nefes al ver. Sadece izle."
+],
+"lifted": "ayaklarını daha çok bastır, parmak yeniden suya",
+"world": "Dünyayla temas kur",
+"see": "gördüğün üç şey",
+"hear": "çevrende iki ses",
+"touchEach": "her biri için bir dokunuş",
+"doing": "Şu an ne yapıyorsun? Ayaktasın, oturuyorsun, telefonu tutuyorsun.",
+"act": "Küçük bir eylem seç",
+"actSub": "bir yudum su, bir mesaj, bir adım",
+"actTap": "seçildi: suya dokun",
+"here": "Fırtına burada, ben de buradayım.",
+"breathe": "sakin bir nefes ver",
+"sum": "adlandırılan: {0} · çapa {1} sn tuttu",
+"last": "geçen sefer adlandırılan: {0}",
+"doIt": "şimdi seçtiğin şeyi yap"
+},
+"blizhnij-dalnij": {
+"title": "Yakın ve uzak",
+"dec": ",",
+"open": [
+"İki dakika. Yakında ekranda bir damla; uzakta gerçek mesafe.",
+"Göz odağı kendisi bulur. Senin işin onu beklemek.",
+"Zorlamadan: görüntüyü çekme, gelmesine izin ver."
+],
+"openShort": [
+"Yakında bir damla, dışarıda uzaklık. Netliği bekle, sonra dokun."
+],
+"safety": "Gözde keskin ağrı, baş dönmesi ya da bulantı: dur.",
+"begin": "Bak",
+"done": "Tamam",
+"setup": "İki mesafe",
+"setupSub": [
+"25–30 cm'deki telefon yakın nokta",
+"uzakta ayrıntılı bir şey bul: dallar, bir anten, pencereler",
+"uzak nokta gerçek olmalı: ekran hep yakındır"
+],
+"found": "buldum: suya dokun",
+"near": "Yakın",
+"nearSub": "ot yaprağındaki damla, damarlarına kadar",
+"far": "Uzak",
+"farSub": "telefonun üstünden, uzaktaki şeyine, ayrıntılarına kadar",
+"setupD": "yakın nokta: gözlerden 25–30 cm uzakta bir parmak, damlanın yanında",
+"nearSubD": "damlanın yanındaki parmak, derinin çizgilerine kadar",
+"farSubD": "ekranın ötesine, uzaktaki şeyine, ayrıntılarına kadar",
+"tapHint": "netleşince, bakmadan herhangi bir yere dokun",
+"sharp": "net",
+"stay": "netlikte kal",
+"slow": "çok mu hızlı? sorun değil. Göze bir saniye daha ver",
+"lastFar": "Uzakta kal",
+"lastFarSub": "biraz daha: gözler uzaklıkta dinleniyor",
+"out": "Bırak",
+"blink": "göz kırp",
+"breath": "nefes al… ve uzun bir nefes ver",
+"resSub": "yakın ↔ uzak geçiş",
+"resTimes": "netliğe: yakın {0} sn · uzak {1} sn",
+"resEasier": "ilk geçişler {0} sn → son geçişler {1} sn",
+"resNone": "gözler kendi hızında gitti",
+"last": "geçen sefer: {0} sn"
+},
+"dvuruchnoe-risovanie": {
+"openTouch": [
+"Telefonu önündeki masaya koy.",
+"Bir ışık yolu suyu iki yarıya ayırıyor.",
+"Her iki yanına birer işaret parmağı.",
+"Işıkları izle. Ellere değil, suya bak."
+],
+"openAir": [
+"Havada iki parmak, ya da iki kalem ve bir kâğıt.",
+"Sudaki ışıklar şekilleri çizer: ellerinle izle.",
+"Ellere değil, suya bak."
+],
+"openShort": [
+"Işık yolunun iki yanına birer parmak. Işıkları izle."
+],
+"begin": "Başla",
+"done": "Tamam",
+"entry": [
+"Ayaklar yerde, sırt dik.",
+"Yavaş bir nefes ver, omuzlar aşağı."
+],
+"mirror": "ayna gibi",
+"same": "aynı yönde",
+"slowK": "yavaş ve büyük",
+"fig": {
+"circle": "daire",
+"square": "kare",
+"triangle": "üçgen",
+"eight": "sekiz"
+},
+"sub": {
+"circle": "sağ saat yönünde, sol saatin tersine",
+"square": "yukarıdan, birbirinden uzağa",
+"triangle": "uçlar dışa dönük",
+"eight": "ayna gibi bir sekiz",
+"circleS": "iki daire de saat yönünde",
+"squareS": "iki kare de aynı yönde",
+"eightS": "iki sekiz de aynı yönde",
+"slow": "hangi el öncü, hangisi yetişiyor?"
+},
+"harder": "bu daha zor: eller artık ayna gibi değil",
+"cross": "bir el öbür yarıya kaydı: geri getir",
+"slower": "daha yavaş: ellerin ışıklara yetişmesine izin ver",
+"one": "ikinci parmak: yolun öbür yanına",
+"exit": [
+"Parmaklarını kaldır. Ellerini silkele.",
+"Suya bütün olarak bak."
+],
+"lead": {
+"L": "sol el öndeydi, sağ yetişti",
+"R": "sağ el öndeydi, sol yetişti",
+"even": "eller birlikte gitti"
+},
+"cmp": {
+"harder": "aynı yönde eller daha çok ayrıldı",
+"even": "aynı yönde, neredeyse o kadar eşit"
+},
+"air": "şekiller tamam",
+"last": "geçen sefer: {0}"
+},
+"5-4-3-2-1": {
+"open": [
+"İçeri sürüklendiğinde duyular seni geri getirir.",
+"Beş, dört, üç, iki, bir: gözlerden dile.",
+"Buldun mu? İçinden bir ayrıntıyla adlandır ve suya dokun. Bakmana gerek yok."
+],
+"openShort": [
+"Buldun mu? Bir ayrıntıyla adlandır ve suya dokun."
+],
+"begin": "Başla",
+"next": "İleri",
+"done": "Tamam",
+"feet": "Ayaklar yerde.",
+"feetSub": "Tabanlarının altındaki zeminin basıncı ve sıcaklığı.",
+"breath": "Sıradan bir nefes al… ve ver.",
+"s": {
+"see": {
+"w": "Görüyorum",
+"sub": "çevrende beş şey, yakından uzağa",
+"hint": "biçim, renk, ışık ve gölge",
+"ex": [
+"«bir lamba» değil, «sıcak ışıklı beyaz bir lamba»",
+"bir kol, masanın kenarı, bir pencere, bir ağaç, gökyüzü"
+]
+},
+"touch": {
+"w": "Hissediyorum",
+"sub": "tende dört duyum",
+"hint": "sıcak ya da serin, basınç, ağırlık",
+"ex": [
+"dizlerindeki kumaş, yüzündeki hava",
+"avuçlarını ov: sıcaklığı fark et"
+]
+},
+"hear": {
+"w": "Duyuyorum",
+"sub": "üç ses: yakın, orta, uzak",
+"hint": "doğa susuyor: çevreni dinle",
+"ex": [
+"nefesin, bir uğultu, dışarıda bir araba",
+"önemlileri arama: zaten duyulanı fark et"
+]
+},
+"smell": {
+"w": "Kokluyorum",
+"sub": "iki koku",
+"hint": "burundan yavaşça nefes al",
+"ex": [
+"odanın havası, kahve, sabun",
+"bileğini burnuna götür ve tenden kokla"
+]
+},
+"taste": {
+"w": "Tadıyorum",
+"sub": "ağızda bir duyum",
+"hint": "suya dokun: bir damla düşecek",
+"ex": [
+"kahvenin son tadı, kuruluk, alıştaki serinlik",
+"dilini damağında gezdir"
+]
+}
+},
+"enough": "bulunan yeter",
+"empty": "boş bir kanal da bir sonuçtur",
+"out1": "Görüyorum, hissediyorum, duyuyorum.",
+"out2": "Bütün bunlar burada ve şimdi.",
+"outBreath": "burundan yavaşça al… ağızdan uzun ver",
+"here": "burada",
+"took": "{0} sn'de geri döndün"
+},
+"holod": {
+"title": "Soğuk",
+"open": [
+"İki dakika. Serin su, ve beden kendiliğinden yavaşlar.",
+"Soğuk suyu aç: serin, buz gibi değil. Yakında bir havlu.",
+"Telefonu lavabonun yanına koy. Ellerin ıslak olacak: neyle istersen dokun."
+],
+"openShort": [
+"Lavaboda serin su. Telefon yakında."
+],
+"safety": "Göğüs ağrısı ya da güçlü baş dönmesi varsa başlama. Kalp rahatsızlığında önce doktora sor.",
+"way": "soğuk:",
+"face": "yüze",
+"wrists": "bileklere",
+"begin": "Suya",
+"skip": "nabzı atla",
+"done": "Tamam",
+"pulse": "Nabız",
+"pulseSub": "boyunda ya da bilekte iki parmak",
+"pulseHint": "bakmadan, ritimle suya dokun",
+"pulseNone": "bulamıyor musun? sorun değil",
+"uneven": "düzensiz: bu da normal",
+"bpm": "≈ dakikada {0}",
+"cold": "Soğuk",
+"steps": {
+"face": [
+"Avuçlarınla su al, yüzüne",
+"Su tende kalsın. Her zamanki gibi nefes al",
+"Bir kez daha: alın, gözler, yanaklar"
+],
+"wrists": [
+"Bilekler suyun altında, iç yüzleri yukarı",
+"Her zamanki gibi nefes al, kasılma",
+"Ten geriliyor: sadece fark et"
+]
+},
+"enough": "bu kadar soğuk yeter: parmağını suya koy",
+"stopCold": "Yeter. Suyu kapat",
+"after": "Sonra",
+"look": {
+"face": [
+"Yüzünü silme: kendiliğinden kurusun",
+"Otur. Gözlerini kapatabilirsin",
+"Nabzını bul ve ritimle suya dokun",
+"Nefes: daha derin, daha sakin, yoksa aynı mı?",
+"Yanaklar, bilekler, avuçlar: soğuk en uzun nerede kalıyor?",
+"Düşünceler: daha sessiz, daha gürültülü, yoksa aynı mı?"
+],
+"wrists": [
+"Ellerini silme: kendiliğinden kurusun",
+"Otur. Gözlerini kapatabilirsin",
+"Nabzını bul ve ritimle suya dokun",
+"Nefes: daha derin, daha sakin, yoksa aynı mı?",
+"Bilekler, avuçlar, yanaklar: soğuk en uzun nerede kalıyor?",
+"Düşünceler: daha sessiz, daha gürültülü, yoksa aynı mı?"
+]
+},
+"open2": "Gözlerini aç",
+"breathe": "nefes al… ve yavaşça ver",
+"res": "önce ve sonra nabız",
+"resAfter": "soğuktan sonra nabız",
+"calm": "Su kurudu",
+"calmSub": "Beden nasıl cevap verdiyse öyle verdi: sonuç bu.",
+"last": "{0?geçen sefer {0} → {1}|}",
+"note": "Soğuktan sonra nabız yükselebilir de: soğuk uyandırır. Bu da bir cevap."
+},
+"kategorii": {
+"open": [
+"Üç dakika boyunca telefona değil, çevrene bak.",
+"Ne arayacağını söyleyeceğim. Yakında böyle beş şey bul.",
+"Buldun mu? İçinden bir ayrıntıyla adlandır ve bakmadan suya dokun.",
+"Her buluş, yığına bir taş."
+],
+"openShort": [
+"Çevrene bak. Bulunca bakmadan suya dokun."
+],
+"begin": "Başla",
+"next": "İleri",
+"done": "Tamam",
+"cats": {
+"red": "kırmızı",
+"wood": "ahşap",
+"round": "yuvarlak",
+"sound": "ses çıkaran",
+"soft": "yumuşak"
+},
+"sub": {
+"red": "çevrende beş kırmızı şey",
+"wood": "beş ahşap şey",
+"round": "beş yuvarlak şey",
+"sound": "yakında beş ses",
+"soft": "beş yumuşak şey"
+},
+"ex": {
+"red": [
+"bir kitabın sırtı",
+"bir düğme, bir kapak, bir kablo"
+],
+"wood": [
+"çizikli bir masa kenarı",
+"bir kapı kolu, bir çerçeve"
+],
+"round": [
+"bir saat kadranı, yukarıdan bir fincan",
+"bir düğme, bir lamba"
+],
+"sound": [
+"buzdolabının uğultusu",
+"adımlar, rüzgâr, nefesin"
+],
+"soft": [
+"bir kazağın yakası",
+"bir yastık, ayağının altındaki halı"
+]
+},
+"touch": "her buluşta suya dokun",
+"hush": "doğa susuyor: odayı dinle",
+"sixth": "bir tane daha, bir ayrıntıyla?",
+"enough": "bulunan yeter",
+"stop": "Dur.",
+"notice": "Bunlardan hangisini daha önce görmemiştin?",
+"breathe": "nefes al… ve ver",
+"total": "çevrende {0} şey",
+"last": "geçen sefer: {0}"
+},
+"krest-ruk": {
+"open": [
+"Telefonu önüne, ayakta durduğunu görebileceğin yere koy.",
+"Ayaklar kalça genişliğinde, dizler yumuşak."
+],
+"openShort": [
+"Telefon önünde. Ayaklar kalça genişliğinde."
+],
+"settle": [
+"Gözler ellerde değil, tekerleklerin arasındaki ışıkta.",
+"Kollar önde, omuz hizasında.",
+"Yavaş bir nefes ver. Omuzlar aşağı."
+],
+"begin": "Başla",
+"done": "Tamam",
+"left": "sol",
+"right": "sağ",
+"fwd": "ileri",
+"back": "geri",
+"oppA": "Sağ ileri, sol geri",
+"oppB": "Değiştir: sağ geri, sol ileri",
+"bothF": "İkisi de ileri",
+"bothB": "İkisi de geri",
+"march": "Yerinde yürüyüş ekle",
+"marchSwap": "Kolları değiştir, adımlar sürsün",
+"tangle": "karıştığı yer: iş orada",
+"marchLost": "karıştı mı? sadece adımları tut, sonra kolları ekle",
+"slow": "daha yavaş. kolları ritme geri getir",
+"lostHint": "kaybettin mi? ekrana dokun: yavaşlar",
+"down": "Kollarını indir. Silkele.",
+"still": "Hareketsiz dur.",
+"breathe": "nefes al… ve ver",
+"ask": "Kafanın sesi nasıl?",
+"feel": {
+"clear": "daha berrak",
+"quiet": "daha sessiz",
+"same": "aynı"
+},
+"last": "geçen sefer: {0}",
+"slowed": "{0?tempo yavaşlatıldı, sorun değil|ritim tuttu}"
+},
+"kvadratnoe-dyhanie": {
+"kicker": "nefes · berrak bir kafa",
+"title": "Kutu nefesi",
+"sub": "sığ suda dört taş",
+"scroll": "aşağı kaydır",
+"v1": "Dik otur, ayaklar yerde. Yumuşak bir bakış, ya da gözler kapalı.",
+"v2": "Dört sayıda al. Dolu dört tut. Dört sayıda ver. Boş dört bekle. Kare budur.",
+"v3": "Küçük bir ışık dört taşın çevresinde yürür: her kenar nefesin bir parçası. Her köşede bir taş vurur.",
+"v4": "Işığı parmağınla gezdirebilirsin. Bir bekleyiş bastırırsa suya dokun, o kenar kısalır.",
+"safe": "Başın döner ya da göğsün sıkışırsa normal nefes al.",
+"tap": "Değiştirmek için vurgulu bir sözcüğe dokun.",
+"countLead": "sayım",
+"count": "{n}'e kadar",
+"eyesLead": "gözler",
+"eyes_open": "açık",
+"eyes_closed": "kapalı",
+"last": "geçen sefer: {when} · {n}",
+"noise": "İçerideki su şu an ne kadar huzursuz?",
+"ready": "Hazır olduğunda taşa dokun.",
+"start": "Başla",
+"enter1": "dik otur, ayaklar yerde",
+"enter2": "iki sıradan nefes: şimdi nasıl nefes alıyor?",
+"enter3": "dört taş, dört kenar",
+"inhale": "al",
+"holdIn": "tut",
+"exhale": "ver",
+"holdOut": "boş",
+"g_in": "burundan, {n} sayıda",
+"g_hold": "hava sadece kalır",
+"g_out": "eşit bir akış",
+"g_empty": "hiçbir şey alma",
+"hint": "ışığı parmağınla izleyebilirsin",
+"which": "en zor kenar hangisi?",
+"back": "dalıp gittin mi? bu kenarın «bir»ine dön",
+"short": "bekleyiş bastırıyor mu? suya dokun: kenar kısalır",
+"palms": "avuçların: daha sıcak mı? daha ağır mı?",
+"longer": "daha uzun · {n}",
+"easier": "daha kolay · {n}",
+"resume": "alıştan devam ediyoruz",
+"free1": "kareyi bırak",
+"free2": "serbest bir nefes al… ve ver",
+"free3": "bu nefesin kareden farkı ne?",
+"clear": "su dibine kadar berrak",
+"done": "tamam",
+"today": "bugün, {t}",
+"yesterday": "dün, {t}"
+},
+"lokalizaciya-zvuka": {
+"open": [
+"Kulak bir sesin nereden geldiğini bilir.",
+"Gözlerini kapat ve çevrende neyin ses verdiğini dinle.",
+null,
+"Gözler kapalıyken huzursuz olursan açık tut."
+],
+"how": "{0?Bir ses mi duydun? Telefonu ona doğru tut ve suya dokun. Orada bir ışık yanacak.|Bir ses mi duydun? Geldiği taraftan suya dokun. Orada bir ışık yanacak.}",
+"begin": "Başla",
+"done": "Tamam",
+"scan": {
+"w": "Çevrede ne ses veriyor",
+"sub": "üç dört ses, yargılamadan",
+"hint": "{0?telefonu bir sese doğru tut ve dokun|sesin geldiği yere dokun}"
+},
+"src": [
+{
+"w": "En sessizi",
+"sub": "zar zor duyulan bir ses: onu seç"
+},
+{
+"w": "Başka bir ses",
+"sub": "sonuncuyu bırak, yenisini seç"
+},
+{
+"w": "Üçüncü bir ses",
+"sub": "bırak ve bir tane daha seç"
+}
+],
+"pick": "{0?telefonu ona doğru tut ve dokun|onun tarafından dokun}",
+"hold": "şiddet, ritim, aralar",
+"back": "dalıp gittin mi? fark et, dokun, dön",
+"field": {
+"w": "Bütün alan",
+"sub": "noktayı bırak: her şeyi birden duy",
+"hint": "nefes al… uzun bir nefes ver… gözlerini aç"
+},
+"here": "burada",
+"sum": "{0} ses · {1} dönüş",
+"none": "dinledin: bu yeter",
+"stay": "arkana dön: ışıklar sesin geldiği yerde kaldı",
+"ghosts": "soluk ışıklar: geçen sefer sesin geldiği yerler"
+},
+"otslezhivanie": {
+"title": "Takip",
+"who": {
+"fly": [
+"ateş böceği",
+"ateş böceğinin",
+"ateş böceğini"
+],
+"seed": [
+"tohum",
+"tohumun",
+"tohumu"
+]
+},
+"open": [
+"İki dakika. Gözler ışığı götürür, baş hareketsiz kalır.",
+"Dirseklerini daya. Sadece gözler hareket eder: akıcı, basamaksız.",
+"Bakış mı kaydı? Ekrana dokun, {n} yavaşlayacak."
+],
+"openShort": [
+"Gözler {i} peşinde. Baş hareketsiz."
+],
+"safety": "Yanma, gözlerde ağrı, baş dönmesi: dur ve göz kırp.",
+"begin": "İzle",
+"done": "Tamam",
+"lead": "İzle",
+"leadSub": [
+"gözler {i} peşinde, baş hareketsiz",
+"akıcı, basamaksız",
+"öne koşma: onunla kal",
+"çene ve alın yumuşak",
+"kaydı mı? sadece yeniden yakala"
+],
+"tapHint": "bakış kaydı: ekrana dokun",
+"slower": "daha yavaş",
+"livelier": "biraz daha canlı",
+"you": "Sen götür",
+"arcA": [
+"telefonu tutan sağ kolunu uzat",
+"telefonu yavaşça yay çizerek sağa sola götür",
+"gözler {i} peşinde, baş hareketsiz",
+"bir geçiş: yaklaşık beş saniye"
+],
+"arcB": [
+"şimdi sol kol: uzat",
+"aynı yay, aynı yavaşlıkta",
+"gözler için hangi yön daha akıcı?"
+],
+"swap": "el değiştir",
+"dragA": [
+"{a} ekranda parmağınla götür, yavaşça",
+"gözler {i} peşinde, baş hareketsiz",
+"yay çizerek, sağa ve sola"
+],
+"dragB": [
+"şimdi öbür elle",
+"aynı yay, aynı yavaşlıkta",
+"gözler için hangi yön daha akıcı?"
+],
+"mouseA": [
+"{a} fareyle götür, yavaşça",
+"gözler {i} peşinde, baş hareketsiz",
+"yay çizerek, sağa ve sola"
+],
+"mouseB": [
+"bir kez daha, daha da yavaş",
+"gözler öne koşmuyor",
+"gözler için hangi yön daha akıcı?"
+],
+"fast": "çok hızlı: ışık geride kalıyor, gözler de",
+"jerk": "bir sarsıntı: daha yumuşak",
+"out": "Şimdi kendi başına",
+"outSub": "bakışı ufuk boyunca götür, yavaşça, hedefsiz",
+"steps": "basamak basamak mı? böyle olmalı: göz ancak bir hedefin ardında akıcı gider",
+"blink": "göz kırp",
+"far": "uzağa bak",
+"breath": "nefes al… ve yumuşakça ver",
+"what": "gözler şimdi nasıl hissediyor?",
+"resSub": "gözler ışığı götürdü",
+"resSlips": "{0} kez kaydı: tempo uyum sağladı",
+"resNone": "tek bir kayma yok",
+"dir": {
+"r": "el sağa daha akıcı gitti",
+"l": "el sola daha akıcı gitti",
+"e": "sağ ve sol eşit akıcı"
+},
+"last": "geçen sefer kayma: {0}"
+},
+"palcevaya-gimnastika": {
+"openGlass": [
+"Telefonu önündeki masaya yatır.",
+"Bir elin beş parmak ucu suyun üstünde; öbür el yanında, masada.",
+"Parmakları teker teker kaldır. Birini indirmek suya hafif bir dokunuş."
+],
+"openKeys": [
+"Eller klavyede: sol A S D F'de, sağ J K L ;'de",
+"Başparmaklar boşluk tuşunda. Omuzlar aşağı, yavaş bir nefes ver.",
+"Parmakları teker teker kaldır ve indir: her dokunuş suda çınlar."
+],
+"openShort": [
+"Parmak uçları suda. Her seferinde bir parmak, her biri tek başına."
+],
+"begin": "Başla",
+"done": "Tamam",
+"place": "Beş parmak ucunu suya koy",
+"placeN": "5'te {0}",
+"placeHint": "telefon düz yatıyor, el gevşek, parmaklar hafif kıvrık",
+"tapMode": "beşi birden sığmıyor: ışıklara teker teker dokun",
+"keysHint": "A S D F · boşluk · J K L ;",
+"p1": "Birlikte",
+"p1s": "iki el: 1-2-3-4-5 ve geri",
+"p1h": "her parmak kendi başına, öbürleri aşağıda kalır",
+"p2": "Karşılıklı",
+"p2s": "bir el başparmaktan, öbürü serçe parmaktan",
+"p2h": "dalgalar ortada buluşur",
+"p3": "Daha hızlı",
+"p3s": "ama her parmak yine kendi başına kalkar",
+"p3h": "",
+"other": "öbür el masada aynısını yapar",
+"otherAsync": "öbür el masada ters yönde gider",
+"slow": "kaybettin mi? yavaşla ve sakince topla",
+"back": "eli yeniden suya koy",
+"shake": "Ellerini silkele.",
+"fists": "Yumruklarını birkaç kez sık ve aç.",
+"breathe": "nefes al… ve ver",
+"acc": "%{0} isabet",
+"steps": "{0} adım",
+"errs": "hatalar: başta {0}, sonda {1}",
+"together": "eller birlikte: {1}'de {0}",
+"last": "geçen sefer: %{0}"
+},
+"panorama": {
+"title": "Panorama",
+"open": [
+"Üç dakika. Bakış kalır, dikkat açılır.",
+"Dirseklerini daya: telefon hareketsiz olmalı.",
+"Gözler gezinmez. Dünya kenarlardan içeri girer."
+],
+"openShort": [
+"Bakış bir noktada. Kenarlar kendiliğinden açılır."
+],
+"safety": "Gözler yanarsa ya da baş ağrırsa dur ve göz kırp.",
+"begin": "Bak",
+"done": "Tamam",
+"point": "Nokta",
+"pointSub": "ufuktaki ışığa yumuşak bir bakış",
+"pointHint": "rengi, netliği, ne kadar uzakta olduğu",
+"wider": "Daha geniş",
+"expand": [
+"ışık ortada kalır",
+"çevresinde su ve gök",
+"sol ve sağ kenarlar birlikte",
+"üst ve alt da"
+],
+"steady": "telefonu sabit tut: alan böyle açılır",
+"pano": "Panorama",
+"hold": [
+"orta net, kenarlar açık kalır",
+"kenarda bir şey kıpırdadı: bakma, suya dokun",
+"ekranın kenarı kenar değil: oda sürüyor, ellerin, zemin",
+"çene yumuşak, göz kapakları yumuşak",
+"bütün alan birden: ışık ve kenarlar"
+],
+"narrow": "daraldı: nefes ver, yeniden aç",
+"noticed": "fark edildi",
+"out": "Bırak",
+"outSub": "göz kırp… nefes al… ve uzun bir nefes ver",
+"space": "alan şimdi nasıl hissettiriyor?",
+"res": "göz ucunda hareket",
+"resNone": "Kenarlar yakındı",
+"resNoneSub": "Yakalanacak bir şey yoktu: alan açıktı.",
+"resSub": "bakış kaldı, dünya kendiliğinden geldi",
+"last": "geçen sefer: {0}"
+},
+"perekryostnye-shagi": {
+"open": [
+"Adım atıp kollarını sallayabileceğin bir yerde dur.",
+"Telefon pantolon cebine. Dizinin kalktığını hissedecek.",
+"Cep yok mu? Telefonu yakına koy: tempoyu su tutar.",
+"Sağ dirsek sol dizine, sol dirsek sağ dizine. Yavaşça.",
+"İki taş vuruşu: arkada topuk avuca. Üç: dur."
+],
+"openShort": [
+"Telefon cepte. Dirsek karşı dize, yavaşça.",
+"İki vuruş: arkada topuk avuca. Üç: dur."
+],
+"safe": "Baş dönmesi ya da diz ağrısı: dur ve duvara tutun.",
+"begin": "Başla",
+"done": "Tamam",
+"stand": "Ayakta",
+"standSub": "Ayaklar omuz genişliğinde, dizler yumuşak",
+"standHint": "telefon cebe, ve yavaş bir nefes ver",
+"heard": "telefon cepte: bacağı hissediyorum",
+"flat": "telefon duruyor: tempoyu su tutar",
+"p1": "Dirsek dize",
+"p1h": [
+"sağ dirsek sol dize",
+"şimdi sol sağa",
+"çiftleri say: bir, iki, üç…",
+"sağ ve sol taraf aynı mı hissettiriyor?",
+"sırt dik, tempo yavaş ve düzenli",
+"dokunuş oluyor ya da olmuyor: izle"
+],
+"p2": "Topuk avuca",
+"p2h": [
+"arkada: sağ topuk sol avuca",
+"sol topuk sağ avuca",
+"acele etme, adım adım",
+"denge sallanıyor mu? duvara yan dur"
+],
+"slow": "daha yavaş: hızdan önce isabet",
+"lost": "kaybettin mi? yavaşla ve sakince başla: sağ dirsek sol dize",
+"stop": "Dur",
+"stopSub": "Ayaklar omuz genişliğinde, kollar aşağıda",
+"stopHint": "burundan al… ağızdan ver",
+"ask": "Nefes şimdi nasıl? Bedende ne fark ediyorsun?",
+"pairs": "adım çifti",
+"count": "çift: {0}",
+"rhythm": "{0<0.12?düzenli bir ritim|<0.24?neredeyse düzenli bir ritim|ritim kaydı, sorun değil}",
+"tempo": "dakikada {0} çift",
+"knee": "telefon tarafındaki diz: yaklaşık {0}°",
+"crossings": "sığ geçitten {0} geçiş",
+"led": "suyu izledin: telefon adım saymadı",
+"last": "geçen sefer: {0}",
+"after": "Biraz uyanıklık ve odak: sonuç bu."
+},
+"pole-zvuka": {
+"title": "Ses alanı",
+"open": [
+"Beş dakika. Hiçbir şey seçme: her şeyi birden duy.",
+"Buradaki doğa susacak. Kendi yerinin sesi kalacak.",
+"Göl seninle dinleyecek: her ses suda bir halka."
+],
+"openShort": [
+"Her şeyi birden duy. Göl seninle dinliyor."
+],
+"mic": "Mikrofon sadece burada ve şimdi dinler. Hiçbir şey kaydedilmez ya da gönderilmez.",
+"safety": "Uyku basarsa ya da sesler tedirgin ederse zorlama: bedeninin ağırlığını hisset; durabilirsin.",
+"begin": "Dinle",
+"done": "Tamam",
+"enter": "Hepsi birden",
+"enterSub": [
+"gözlerini kapatabilirsin",
+"yakın ve uzak, yüksek ve alçak",
+"bir kaynak seçme: alan tek bir bütün olarak ses verir",
+"bedeninin zemindeki ağırlığı: çapan"
+],
+"observe": "Alan",
+"obs": [
+"ne yakında, ne uzakta ses veriyor",
+"bir sese mi takıldın? fark et ve bırak",
+"ne yüzeyde, ne derinde",
+"seslerin arasındaki sessizlik de alan",
+"bir düşünce de kafadaki bir ses. Bırak çalsın",
+"çene yumuşak, dil gevşek"
+],
+"silence": "sessiz. Sessizliğin bir dokusu var: onu dinle",
+"tapHint": "bir sese takıldın mı? suya dokun ve bırak",
+"caught": "yine bütün alan",
+"noMic": "Mikrofon yok: halkaları sen çiz. Bir ses duy, bulunduğu yerde suya dokun.",
+"noMicHint": "yakın ses aşağıda, uzak ses ufukta",
+"out": "Dikkatini topla",
+"outSub": "derin bir nefes al… yavaşça ver",
+"body": "bedeni, zemini, nefesi fark et",
+"eyes": "gözlerini aç. Şimdi ne duyuyorsun?",
+"resSub": "çevrende {1} yerde ses",
+"resNear": "{0} yakın · {1} uzak",
+"resSil": "en uzun sessizlik: {0}",
+"resNone": "sessizdi: sessizliğin kendisini dinledin",
+"last": "geçen sefer: {0}"
+},
+"rasfokus": {
+"title": "Yumuşak bakış",
+"open": [
+"Beş dakika. Bakmak, hiçbir şeye tutunmadan.",
+"Dirseklerini daya: telefon ne kadar sabitse bakış o kadar yumuşak.",
+"Sudaki parıltılar bulanıklaşacak. Yumuşak bakış budur."
+],
+"openShort": [
+"Suyun içinden yumuşak bir bakış. Hiçbir şeye tutunma."
+],
+"openDown": "Ya da ekransız: telefonu yüzüstü koy ve bir duvara ya da göğe bak. Seni bir titreşimle çağıracağım.",
+"safety": "Gözler yanarsa, baş ağrırsa ya da gitmeyen görüntüler olursa dur ve göz kırp.",
+"begin": "Bak",
+"done": "Tamam",
+"enter": "İçinden",
+"enterSub": [
+"suya değil, suyun içinden bak",
+"parıltılar kendiliğinden bulanıklaşır",
+"orta ve kenarlar, aynı",
+"hiçbir nokta ana nokta değil"
+],
+"jolt": "kıpırdadı: netlik geri geldi. Yeniden bırak",
+"observe": "Alan",
+"obs": [
+"ne belirirse: ışık, lekeler, hafif bir hareket",
+"fark et, peşine düşme",
+"düşünceler geliyor: bakış bütün alanla kalır",
+"kenardaki bir leke mi kayboldu? bu göz, ekran değil",
+"daha parlak bir görüntü arama: sadece bak",
+"veriş alıştan biraz daha uzun"
+],
+"tapHint": "bakış bir şeye yapıştı: suya dokun ve bırak",
+"caught": "bırak",
+"down": "Telefon yüzüstü. Kendi zeminine bak: seni çağıracağım.",
+"out": "Bakışı topla",
+"outSub": "nefes al… ve yavaşça ver",
+"gather": "ortada bir nokta, net olana kadar",
+"blink": "göz kırp",
+"look": "yakındaki bir şeye, netleşene kadar bak",
+"what": "ne değişti: gözler, alan, bedenin sınırları?",
+"resSub": "yumuşak alanda",
+"resDown": "{0} kadarı ekransız",
+"resCaught": "bakışın yapıştığını {0} kez fark edip bıraktın",
+"resNone": "bakış yumuşak kaldı",
+"last": "geçen sefer: {0}"
+},
+"serijnye-semyorki": {
+"open": [
+"Gözlerini ufkun üstündeki alçak, sıcak ışığa koy.",
+"Yavaş bir nefes ver. Karar ver: sesli mi, içinden mi.",
+"100'den yedişer yedişer geri say: 100, 93, 86…",
+"Her sayı için bakmadan suya bir dokunuş."
+],
+"openShort": [
+"Gözler ışıkta. 100'den yedişer, her sayıya bir dokunuş."
+],
+"begin": "Başla",
+"done": "Tamam",
+"next": "İleri",
+"from": "{0}'den {1}'er",
+"slow": "daha yavaş: her sayıyı bütün söyle",
+"even": "düzenli",
+"lost": "kaybettin mi? bir parmağı suda tut: sayı yüzeye çıkacak",
+"againSeven": "bir tur daha: 100'den yedişer",
+"harder": "kolay geçti: şimdi daha zoru",
+"stop": "Herhangi bir sayıda dur.",
+"ask": "Bu sırada başka bir şey düşünebildin mi?",
+"breathe": "nefes al… ve ver",
+"total": "art arda sayı",
+"rhythm": "{0<0.18?düzenli bir ritim|<0.35?neredeyse düzenli bir ritim|ritim kaydı, sorun değil}",
+"last": "geçen sefer: {0}"
+},
+"__tishina": {
+"rvQ": [
+"Bu hafta ne iyi gitti?",
+"Ne zordu?",
+"Ne öğrendin?",
+"Gelecek haftaya ne taşıyorsun?"
+],
+"rvPh": "buraya yaz: birkaç sözcük yeter",
+"rvNext": "ileri",
+"rvSaved": "Hafta yazıldı.",
+"rvKeep": "Cevapların sadece bu cihazda kalır.",
+"kicker": "Sessizlik",
+"open1": "Yapılacak bir şey yok.",
+"open2": "Sadece su ve nefesin.",
+"drift": "Bir düşünce mi alıp götürdü? Suya dokun ve dön.",
+"eyes": "Gözlerini kapatabilirsin. Bir çan seni çağıracak.",
+"silent": "sessizlik",
+"intentQ": "Bugün nasıl olmak istiyorsun?",
+"intentPick": "Karşılık veren sözcüğe dokun.",
+"intentKeep": "Onu güne yanında götür.",
+"intentWords": [
+"sakin",
+"berrak",
+"nazik",
+"dikkatli",
+"sıcak",
+"sağlam",
+"hafif",
+"cesur"
+],
+"letQ": "Bugünden neyi bırakıyorsun?",
+"letHow": "İçinden adlandır ve parmağınla suya bırak. Akıntı götürür.",
+"letGone": "Bırakıldı.",
+"letEnd": "Gün kapandı.",
+"letAgain": "Başka bir şey mi? Suya bırak.",
+"done": "Tamam",
+"over": "Süre doldu: istediğin kadar kal."
+},
+"trataka": {
+"title": "Mum",
+"open": [
+"Suyun üstünde bir mum. Göz ısınması, alevle üç tur, yumuşak bir bakış.",
+"Telefonu göz hizasına, kol mesafesine koy. Odanın ışığını kıs.",
+"Ekran mumdur: kapalı gözlerin ardındaki alev izi gerçek olacak."
+],
+"openShort": [
+"Suyun üstünde bir mum. Alev, ve kapalı gözlerin ardındaki izi."
+],
+"safety": "Mum evet, güneş asla. Gözde yanma, ağrı ya da basınç: dur. Işığa duyarlı epilepside uygun değil.",
+"light": "Yak",
+"done": "Tamam",
+"warm": "Isınma",
+"warmHint": "sadece gözler hareket eder, baş hareketsiz kalır",
+"seg": {
+"lr": "sol, sağ",
+"ud": "yukarı, aşağı",
+"d1": "çapraz",
+"d2": "öbür çapraz",
+"cw": "saat yönünde bir daire",
+"ccw": "saatin tersine bir daire"
+},
+"cycle": "tur {0} / {1}",
+"still": "telefon ve baş hareketsiz: sadece gözler izler",
+"fix": "Alev",
+"fixSub": [
+"aleve bak: biçim, renk, titreyiş",
+"fitil, mavi taban, parlak çekirdek",
+"sadece yanarsa göz kırp",
+"gözyaşı normaldir",
+"düşüncelere mi daldın? bir nitelik bul: renk ya da biçim"
+],
+"round": "tur {0} / 3",
+"tapFix": "bakış alevden ayrıldı: dokun ve dön",
+"returned": "döndün",
+"close": "Gözlerini kapat",
+"closeSub": "alevin görüntüsünü kaşlarının arasında tut",
+"closeHint": "dağılınca, gözler kapalı ekrana dokun",
+"held": "görüntü {0} kaldı",
+"openEyes": "Gözlerini aç",
+"soft": "Alevin içinden",
+"softSub": [
+"alev, gölgeler, su: hepsi birden",
+"hiçbir şeye tutunma",
+"geriye ne kaldı: görüntüler, sıcaklık, düşünceler?"
+],
+"out": "Nefes al… ve yavaşça ver",
+"snuff": "Mumu söndür: aleve dokun",
+"resSub": "görüntü kapalı gözlerle ne kadar kaldı",
+"resNone": "çabuk eriyen soluk bir görüntü: iş budur",
+"last": "geçen sefer: {0}"
+},
+"tri-kruga-zvuka": {
+"title": "Sesin üç halkası",
+"open": [
+"Altı dakika. İşitme üç halkada genişler: yakın, çevre, uzak.",
+"Rahat otur, gözler kapanabilir. Halka değişirken bir taş vurur: bir, iki, üç kez.",
+"Bir ses duydun: suya dokun. Soldaysa sol tarafa, sağdaysa sağa."
+],
+"openShort": [
+"Üç işitme halkası. Bir şey duydun: o taraftan suya dokun."
+],
+"mic": "Mikrofona izin verirsen ışıklar odanın sesiyle nefes alacak. Hiçbir şey kaydedilmez.",
+"safety": "Sesler korkutursa ya da kaygı yükselirse nefese dön, gözlerini aç.",
+"begin": "Dinle",
+"done": "Tamam",
+"settle": "Sessizlik",
+"settleSub": "gölün sesleri sönüyor: kendi yerin kalıyor",
+"word": [
+"Yakın",
+"Ev ve sokak",
+"Uzak",
+"Hepsi birden"
+],
+"subs": [
+[
+"burun deliklerinde nefes, giriş ve çıkış",
+"nabız, gerçekten duyduğun yerde",
+"beden: bir yutkunma, giysinin hışırtısı",
+"oda: bir saat, bir uğultu, bir gıcırtı"
+],
+[
+"ev: adımlar, borulardaki su, duvarın ardındaki sesler",
+"dışarısı: yakındaki arabalar, kapılar, komşular",
+"bu halka nerede bitiyor, uzak olan nerede başlıyor?"
+],
+[
+"şehir: uzak bir yol, bir uğultu, sirenler, gerçekten ne varsa",
+"doğa: rüzgâr, kuşlar, yağmur, gerçekten ne varsa",
+"duyabildiğin en uzak şey"
+],
+[
+"bir halka seçme",
+"yakın, çevre ve uzak birlikte ses verir",
+"üç halka, tek bir alan"
+]
+],
+"tapHint": "bir şey duydun: o taraftan suya dokun",
+"lost": "halkalar karıştı: nefese dön ve yeniden genişlet",
+"real": "hiçbir şey ekleme: sadece ses vereni",
+"silent": "sessizlik de alanın parçası",
+"out": "Nefes al…",
+"outSub": "ve yavaşça ver",
+"eyes": "gözlerini aç",
+"look": "önündeki bir noktaya bak",
+"back": "gölün sesleri geri geliyor",
+"resWord": "Duyulan",
+"rings": [
+"yakın",
+"çevre",
+"uzak"
+],
+"res": "yakın {0} · çevre {1} · uzak {2}",
+"resNone": "işaretlemeden dinledin: bu da olur",
+"hard": "En zor halka hangisiydi?",
+"saved": "not edildi",
+"last": "geçen sefer en zoru: {0}"
+},
+"lenivye-vosmyorki": {
+"title": "Tembel sekizler",
+"open": [
+"Üç dakika. Işık senin başparmağın.",
+"El yatık bir sekiz çizer, gözler ışıkla gider. Baş hareketsiz kalır.",
+"Yavaşça. Güç yok, hız yok."
+],
+"openShort": [
+"El ∞ çizer, gözler ışığı izler. Baş hareketsiz."
+],
+"safety": "Baş dönmesi, bulantı, gözlerde yanma: kolu indir ve sabit bir noktaya bak.",
+"begin": "Çiz",
+"done": "Tamam",
+"hands": [
+"Sağ el",
+"Sol el"
+],
+"arcA": [
+"telefonla sağ kolunu uzat, göz hizasında",
+"telefonla yatık bir sekiz çiz: sol yukarı, ortadan aşağı, sağ yukarı",
+"gözler ışıkta: sadece gözler hareket eder",
+"yavaşça, nefes serbest",
+"bakış nerede kayıyor: kesişimde mi, kenarlarda mı?"
+],
+"arcB": [
+"şimdi sol kol: uzat",
+"aynı sekiz, aynı yavaşlıkta",
+"hangi taraf daha akıcı?",
+"omuzlar ve çene yumuşak"
+],
+"dragA": [
+"ışığı parmağınla götür: yatık bir sekiz",
+"gözler ışıkta, baş hareketsiz",
+"yavaşça, ortadan",
+"bakış nerede kayıyor: kesişimde mi, kenarlarda mı?"
+],
+"dragB": [
+"şimdi sol elle",
+"aynı sekiz, aynı yavaşlıkta",
+"hangi taraf daha akıcı?"
+],
+"mouseA": [
+"ışığı fareyle götür: yatık bir sekiz",
+"gözler ışıkta, baş hareketsiz",
+"yavaşça, ortadan",
+"bakış nerede kayıyor: kesişimde mi, kenarlarda mı?"
+],
+"mouseB": [
+"şimdi sol elle, yapabilirsen",
+"aynı sekiz, aynı yavaşlıkta",
+"hangi taraf daha akıcı?"
+],
+"swap": "el değiştir",
+"show": "bak: böyle",
+"flat": "yay değil, ilmek: yukarı ve aşağı",
+"fast": "çok hızlı: ışık geride kalıyor, gözler de",
+"jerk": "bir sarsıntı: daha yumuşak",
+"eyes": "Sadece gözler",
+"eyesSub": [
+"kolunu indir",
+"sekizi sadece bakışınla çiz, önünde, 3–4 kez",
+"kesişimden geçerken ekrana dokun",
+"ışık olmadan ne kadar akıcı?"
+],
+"steps": "basamak basamak mı? hedefsiz göz sıçrayarak gider: böyle yapılmış",
+"close": "gözlerini birkaç saniye kapat",
+"blink": "göz kırp",
+"far": "uzağa bak",
+"breath": "nefes al… ve yumuşakça ver",
+"resSub": "sekizler: sağ {0} · sol {1}",
+"resNone": "ışık bakışı götürdü",
+"smooth": {
+"r": "sağ el daha akıcı gitti",
+"l": "sol el daha akıcı gitti",
+"e": "iki el eşit akıcı"
+},
+"where": {
+"c": "sarsıntılar: çoğu kesişimde",
+"e": "sarsıntılar: çoğu ilmeğin kenarında",
+"n": "tek bir sarsıntı yok"
+},
+"eyesN": "gözlerle: ortadan {0} geçiş",
+"last": "geçen sefer: sağ {0}, sol {1}"
+},
+"vydoh-dlinnee": {
+"kicker": "nefes · yavaşlamak",
+"title": "Verişi alıştan uzun",
+"sub": "ayaklarının dibinde dalga",
+"scroll": "aşağı kaydır",
+"v1": "Otur, ayakta dur ya da uzan. Karnına ya da göğsüne hiçbir şey baskı yapmasın.",
+"v2": "Al: bir dalga sana koşar. Ver: su kumun üstünden geri kayar, yavaşça, geldiğinden daha uzun. Duraklama yok.",
+"v3": "Alırken parmağını suda tut: dalga alışınla gelir. Kaldır ve ver: suyun çekilmesi bir buçuk, iki kat sürer.",
+"v4": "Parmaksız da olur: dalgalar kendiliğinden gelir. Verişin kuyruğunu dinle: kumdaki son köpük kabarcıkları.",
+"safe": "Üfleme: hava kendiliğinden çıkar. Başın dönerse normal nefes al.",
+"tap": "Değiştirmek için vurgulu bir sözcüğe dokun.",
+"outLead": "veriş",
+"out": "{n} sayıya kadar",
+"eyesLead": "gözler",
+"eyes_open": "açık",
+"eyes_closed": "kapalı",
+"last": "geçen sefer: {when} · {n} · veriş ×{r}",
+"noise": "İçerideki su şu an ne kadar huzursuz?",
+"ready": "Hazır olduğunda taşa dokun.",
+"start": "Başla",
+"enter1": "yerleş, hiçbir şey sıkmasın",
+"enter2": "sıradan bir nefes al ver: şimdi nasıl nefes alıyor?",
+"enter3": "su ayaklarına geliyor",
+"inhale": "al",
+"exhale": "ver",
+"g_in": "burundan: dalga sana geliyor",
+"g_out": "yavaşça: su kumun üstünden geri kayıyor",
+"touch": "alırken parmağını suda tut: dalga seni izleyecek",
+"lead": "dalgalar yine kendiliğinden geliyor",
+"nopause": "duraklama yok: hemen sonraki dalga",
+"tail": "verişin kuyruğunu dinle: köpüğün sustuğu yer",
+"attn": "dikkat alışta değil, verişin sonunda",
+"nose": "burun mu ağız mı: hangi veriş daha akıcı?",
+"back": "dalıp gittin mi? sonraki dalgayla dön",
+"palms": "nabız ve avuçlar: daha sıcak mı? daha ağır mı?",
+"early": "acele yok: su sonuna kadar çekilsin",
+"longer": "daha uzun veriş · {n}",
+"shorter": "daha kısa veriş · {n}",
+"resume": "yeni bir dalgayla başlıyoruz",
+"free1": "sayımı bırak: istediğin gibi nefes al",
+"free2": "sıradan bir nefes al… yavaşça ver",
+"free3": "bedende şimdi ne var?",
+"ebb": "cezir · kum verişlerinin izlerini tutuyor",
+"sum": "alış ≈ {a} sn · veriş ≈ {b} sn · ×{r}",
+"done": "tamam",
+"today": "bugün, {t}",
+"yesterday": "dün, {t}",
+"ratio": "4 : {n}"
+},
+"kogerentnoe-dyhanie": {
+"kicker": "nefes · düzenli bir ritim",
+"title": "Uyumlu nefes",
+"sub": "dalgalanmada bir ışık",
+"scroll": "aşağı kaydır",
+"v1": "Dik otur, omuzlar yumuşak. Burundan nefes al.",
+"v2": "Suyun üstünde bir ışık var. Yükselir: al. Alçalır ve suya değer: ver. Alış ve veriş eşit uzunlukta, her biri 5–6 saniye, duraklamasız.",
+"v3": "Alırken parmağını suda tut, verirken kaldır: yanında kendi ateş böceğin belirir. Aynı ritmi paylaştığınızda iki ışık bir olur.",
+"v4": "Ya da telefonu ekranı yukarı göğsüne koy ve arkana yaslan: göğsünün kalktığını kendisi hissedecek.",
+"safe": "Hafif nefes al, hiçbir şeyi tutma. Baş dönerse ritmi hızlandır; hava yetmezse daha derin al, zorlama. Kalp rahatsızlığında doktoruna sor.",
+"tap": "Değiştirmek için vurgulu bir sözcüğe dokun.",
+"rateLead": "ritim",
+"rate": "dakikada {n}",
+"phoneLead": "telefon",
+"phone_hand": "elde",
+"phone_chest": "göğüste",
+"eyesLead": "gözler",
+"eyes_open": "açık",
+"eyes_closed": "kapalı",
+"last": "geçen sefer: {when} · {n} · dakikada {r}",
+"noise": "İçerideki su şu an ne kadar huzursuz?",
+"ready": "Hazır olduğunda taşa dokun.",
+"start": "Başla",
+"enter1": "dik otur, omuzlar yumuşak",
+"enter2": "bir kez sonuna kadar ver",
+"enter3": "ışık suyun üstünde uyanıyor",
+"chest1": "telefonu ekranı yukarı göğsüne koy ve arkana yaslan",
+"chestOk": "telefon nefesini hissediyor",
+"chestNo": "sensör sessiz: suda parmakla götür",
+"inhale": "al",
+"exhale": "ver",
+"g_in": "ışık yükseliyor: burundan al",
+"g_out": "suya iniyor: ver",
+"touch": "alırken parmağını suda tut: ateş böceğin seni izleyecek",
+"stream": "düzenli bir akış, duraklamasız",
+"shallow": "hafifçe: her zamankinden az hava",
+"turn": "alış biter bitmez veriş başlar",
+"back": "ritmi mi kaçırdın? sadece ışığa dön, hata değil",
+"palms": "avuçlar: sıcaklık? ağırlık? bir nabız?",
+"quiet": "düşünceler sustu mu?",
+"lad": "tek ritimde iki ışık",
+"faster": "biraz daha hızlı · dakikada {n}",
+"resume": "yeni bir nefesle ışığa dön",
+"free1": "ritmi bırak: her zamanki gibi nefes al",
+"free2": "sıradan nefesin düzenli olandan farkı ne?",
+"free3": "gözlerini aç",
+"after1": "ışık suyun yanında kalıyor",
+"sum": "{n} · dakikada {r}",
+"sumLad": "uyum içinde ≈ zamanın %{p}'i",
+"sumYou": "ritmin ≈ dakikada {r}",
+"done": "tamam",
+"today": "bugün, {t}",
+"yesterday": "dün, {t}"
 }
 }
 }
