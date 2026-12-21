@@ -258,6 +258,7 @@
   }
   async function goInner(name, params, opts) {
     const old = stage.querySelector(".screen:not(.leaving)");
+    if (name !== "moment" && guestSky) leaveGuestSky();
     if (old && !opts.replace) state.history.push({ name: state.screen, params: state.params });
     if (opts.clearHistory) state.history = [];
     if (state.rite && name !== "run") { try { state.rite.destroy(); } catch (_) {} state.rite = null; }
@@ -1700,8 +1701,166 @@
         if (scr && state.screen === "done") doneExtra(scr, data, true);
       }).catch((err) => console.warn(err)).then(() => refreshUserState()).catch(() => {});
     }
+    state.moment = buildMoment(nb, after);
     await go("done", {}, { clearHistory: true, force: true });
   }
+
+  /* ---- MOMENT: a picture of this moment (place, weather, hour, the element, the session's trace)
+   * that can be shared; a guest who follows the link lands in the same moment (js/moment.js) */
+  const MO = window.DSMMoment;
+  // a direct Telegram Mini App link (https://t.me/<bot>/<app>) once the bot's app name is known;
+  // until then the share link opens the web app, in a browser or in Telegram's own viewer
+  const TG_APP_LINK = "";
+  function buildMoment(nb, na) {
+    const prog = state.runMode === "program" && state.program;
+    const it = prog ? state.program : state.practice;
+    if (!it) return null;
+    const list = state.catalog ? (prog ? state.catalog.programs : state.catalog.practices) : [];
+    const idx = it.custom ? -1 : list.indexOf(it);
+    let cat = it.category;
+    if (prog) { const st = (it.steps || []).find((x) => x.practice_id); const p0 = st && findPractice(st.practice_id); cat = p0 && p0.category; }
+    return {
+      kind: prog ? "program" : "practice", idx, id: idx >= 0 ? it.id : null, title: prog ? prTitle(it) : (it.custom ? it.title : pTitle(it)),
+      category: cat, place: state.place || "shore", wx: (state.wx && state.wx.kind) || "partly",
+      hour: new Date().getHours(), nb: clamp(Math.round(nb), 0, 10), na: clamp(Math.round(after_(na)), 0, 10),
+      min: Math.max(1, Math.round((state.totalElapsed || 60) / 60)), seed: Math.floor(Math.random() * 46656),
+    };
+  }
+  function after_(v) { return Number.isFinite(Number(v)) ? Number(v) : 5; }
+  function momentTitle(m) {
+    if (m.title) return m.title;
+    const it = m.id ? (m.kind === "program" ? findProgram(m.id) : findPractice(m.id)) : null;
+    if (!it) return t("mo.quiet");
+    if (!m.category && m.kind === "practice") m.category = it.category;
+    return m.kind === "program" ? prTitle(it) : pTitle(it);
+  }
+  function momentWords(m) {
+    const d = m.nb - m.na;
+    return {
+      kicker: [t(`place.${m.place}`), t(`mo.tod.${MO.todOf(m.hour)}`), t(`wx.${m.wx}`)].join(" · "),
+      title: momentTitle(m),
+      delta: `${m.nb} → ${m.na}`,
+      sub: `${d > 0 ? t("done.calmer", { n: d }) : d === 0 ? t("done.same") : t("mo.quiet")} · ${t("mo.min", { n: m.min })}`,
+      foot: `${t("brand")} · ${new Date().toLocaleDateString(I.lang, { day: "numeric", month: "long" })}`,
+    };
+  }
+  function momentLink(code) {
+    if (TG_APP_LINK) return `${TG_APP_LINK}?startapp=m_${code}`;
+    return `${location.origin}${location.pathname}?m=${code}`;
+  }
+  // a guest's sky takes the sharer's hour, weather and place for as long as the moment is open
+  let guestSky = null;
+  function enterGuestSky(m) {
+    if (!guestSky) guestSky = { place: state.place };
+    const wx = PL.toScene(m.wx, { windKmh: m.wx === "storm" ? 40 : 10 });
+    W.set("rain", wx.rain); W.set("snow", wx.snow); W.set("mist", wx.mist); W.set("wind", wx.wind);
+    W.params.cloud = wx.cloud; W.params.storm = m.wx === "storm" ? 1 : 0;
+    W.params.sunOverride = MO.sunFor(m.hour);
+    AMB.setWeather({ wind: wx.wind, rain: wx.rain, snow: wx.snow, day: W.daylight() });
+    if (m.place !== state.place) dissolveTo(m.place);
+    syncChrome();
+  }
+  function leaveGuestSky() {
+    if (!guestSky) return;
+    const back = guestSky;
+    guestSky = null;
+    W.params.sunOverride = null;
+    applyWeather();
+    resolvePlace().then((k) => { if (k !== state.place) dissolveTo(k || back.place); });
+    syncChrome();
+  }
+  SCREENS.moment = (scr, params) => {
+    const m = params.m;
+    const guest = Boolean(params.guest);
+    if (!m) { setTimeout(() => go("home", {}, { clearHistory: true, replace: true }), 0); return; }
+    flora.setMode("full");
+    if (guest) enterGuestSky(m);
+    const words = momentWords(m);
+    waterTap(scr);
+    // the trace is drawn as light on the water, behind the words, with no frame around anything
+    const cv = document.createElement("canvas");
+    cv.className = "moment-trace";
+    scr.appendChild(cv);
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="layer moment-words">
+        <div class="kicker">${esc(guest ? t("mo.guest") : words.kicker)}</div>
+        <h1 class="h-air">${esc(words.title)}</h1>
+        ${guest ? `<div class="kicker mo-k2">${esc(words.kicker)}</div>` : ""}
+        <div class="delta-big mo-delta">${esc(words.delta)}</div>
+        <div class="delta-sub">${esc(words.sub)}</div>
+      </div>
+      ${guest ? `<p class="layer p-air mo-invite">${esc(t("mo.invite"))}</p>` : ""}
+      <div class="run-foot layer"><div class="row r1"></div></div>`);
+    const TRACE_Y = 0.64;
+    const el = MO.element(m.category, m.seed);
+    const pts = MO.tracePoints(m, el);
+    const col = MO.lightOf(m.hour);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let u = reducedMotion ? 1 : 0, rippled = false;
+    const t0 = performance.now();
+    const draw = () => {
+      if (!cv.isConnected) { W.offFrame(tick); return; }
+      const w = cv.clientWidth, h = cv.clientHeight;
+      if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const rx = Math.min(w * 0.4, 330), ry = Math.min(h * 0.085, rx * 0.34);
+      // the hand that holds the phone turns the trace a little: a guest's own moment is never the sharer's twin
+      const rot = ((m.seed % 360) / 360 - 0.5) * 0.3 + (W.params.devTilt || 0) * 0.5 + Math.sin((performance.now() - t0) / 9000) * 0.04;
+      MO.drawTrace(ctx, pts, { cx: w / 2, cy: h * TRACE_Y, rx, ry, upto: u, color: col, scale: 1, rot });
+      return [w / 2, h * TRACE_Y];
+    };
+    const tick = W.onFrame((dt) => {
+      if (u < 1) u = Math.min(1, u + dt / 5.5);
+      const c = draw();
+      if (c && !rippled) { rippled = true; const wp = W.screenToWater(c[0], c[1]); if (wp) W.ripple(wp[0], wp[1], 1.2); }
+    });
+    const r1 = scr.querySelector(".r1");
+    const home = stoneEl({ seed: 911, w: 120, h: 80, mineral: "slate", label: guest ? t("mo.home") : t("nav.home"), cls: "small" });
+    const goHome = () => { leaveGuestSky(); go("home", {}, { clearHistory: true, replace: true, dir: -1 }); };
+    if (guest) {
+      const it = m.id ? (m.kind === "program" ? findProgram(m.id) : findPractice(m.id)) : null;
+      const mine = stoneEl({ seed: 912, w: 172, h: 100, mineral: "jade", label: it ? t("mo.mine") : t("mo.mineAny"), cls: "big", fs: 17 });
+      r1.append(home, mine);
+      liveStone(home, goHome, { delay: 0.5 });
+      liveStone(mine, () => {
+        track("moment_guest_start", { kind: m.kind, id: m.id || "" });
+        leaveGuestSky();
+        if (it && m.kind === "program") go("arrive", { programId: it.id }, { clearHistory: true });
+        else if (it) go("arrive", { practiceId: it.id }, { clearHistory: true });
+        else go("home", {}, { clearHistory: true, replace: true });
+      }, { delay: 0.7 });
+      track("moment_guest_open", { kind: m.kind, id: m.id || "", place: m.place, wx: m.wx });
+      return;
+    }
+    // the picture is made ahead, so the share sheet opens within the touch (Safari needs that)
+    let ready = null;
+    const prepare = () => {
+      if (ready) return ready;
+      ready = Promise.race([W.grab(), new Promise((r) => setTimeout(() => r(null), 1500))])
+        .then((bg) => {
+          // the reeds and lilies live on their own canvas: lay them over the world's still
+          const fl = $("flora");
+          if (bg && fl && fl.width > 4) { try { bg.getContext("2d").drawImage(fl, 0, 0, bg.width, bg.height); } catch (_) {} }
+          return MO.toBlob(MO.renderCard(bg, m, words));
+        });
+      return ready;
+    };
+    setTimeout(() => { if (scr.isConnected) prepare(); }, reducedMotion ? 200 : 1200);
+    const share = stoneEl({ seed: 913, w: 172, h: 100, mineral: "amber", label: t("mo.share"), cls: "big", fs: 17 });
+    r1.append(home, share);
+    liveStone(home, goHome, { delay: 0.5 });
+    liveStone(share, async () => {
+      const code = MO.encode(m);
+      const url = momentLink(code);
+      const blob = await prepare();
+      const res = await MO.share({ blob, url, text: t("mo.text", { title: words.title }), title: words.title, tg: isInsideTelegram() ? tg : null });
+      track("moment_share", { kind: m.kind, id: m.id || "", via: res });
+      const say = { copied: "mo.copied", saved: "mo.saved", "saved+copied": "mo.savedCopied" }[res];
+      if (say) airLine(share, t(say));
+    }, { delay: 0.7, repeatMs: 1500 });
+  };
 
   // ---- DONE
   SCREENS.done = (scr) => {
@@ -1730,6 +1889,11 @@
     const rh = stoneEl({ seed: 903, w: 96, h: 64, mineral: "basalt", label: t("nav.rhythm"), cls: "small" });
     const sup = stoneEl({ seed: 904, w: 150, h: 70, mineral: "amber", label: t("sup.btn"), cls: "small" });
     r2.append(rh, sup);
+    if (state.moment && MO) {
+      const mo = stoneEl({ seed: 905, w: 110, h: 70, mineral: "river", label: t("mo.stone"), cls: "small" });
+      r2.insertBefore(mo, rh);
+      liveStone(mo, () => go("moment", { m: state.moment }), { delay: 0.45 });
+    }
     liveStone(rh, () => go("rhythm"), { delay: 0.5 });
     liveStone(sup, () => openTribute("done_card"), { delay: 0.6 });
     if (state.lastResult) doneExtra(scr, state.lastResult, false);
@@ -2079,9 +2243,11 @@
     if (state.geo) W.setGeo(state.geo);
     resolvePlace().then(applyPlace);
     const first = lsGet("dsm_intro_seen", "0") !== "1";
+    // a guest who follows a shared moment gets the short flight: the moment is what they came for
+    const dl0 = window.DSMAnalytics && window.DSMAnalytics.parseDeepLink ? window.DSMAnalytics.parseDeepLink(window.location.search, tg) : {};
     let markReady;
     const appReady = new Promise((r) => { markReady = r; });
-    const arrival = playArrival(first, appReady);
+    const arrival = playArrival(first && !dl0.moment, appReady);
     try {
       state.client = await window.DSMStorage.createClient({ tg, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
       state.catalog = state.client.catalog;
@@ -2106,6 +2272,13 @@
     track("app_open", { lang: I.lang, first: first ? 1 : 0, tg: isInsideTelegram() ? 1 : 0 });
     // deep links
     const dl = window.DSMAnalytics && window.DSMAnalytics.parseDeepLink ? window.DSMAnalytics.parseDeepLink(window.location.search, tg) : {};
+    const guestMoment = dl && dl.moment && MO ? MO.decode(dl.moment, state.catalog) : null;
+    if (guestMoment) {
+      // the address bar keeps no moment: a reload is the person's own shore again
+      try { history.replaceState(null, "", location.pathname + location.hash); } catch (_) {}
+      await go("moment", { m: guestMoment, guest: true }, { clearHistory: true, force: true });
+      return;
+    }
     if (first) {
       const msg = document.createElement("div");
       msg.className = "screen";

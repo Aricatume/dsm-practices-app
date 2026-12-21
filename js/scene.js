@@ -1636,6 +1636,23 @@ void main(){
       this.set("focal", 1.45);
     }
     onFrame(fn) { this.listeners.push(fn); return fn; }
+    // a still of the living world (for the "moment" card): copied right after a frame is drawn,
+    // while the drawing buffer still holds it (no preserveDrawingBuffer needed)
+    grab() {
+      if (!this.ok) return Promise.resolve(null);
+      return new Promise((resolve) => { (this._grabs = this._grabs || []).push(resolve); });
+    }
+    _flushGrabs() {
+      const list = this._grabs;
+      this._grabs = [];
+      let cv = null;
+      try {
+        cv = document.createElement("canvas");
+        cv.width = this.canvas.width; cv.height = this.canvas.height;
+        cv.getContext("2d").drawImage(this.canvas, 0, 0);
+      } catch (_) { cv = null; }
+      list.forEach((r) => r(cv));
+    }
     offFrame(fn) { this.listeners = this.listeners.filter((f) => f !== fn); }
 
     // --- intro: the field → the universe → the Earth → here ------------------
@@ -2079,6 +2096,7 @@ void main(){
         else if (globe) this._globeFrame(dt);
         else this._worldFrame(dt);
         if (this.pSharp) this._sharpFrame();
+        if (this._grabs && this._grabs.length) this._flushGrabs();
       }
       requestAnimationFrame(this._loop);
     }
