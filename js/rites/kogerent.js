@@ -231,7 +231,7 @@
     const slav = (one, few, many) => { const m10 = n % 10, m100 = n % 100; return `${n} ${m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many}`; };
     if (lang === "ru") return slav("вдох", "вдоха", "вдохов");
     if (lang === "uk") return slav("вдих", "вдихи", "вдихів");
-    const w = { en: ["breath", "breaths"], es: ["respiración", "respiraciones"], fr: ["respiration", "respirations"], de: ["Atemzug", "Atemzüge"], th: ["ลมหายใจ", "ลมหายใจ"], vi: ["hơi thở", "hơi thở"] }[lang] || ["breath", "breaths"];
+    const w = { en: ["breath", "breaths"], es: ["respiración", "respiraciones"], fr: ["respiration", "respirations"], de: ["Atemzug", "Atemzüge"], th: ["ลมหายใจ", "ลมหายใจ"], vi: ["hơi thở", "hơi thở"], it: ["respiro", "respiri"], pt: ["respiração", "respirações"], tr: ["nefes", "nefes"], id: ["napas", "napas"], zh: ["次呼吸", "次呼吸"], ja: ["呼吸", "呼吸"], ko: ["번의 호흡", "번의 호흡"] }[lang] || ["breath", "breaths"];
     return `${n} ${n === 1 ? w[0] : w[1]}`;
   };
   const num = (lang, v) => { try { return v.toLocaleString(lang, { maximumFractionDigits: 1, minimumFractionDigits: v % 1 ? 1 : 0 }); } catch (_) { return String(v); } };
@@ -305,7 +305,7 @@
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, esc } = ctx;
     const lang = (ctx.lang || "en").slice(0, 2);
-    const D = TX[lang] || TX.en;
+    const D = window.DSMi18n.riteText(ID, TX, lang);
     const tx = (k, vars) => String(D[k] != null ? D[k] : (TX.en[k] != null ? TX.en[k] : k)).replace(/\{(\w+)\}/g, (_, v) => (vars && vars[v] != null ? vars[v] : ""));
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

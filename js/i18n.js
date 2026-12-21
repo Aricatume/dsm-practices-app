@@ -699,7 +699,7 @@
   async function loadContent(lang) {
     if (lang === "ru" || content[lang] !== undefined) return content[lang];
     try {
-      const r = await fetch(`./i18n/content.${lang}.json?v=621`, { cache: "force-cache" });
+      const r = await fetch(`./i18n/content.${lang}.json?v=630`, { cache: "force-cache" });
       content[lang] = r.ok ? await r.json() : null;
     } catch (_) { content[lang] = null; }
     return content[lang];
@@ -730,12 +730,28 @@
 
   // A rite's words: its English base <- its own language block <- content.<lang>.json "rites"[id].
   // A string in the overlay may stand in for a function of the base: {0}, {1}… take its arguments.
+  // строка вместо функции сюжета: {0} = аргумент; {0?да|нет} — истинность; {0=1?один|много}, {0<0.12?ровно|<0.24?почти|сбился} — сравнение
+  function fillTpl(str, a) {
+    const test = (v, op, num) => (!op ? !!v : op === "=" ? Number(v) === Number(num) : op === "<" ? Number(v) < Number(num) : Number(v) > Number(num));
+    const out = str.replace(/\{(\d)([=<>])?([\d.]*)\?((?:[^{}]|\{\d\})*)\}/g, (_, i, op, num, body) => {
+      const v = a[i], parts = body.split("|");
+      for (let k = 0; k < parts.length; k++) {
+        if (k === 0) { if (test(v, op, num)) return parts[0]; continue; }
+        const m = /^([=<>])([\d.]+)\?([\s\S]*)$/.exec(parts[k]);
+        if (m && k < parts.length - 1) { if (test(v, m[1], m[2])) return m[3]; continue; }
+        if (m) return test(v, m[1], m[2]) ? m[3] : "";
+        return parts[k];
+      }
+      return "";
+    });
+    return out.replace(/\{(\d)\}/g, (_, i) => (a[i] != null ? a[i] : ""));
+  }
   function overlay(base, over) {
     if (over == null) return base;
     if (typeof base === "function") {
       if (typeof over === "function") return over;
       if (typeof over !== "string") return base;
-      return (...a) => over.replace(/\{(\d)\}/g, (_, i) => (a[i] != null ? a[i] : ""));
+      return (...a) => fillTpl(over, a);
     }
     if (Array.isArray(base) && Array.isArray(over)) return over.map((v, i) => (v === null ? null : overlay(base[i], v)));
     if (base && typeof base === "object" && over && typeof over === "object" && !Array.isArray(over)) {
