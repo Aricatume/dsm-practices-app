@@ -238,9 +238,11 @@
   }
 
   /* ------------------------------------------------------------------ navigation */
-  let navBusy = false;
+  // one screen change at a time: a tap during a change is dropped; a forced change (the end of a
+  // practice, arrival) waits for the one in flight instead of running beside it (two screens at once)
+  let navDepth = 0, navQ = Promise.resolve();
   async function go(name, params = {}, opts = {}) {
-    if (navBusy && !opts.force) return false;
+    if (navDepth > 0 && !opts.force) return false;
     // a rite opens straight into its own living space: no card in between
     if (name === "arrive" && params.practiceId && !params.programId && window.DSMRites && window.DSMRites.has(params.practiceId)) {
       const rp = findPractice(params.practiceId);
@@ -248,8 +250,10 @@
       // the gate (if still closed) keeps its own screen; once open, the rite starts with no card in between
       if (rp && (!rit || state.atlas.isOpen(rit))) { prepSingle(rp, Number(lsGet("dsm_last_noise", "5"))); name = "run"; params = {}; opts = { ...opts, clearHistory: true }; }
     }
-    navBusy = true;
-    try { await goInner(name, params, opts); } finally { navBusy = false; }
+    navDepth += 1;
+    const run = navQ.then(() => goInner(name, params, opts));
+    navQ = run.catch(() => {});
+    try { await run; } finally { navDepth -= 1; }
     return true;
   }
   async function goInner(name, params, opts) {
@@ -870,7 +874,7 @@
         phases: [{ title, duration_sec: step.duration_sec, steps: [I.lang === "ru" ? (step.note || step.title) : title] }],
       };
     }
-    go("run", {}, { clearHistory: true });
+    go("run", {}, { clearHistory: true, force: true });
   }
 
   SCREENS.run = (scr) => {
@@ -1235,15 +1239,14 @@
     state.phaseStarted = false;
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     if (state.runMode === "program") {
-      try {
-        await state.client.advanceProgramStep({ run_id: state.programRunId, step_idx: state.programStep, duration_sec: Math.max(10, Math.round(state.stepElapsed || 60)), skipped: Boolean(skipped) });
-      } catch (_) {}
+      // the path leads on at once; the step is written down behind the scenes (Telegram storage is slow)
+      const step = { run_id: state.programRunId, step_idx: state.programStep, duration_sec: Math.max(10, Math.round(state.stepElapsed || 60)), skipped: Boolean(skipped) };
+      persist(() => state.client.advanceProgramStep(step)).catch(() => {});
       track("program_step_done", { program_id: state.program.id, step_idx: state.programStep });
-      const ok = await go(state.programStep + 1 >= state.program.steps.length ? "finish" : "between", {}, { clearHistory: true });
-      if (!ok) state.finishing = false;
+      await go(state.programStep + 1 >= state.program.steps.length ? "finish" : "between", {}, { clearHistory: true, force: true });
       return;
     }
-    if (!(await go("finish", {}, { clearHistory: true }))) state.finishing = false;
+    await go("finish", {}, { clearHistory: true, force: true });
   }
   function endRun() {
     if (state.finishing) return;
@@ -1251,7 +1254,7 @@
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     state.phaseStarted = false;
     if (state.runMode === "program" && state.programStep < state.program.steps.length - 1) state.completed = false;
-    go("finish", {}, { clearHistory: true }).then((ok) => { if (!ok) state.finishing = false; });
+    go("finish", {}, { clearHistory: true, force: true });
   }
   function setEyes(on) {
     document.documentElement.dataset.blackout = on ? "true" : "false";
@@ -1544,30 +1547,49 @@
     liveStone(save, () => saveResult(na), { delay: 0.4 });
   };
 
+  // writes to storage run one after another, never in front of the person: a step or a result is
+  // shown at once and written behind it (Telegram CloudStorage can take seconds per call)
+  let persistQ = Promise.resolve();
+  function persist(job) {
+    const p = persistQ.then(job);
+    persistQ = p.catch(() => {});
+    return p;
+  }
   async function saveResult(after) {
-    if (state.saving) return;
+    if (state.saving) return; // one result per session: the stone may be touched many times
     state.saving = true;
     state.noiseAfter = after;
     lsSet("dsm_last_noise", String(after));
-    let data = null;
-    try {
-      if (state.runMode === "program") {
-        data = await state.client.finishProgram({ run_id: state.programRunId, noise_after: after, friction_tag: state.friction, completed: state.completed });
-        track("program_finish", { program_id: state.program.id, noise_before: state.noiseBefore, noise_after: after, delta_noise: data.delta_noise });
-      } else if (state.practice && state.practice.id) {
-        data = await state.client.completeSession({
-          practice_id: state.practice.id, noise_before: state.noiseBefore, noise_after: after,
-          duration_sec: Math.max(10, Math.round(state.totalElapsed)), focus_returns: state.focusReturns,
-          friction_tag: state.friction, trigger_source: "living_world", completed: state.completed, idempotency_key: state.sessionKey,
-        });
-        track("practice_finish", { practice_id: state.practice.id, noise_before: state.noiseBefore, noise_after: after, delta_noise: data.delta_noise, focus_returns: state.focusReturns });
-      }
-    } catch (err) { console.warn(err); }
-    state.lastDelta = data && typeof data.delta_noise === "number" ? data.delta_noise : state.noiseBefore - after;
-    state.lastResult = data;
-    try { await refreshUserState(); } catch (_) {}
+    state.lastDelta = state.noiseBefore - after;
+    state.lastResult = null;
+    const token = (state.resultToken = {});
+    const nb = state.noiseBefore;
+    let job = null, ev = null;
+    if (state.runMode === "program" && state.program) {
+      const payload = { run_id: state.programRunId, noise_after: after, friction_tag: state.friction, completed: state.completed };
+      job = () => state.client.finishProgram(payload);
+      ev = ["program_finish", { program_id: state.program.id, noise_before: nb, noise_after: after }];
+    } else if (state.practice && state.practice.id) {
+      const payload = {
+        practice_id: state.practice.id, noise_before: nb, noise_after: after,
+        duration_sec: Math.max(10, Math.round(state.totalElapsed)), focus_returns: state.focusReturns,
+        friction_tag: state.friction, trigger_source: "living_world", completed: state.completed, idempotency_key: state.sessionKey,
+      };
+      job = () => state.client.completeSession(payload);
+      ev = ["practice_finish", { practice_id: state.practice.id, noise_before: nb, noise_after: after, focus_returns: state.focusReturns }];
+    }
+    if (job) {
+      persist(job).then((data) => {
+        if (ev) track(ev[0], { ...ev[1], delta_noise: data && data.delta_noise });
+        if (state.resultToken !== token || !data) return;
+        state.lastResult = data;
+        if (typeof data.delta_noise === "number") state.lastDelta = data.delta_noise;
+        // the result screen is still open: the reflection and the next date rise into it
+        const scr = stage.querySelector('.screen[data-name="done"]:not(.leaving)');
+        if (scr && state.screen === "done") doneExtra(scr, data, true);
+      }).catch((err) => console.warn(err)).then(() => refreshUserState()).catch(() => {});
+    }
     await go("done", {}, { clearHistory: true, force: true });
-    state.saving = false;
   }
 
   // ---- DONE
@@ -1577,16 +1599,12 @@
     waterTap(scr);
     const d = state.lastDelta;
     const sub = d > 0 ? t("done.calmer", { n: d }) : d === 0 ? t("done.same") : t("done.more", { n: Math.abs(d) });
-    const data = state.lastResult || {};
-    const due = data.schedule && data.schedule.next_due_at ? new Date(data.schedule.next_due_at) : null;
-    const dueStr = due && !isNaN(due) ? due.toLocaleDateString(I.lang, { day: "numeric", month: "long" }) : "";
     scr.insertAdjacentHTML("beforeend", `
       <div class="layer">
         <div class="kicker" style="text-align:center;margin-top:6vh">${esc(t("done.title"))}</div>
         <div class="delta-big" style="margin-top:3vh">${state.noiseBefore} <span style="opacity:.5">→</span> ${state.noiseAfter}</div>
         <div class="delta-sub">${esc(sub)}</div>
-        ${data.reflection && data.reflection.text && I.lang === "ru" ? `<div class="reflection glass">${esc(data.reflection.text)}</div>` : ""}
-        ${dueStr ? `<div class="note" style="text-align:center">${esc(t("done.next", { d: dueStr }))}</div>` : ""}
+        <div class="done-extra"></div>
       </div>
       <div class="run-foot layer"><div class="row r1"></div><div class="row r2"></div></div>`);
     const r1 = scr.querySelector(".r1"), r2 = scr.querySelector(".r2");
@@ -1603,8 +1621,20 @@
     r2.append(rh, sup);
     liveStone(rh, () => go("rhythm"), { delay: 0.5 });
     liveStone(sup, () => openTribute("done_card"), { delay: 0.6 });
+    if (state.lastResult) doneExtra(scr, state.lastResult, false);
     SN.haptic("success");
   };
+  function doneExtra(scr, data, late) {
+    const box = scr.querySelector(".done-extra");
+    if (!box || box.dataset.filled) return;
+    const due = data.schedule && data.schedule.next_due_at ? new Date(data.schedule.next_due_at) : null;
+    const dueStr = due && !isNaN(due) ? due.toLocaleDateString(I.lang, { day: "numeric", month: "long" }) : "";
+    const html = `${data.reflection && data.reflection.text && I.lang === "ru" ? `<div class="reflection glass">${esc(data.reflection.text)}</div>` : ""}${dueStr ? `<div class="note" style="text-align:center">${esc(t("done.next", { d: dueStr }))}</div>` : ""}`;
+    if (!html) return;
+    box.dataset.filled = "1";
+    box.innerHTML = html;
+    if (late) WIND.settleIn(box);
+  }
 
   // ---- RHYTHM
   SCREENS.rhythm = (scr) => {
