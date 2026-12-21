@@ -943,6 +943,1169 @@
 "formicolio",
 "bruciore"
 ]
+},
+"drop-anchor": {
+"open": [
+"Fermati dove sei.",
+"Piedi alla larghezza dei fianchi, il peso su entrambe le gambe.",
+"Un'inspirazione lenta… ed espira.",
+"Di' a te stesso: «Getto l'ancora»."
+],
+"openShort": [
+"Piedi a terra. Un'espirazione lenta. «Getto l'ancora»."
+],
+"begin": "Inizia",
+"next": "Avanti",
+"done": "Fatto",
+"ack": "Riconosci la tempesta",
+"ackSub": "nomina quello che c'è dentro, con parole tue",
+"ackLines": [
+"«ecco l'ansia», «ecco il pensiero che non ce la faccio»",
+"un tocco sull'acqua per ogni cosa nominata",
+"non discutere e non respingere: la pioggia è pioggia"
+],
+"ackMore": "le onde non si sono calmate: sono solo viste",
+"body": "Torna nel corpo",
+"bodySub": "metti un dito sull'acqua e tienilo lì: è l'ancora",
+"chain": "l'ancora scende",
+"held": "l'ancora tiene",
+"bodyLines": [
+"Premi i piedi a terra: le piante, l'appoggio.",
+"La sommità della testa in su, le spalle giù.",
+"Sciogli la mascella. Lascia andare la pancia.",
+"Trova il respiro: alle narici, nel petto o nella pancia.",
+"Tre respiri dentro e fuori. Seguili e basta."
+],
+"lifted": "premi di più i piedi, e il dito di nuovo sull'acqua",
+"world": "Entra in contatto con il mondo",
+"see": "tre cose che vedi",
+"hear": "due suoni intorno a te",
+"touchEach": "un tocco per ognuno",
+"doing": "Cosa stai facendo adesso? In piedi, seduto, con il telefono in mano.",
+"act": "Scegli una piccola azione",
+"actSub": "un sorso d'acqua, un messaggio, un passo",
+"actTap": "scelta: tocca l'acqua",
+"here": "La tempesta è qui, e ci sono anch'io.",
+"breathe": "un'espirazione calma",
+"sum": "nominate: {0} · l'ancora ha tenuto {1} s",
+"last": "l'ultima volta nominate: {0}",
+"doIt": "adesso fai quello che hai scelto"
+},
+"blizhnij-dalnij": {
+"title": "Vicino e lontano",
+"dec": ",",
+"open": [
+"Due minuti. Vicino, una goccia sullo schermo; lontano, la distanza vera.",
+"L'occhio trova il fuoco da solo. Il tuo compito è aspettarlo.",
+"Senza sforzo: non tirare l'immagine, lasciala arrivare."
+],
+"openShort": [
+"Una goccia da vicino, la distanza fuori. Aspetta la nitidezza, poi tocca."
+],
+"safety": "Dolore forte agli occhi, vertigini o nausea: fermati.",
+"begin": "Guarda",
+"done": "Fatto",
+"setup": "Due distanze",
+"setupSub": [
+"il telefono a 25–30 cm è il punto vicino",
+"lontano, trova una cosa con dettagli: rami, un'antenna, finestre",
+"il punto lontano deve essere reale: uno schermo è sempre vicino"
+],
+"found": "trovato: tocca l'acqua",
+"near": "Vicino",
+"nearSub": "la goccia sul filo d'erba, fino alle sue venature",
+"far": "Lontano",
+"farSub": "sopra il telefono, verso la tua cosa lontana, fino ai dettagli",
+"setupD": "il punto vicino: un dito a 25–30 cm dagli occhi, accanto alla goccia",
+"nearSubD": "il dito vicino alla goccia, fino alle linee della pelle",
+"farSubD": "oltre lo schermo, verso la tua cosa lontana, fino ai dettagli",
+"tapHint": "quando è nitido, tocca ovunque, senza guardare",
+"sharp": "nitido",
+"stay": "resta nella nitidezza",
+"slow": "troppo veloce? va bene. Dai all'occhio un secondo in più",
+"lastFar": "Resta lontano",
+"lastFarSub": "ancora un po': gli occhi riposano sulla distanza",
+"out": "Lascia andare",
+"blink": "sbatti le palpebre",
+"breath": "inspira… e una lunga espirazione",
+"resSub": "{0=1?passaggio|passaggi} vicino ↔ lontano",
+"resTimes": "alla nitidezza: vicino {0} s · lontano {1} s",
+"resEasier": "primi passaggi {0} s → ultimi {1} s",
+"resNone": "gli occhi sono andati al loro ritmo",
+"last": "l'ultima volta: {0} s"
+},
+"dvuruchnoe-risovanie": {
+"openTouch": [
+"Appoggia il telefono sul tavolo davanti a te.",
+"Un sentiero di luce divide l'acqua in due metà.",
+"Un indice su ciascun lato.",
+"Segui le luci. Guarda l'acqua, non le mani."
+],
+"openAir": [
+"Due dita in aria, oppure due pennarelli e un foglio.",
+"Le luci sull'acqua disegnano le figure: seguile con le mani.",
+"Guarda l'acqua, non le mani."
+],
+"openShort": [
+"Un dito su ogni lato del sentiero di luce. Segui le luci."
+],
+"begin": "Inizia",
+"done": "Fatto",
+"entry": [
+"Piedi a terra, schiena dritta.",
+"Un'espirazione lenta, le spalle giù."
+],
+"mirror": "a specchio",
+"same": "nello stesso verso",
+"slowK": "lento e ampio",
+"fig": {
+"circle": "cerchio",
+"square": "quadrato",
+"triangle": "triangolo",
+"eight": "otto"
+},
+"sub": {
+"circle": "la destra in senso orario, la sinistra in senso antiorario",
+"square": "dall'alto, allontanandosi",
+"triangle": "le punte verso l'esterno",
+"eight": "un otto a specchio",
+"circleS": "entrambi i cerchi in senso orario",
+"squareS": "entrambi i quadrati nello stesso verso",
+"eightS": "entrambi gli otto nello stesso verso",
+"slow": "quale mano guida, quale insegue?"
+},
+"harder": "è più difficile: le mani non sono più a specchio",
+"cross": "una mano è passata nell'altra metà: riportala",
+"slower": "più lento: lascia che le mani raggiungano le luci",
+"one": "il secondo dito: dall'altra parte del sentiero",
+"exit": [
+"Solleva le dita. Scuoti le mani.",
+"Guarda l'acqua tutta intera."
+],
+"lead": {
+"L": "la sinistra guidava, la destra inseguiva",
+"R": "la destra guidava, la sinistra inseguiva",
+"even": "le mani andavano insieme"
+},
+"cmp": {
+"harder": "nello stesso verso le mani si sono separate di più",
+"even": "nello stesso verso, quasi altrettanto pari"
+},
+"air": "figure fatte",
+"last": "l'ultima volta: {0}"
+},
+"5-4-3-2-1": {
+"open": [
+"Quando vieni trascinato dentro, i sensi ti riportano.",
+"Cinque, quattro, tre, due, uno: dagli occhi alla lingua.",
+"Trovato? Nominalo dentro di te con un dettaglio e tocca l'acqua. Non serve guardare."
+],
+"openShort": [
+"Trovato? Nominalo con un dettaglio e tocca l'acqua."
+],
+"begin": "Inizia",
+"next": "Avanti",
+"done": "Fatto",
+"feet": "Piedi a terra.",
+"feetSub": "La pressione e il calore del suolo sotto le piante.",
+"breath": "Un'inspirazione normale… ed espira.",
+"s": {
+"see": {
+"w": "Vedo",
+"sub": "cinque cose intorno a te, da vicino a lontano",
+"hint": "forma, colore, luce e ombra",
+"ex": [
+"non «una lampada» ma «una lampada bianca dalla luce calda»",
+"una manica, il bordo del tavolo, una finestra, un albero, il cielo"
+]
+},
+"touch": {
+"w": "Sento",
+"sub": "quattro sensazioni sulla pelle",
+"hint": "caldo o fresco, pressione, peso",
+"ex": [
+"il tessuto sulle ginocchia, l'aria sul viso",
+"strofina i palmi: nota il calore"
+]
+},
+"hear": {
+"w": "Ascolto",
+"sub": "tre suoni: vicino, medio, lontano",
+"hint": "la natura tace: ascolta intorno a te",
+"ex": [
+"il tuo respiro, un ronzio, un'auto fuori",
+"non cercare quelli importanti: nota ciò che già suona"
+]
+},
+"smell": {
+"w": "Annuso",
+"sub": "due odori",
+"hint": "inspira dal naso, piano",
+"ex": [
+"l'aria della stanza, caffè, sapone",
+"porta il polso al naso e inspira sulla pelle"
+]
+},
+"taste": {
+"w": "Assaporo",
+"sub": "una sensazione in bocca",
+"hint": "tocca l'acqua: cadrà una goccia",
+"ex": [
+"l'ultimo sapore del caffè, la secchezza, il fresco dell'inspirazione",
+"passa la lingua sul palato"
+]
+}
+},
+"enough": "ciò che hai trovato basta",
+"empty": "anche un canale vuoto è un risultato",
+"out1": "Vedo, sento, ascolto.",
+"out2": "Tutto questo è qui e ora.",
+"outBreath": "inspira lento dal naso… espira a lungo dalla bocca",
+"here": "qui",
+"took": "tornato in {0} s"
+},
+"holod": {
+"title": "Freddo",
+"open": [
+"Due minuti. Acqua fresca, e il corpo rallenta da solo.",
+"Apri il rubinetto freddo: fresca, non gelata. Un asciugamano vicino.",
+"Metti il telefono accanto al lavandino. Le mani saranno bagnate: tocca con quello che vuoi."
+],
+"openShort": [
+"Acqua fresca al lavandino. Il telefono vicino."
+],
+"safety": "Dolore al petto o forti vertigini: non iniziare. Con problemi di cuore chiedi prima al medico.",
+"way": "freddo su",
+"face": "viso",
+"wrists": "polsi",
+"begin": "All'acqua",
+"skip": "salta il polso",
+"done": "Fatto",
+"pulse": "Polso",
+"pulseSub": "due dita sul collo o sul polso",
+"pulseHint": "tocca l'acqua a tempo, senza guardare",
+"pulseNone": "non lo trovi? va bene",
+"uneven": "irregolare: anche questo è normale",
+"bpm": "≈ {0} al minuto",
+"cold": "Freddo",
+"steps": {
+"face": [
+"Raccogli l'acqua nei palmi, sul viso",
+"Lascia l'acqua sulla pelle. Respira come al solito",
+"Ancora: fronte, occhi, guance"
+],
+"wrists": [
+"I polsi sotto il getto, l'interno verso l'alto",
+"Respira come al solito, non irrigidirti",
+"La pelle si tende: notalo e basta"
+]
+},
+"enough": "basta freddo: appoggia un dito sull'acqua",
+"stopCold": "Basta. Chiudi l'acqua",
+"after": "Dopo",
+"look": {
+"face": [
+"Non asciugare il viso: lascialo asciugare da solo",
+"Siediti. Puoi chiudere gli occhi",
+"Trova il polso e tocca l'acqua a tempo",
+"Il respiro: più profondo, più calmo o uguale?",
+"Guance, polsi, palmi: dove resta più a lungo il freddo?",
+"I pensieri: più quieti, più forti o uguali?"
+],
+"wrists": [
+"Non asciugare le mani: lasciale asciugare da sole",
+"Siediti. Puoi chiudere gli occhi",
+"Trova il polso e tocca l'acqua a tempo",
+"Il respiro: più profondo, più calmo o uguale?",
+"Polsi, palmi, guance: dove resta più a lungo il freddo?",
+"I pensieri: più quieti, più forti o uguali?"
+]
+},
+"open2": "Apri gli occhi",
+"breathe": "inspira… ed espira piano",
+"res": "polso prima e dopo",
+"resAfter": "polso dopo il freddo",
+"calm": "L'acqua si è asciugata",
+"calmSub": "Il corpo ha risposto come ha risposto: questo è il risultato.",
+"last": "{0?l'ultima volta {0} → {1}|}",
+"note": "Dopo il freddo il polso può anche salire: il freddo sveglia. Anche questa è una risposta."
+},
+"kategorii": {
+"open": [
+"Per tre minuti guarda intorno a te, non il telefono.",
+"Ti dirò cosa cercare. Trova cinque cose così vicino a te.",
+"Trovata? Nominala dentro di te con un dettaglio e tocca l'acqua, senza guardare.",
+"Ogni scoperta è una pietra sul cumulo."
+],
+"openShort": [
+"Guardati intorno. Trovata: tocca l'acqua, senza guardare."
+],
+"begin": "Inizia",
+"next": "Avanti",
+"done": "Fatto",
+"cats": {
+"red": "rosse",
+"wood": "di legno",
+"round": "rotonde",
+"sound": "che suonano",
+"soft": "morbide"
+},
+"sub": {
+"red": "cinque cose rosse intorno a te",
+"wood": "cinque cose di legno",
+"round": "cinque cose rotonde",
+"sound": "cinque suoni vicino a te",
+"soft": "cinque cose morbide"
+},
+"ex": {
+"red": [
+"il dorso di un libro",
+"un bottone, un tappo, un cavo"
+],
+"wood": [
+"il bordo del tavolo con un graffio",
+"una maniglia, una cornice"
+],
+"round": [
+"il quadrante di un orologio, una tazza vista dall'alto",
+"un bottone, una lampada"
+],
+"sound": [
+"il ronzio del frigo",
+"passi, vento, il tuo respiro"
+],
+"soft": [
+"il collo di un maglione",
+"un cuscino, il tappeto sotto i piedi"
+]
+},
+"touch": "tocca l'acqua per ogni scoperta",
+"hush": "la natura tace: ascolta la stanza",
+"sixth": "ancora una, con un dettaglio?",
+"enough": "ciò che hai trovato basta",
+"stop": "Fermati.",
+"notice": "Quale di queste cose non avevi visto prima?",
+"breathe": "inspira… ed espira",
+"total": "{0} {0=1?cosa|cose} intorno a te",
+"last": "l'ultima volta: {0}"
+},
+"krest-ruk": {
+"open": [
+"Metti il telefono in piedi davanti a te, dove lo vedi.",
+"Piedi alla larghezza dei fianchi, ginocchia morbide."
+],
+"openShort": [
+"Telefono davanti a te. Piedi alla larghezza dei fianchi."
+],
+"settle": [
+"Gli occhi sulla luce tra le ruote, non sulle mani.",
+"Braccia avanti, all'altezza delle spalle.",
+"Un'espirazione lenta. Spalle giù."
+],
+"begin": "Inizia",
+"done": "Fatto",
+"left": "sinistro",
+"right": "destro",
+"fwd": "avanti",
+"back": "indietro",
+"oppA": "Destro avanti, sinistro indietro",
+"oppB": "Inverti: destro indietro, sinistro avanti",
+"bothF": "Entrambi avanti",
+"bothB": "Entrambi indietro",
+"march": "Aggiungi la marcia sul posto",
+"marchSwap": "Inverti le braccia, i passi continuano",
+"tangle": "dove si ingarbugliano: lì c'è il lavoro",
+"marchLost": "ingarbugliato? tieni solo i passi, poi aggiungi le braccia",
+"slow": "più lento. riporta le braccia nel ritmo",
+"lostHint": "perso? tocca lo schermo: rallenta",
+"down": "Abbassa le braccia. Scuotile.",
+"still": "Resta fermo.",
+"breathe": "inspira… ed espira",
+"ask": "Come suona la tua testa?",
+"feel": {
+"clear": "più chiara",
+"quiet": "più quieta",
+"same": "uguale"
+},
+"last": "l'ultima volta: {0}",
+"slowed": "{0?il ritmo è stato alleggerito, va bene|il ritmo ha tenuto}"
+},
+"kvadratnoe-dyhanie": {
+"kicker": "respiro · una testa chiara",
+"title": "Box breathing",
+"sub": "quattro pietre nell'acqua bassa",
+"scroll": "scorri in basso",
+"v1": "Siediti dritto, piedi a terra. Sguardo morbido, o occhi chiusi.",
+"v2": "Inspira in quattro. Trattieni pieno per quattro. Espira in quattro. Vuoto per quattro. Questo è il quadrato.",
+"v3": "Una piccola luce gira intorno a quattro pietre: ogni lato è una parte del respiro. A ogni angolo una pietra batte.",
+"v4": "Puoi accompagnare la luce con il dito. Se una pausa pesa, tocca l'acqua e quel lato si accorcia.",
+"safe": "Se ti gira la testa o senti il petto stretto, respira normalmente.",
+"tap": "Tocca una parola evidenziata per cambiarla.",
+"countLead": "conto",
+"count": "fino a {n}",
+"eyesLead": "occhi",
+"eyes_open": "aperti",
+"eyes_closed": "chiusi",
+"last": "l'ultima volta: {when} · {n}",
+"noise": "Quanto è agitata l'acqua dentro, adesso?",
+"ready": "Quando sei pronto, tocca la pietra.",
+"start": "Inizia",
+"enter1": "siediti dritto, piedi a terra",
+"enter2": "due respiri normali: come respira adesso?",
+"enter3": "quattro pietre, quattro lati",
+"inhale": "inspira",
+"holdIn": "trattieni",
+"exhale": "espira",
+"holdOut": "vuoto",
+"g_in": "dal naso, in {n}",
+"g_hold": "l'aria resta e basta",
+"g_out": "un flusso uniforme",
+"g_empty": "non prendere aria",
+"hint": "puoi seguire la luce con un dito",
+"which": "quale lato è il più difficile?",
+"back": "distratto? torna all'«uno» di questo lato",
+"short": "la pausa pesa? tocca l'acqua: il lato si accorcia",
+"palms": "i palmi: più caldi? più pesanti?",
+"longer": "più lungo · {n}",
+"easier": "più facile · {n}",
+"resume": "riprendiamo dall'inspirazione",
+"free1": "lascia andare il quadrato",
+"free2": "un respiro libero dentro… e fuori",
+"free3": "in cosa questo respiro è diverso dal quadrato?",
+"clear": "l'acqua è limpida fino al fondo",
+"done": "fatto",
+"today": "oggi, {t}",
+"yesterday": "ieri, {t}"
+},
+"lokalizaciya-zvuka": {
+"open": [
+"L'orecchio sa da dove viene un suono.",
+"Chiudi gli occhi e ascolta cosa suona intorno a te.",
+null,
+"Se a occhi chiusi ti senti a disagio, tienili aperti."
+],
+"how": "{0?Sentito un suono? Punta il telefono verso di lui e tocca l'acqua. Lì si accenderà una luce.|Sentito un suono? Tocca l'acqua dal lato da cui arriva. Lì si accenderà una luce.}",
+"begin": "Inizia",
+"done": "Fatto",
+"scan": {
+"w": "Cosa suona intorno",
+"sub": "tre o quattro suoni, senza giudicare",
+"hint": "{0?punta il telefono verso un suono e tocca|tocca da dove arriva il suono}"
+},
+"src": [
+{
+"w": "Il più quieto",
+"sub": "un suono appena udibile: sceglilo"
+},
+{
+"w": "Un altro suono",
+"sub": "lascia l'ultimo, scegline uno nuovo"
+},
+{
+"w": "Un terzo suono",
+"sub": "lascia andare e scegline un altro"
+}
+],
+"pick": "{0?punta il telefono verso di lui e tocca|tocca dal suo lato}",
+"hold": "volume, ritmo, pause",
+"back": "distratto? notalo, tocca, torna",
+"field": {
+"w": "Tutto il campo",
+"sub": "lascia il punto: ascolta tutto insieme",
+"hint": "inspira… lunga espirazione… apri gli occhi"
+},
+"here": "qui",
+"sum": "{0} {0=1?suono|suoni} · {1} {1=1?ritorno|ritorni}",
+"none": "hai ascoltato: basta così",
+"stay": "girati: le luci sono rimaste dove suonava",
+"ghosts": "luci pallide: dove suonava l'ultima volta"
+},
+"otslezhivanie": {
+"title": "Inseguimento",
+"who": {
+"fly": [
+"la lucciola",
+"la lucciola",
+"la lucciola"
+],
+"seed": [
+"il seme",
+"il seme",
+"il seme"
+]
+},
+"open": [
+"Due minuti. Gli occhi guidano la luce, la testa resta ferma.",
+"Appoggia i gomiti. Si muovono solo gli occhi: lisci, senza scatti.",
+"Lo sguardo è scivolato? Tocca lo schermo e {n} rallenterà."
+],
+"openShort": [
+"Gli occhi dietro {i}. La testa resta ferma."
+],
+"safety": "Bruciore, dolore agli occhi, vertigini: fermati e sbatti le palpebre.",
+"begin": "Segui",
+"done": "Fatto",
+"lead": "Segui",
+"leadSub": [
+"gli occhi dietro {i}, la testa ferma",
+"liscio, senza scatti",
+"non correre avanti: resta con lei",
+"mascella e fronte morbide",
+"scivolato? riprendila e basta"
+],
+"tapHint": "lo sguardo è scivolato: tocca lo schermo",
+"slower": "più lento",
+"livelier": "un po' più vivace",
+"you": "Guidala tu",
+"arcA": [
+"allunga il braccio destro con il telefono",
+"muovi il telefono piano ad arco, a destra e a sinistra",
+"gli occhi dietro {i}, la testa ferma",
+"un passaggio: circa cinque secondi"
+],
+"arcB": [
+"ora il braccio sinistro: allungalo",
+"lo stesso arco, altrettanto piano",
+"in quale verso è più liscio per gli occhi?"
+],
+"swap": "cambia mano",
+"dragA": [
+"guida {a} con un dito sullo schermo, piano",
+"gli occhi dietro {i}, la testa ferma",
+"ad arco, a destra e a sinistra"
+],
+"dragB": [
+"ora con l'altra mano",
+"lo stesso arco, altrettanto piano",
+"in quale verso è più liscio per gli occhi?"
+],
+"mouseA": [
+"guida {a} con il mouse, piano",
+"gli occhi dietro {i}, la testa ferma",
+"ad arco, a destra e a sinistra"
+],
+"mouseB": [
+"ancora una volta, ancora più piano",
+"gli occhi non corrono avanti",
+"in quale verso è più liscio per gli occhi?"
+],
+"fast": "troppo veloce: la luce resta indietro, e gli occhi pure",
+"jerk": "uno scatto: più morbido",
+"out": "Ora da solo",
+"outSub": "porta lo sguardo lungo l'orizzonte, piano, senza bersaglio",
+"steps": "a scatti? è giusto così: l'occhio si muove liscio solo dietro un bersaglio",
+"blink": "sbatti le palpebre",
+"far": "guarda lontano",
+"breath": "inspira… ed espira piano",
+"what": "come si sentono gli occhi adesso?",
+"resSub": "gli occhi hanno guidato la luce",
+"resSlips": "scivolato {0} {0=1?volta|volte}: il ritmo si è adattato",
+"resNone": "nemmeno uno scivolone",
+"dir": {
+"r": "la mano andava più liscia a destra",
+"l": "la mano andava più liscia a sinistra",
+"e": "destra e sinistra, ugualmente lisce"
+},
+"last": "l'ultima volta scivoloni: {0}"
+},
+"palcevaya-gimnastika": {
+"openGlass": [
+"Appoggia il telefono sul tavolo davanti a te.",
+"I cinque polpastrelli di una mano sull'acqua; l'altra mano accanto, sul tavolo.",
+"Solleva le dita una alla volta. Abbassarne una è un tocco leggero sull'acqua."
+],
+"openKeys": [
+"Mani sulla tastiera: sinistra su A S D F, destra su J K L ;",
+"I pollici sulla barra spaziatrice. Spalle giù, un'espirazione lenta.",
+"Solleva e abbassa le dita una alla volta: ogni tocco suona sull'acqua."
+],
+"openShort": [
+"Polpastrelli sull'acqua. Un dito alla volta, ognuno da solo."
+],
+"begin": "Inizia",
+"done": "Fatto",
+"place": "Appoggia cinque polpastrelli sull'acqua",
+"placeN": "{0} su 5",
+"placeHint": "il telefono è piatto, la mano morbida, le dita un po' curve",
+"tapMode": "non ci stanno tutte e cinque: tocca le luci una alla volta",
+"keysHint": "A S D F · spazio · J K L ;",
+"p1": "Insieme",
+"p1s": "entrambe le mani: 1-2-3-4-5 e indietro",
+"p1h": "ogni dito da solo, gli altri restano giù",
+"p2": "Incontro",
+"p2s": "una mano dal pollice, l'altra dal mignolo",
+"p2h": "le onde si incontrano al centro",
+"p3": "Più veloce",
+"p3s": "ma ogni dito si alza ancora da solo",
+"p3h": "",
+"other": "l'altra mano fa lo stesso sul tavolo",
+"otherAsync": "l'altra mano va nell'altro verso, sul tavolo",
+"slow": "perso? rallenta e ritrovalo con calma",
+"back": "riappoggia la mano sull'acqua",
+"shake": "Scuoti le mani.",
+"fists": "Stringi e apri i pugni un paio di volte.",
+"breathe": "inspira… ed espira",
+"acc": "precisione {0}%",
+"steps": "{0} {0=1?passo|passi}",
+"errs": "errori: {0} all'inizio, {1} alla fine",
+"together": "mani insieme: {0} su {1}",
+"last": "l'ultima volta: {0}%"
+},
+"panorama": {
+"title": "Panorama",
+"open": [
+"Tre minuti. Lo sguardo resta, l'attenzione si apre.",
+"Appoggia i gomiti: il telefono deve stare fermo.",
+"Gli occhi non vagano. Il mondo entra dai bordi."
+],
+"openShort": [
+"Lo sguardo su un punto. I bordi si aprono da soli."
+],
+"safety": "Occhi che bruciano o mal di testa: fermati e sbatti le palpebre.",
+"begin": "Guarda",
+"done": "Fatto",
+"point": "Punto",
+"pointSub": "uno sguardo morbido sulla luce all'orizzonte",
+"pointHint": "il suo colore, la nitidezza, quanto è lontana",
+"wider": "Più largo",
+"expand": [
+"la luce resta al centro",
+"intorno: acqua e cielo",
+"i bordi sinistro e destro insieme",
+"anche sopra e sotto"
+],
+"steady": "tieni fermo il telefono: così il campo si apre",
+"pano": "Panorama",
+"hold": [
+"il centro è nitido, i bordi restano accesi",
+"qualcosa si è mosso al bordo: non guardare, tocca l'acqua",
+"il bordo dello schermo non è il bordo: la stanza continua, le tue mani, il pavimento",
+"mascella morbida, palpebre morbide",
+"tutto il campo insieme: la luce e i bordi"
+],
+"narrow": "si è ristretto: espira, apri di nuovo",
+"noticed": "notato",
+"out": "Lascia andare",
+"outSub": "sbatti le palpebre… inspira… e una lunga espirazione",
+"space": "come si sente lo spazio adesso?",
+"res": "{0=1?movimento|movimenti} con la coda dell'occhio",
+"resNone": "I bordi erano vicini",
+"resNoneSub": "Non c'era niente da catturare: il campo era aperto.",
+"resSub": "lo sguardo è rimasto, il mondo è arrivato da solo",
+"last": "l'ultima volta: {0}"
+},
+"perekryostnye-shagi": {
+"open": [
+"Mettiti dove puoi fare passi e muovere le braccia.",
+"Il telefono nella tasca dei pantaloni. Sentirà il ginocchio salire.",
+"Niente tasca? Appoggia il telefono vicino: l'acqua darà il ritmo.",
+"Gomito destro al ginocchio sinistro, sinistro al destro. Piano.",
+"Due colpi di pietra: tallone al palmo dietro. Tre: stop."
+],
+"openShort": [
+"Telefono in tasca. Gomito al ginocchio opposto, piano.",
+"Due colpi: tallone al palmo dietro. Tre: stop."
+],
+"safe": "Vertigini o dolore al ginocchio: fermati e appoggiati a un muro.",
+"begin": "Via",
+"done": "Fatto",
+"stand": "In piedi",
+"standSub": "Piedi alla larghezza delle spalle, ginocchia morbide",
+"standHint": "il telefono in tasca, e un'espirazione lenta",
+"heard": "telefono in tasca: sento la gamba",
+"flat": "il telefono è appoggiato: l'acqua dà il ritmo",
+"p1": "Gomito al ginocchio",
+"p1h": [
+"gomito destro al ginocchio sinistro",
+"ora il sinistro al destro",
+"conta le coppie: uno, due, tre…",
+"il lato destro e il sinistro si sentono uguali?",
+"schiena dritta, ritmo lento e regolare",
+"il tocco c'è o non c'è: osservalo"
+],
+"p2": "Tallone al palmo",
+"p2h": [
+"dietro: tallone destro al palmo sinistro",
+"tallone sinistro al palmo destro",
+"senza fretta, passo dopo passo",
+"l'equilibrio vacilla? mettiti di lato a un muro"
+],
+"slow": "più lento: precisione prima della velocità",
+"lost": "perso? rallenta e riparti con calma: gomito destro al ginocchio sinistro",
+"stop": "Stop",
+"stopSub": "Piedi alla larghezza delle spalle, braccia giù",
+"stopHint": "inspira dal naso… espira dalla bocca",
+"ask": "Come senti il respiro adesso? Cosa noti nel corpo?",
+"pairs": "{0=1?coppia di passi|coppie di passi}",
+"count": "coppie: {0}",
+"rhythm": "{0<0.12?un ritmo regolare|<0.24?un ritmo quasi regolare|il ritmo è scivolato, va bene}",
+"tempo": "{0} coppie al minuto",
+"knee": "ginocchio dal lato del telefono: circa {0}°",
+"crossings": "{0} {0=1?attraversamento|attraversamenti} del guado",
+"led": "hai seguito l'acqua: il telefono non contava i passi",
+"last": "l'ultima volta: {0}",
+"after": "Un po' di vigilanza e concentrazione: questo è il risultato."
+},
+"pole-zvuka": {
+"title": "Campo sonoro",
+"open": [
+"Cinque minuti. Non scegliere niente: ascolta tutto insieme.",
+"La natura qui tacerà. Resterà il suono del tuo posto.",
+"Il lago ascolterà con te: ogni suono è un cerchio sull'acqua."
+],
+"openShort": [
+"Ascolta tutto insieme. Il lago ascolta con te."
+],
+"mic": "Il microfono ascolta solo qui e ora. Niente viene registrato o inviato.",
+"safety": "Sonnolenza, o i suoni ti allarmano: non forzare, senti il peso del corpo; puoi fermarti.",
+"begin": "Ascolta",
+"done": "Fatto",
+"enter": "Tutto insieme",
+"enterSub": [
+"puoi chiudere gli occhi",
+"vicino e lontano, forte e piano",
+"non scegliere una fonte: il campo suona come uno",
+"il peso del corpo sull'appoggio: la tua ancora"
+],
+"observe": "Campo",
+"obs": [
+"cosa suona vicino, cosa lontano",
+"bloccato su un suono? notalo e lascialo",
+"cosa sta in superficie, cosa in profondità",
+"anche il silenzio tra i suoni è campo",
+"anche un pensiero è un suono nella testa. Lascialo suonare",
+"mascella morbida, lingua sciolta"
+],
+"silence": "silenzio. Il silenzio ha una trama: ascoltala",
+"tapHint": "bloccato su un suono? tocca l'acqua e lascialo",
+"caught": "di nuovo tutto il campo",
+"noMic": "Niente microfono: i cerchi li disegni tu. Senti un suono, tocca l'acqua dove si trova.",
+"noMicHint": "un suono vicino più in basso, uno lontano all'orizzonte",
+"out": "Raccogli l'attenzione",
+"outSub": "un'inspirazione profonda… un'espirazione lenta",
+"body": "senti il corpo, l'appoggio, il respiro",
+"eyes": "apri gli occhi. Cosa senti adesso?",
+"resSub": "{0=1?suono|suoni} in {1} {1=1?punto|punti} intorno a te",
+"resNear": "{0} vicino · {1} lontano",
+"resSil": "il silenzio più lungo: {0}",
+"resNone": "era silenzio: hai ascoltato il silenzio stesso",
+"last": "l'ultima volta: {0}"
+},
+"rasfokus": {
+"title": "Sguardo morbido",
+"open": [
+"Cinque minuti. Guardare, senza aggrapparsi a niente.",
+"Appoggia i gomiti: più è fermo il telefono, più è morbido lo sguardo.",
+"I riflessi sull'acqua si sfoceranno. Questo è lo sguardo morbido."
+],
+"openShort": [
+"Uno sguardo morbido attraverso l'acqua. Non trattenere niente."
+],
+"openDown": "Oppure senza schermo: appoggia il telefono a faccia in giù e guarda un muro o il cielo. Ti chiamerò con una vibrazione.",
+"safety": "Occhi che pizzicano, mal di testa o immagini che non se ne vanno: fermati e sbatti le palpebre.",
+"begin": "Guarda",
+"done": "Fatto",
+"enter": "Attraverso",
+"enterSub": [
+"non guardare l'acqua, guarda attraverso",
+"i riflessi si sfocano da soli",
+"il centro e i bordi, uguali",
+"nessun punto è il principale"
+],
+"jolt": "si è mosso: la nitidezza è tornata. Lascia andare di nuovo",
+"observe": "Campo",
+"obs": [
+"qualunque cosa appaia: luce, macchie, un lieve movimento",
+"notala, non inseguirla",
+"arrivano pensieri: lo sguardo resta con tutto il campo",
+"una macchia al bordo è sparita? è l'occhio, non lo schermo",
+"non cercare un'immagine più luminosa: guarda e basta",
+"l'espirazione un po' più lunga dell'inspirazione"
+],
+"tapHint": "lo sguardo si è attaccato a qualcosa: tocca l'acqua e lascia andare",
+"caught": "lascia andare",
+"down": "Il telefono è giù. Guarda il tuo sfondo: ti chiamerò.",
+"out": "Raccogli lo sguardo",
+"outSub": "inspira… ed espira piano",
+"gather": "un punto al centro, fino alla nitidezza",
+"blink": "sbatti le palpebre",
+"look": "guarda una cosa vicina finché diventa nitida",
+"what": "cosa è cambiato: gli occhi, lo spazio, i bordi del corpo?",
+"resSub": "nel campo morbido",
+"resDown": "di cui {0} senza schermo",
+"resCaught": "{0} {0=1?volta|volte} hai notato lo sguardo attaccato, e l'hai lasciato",
+"resNone": "lo sguardo è rimasto morbido",
+"last": "l'ultima volta: {0}"
+},
+"serijnye-semyorki": {
+"open": [
+"Posa gli occhi sulla luce calda bassa sull'orizzonte.",
+"Un'espirazione lenta. Decidi: ad alta voce o in silenzio.",
+"Conta all'indietro da 100 di sette in sette: 100, 93, 86…",
+"Un tocco sull'acqua per ogni numero, senza guardare."
+],
+"openShort": [
+"Gli occhi sulla luce. Da 100 di sette in sette, un tocco per ogni numero."
+],
+"begin": "Inizia",
+"done": "Fatto",
+"next": "Avanti",
+"from": "da {0} meno {1}",
+"slow": "più lento: di' ogni numero intero",
+"even": "regolare",
+"lost": "perso? tieni un dito sull'acqua: il numero tornerà a galla",
+"againSeven": "un altro giro: da 100 di sette in sette",
+"harder": "è andata facile: ora uno più difficile",
+"stop": "Fermati su un numero qualsiasi.",
+"ask": "Riuscivi a pensare ad altro nel frattempo?",
+"breathe": "inspira… ed espira",
+"total": "{0=1?numero|numeri} di fila",
+"rhythm": "{0<0.18?un ritmo regolare|<0.35?un ritmo quasi regolare|il ritmo è scivolato, va bene}",
+"last": "l'ultima volta: {0}"
+},
+"__tishina": {
+"rvQ": [
+"Cosa è andato bene questa settimana?",
+"Cosa è stato difficile?",
+"Cosa hai imparato?",
+"Cosa porti nella prossima settimana?"
+],
+"rvPh": "scrivi qui: bastano poche parole",
+"rvNext": "avanti",
+"rvSaved": "La settimana è scritta.",
+"rvKeep": "Le tue risposte restano solo su questo dispositivo.",
+"kicker": "Silenzio",
+"open1": "Non c'è niente da fare.",
+"open2": "Solo l'acqua e il tuo respiro.",
+"drift": "Portato via da un pensiero? Tocca l'acqua e torna.",
+"eyes": "Puoi chiudere gli occhi. Una campana ti chiamerà.",
+"silent": "silenzio",
+"intentQ": "Come vuoi essere oggi?",
+"intentPick": "Tocca la parola che risponde.",
+"intentKeep": "Portala con te nella giornata.",
+"intentWords": [
+"calmo",
+"lucido",
+"gentile",
+"attento",
+"caldo",
+"stabile",
+"leggero",
+"coraggioso"
+],
+"letQ": "Cosa lasci andare di oggi?",
+"letHow": "Nominalo in silenzio e posalo sull'acqua con un dito. La corrente lo porta via.",
+"letGone": "Lasciato andare.",
+"letEnd": "La giornata è chiusa.",
+"letAgain": "Qualcos'altro? Posalo sull'acqua.",
+"done": "Fatto",
+"over": "Il tempo è finito: resta quanto vuoi."
+},
+"trataka": {
+"title": "La candela",
+"open": [
+"Una candela sull'acqua. Riscaldamento degli occhi, tre giri con la fiamma, uno sguardo morbido.",
+"Metti il telefono all'altezza degli occhi, a un braccio di distanza. Abbassa la luce nella stanza.",
+"Lo schermo è la candela: l'impronta della fiamma dietro gli occhi chiusi sarà vera."
+],
+"openShort": [
+"Una candela sull'acqua. La fiamma, e la sua impronta dietro gli occhi chiusi."
+],
+"safety": "La candela sì, il sole mai. Bruciore, dolore o pressione agli occhi: fermati. Non per l'epilessia fotosensibile.",
+"light": "Accendila",
+"done": "Fatto",
+"warm": "Riscaldamento",
+"warmHint": "si muovono solo gli occhi, la testa resta ferma",
+"seg": {
+"lr": "sinistra, destra",
+"ud": "su, giù",
+"d1": "diagonale",
+"d2": "l'altra diagonale",
+"cw": "un cerchio in senso orario",
+"ccw": "un cerchio in senso antiorario"
+},
+"cycle": "giro {0} di {1}",
+"still": "telefono e testa fermi: seguono solo gli occhi",
+"fix": "Fiamma",
+"fixSub": [
+"guarda la fiamma: forma, colore, tremolio",
+"lo stoppino, la base blu, il cuore luminoso",
+"sbatti le palpebre solo se pizzica",
+"le lacrime sono normali",
+"perso nei pensieri? trova una qualità: colore o forma"
+],
+"round": "giro {0} di 3",
+"tapFix": "lo sguardo ha lasciato la fiamma: tocca e torna",
+"returned": "tornato",
+"close": "Chiudi gli occhi",
+"closeSub": "tieni l'immagine della fiamma tra le sopracciglia",
+"closeHint": "quando svanisce, tocca lo schermo a occhi chiusi",
+"held": "l'immagine ha tenuto {0}",
+"openEyes": "Apri gli occhi",
+"soft": "Attraverso la fiamma",
+"softSub": [
+"la fiamma, le ombre, l'acqua: tutto insieme",
+"non trattenere niente",
+"cosa resta: immagini, calore, pensieri?"
+],
+"out": "Inspira… ed espira piano",
+"snuff": "Spegni la candela: tocca la fiamma",
+"resSub": "quanto ha tenuto l'immagine a occhi chiusi",
+"resNone": "un'immagine pallida che si scioglie in fretta: questo è il lavoro",
+"last": "l'ultima volta: {0}"
+},
+"tri-kruga-zvuka": {
+"title": "Tre cerchi di suono",
+"open": [
+"Sei minuti. L'udito si allarga in tre cerchi: vicino, intorno, lontano.",
+"Siediti comodo, gli occhi possono chiudersi. Una pietra batte per cambiare cerchio: una, due, tre volte.",
+"Senti un suono: tocca l'acqua. A sinistra, tocca il lato sinistro; a destra, il destro."
+],
+"openShort": [
+"Tre cerchi d'ascolto. Senti qualcosa: tocca l'acqua da quel lato."
+],
+"mic": "Se permetti il microfono, le luci respireranno con il suono della tua stanza. Niente viene registrato.",
+"safety": "Se i suoni ti spaventano o sale l'ansia, torna al respiro, apri gli occhi.",
+"begin": "Ascolta",
+"done": "Fatto",
+"settle": "Quiete",
+"settleSub": "i suoni del lago svaniscono: resta il tuo posto",
+"word": [
+"Vicino",
+"Casa e strada",
+"Lontano",
+"Tutto insieme"
+],
+"subs": [
+[
+"il respiro alle narici, dentro e fuori",
+"il battito, dove lo senti davvero",
+"il corpo: una deglutizione, il fruscio dei vestiti",
+"la stanza: un orologio, un ronzio, uno scricchiolio"
+],
+[
+"la casa: passi, acqua nei tubi, voci oltre il muro",
+"fuori: auto vicine, porte, vicini",
+"dove finisce questo cerchio e comincia quello lontano?"
+],
+[
+"la città: una strada lontana, un brusio, sirene, quello che c'è davvero",
+"la natura: vento, uccelli, pioggia, quello che c'è davvero",
+"la cosa più lontana che riesci a sentire"
+],
+[
+"non scegliere un cerchio",
+"vicino, intorno e lontano suonano insieme",
+"tre cerchi, un solo campo"
+]
+],
+"tapHint": "senti qualcosa: tocca l'acqua da quel lato",
+"lost": "i cerchi si sono mescolati: torna al respiro e allarga di nuovo",
+"real": "non aggiungere niente: solo ciò che suona",
+"silent": "anche il silenzio è parte del campo",
+"out": "Inspira…",
+"outSub": "e una lenta espirazione",
+"eyes": "apri gli occhi",
+"look": "guarda un punto davanti a te",
+"back": "i suoni del lago tornano",
+"resWord": "Sentito",
+"rings": [
+"vicino",
+"intorno",
+"lontano"
+],
+"res": "vicino {0} · intorno {1} · lontano {2}",
+"resNone": "hai ascoltato senza segnare: va bene anche così",
+"hard": "Quale cerchio è stato il più difficile?",
+"saved": "annotato",
+"last": "l'ultima volta il più difficile era: {0}"
+},
+"lenivye-vosmyorki": {
+"title": "Otto pigri",
+"open": [
+"Tre minuti. La luce è il tuo pollice.",
+"La mano disegna un otto sdraiato, gli occhi vanno con la luce. La testa resta ferma.",
+"Piano. Senza forza, senza velocità."
+],
+"openShort": [
+"La mano disegna ∞, gli occhi seguono la luce. La testa resta ferma."
+],
+"safety": "Vertigini, nausea, occhi che pizzicano: abbassa il braccio e guarda un punto fermo.",
+"begin": "Disegna",
+"done": "Fatto",
+"hands": [
+"Mano destra",
+"Mano sinistra"
+],
+"arcA": [
+"allunga il braccio destro con il telefono, all'altezza degli occhi",
+"disegna un otto sdraiato con il telefono: su a sinistra, giù per il centro, su a destra",
+"gli occhi sulla luce: si muovono solo gli occhi",
+"piano, il respiro libero",
+"dove scivola lo sguardo: all'incrocio o ai bordi?"
+],
+"arcB": [
+"ora il braccio sinistro: allungalo",
+"lo stesso otto, altrettanto piano",
+"quale lato è più liscio?",
+"spalle e mascella morbide"
+],
+"dragA": [
+"guida la luce con un dito: un otto sdraiato",
+"gli occhi sulla luce, la testa ferma",
+"piano, attraverso il centro",
+"dove scivola lo sguardo: all'incrocio o ai bordi?"
+],
+"dragB": [
+"ora con la mano sinistra",
+"lo stesso otto, altrettanto piano",
+"quale lato è più liscio?"
+],
+"mouseA": [
+"guida la luce con il mouse: un otto sdraiato",
+"gli occhi sulla luce, la testa ferma",
+"piano, attraverso il centro",
+"dove scivola lo sguardo: all'incrocio o ai bordi?"
+],
+"mouseB": [
+"ora con la mano sinistra, se puoi",
+"lo stesso otto, altrettanto piano",
+"quale lato è più liscio?"
+],
+"swap": "cambia mano",
+"show": "guarda: così",
+"flat": "un anello, non un arco: su e giù",
+"fast": "troppo veloce: la luce resta indietro, e gli occhi pure",
+"jerk": "uno scatto: più morbido",
+"eyes": "Solo gli occhi",
+"eyesSub": [
+"abbassa il braccio",
+"disegna l'otto con il solo sguardo, davanti a te, 3–4 volte",
+"passando l'incrocio, tocca lo schermo",
+"quanto è liscio senza la luce?"
+],
+"steps": "a scatti? senza bersaglio l'occhio si muove a salti: è fatto così",
+"close": "chiudi gli occhi per un paio di secondi",
+"blink": "sbatti le palpebre",
+"far": "guarda lontano",
+"breath": "inspira… ed espira piano",
+"resSub": "otto: destra {0} · sinistra {1}",
+"resNone": "la luce ha guidato lo sguardo",
+"smooth": {
+"r": "la mano destra andava più liscia",
+"l": "la mano sinistra andava più liscia",
+"e": "entrambe le mani, ugualmente lisce"
+},
+"where": {
+"c": "scatti: soprattutto all'incrocio",
+"e": "scatti: soprattutto al bordo dell'anello",
+"n": "nemmeno uno scatto"
+},
+"eyesN": "con gli occhi: {0} {0=1?passaggio|passaggi} per il centro",
+"last": "l'ultima volta: destra {0}, sinistra {1}"
+},
+"vydoh-dlinnee": {
+"kicker": "respiro · rallentare",
+"title": "Espirazione più lunga dell'inspirazione",
+"sub": "la risacca ai tuoi piedi",
+"scroll": "scorri in basso",
+"v1": "Siediti, stai in piedi o sdraiati. Che niente prema su pancia o petto.",
+"v2": "Inspira: un'onda corre verso di te. Espira: l'acqua scivola indietro sulla sabbia, lenta, più a lungo di quanto è venuta. Senza pause.",
+"v3": "Tieni un dito sull'acqua mentre inspiri: l'onda arriva con la tua inspirazione. Alzalo ed espira: l'acqua impiega una volta e mezza, due volte tanto ad andarsene.",
+"v4": "Anche senza dito va bene: le onde verranno da sole. Ascolta la coda dell'espirazione: le ultime bolle di schiuma sulla sabbia.",
+"safe": "Non soffiare: l'aria esce da sola. Se ti gira la testa, respira normalmente.",
+"tap": "Tocca una parola evidenziata per cambiarla.",
+"outLead": "espira fino a",
+"out": "{n} tempi",
+"eyesLead": "occhi",
+"eyes_open": "aperti",
+"eyes_closed": "chiusi",
+"last": "l'ultima volta: {when} · {n} · espirazione ×{r}",
+"noise": "Quanto è agitata l'acqua dentro, adesso?",
+"ready": "Quando sei pronto, tocca la pietra.",
+"start": "Inizia",
+"enter1": "mettiti comodo, niente che stringe",
+"enter2": "un respiro normale dentro e fuori: come respira adesso?",
+"enter3": "l'acqua arriva ai tuoi piedi",
+"inhale": "inspira",
+"exhale": "espira",
+"g_in": "dal naso: l'onda viene da te",
+"g_out": "piano: l'acqua scivola indietro sulla sabbia",
+"touch": "tieni un dito sull'acqua mentre inspiri: l'onda ti seguirà",
+"lead": "le onde vengono di nuovo da sole",
+"nopause": "senza pausa: subito l'onda dopo",
+"tail": "ascolta la coda dell'espirazione: dove la schiuma tace",
+"attn": "l'attenzione sulla fine dell'espirazione, non sull'inspirazione",
+"nose": "naso o bocca: quale espirazione è più liscia?",
+"back": "distratto? torna con l'onda successiva",
+"palms": "polso e palmi: più caldi? più pesanti?",
+"early": "nessuna fretta: lascia che l'acqua scoli fino in fondo",
+"longer": "espirazione più lunga · {n}",
+"shorter": "espirazione più corta · {n}",
+"resume": "cominciamo con una nuova onda",
+"free1": "lascia il conto: respira come vuoi",
+"free2": "un respiro normale dentro… un'espirazione lenta",
+"free3": "cosa c'è adesso nel corpo?",
+"ebb": "bassa marea · la sabbia tiene i segni delle tue espirazioni",
+"sum": "dentro ≈ {a} s · fuori ≈ {b} s · ×{r}",
+"done": "fatto",
+"today": "oggi, {t}",
+"yesterday": "ieri, {t}",
+"ratio": "4 : {n}"
+},
+"kogerentnoe-dyhanie": {
+"kicker": "respiro · un ritmo uniforme",
+"title": "Respiro coerente",
+"sub": "una luce sull'onda lunga",
+"scroll": "scorri in basso",
+"v1": "Siediti dritto, spalle morbide. Respira dal naso.",
+"v2": "Sopra l'acqua c'è una luce. Sale: inspira. Scende e tocca l'acqua: espira. Dentro e fuori della stessa lunghezza, 5–6 secondi ciascuno, senza pause.",
+"v3": "Tieni un dito sull'acqua mentre inspiri, alzalo per espirare: accanto appare la tua lucciola. Quando condividete un ritmo, le due luci diventano una.",
+"v4": "Oppure appoggia il telefono sul petto, schermo in su, e appoggiati indietro: sentirà da solo il petto che sale.",
+"safe": "Respira leggero, non trattenere niente. Ti gira la testa: rendi il ritmo più veloce; ti manca l'aria: respira più a fondo, non forzare. Con problemi di cuore chiedi al medico.",
+"tap": "Tocca una parola evidenziata per cambiarla.",
+"rateLead": "ritmo",
+"rate": "{n} al minuto",
+"phoneLead": "telefono",
+"phone_hand": "in mano",
+"phone_chest": "sul petto",
+"eyesLead": "occhi",
+"eyes_open": "aperti",
+"eyes_closed": "chiusi",
+"last": "l'ultima volta: {when} · {n} · {r} al minuto",
+"noise": "Quanto è agitata l'acqua dentro, adesso?",
+"ready": "Quando sei pronto, tocca la pietra.",
+"start": "Inizia",
+"enter1": "siediti dritto, spalle morbide",
+"enter2": "espira una volta, fino in fondo",
+"enter3": "la luce si sveglia sopra l'acqua",
+"chest1": "appoggia il telefono sul petto, schermo in su, e appoggiati indietro",
+"chestOk": "il telefono sente il tuo respiro",
+"chestNo": "il sensore tace: guida con un dito sull'acqua",
+"inhale": "inspira",
+"exhale": "espira",
+"g_in": "la luce sale: inspira dal naso",
+"g_out": "scende verso l'acqua: espira",
+"touch": "tieni un dito sull'acqua mentre inspiri: la tua lucciola ti seguirà",
+"stream": "un flusso uniforme, senza pause",
+"shallow": "leggero: meno aria del solito",
+"turn": "l'espirazione comincia appena finisce l'inspirazione",
+"back": "perso il ritmo? torna alla luce, non è un errore",
+"palms": "i palmi: calore? peso? un battito?",
+"quiet": "i pensieri si sono calmati?",
+"lad": "due luci in un solo ritmo",
+"faster": "un po' più veloce · {n} al minuto",
+"resume": "torna alla luce con un nuovo respiro",
+"free1": "lascia il ritmo: respira come al solito",
+"free2": "in cosa il respiro normale è diverso da quello uniforme?",
+"free3": "apri gli occhi",
+"after1": "la luce resta vicino all'acqua",
+"sum": "{n} · {r} al minuto",
+"sumLad": "insieme ≈ {p}% del tempo",
+"sumYou": "il tuo ritmo ≈ {r} al minuto",
+"done": "fatto",
+"today": "oggi, {t}",
+"yesterday": "ieri, {t}"
 }
 }
 }
