@@ -110,7 +110,7 @@
       const x = p[0], y = p[1] + Math.sin(time * 1.1 + c[0] * 5) * 0.8;
       const R = clamp(38 * s * (1 + flare * 0.6), 14, 96);
       let gr = g.createRadialGradient(x, y, 0, x, y, R);
-      const kk = k * (day ? 0.7 : 1);
+      const kk = k * (day ? 0.95 : 1);
       gr.addColorStop(0, rgb(c, 0.5 * kk));
       gr.addColorStop(0.12, rgb(c, 0.24 * kk));
       gr.addColorStop(0.4, rgb(c, 0.06 * kk));
@@ -219,7 +219,7 @@
       const hy = W.horizonY();
       const wy = clamp(hy - 170, 72, window.innerHeight * 0.36);
       word.style.top = `${wy}px`;
-      line.style.top = `${Math.max(wy + 84, hy - 64)}px`;
+      line.style.top = `${Math.max(wy + 96, hy - 64)}px`;
     }
     function surface(el, html) {
       const a = el.querySelector(".s-a");
