@@ -2,7 +2,33 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Tiếng thở dài sinh lý",
-"summary": "Cách nhanh nhất để hạ bớt căng thẳng. Hai lần hít vào liên tiếp, không thở ra ở giữa, mở phổi hoàn toàn, và một hơi thở ra dài, chậm kích hoạt phanh của hệ thần kinh. Một chu kỳ chưa đến một phút, có thể làm ngay khi căng thẳng ập đến."
+"summary": "Cách nhanh nhất để hạ bớt căng thẳng. Hai lần hít vào liên tiếp, không thở ra ở giữa, mở phổi hoàn toàn, và một hơi thở ra dài, chậm kích hoạt phanh của hệ thần kinh. Một chu kỳ chưa đến một phút, có thể làm ngay khi căng thẳng ập đến.",
+"phases": [
+{
+"title": "Bắt đầu (10 giây)",
+"steps": [
+"Ngồi hoặc đứng, lưng thả lỏng.",
+"Để ý bạn đang thở thế nào lúc này: nông, nhanh, sâu, đều."
+]
+},
+{
+"title": "Giai đoạn 1 — các chu kỳ (40 giây)",
+"steps": [
+"Hít vào bằng mũi — một hơi bình thường.",
+"Ngay lập tức, không thở ra, hít thêm một hơi ngắn nữa — nạp thêm chút không khí.",
+"Thở ra bằng miệng thật chậm, 6–8 giây, cho đến khi hết hẳn.",
+"Dừng 2–3 giây, không hít vào.",
+"Đó là một chu kỳ. Lặp lại 3–5 chu kỳ liên tiếp."
+]
+},
+{
+"title": "Kết thúc (10 giây)",
+"steps": [
+"Sau chu kỳ cuối — một hơi hít vào bình thường và một hơi thở ra tự do.",
+"Để ý cảm giác trong ngực và chấm lại mức căng thẳng 0–10."
+]
+}
+]
 },
 "krest-razvyazki": {
 "title": "Tách ánh nhìn khỏi sự chú ý",
@@ -22,7 +48,47 @@
 },
 "kvadratnoe-dyhanie": {
 "title": "Thở hình vuông",
-"summary": "Bạn thở theo nhịp đều «bốn, bốn, bốn, bốn»: hít vào bốn nhịp, giữ khi đầy bốn nhịp, thở ra bốn nhịp, giữ khi rỗng bốn nhịp. Việc đếm giữ cho tâm có việc làm, còn hơi thở ra chậm đều kích hoạt nhánh làm dịu của hệ thần kinh. Một hành động đơn giản làm hai việc cùng lúc: cho tâm một điểm neo và làm chậm hơi thở."
+"summary": "Bạn thở theo nhịp đều «bốn, bốn, bốn, bốn»: hít vào bốn nhịp, giữ khi đầy bốn nhịp, thở ra bốn nhịp, giữ khi rỗng bốn nhịp. Việc đếm giữ cho tâm có việc làm, còn hơi thở ra chậm đều kích hoạt nhánh làm dịu của hệ thần kinh. Một hành động đơn giản làm hai việc cùng lúc: cho tâm một điểm neo và làm chậm hơi thở.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi lưng thẳng, chân đặt trên sàn.",
+"Mở hoặc nhắm mắt; nếu mở — ánh nhìn mềm vào một điểm.",
+"Hẹn giờ 5 phút.",
+"Thở hai nhịp bình thường và để ý lúc này bạn đang thở thế nào."
+]
+},
+{
+"title": "Giai đoạn 1 — dựng hình vuông (1 phút)",
+"steps": [
+"Hít vào bằng mũi 4 nhịp: một-hai-ba-bốn.",
+"Giữ 4 nhịp — không khí chỉ nằm yên, đừng hít thêm.",
+"Thở ra bằng miệng hoặc mũi 4 nhịp — một luồng đều.",
+"Giữ 4 nhịp — phổi rỗng, đừng hít vào.",
+"Đó là một chu kỳ. Để ý cạnh nào khó nhất: hít vào, giữ khi đầy hay thở ra."
+]
+},
+{
+"title": "Giai đoạn 2 — dòng chu kỳ (3 phút)",
+"steps": [
+"Giữ nhịp 4-4-4-4 liên tục, chu kỳ nối chu kỳ.",
+"Đếm thầm, đều, không tăng tốc.",
+"Nếu lúc giữ thấy bị ép — đừng gồng, làm cạnh đó ngắn lại; chu kỳ sau trở về 4.",
+"Ý nghĩ trôi đi — quay về “một-hai-ba-bốn” của cạnh hiện tại.",
+"Nếu 4 nhịp quá dễ — chuyển sang 5 hoặc 6 cho cả bốn cạnh.",
+"Cuối giai đoạn để ý lòng bàn tay: nhiệt độ, sức nặng, mạch ở đầu ngón tay."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Buông hình vuông — một hơi hít vào tự do và một hơi thở ra tự do.",
+"Ngồi 30 giây với hơi thở bình thường và để ý nó khác nhịp 4-4-4-4 thế nào.",
+"Mở mắt nếu đang nhắm."
+]
+}
+]
 },
 "panorama": {
 "title": "Toàn cảnh",
@@ -34,7 +100,44 @@
 },
 "dyhanie-4-7-8": {
 "title": "Thở 4-7-8",
-"summary": "Hơi thở ra dài với khoảng giữ sau khi hít vào, một sự thả lỏng sâu cho cơ thể. Cách kinh điển để tắt máy trước khi ngủ và làm dịu lo âu: hít vào 4 nhịp, giữ 7, thở ra 8. Hơi thở ra dài gần gấp đôi hơi hít vào, và chính điều đó làm bạn dịu lại."
+"summary": "Hơi thở ra dài với khoảng giữ sau khi hít vào, một sự thả lỏng sâu cho cơ thể. Cách kinh điển để tắt máy trước khi ngủ và làm dịu lo âu: hít vào 4 nhịp, giữ 7, thở ra 8. Hơi thở ra dài gần gấp đôi hơi hít vào, và chính điều đó làm bạn dịu lại.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Nằm hoặc ngồi; quần áo rộng rãi.",
+"Đặt đầu lưỡi lên vòm miệng ngay sau răng cửa.",
+"Nhắm mắt.",
+"Thở ra hết bằng miệng với tiếng “xùy”, như thể không khí tự chảy ra."
+]
+},
+{
+"title": "Giai đoạn 1 — 4 chu kỳ (2 phút)",
+"steps": [
+"Hít vào nhẹ bằng mũi trong 4 nhịp: một-hai-ba-bốn.",
+"Giữ trong 7 nhịp — không khí chỉ nằm yên, đừng siết gì cả.",
+"Thở ra bằng miệng với tiếng phù nhẹ trong 8 nhịp — một luồng đều đến tận cuối.",
+"Đó là 1 chu kỳ. Lặp lại thêm 3 lần — tổng cộng 4.",
+"Trong lúc giữ, để ý cổ họng và ngực: bình yên hay bị ép.",
+"Cuối chu kỳ thứ 4, để ý mí mắt và vai — cái gì đã nặng hơn."
+]
+},
+{
+"title": "Giai đoạn 2 — nhịp bình thường (1 phút)",
+"steps": [
+"Bỏ việc đếm — thở theo nhịp tự nhiên.",
+"Để ý khác biệt so với các chu kỳ: giờ hơi thở ra tự rời đi, không có tiếng phù.",
+"Lắng nghe cơ thể chìm vào chỗ tựa sau mỗi hơi thở ra."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Nằm hoặc ngồi trong im lặng 30 giây.",
+"Một hơi thở ra chậm bằng miệng; mở mắt khi bạn muốn."
+]
+}
+]
 },
 "skanirovanie-tela": {
 "title": "Quét cơ thể",
@@ -42,7 +145,46 @@
 },
 "gudenie": {
 "title": "Ngân",
-"summary": "Khi thở ra, bạn khép môi và kéo dài một tiếng «ừm» trầm. Tiếng ngân rung ở môi, thanh quản và ngực, và hơi thở ra tự dài hơn sau mỗi lần, không cần cố, chỉ nhờ độ rung. Hơi thở chậm lại và cơ thể lắng dịu."
+"summary": "Khi thở ra, bạn khép môi và kéo dài một tiếng «ừm» trầm. Tiếng ngân rung ở môi, thanh quản và ngực, và hơi thở ra tự dài hơn sau mỗi lần, không cần cố, chỉ nhờ độ rung. Hơi thở chậm lại và cơ thể lắng dịu.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi, nhắm mắt, đặt tay lên gối hoặc đùi.",
+"Nếu bạn chọn bịt tai — đặt lòng bàn tay lên tai, ngón tay sau gáy, khuỷu tay hạ xuống.",
+"Hít vào bằng mũi một lần bình thường và thở ra lặng lẽ, thong thả — để ý lúc này bạn thở thế nào."
+]
+},
+{
+"title": "Giai đoạn 1 — tìm âm (1 phút)",
+"steps": [
+"Hít vào bằng mũi thong thả.",
+"Khi thở ra, khép môi, răng hơi tách, và ngân một tiếng “mmm” trầm.",
+"Hạ giọng thấp dần đến khi giọng bắt đầu rung rinh hay căng — rồi nâng lên một bậc.",
+"Để ý rung động vang ở đâu: môi, vòm miệng, thanh quản, ngực.",
+"Thử 2–3 lần thở ra và tìm âm chảy ra không cần gắng sức."
+]
+},
+{
+"title": "Giai đoạn 2 — chuỗi hơi thở ra (3 phút)",
+"steps": [
+"Thở như vậy 10–15 lần: hít vào bằng mũi, thở ra “mmm” đến hết tự nhiên.",
+"Để hơi thở ra tự dài ra từ lần này sang lần khác — đừng ép không khí đến giới hạn.",
+"Lắng nghe tiếng ngân nhỏ dần về cuối hơi thở ra.",
+"Đưa sự chú ý qua cơ thể: môi → ngực → đầu — tiếng ngân mạnh nhất ở đâu.",
+"Nếu đang bịt tai — nghe tiếng ngân bên trong đầu.",
+"Mất nhịp hay hít vào bằng miệng — không phải lỗi: hơi thở ra tiếp theo lại là “mmm”."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Thở ra lần cuối với “mmm” — dài nhất có thể mà không gắng.",
+"Ngồi im nửa phút và lắng nghe những gì còn lại ở môi và ngực sau âm thanh.",
+"Mở mắt."
+]
+}
+]
 },
 "holod": {
 "title": "Lạnh",
@@ -70,7 +212,47 @@
 },
 "vydoh-dlinnee": {
 "title": "Thở ra dài hơn hít vào",
-"summary": "Bạn thở sao cho hơi thở ra dài hơn hẳn hơi hít vào: hít vào 4 nhịp, thở ra 6–8, không ngừng ở giữa. Nhịp này nhẹ nhàng phanh sự kích động của thân và tâm, làm được gần như ở bất cứ đâu, không cần yên lặng hay nhắm mắt."
+"summary": "Bạn thở sao cho hơi thở ra dài hơn hẳn hơi hít vào: hít vào 4 nhịp, thở ra 6–8, không ngừng ở giữa. Nhịp này nhẹ nhàng phanh sự kích động của thân và tâm, làm được gần như ở bất cứ đâu, không cần yên lặng hay nhắm mắt.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi, đứng hoặc nằm; chắc chắn quần áo không bó bụng hay ngực.",
+"Mở hoặc nhắm mắt; nếu đang trên xe — để ánh nhìn mờ vào một điểm.",
+"Hẹn giờ 5 phút.",
+"Hít vào thở ra một lần bình thường — để ý lúc này bạn thở thế nào: sâu hay nông, bằng mũi hay miệng."
+]
+},
+{
+"title": "Giai đoạn 1 — đặt nhịp (1 phút)",
+"steps": [
+"Hít vào bằng mũi 4 nhịp: một-hai-ba-bốn.",
+"Thở ra 6 nhịp: một-hai-ba-bốn-năm-sáu. Bằng mũi hay miệng — cách nào êm hơn.",
+"Không dừng — vào ngay hơi hít vào 4 nhịp tiếp theo.",
+"Nếu 6 nhịp dễ — kéo dài thở ra lên 7, rồi 8.",
+"Lắng nghe “đuôi” của hơi thở ra: chỗ âm thanh tắt hẳn."
+]
+},
+{
+"title": "Giai đoạn 2 — dòng liên tục (3 phút)",
+"steps": [
+"Thở 4:6–8 không giữ hơi, liên tục.",
+"Giữ sự chú ý ở cuối mỗi hơi thở ra, không phải ở hơi hít vào.",
+"Để ý hơi thở ra nào êm hơn: bằng mũi hay bằng miệng.",
+"Nếu lệch nhịp đếm — quay về “một” của hơi hít vào tiếp theo và tiếp tục.",
+"Để ý sự chú ý đi đâu: vào việc đếm, vào âm thanh, vào ý nghĩ. Đưa nó về đuôi hơi thở ra.",
+"Cuối giai đoạn để ý mạch và lòng bàn tay: ấm, nặng, tê rần."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Bỏ việc đếm — thở sao cho thoải mái, không theo nhịp.",
+"Một hơi hít vào bình thường, một hơi thở ra chậm.",
+"Để ý cảm giác trong cơ thể; mở mắt nếu đang nhắm."
+]
+}
+]
 },
 "zazemlenie-stopy": {
 "title": "Neo qua bàn chân",
@@ -78,11 +260,65 @@
 },
 "blizhnij-dalnij": {
 "title": "Nhìn gần, nhìn xa",
-"summary": "Bạn luân phiên lấy nét một vật gần (20–30 cm) và một vật xa ngoài cửa sổ. Rèn độ linh hoạt của tiêu điểm, khả năng mắt chuyển nhanh từ gần sang xa, và làm mới chú ý thị giác sau thời gian dài làm việc với màn hình. Không gắng sức: bạn không «kéo» hình ảnh, chỉ cho mắt thời gian tự làm rõ nét."
+"summary": "Bạn luân phiên lấy nét một vật gần (20–30 cm) và một vật xa ngoài cửa sổ. Rèn độ linh hoạt của tiêu điểm, khả năng mắt chuyển nhanh từ gần sang xa, và làm mới chú ý thị giác sau thời gian dài làm việc với màn hình. Không gắng sức: bạn không «kéo» hình ảnh, chỉ cho mắt thời gian tự làm rõ nét.",
+"phases": [
+{
+"title": "Giai đoạn 1 — đặt hai khoảng cách (15 giây)",
+"steps": [
+"Đứng hoặc ngồi cạnh cửa sổ. Giơ một ngón tay hoặc cây bút cách mắt 20–30 cm.",
+"Chọn một mốc xa rõ ràng ngoài cửa sổ hoặc trên bức tường đối diện."
+]
+},
+{
+"title": "Giai đoạn 2 — chuyển gần ↔ xa nhẹ nhàng (90 giây)",
+"steps": [
+"Chuyển ánh nhìn sang điểm gần và chờ nét hoàn toàn (kết cấu, đường viền) trong 2–3 giây.",
+"Bình thản chuyển ánh nhìn sang vật ở xa và lại chờ nét mà không vội.",
+"Làm 10–15 lần chuyển mềm theo nhịp hình ảnh, để ý mắt thư giãn khi nhìn xa."
+]
+},
+{
+"title": "Giai đoạn 3 — nghỉ ở độ nét và kết thúc (15 giây)",
+"steps": [
+"Ở lần chuyển cuối, ở lại với vật ở xa lâu hơn một chút.",
+"Hạ tay, chớp mắt nhẹ, hít vào bình thản và thở ra dài."
+]
+}
+]
 },
 "otslezhivanie": {
 "title": "Dõi theo",
-"summary": "Bạn dạy mắt di chuyển mượt và đều, dõi theo một ngón tay trôi chậm. Đầu giữ yên, chỉ ánh nhìn làm việc. Khi mắt đi cùng mục tiêu không giật, không trượt, sự chú ý trở nên bình thản và vững, nền tảng của «mắt tĩnh», cách giữ ánh nhìn bình thản mà vận động viên dùng trước một cú đánh chính xác."
+"summary": "Bạn dạy mắt di chuyển mượt và đều, dõi theo một ngón tay trôi chậm. Đầu giữ yên, chỉ ánh nhìn làm việc. Khi mắt đi cùng mục tiêu không giật, không trượt, sự chú ý trở nên bình thản và vững, nền tảng của «mắt tĩnh», cách giữ ánh nhìn bình thản mà vận động viên dùng trước một cú đánh chính xác.",
+"phases": [
+{
+"title": "Giai đoạn 1 — tư thế và điểm xuất phát (10 giây)",
+"steps": [
+"Ngồi thẳng, chân trên sàn, vai thả lỏng.",
+"Duỗi tay phải ra trước ngang tầm mắt (hoặc chỉ theo dõi điểm chuyển động êm trên màn hình)."
+]
+},
+{
+"title": "Giai đoạn 2 — dõi theo êm: vòng cung phải (50 giây)",
+"steps": [
+"Chậm rãi đưa ánh nhìn theo một vòng cung êm sang phải và trái mà không rời mục tiêu.",
+"Đầu đứng yên — chỉ mắt làm việc. Nếu ánh nhìn bắt đầu giật, làm chậm chuyển động."
+]
+},
+{
+"title": "Giai đoạn 3 — đổi tay: vòng cung trái (50 giây)",
+"steps": [
+"Chuyển sang tay trái (hoặc tiếp tục dõi theo màn hình nhẹ nhàng với hơi thở êm).",
+"So sánh không phán xét: mắt di chuyển đều hơn theo hướng nào."
+]
+},
+{
+"title": "Giai đoạn 4 — kết thúc nhẹ nhàng (10 giây)",
+"steps": [
+"Hạ tay, chớp mắt tự do và nhìn ra xa.",
+"Một hơi hít vào bình thản và thở ra mềm — để ý cảm giác ở mắt."
+]
+}
+]
 },
 "trataka": {
 "title": "Định thị mềm",
@@ -122,307 +358,3080 @@
 },
 "kasina-prostranstva": {
 "title": "Khoảng không rộng mở (nền không biên)",
-"summary": "Đối tượng của chú ý là khối không gian giữa các vật, không phải chính các vật. Chuyển cảm nhận từ tiêu điểm hẹp vào đồ vật sang sự hiện diện bình thản và rộng."
+"summary": "Đối tượng của chú ý là khối không gian giữa các vật, không phải chính các vật. Chuyển cảm nhận từ tiêu điểm hẹp vào đồ vật sang sự hiện diện bình thản và rộng.",
+"phases": [
+{
+"title": "Giai đoạn 1 — bắt đầu (2 phút)",
+"steps": [
+"Ngồi xuống, thả lỏng hàm và vai, để chúng “buông” xuống. Cảm nhận bàn chân trên sàn hoặc trên đệm, sức nặng của chúng.",
+"Ba nhịp thở chậm, thở ra dài hơn hít vào; để ý không khí làm mát lỗ mũi khi hít vào và ấm lên khi thở ra.",
+"Nhìn căn phòng như bình thường và thành thật ghi nhận: lúc này bạn thấy đồ vật, chứ không thấy không gian. Đây là điểm xuất phát, không phải thất bại."
+]
+},
+{
+"title": "Giai đoạn 2 — căn phòng như một khối (5 phút)",
+"steps": [
+"Chuyển sự chú ý từ tường và đồ vật sang khoảng không khí giữa chúng: sàn, trần và tường là ranh giới, không khí là phần bên trong.",
+"Ghi nhận chiều cao — khoảng từ sàn đến trần như một tổng thể. Cảm nhận rằng phía trên đầu là một khối, chứ không chỉ là “cái trần”.",
+"Ghi nhận chiều sâu — từ bạn đến bức tường xa như một tổng thể. Để ý không khí cả trước mặt lẫn sau lưng.",
+"Giữ trọn khối không gian: không phải “đồ vật trong phòng” mà là “căn phòng có đồ vật bên trong”. Ánh mắt mềm, không tập trung, không nhắm vào đâu.",
+"Khi khối không gian thu lại thành một đồ vật hay một ý nghĩ, hãy gom lại: ranh giới → bên trong → tổng thể."
+]
+},
+{
+"title": "Giai đoạn 3 — mở rộng (8 phút)",
+"steps": [
+"Nới rộng ranh giới: căn phòng → cả căn hộ hay tòa nhà; hình dung khối không gian sau những bức tường.",
+"Tòa nhà → khu phố: đường, sân, mái nhà như một khối.",
+"Khu phố → thành phố hay vùng đất đến tận chân trời.",
+"Ở mỗi bước nhảy, ghi nhận khoảnh khắc không gian thôi là phông nền và trở thành chính điều bạn cảm nhận — chính “cú lật” ấy. Nó có thể chỉ kéo dài một phần giây; đừng chờ một tia chớp hay điều gì kịch tính.",
+"Nếu sự mở rộng bị đứt, lùi lại một bước (căn phòng) và đi lại, chậm hơn."
+]
+},
+{
+"title": "Giai đoạn 4 — giữ ở mức rộng nhất (4 phút)",
+"steps": [
+"Giữ khối không gian lớn nhất bạn làm được, không thêm gì.",
+"Ghi nhận ranh giới cơ thể bên trong khối này: đâu là “tôi”, đâu là không gian. Thường ranh giới sẽ nhòe đi — chỉ cần ghi nhận.",
+"Ghi nhận ý nghĩ: chúng vẫn đến trong khối rộng hay lắng xuống. Đừng xua đuổi, chỉ cần để ý.",
+"Nếu mệt, đừng co lại đột ngột: nhẹ nhàng trở về khối không gian của căn phòng."
+]
+},
+{
+"title": "Giai đoạn 5 — kết thúc (1 phút)",
+"steps": [
+"Đưa sự chú ý về hơi thở: ba nhịp hít vào thở ra chậm.",
+"Cảm nhận bàn chân trên sàn, sức nặng cơ thể trên chỗ tựa, tay đặt trên gối.",
+"Để ánh mắt trở lại bình thường; ngồi 30 giây và để ý căn phòng “sau đó” cảm thấy thế nào."
+]
+}
+]
 },
 "tishina-bez-obekta": {
 "title": "Tĩnh lặng không đối tượng",
-"summary": "Chú ý không có điểm tựa, an trú trong chính sự biết rằng mình đang biết. Các điểm tựa được gỡ dần từng lớp: hơi thở → cơ thể → không gian."
+"summary": "Chú ý không có điểm tựa, an trú trong chính sự biết rằng mình đang biết. Các điểm tựa được gỡ dần từng lớp: hơi thở → cơ thể → không gian.",
+"phases": [
+{
+"title": "Giai đoạn 1 — điểm tựa: hơi thở (5 phút)",
+"steps": [
+"Ngồi xuống, hẹn giờ 20 phút, nhắm mắt hoặc khép hờ.",
+"Chú ý ở lỗ mũi: hơi hít vào hơi mát hơn, hơi thở ra ấm hơn.",
+"Đếm hơi thở ra đến 10 rồi lại từ 1; nếu đếm sai, bắt đầu lại từ 1 mà không bực bội.",
+"Phút cuối của giai đoạn: theo hơi hít vào và thở ra như một tổng thể, không đếm nữa."
+]
+},
+{
+"title": "Giai đoạn 2 — điểm tựa: cơ thể (5 phút)",
+"steps": [
+"Chuyển sự chú ý từ lỗ mũi sang toàn bộ cơ thể cùng lúc, như một trường duy nhất.",
+"Ghi nhận các điểm tựa: xương ngồi, bàn chân, đầu gối; sức nặng trên từng điểm.",
+"Ghi nhận hơi thở như một phần của cơ thể: ngực và bụng chuyển động cùng nó.",
+"Giữ cơ thể như một tổng thể; nếu sự chú ý rơi vào một vùng riêng, nhẹ nhàng đưa về tổng thể."
+]
+},
+{
+"title": "Giai đoạn 3 — điểm tựa: không gian (5 phút)",
+"steps": [
+"Mở rộng sự chú ý từ cơ thể ra ngoài: không gian quanh bạn như một khối mà bạn đang ngồi bên trong.",
+"Âm thanh là một phần của không gian này, gần và xa; đừng bám vào nguồn của chúng.",
+"Ghi nhận ranh giới “cơ thể — không gian” và điều gì xảy ra với nó khi bạn không ép lên nó."
+]
+},
+{
+"title": "Giai đoạn 4 — không điểm tựa (5 phút)",
+"steps": [
+"Buông cả không gian; không còn điểm tựa nào.",
+"Còn lại chính sự thật “tôi đang biết”: ghi nhận nó mà không tìm kiếm, không kiểm tra xem “đã được chưa”.",
+"Ý nghĩ đến — thấy nó, đừng níu; ý nghĩ đi — đừng tìm ý nghĩ tiếp theo.",
+"Ghi nhận khoảng trống giữa các ý nghĩ: chúng có dài ra không.",
+"Khi chuông hẹn giờ reo, đừng bật dậy: ngồi 30 giây với mắt nhắm, rồi từ từ mở mắt."
+]
+}
+]
 },
 "kasina-sveta": {
 "title": "Đốm sáng (giữ hình ảnh)",
-"summary": "Làm việc với hình ảnh thị giác từng bước: nhìn mềm vào nguồn sáng ấm → bình thản quan sát dư ảnh khi nhắm mắt."
+"summary": "Làm việc với hình ảnh thị giác từng bước: nhìn mềm vào nguồn sáng ấm → bình thản quan sát dư ảnh khi nhắm mắt.",
+"phases": [
+{
+"title": "Giai đoạn 1 — bắt đầu (2 phút)",
+"steps": [
+"Ngồi lưng thẳng, nguồn sáng ngang tầm mắt.",
+"Nhắm mắt nửa phút: thở ra ba lần dài hơn hít vào.",
+"Ghi nhận trên màn hình bên trong lúc này, “trước” khi tập, có gì — để sau này có cái mà so sánh."
+]
+},
+{
+"title": "Giai đoạn 2 — nhìn chăm chú và dư ảnh (8 phút)",
+"steps": [
+"Mở mắt, đặt ánh nhìn vào ngọn nến (hoặc đèn); hiếm khi chớp mắt, chỉ khi mắt khó chịu.",
+"Để ý ngọn lửa: hình dáng, màu của lõi, quầng sáng, sự lay động; ánh nhìn mềm, không soi xoáy.",
+"Sau một hai phút, nhắm mắt: trên màn hình bên trong treo một dư ảnh — đó là dấu hiệu sơ khởi.",
+"Khi dấu hiệu tan, mở mắt, đưa ánh nhìn về ngọn lửa và lặp lại. Làm hai ba vòng như vậy.",
+"Ghi nhận: dấu hiệu màu gì, “treo” ở đâu, tắt dần thế nào."
+]
+},
+{
+"title": "Giai đoạn 3 — làm vững dấu hiệu (8 phút)",
+"steps": [
+"Mắt nhắm; quan sát dư ảnh thay đổi: màu, viền, sự lấp lánh.",
+"Khi chỉ còn một đốm sáng trong không chi tiết — đó là dấu hiệu ổn định.",
+"Đừng cố chờ nó: nếu chi tiết không mất đi, chỉ cần quan sát những gì đang có.",
+"Ghi nhận dấu hiệu giữ được bao nhiêu giây mà không nhảy hay tan đi."
+]
+},
+{
+"title": "Giai đoạn 4 — mở rộng dấu hiệu (5 phút)",
+"steps": [
+"Bắt đầu nhẹ nhàng nới rộng dấu hiệu trong tâm: đến cỡ một bánh xe.",
+"Rồi — đến cỡ căn phòng.",
+"Rồi — đến cỡ ngôi nhà.",
+"Rồi — thành phố, bầu trời. Mỗi bước không gắng sức, như thể dấu hiệu tự chiếm chỗ.",
+"Ghi nhận dấu hiệu sụp ở quy mô nào: đó là giới hạn của bạn hôm nay."
+]
+},
+{
+"title": "Giai đoạn 5 — giữ (2 phút)",
+"steps": [
+"Giữ dấu hiệu lớn nhất bạn có được.",
+"Nếu nó sụp, gom lại từ cỡ nhỏ và mở rộng lần nữa.",
+"Ghi nhận ý nghĩ: chúng ra sao khi dấu hiệu được mở rộng."
+]
+},
+{
+"title": "Giai đoạn 6 — kết thúc (5 phút)",
+"steps": [
+"Buông dấu hiệu; mắt nhắm, năm phút im lặng.",
+"Không giữ gì, không tìm gì — chỉ những gì đang có.",
+"Từ từ mở mắt, nhìn vào căn phòng tối; để ý ánh sáng “sau đó” cảm thấy thế nào."
+]
+}
+]
 },
 "sozercanie-neba": {
 "title": "Ngắm trời",
-"summary": "Đôi mắt yên lặng nghỉ trên bầu trời mở: trường sáng đều giúp hệ thị giác nhẹ gánh, và suy nghĩ tự lắng xuống."
+"summary": "Đôi mắt yên lặng nghỉ trên bầu trời mở: trường sáng đều giúp hệ thị giác nhẹ gánh, và suy nghĩ tự lắng xuống.",
+"phases": [
+{
+"title": "Giai đoạn 1 — bắt đầu (3 phút)",
+"steps": [
+"Nằm xuống hoặc ngồi có chỗ tựa đầu; bầu trời chiếm trọn tầm nhìn.",
+"Kiểm tra bằng mắt: mặt trời nằm ngoài tầm nhìn; ánh mắt không căng.",
+"Ba hơi thở ra chậm, dài hơn hít vào; thả lỏng khuôn mặt: trán, mí mắt, hàm."
+]
+},
+{
+"title": "Giai đoạn 2 — trường nhìn tĩnh (10 phút)",
+"steps": [
+"Nhìn vào một mảng trời trong; mắt thư giãn và đứng yên, không quét.",
+"Đón nhận cả trường nhìn cùng lúc: màu sắc, mây, khoảng xa, các rìa.",
+"Ghi nhận độ sáng và chiều sâu của bầu trời tự thay đổi.",
+"Nếu mắt giật sang bên, đưa về điểm ban đầu và thả lỏng ánh nhìn.",
+"Ý nghĩ đến — để chúng trôi trên nền của trường nhìn, đừng xua."
+]
+},
+{
+"title": "Giai đoạn 3 — các hiện tượng (10 phút)",
+"steps": [
+"Không cố tìm, hãy ghi nhận trong trường nhìn: điểm sáng, chuỗi, vệt, “nhiễu”.",
+"Gọi tên thầm những gì bạn thấy, không đánh giá: “điểm”, “chuỗi”, “dải sáng”.",
+"Ghi nhận phản ứng của mình — tò mò, sợ, chán — như một sự kiện, không phải mệnh lệnh.",
+"Hiện tượng chuyển động — cứ để; đừng đuổi theo bằng mắt."
+]
+},
+{
+"title": "Giai đoạn 4 — dõi theo nhẹ nhàng (2 phút)",
+"steps": [
+"Nếu muốn theo một hiện tượng, hãy theo chậm, không giật mắt.",
+"Hiện tượng biến mất — đưa ánh nhìn về điểm ban đầu của trường nhìn.",
+"Trở về ánh nhìn tĩnh: trường nhìn không đuổi bắt."
+]
+},
+{
+"title": "Giai đoạn 5 — kết thúc (5 phút)",
+"steps": [
+"Nhắm mắt 2–3 phút: ghi nhận những gì còn lại trên màn hình bên trong.",
+"Ghi nhận xem có cảm giác “bầu trời đang nhìn, chứ không phải tôi” không.",
+"Từ từ mở mắt, hạ ánh nhìn xuống; ngồi 30 giây trước khi đứng dậy."
+]
+}
+]
 },
 "zevok": {
 "title": "Ngáp",
-"summary": "Ngáp là một hơi hít sâu theo phản xạ kèm duỗi và buông. Bài tập: mời một cái ngáp đến và nhận ra nó làm gì với cơ thể."
+"summary": "Ngáp là một hơi hít sâu theo phản xạ kèm duỗi và buông. Bài tập: mời một cái ngáp đến và nhận ra nó làm gì với cơ thể.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Ngồi hoặc đứng; không có gì bó quanh cổ.",
+"Hai nhịp hít thở bình thường, thong thả."
+]
+},
+{
+"title": "Giai đoạn 1 — mời cái ngáp (30 giây)",
+"steps": [
+"Há miệng rộng hơn thường lệ và kéo một hơi hít vào như đang ngáp.",
+"Thêm động tác vươn: vai nâng lên, lưng hơi cong — như một cái ngáp thật.",
+"Lặp lại 2–3 lần. Để ý khoảnh khắc “giả” trở thành thật: hơi thở tự đến, sâu hơn bạn yêu cầu."
+]
+},
+{
+"title": "Giai đoạn 2 — làn sóng ngáp (1 phút)",
+"steps": [
+"Để cái ngáp đi trọn vẹn: hít vào → vươn người → thở ra, đừng cắt ngang.",
+"Để ý điều gì diễn ra trong cơ thể: vai, cổ, mặt, mí mắt. Nếu chảy nước mắt — đó là bình thường.",
+"Để những cái ngáp nối tiếp nhau, bao nhiêu tùy chúng. Đừng nghiến hàm, đừng kìm lại."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Hai ba nhịp hít thở bình thường.",
+"Để ý trạng thái: khuôn mặt, vai, sự sáng rõ trong đầu."
+]
+}
+]
 },
 "myagkoe-dyhanie": {
 "title": "Thở mềm",
-"summary": "Thở như người đang ngủ: lặng, nhẹ, lấy ít không khí hơn thường lệ và không gắng sức. Điều có tác dụng không phải là lượng mà là sự nhẹ nhàng."
+"summary": "Thở như người đang ngủ: lặng, nhẹ, lấy ít không khí hơn thường lệ và không gắng sức. Điều có tác dụng không phải là lượng mà là sự nhẹ nhàng.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi cho thoải mái, nhắm mắt.",
+"Hít thở bình thường hai lần. Để ý lúc này bạn lấy vào bao nhiêu không khí — đó là mức “bình thường” của bạn."
+]
+},
+{
+"title": "Giai đoạn 1 — tìm sự gắng sức (1 phút)",
+"steps": [
+"Khi hít vào, để ý ai đang thở: ngực, vai, cổ.",
+"Tìm những cơ đang “giúp” hít vào một cách không cần thiết.",
+"Khi thở ra, để chúng rũ xuống: vai hạ, cổ dài ra."
+]
+},
+{
+"title": "Giai đoạn 2 — thở ít hơn (1 phút)",
+"steps": [
+"Hít vào ít hơn một phần ba so với mong muốn; thở ra — chỉ buông, đừng thổi.",
+"Để hơi thở lặng hơn: hướng tới hít vào và thở ra không tiếng động.",
+"Để ý cảm giác hơi thiếu khí nhẹ. Nó không nên tăng lên; nếu tăng, hít sâu hơn một chút."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Trở về hơi thở bình thường.",
+"Một nhịp hít thở bình thản. Mở mắt. Để ý hơi thở “sau đó” thế nào."
+]
+}
+]
 },
 "dyhanie-volna": {
 "title": "Hơi thở sóng",
-"summary": "Hơi thở đi qua cơ thể như một con sóng: hít vào từ dưới lên, thở ra từ trên xuống. Chú ý đi cùng hơi thở."
+"summary": "Hơi thở đi qua cơ thể như một con sóng: hít vào từ dưới lên, thở ra từ trên xuống. Chú ý đi cùng hơi thở.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi hoặc nằm; nhắm mắt.",
+"Hai nhịp hít thở bình thường; để ý lúc này bạn cảm thấy hơi thở ở đâu."
+]
+},
+{
+"title": "Giai đoạn 1 — làn sóng phía trước (2 phút)",
+"steps": [
+"Khi hít vào, đưa sự chú ý đi lên từ đáy chậu: bụng → ngực → cổ họng.",
+"Khi thở ra — đi xuống: cổ họng → ngực → bụng → đáy chậu.",
+"Một làn sóng = một nhịp hít thở; đừng vội.",
+"Nếu làn sóng đứt, bắt đầu lại từ dưới, đó không phải lỗi.",
+"Để ý chỗ làn sóng đi qua dễ dàng và chỗ nó “vấp”."
+]
+},
+{
+"title": "Giai đoạn 2 — làn sóng dọc cột sống (2 phút)",
+"steps": [
+"Khi hít vào, đưa sự chú ý từ xương cụt lên dọc lưng đến đỉnh đầu.",
+"Khi thở ra — từ đỉnh đầu xuống dọc lưng đến xương cụt.",
+"So với phía trước: làn sóng nào dễ hơn.",
+"Ghi nhận những vùng căng — đừng cố xuyên qua, chỉ cần đi qua chậm hơn."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Buông làn sóng; cảm nhận toàn bộ cơ thể như một trường.",
+"Một hơi hít vào sâu, thở ra chậm; mở mắt."
+]
+}
+]
 },
 "kogerentnoe-dyhanie": {
 "title": "Thở nhịp nhàng",
-"summary": "Thở chậm, đều theo nhịp đếm: hít vào và thở ra dài bằng nhau, mỗi lần khoảng 5–6 giây, chừng năm hơi một phút."
+"summary": "Thở chậm, đều theo nhịp đếm: hít vào và thở ra dài bằng nhau, mỗi lần khoảng 5–6 giây, chừng năm hơi một phút.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi thẳng; mắt nhắm hoặc khép hờ.",
+"Thở ra hết một lần.",
+"Kiểm tra cách đếm giây của bạn: đếm “một-hai-ba-bốn-năm” với nhịp thoải mái — đó là máy nhịp của bạn."
+]
+},
+{
+"title": "Giai đoạn 1 — dựng nhịp (2 phút)",
+"steps": [
+"Hít vào bằng mũi 5–6 nhịp — một luồng đều.",
+"Thở ra bằng mũi cũng 5–6 nhịp — một luồng đều.",
+"Không dừng giữa hít vào và thở ra: hơi thở ra bắt đầu ngay khi hít vào kết thúc.",
+"Giữ cho bằng nhau: nếu thở ra ngắn hơn hít vào, giảm một nhịp đếm.",
+"Hơi thở không sâu: ít không khí hơn một hơi hít vào bình thường."
+]
+},
+{
+"title": "Giai đoạn 2 — dòng chảy đều (2 phút)",
+"steps": [
+"Giữ nhịp không đứt quãng: đếm như máy nhịp.",
+"Nếu lệch, quay lại nhịp đếm bằng nhau và tiếp tục; không phải lỗi.",
+"Để ý lòng bàn tay: ấm, nặng, mạch đập.",
+"Ý nghĩ nhường chỗ cho việc đếm — để ý cuộc độc thoại bên trong tự lắng xuống."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Buông việc đếm; thở nhịp bình thường 30 giây.",
+"Để ý khác biệt giữa nhịp và hơi thở bình thường; mở mắt."
+]
+}
+]
 },
 "nablyudenie-dyhaniya": {
 "title": "Quan sát hơi thở",
-"summary": "Nhận ra hơi hít vào và thở ra mà không thay đổi gì. Không phải điều khiển hơi thở mà là rèn chú ý."
+"summary": "Nhận ra hơi hít vào và thở ra mà không thay đổi gì. Không phải điều khiển hơi thở mà là rèn chú ý.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi hoặc nằm; nhắm mắt.",
+"Hít vào thở ra một lần bình thường.",
+"Tự hỏi: “lúc này tôi đang thở thế nào?” — đừng trả lời bằng lời, chỉ ở lại với câu hỏi."
+]
+},
+{
+"title": "Giai đoạn 1 — quan sát (2 phút)",
+"steps": [
+"Tìm hơi hít vào: bạn cảm thấy nó đầu tiên ở đâu — lỗ mũi, ngực, bụng.",
+"Tìm hơi thở ra: bạn cảm thấy nó sau cùng ở đâu.",
+"Ghi nhận khác biệt: không khí mát hơn khi hít vào, ấm hơn khi thở ra.",
+"Đếm thầm các chu kỳ đến 10 rồi lại — việc đếm chỉ soi sáng, không thay đổi gì.",
+"Nếu ý nghĩ cuốn đi, trở về với hơi hít vào tiếp theo. Đó không phải lỗi, mà chính là sự luyện tập."
+]
+},
+{
+"title": "Giai đoạn 2 — làm mềm (2 phút)",
+"steps": [
+"Để ý chỗ nào trong cơ thể thở có gắng sức: vai, cổ, bụng.",
+"Mỗi lần thở ra, để vai hạ xuống nửa centimet.",
+"Thở khẽ, không tiếng động — như thể có ai đang nhìn bạn mà bạn không biết.",
+"Để hơi thở ra tự dài ra, không đếm, không ra lệnh.",
+"Ghi nhận: hơi thở có thay đổi so với giai đoạn 1 không — và có phải bạn đã thay đổi nó không."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Buông sự chú ý khỏi hơi thở.",
+"Một hơi hít vào sâu, thở ra chậm; mở mắt."
+]
+}
+]
 },
 "nadi-shodhana": {
 "title": "Thở luân phiên hai lỗ mũi (trái ↔ phải)",
-"summary": "Thở luân phiên qua lỗ mũi trái và phải theo nhịp chậm đều (hít = thở). Một sự chuyển đổi và cân bằng nhẹ nhàng."
+"summary": "Thở luân phiên qua lỗ mũi trái và phải theo nhịp chậm đều (hít = thở). Một sự chuyển đổi và cân bằng nhẹ nhàng.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi xuống; mắt nhắm hoặc khép hờ.",
+"Thở ra qua cả hai lỗ mũi.",
+"Kiểm tra xem lúc này lỗ mũi nào thở thông hơn."
+]
+},
+{
+"title": "Giai đoạn 1 — dựng chu kỳ (2 phút)",
+"steps": [
+"Bịt lỗ mũi phải bằng ngón cái; hít vào bên trái 4 nhịp.",
+"Bịt lỗ mũi trái bằng ngón áp út; thở ra bên phải 4 nhịp.",
+"Hít vào bên phải 4 nhịp.",
+"Bịt bên phải; thở ra bên trái 4 nhịp. Đó là một chu kỳ.",
+"Làm 4–5 chu kỳ chậm; để ý ngón tay không ấn vào mũi, chỉ khép nhẹ."
+]
+},
+{
+"title": "Giai đoạn 2 — dòng chảy (2 phút)",
+"steps": [
+"Tiếp tục các chu kỳ với nhịp đều, hít vào = thở ra.",
+"Nghe tiếng không khí ở mỗi lỗ mũi: bên nào nhẹ hơn, bên nào đầy hơn.",
+"Nếu ý nghĩ cuốn đi, trở về việc đếm; không phải lỗi.",
+"Để ý lòng bàn tay và trán: có ấm, có sáng rõ không."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Hạ tay xuống; hít vào thở ra qua cả hai lỗ mũi.",
+"Thở nhịp bình thường 30 giây; mở mắt."
+]
+}
+]
 },
 "pauza-posle-vydoha": {
 "title": "Khoảng lặng sau hơi thở ra",
-"summary": "Bạn chỉ nhận ra khoảng im lặng ngắn tự đến sau hơi thở ra, khi không khí đã ra hết và hơi hít mới chưa bắt đầu."
+"summary": "Bạn chỉ nhận ra khoảng im lặng ngắn tự đến sau hơi thở ra, khi không khí đã ra hết và hơi hít mới chưa bắt đầu.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi xuống; nhắm mắt.",
+"Ba hơi thở ra chậm, dài hơn hít vào.",
+"Buông kiểm soát: để hơi thở tự đi."
+]
+},
+{
+"title": "Giai đoạn 1 — tìm khoảng lặng (2 phút)",
+"steps": [
+"Thở ra thong thả, không ép không khí ra.",
+"Ở tận cuối hơi thở ra có sự tĩnh lặng: một khoảng ngắn không có gì chuyển động.",
+"Tìm sự tĩnh lặng này 5–10 lần, mỗi lần một chu kỳ.",
+"Ghi nhận độ dài khoảng lặng — đừng giữ nó, chỉ ghi nhận."
+]
+},
+{
+"title": "Giai đoạn 2 — để hơi thở tự đến (2 phút)",
+"steps": [
+"Đừng tự bắt đầu hít vào: để nó tự đến.",
+"Quan sát khoảng lặng như “đáy” của chu kỳ — hơi hít vào trồi lên từ đó.",
+"Ghi nhận: khoảng lặng có tự dài ra hay không.",
+"Ý nghĩ — như thường lệ: nhận ra, trở về khoảng lặng."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Một hơi hít vào sâu, thở ra chậm.",
+"Mở mắt; để ý hơi thở “sau đó” thế nào."
+]
+}
+]
 },
 "svyaznoe-dyhanie": {
 "title": "Thở liền mạch",
-"summary": "Thở liên tục không ngừng: hít vào chuyển ngay thành thở ra và thở ra thành hít vào, như một vòng tròn."
+"summary": "Thở liên tục không ngừng: hít vào chuyển ngay thành thở ra và thở ra thành hít vào, như một vòng tròn.",
+"phases": [
+{
+"title": "Bắt đầu (1 phút)",
+"steps": [
+"Nằm ngửa; có thể co gối; một tay đặt lên bụng.",
+"Thở ra chậm hai ba lần, dài hơn hít vào, để “hạ cánh”."
+]
+},
+{
+"title": "Giai đoạn 1 — vòng tròn liền mạch (4 phút)",
+"steps": [
+"Hít vào bằng mũi hoặc miệng — chủ động nhưng không gắng sức.",
+"Thở ra ngay — buông nó, đừng đẩy ra.",
+"Hít-thở-hít không dừng, như bánh xe: hơi thở ra chảy vào hơi hít vào không kẽ hở.",
+"Nhịp hơi nhanh hơn bình thường, đều; đừng siết cổ họng.",
+"Chú ý vào chỗ nối: nơi hơi thở ra thành hơi hít vào không có khe."
+]
+},
+{
+"title": "Giai đoạn 2 — cơ thể trong vòng tròn (3 phút)",
+"steps": [
+"Tiếp tục vòng tròn; ghi nhận những gì đến: ấm, tê rần, run.",
+"Nếu tay bị co — đừng chống lại; để bàn tay và khuôn mặt như chúng là.",
+"Nếu co mạnh hơn — giảm tốc vòng tròn đi một phần ba.",
+"Hơi thở ra mềm; đừng thổi không khí ra thành tiếng rít."
+]
+},
+{
+"title": "Giai đoạn 3 — xuống dốc êm (1 phút)",
+"steps": [
+"Chậm dần vòng tròn trong 3–4 chu kỳ.",
+"Chuyển sang hơi thở bình thường.",
+"Thở chậm: thở ra dài hơn hít vào, 5–6 lần."
+]
+},
+{
+"title": "Kết thúc (1 phút)",
+"steps": [
+"Nằm nhắm mắt 1 phút; ghi nhận trạng thái.",
+"Đứng dậy chậm, qua tư thế nằm nghiêng."
+]
+}
+]
 },
 "sakkady": {
 "title": "Giật mắt (saccade)",
-"summary": "Những bước nhảy nhanh, chính xác của mắt giữa hai điểm. Rèn hệ saccade, nền tảng của việc quét thị giác."
+"summary": "Những bước nhảy nhanh, chính xác của mắt giữa hai điểm. Rèn hệ saccade, nền tảng của việc quét thị giác.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Ngồi xuống; tìm hai điểm trên một đường ngang.",
+"Giữ đầu yên — chỉ ánh nhìn làm việc.",
+"Kiểm tra: thấy cả hai điểm mà không cần quay đầu."
+]
+},
+{
+"title": "Giai đoạn 1 — ngang (60 giây)",
+"steps": [
+"Chuyển ánh nhìn từ điểm trái sang điểm phải bằng một cú nhảy chính xác.",
+"Nét ngay tức thì tại điểm — và nhảy ngược lại ngay.",
+"Một cú nhảy ≈ 1 giây; làm 30–40 cú.",
+"Nếu “trượt” hay “trôi tới” — chậm lại một phần ba; chính xác quan trọng hơn tốc độ."
+]
+},
+{
+"title": "Giai đoạn 2 — dọc và chéo (45 giây)",
+"steps": [
+"Tương tự giữa điểm trên và điểm dưới: 15–20 cú.",
+"Rồi giữa hai góc đối diện: 15–20 cú.",
+"Ghi nhận hướng nào bạn “đáp” chính xác hơn."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Chớp mắt nhẹ vài lần.",
+"Nhìn ra xa 10 giây; để ý cảm giác ở mắt."
+]
+}
+]
 },
 "vizualnaya-fiksaciya": {
 "title": "Định thị",
-"summary": "Giữ ánh nhìn trên một điểm nhỏ theo từng loạt: rèn «tia» chú ý hẹp, mặt kia của toàn cảnh."
+"summary": "Giữ ánh nhìn trên một điểm nhỏ theo từng loạt: rèn «tia» chú ý hẹp, mặt kia của toàn cảnh.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Ngồi đối diện với điểm nhìn.",
+"Ba lần thở ra thong thả; để ý xem lúc này sự chú ý của bạn đang ở đâu."
+]
+},
+{
+"title": "Giai đoạn 1 — các hiệp giữ ánh nhìn (2 phút)",
+"steps": [
+"Nhìn vào điểm; để ý các chi tiết của nó: đường viền, màu sắc, độ tương phản với nền.",
+"Giữ sự chú ý trên điểm trong 40 giây: nếu trôi đi, đưa nó về mà không bực bội.",
+"Nghỉ 10 giây: nhìn ra xa, chớp mắt vài lần.",
+"Lặp lại hiệp thêm 2 lần (tổng cộng 3 hiệp).",
+"Để ý: ở hiệp nào bạn giữ được lâu hơn."
+]
+},
+{
+"title": "Giai đoạn 2 — thu hẹp và mở rộng (45 giây)",
+"steps": [
+"15 giây: tập trung hẹp vào điểm.",
+"15 giây: toàn cảnh cả trường nhìn, điểm chỉ là một phần của nền.",
+"15 giây: lại về điểm.",
+"Để ý các chế độ chuyển đổi ra sao và điều gì xảy ra với suy nghĩ."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Buông điểm ra; nhìn ra xa.",
+"Một hơi thở ra chậm; để ý trạng thái của bạn."
+]
+}
+]
 },
 "utrennij-svet": {
 "title": "Ánh sáng buổi sáng",
-"summary": "10 phút ánh sáng ngoài trời trong những giờ đầu sau khi thức dậy. Bạn chỉ ở nơi sáng với mắt mở."
+"summary": "10 phút ánh sáng ngoài trời trong những giờ đầu sau khi thức dậy. Bạn chỉ ở nơi sáng với mắt mở.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ra một nơi sáng và đứng hướng về phía bầu trời.",
+"Kiểm tra bằng mắt: mặt trời không nằm trong tầm nhìn trực tiếp — nhìn bầu trời và những vật ở xa gần đó, không nhìn vào đĩa mặt trời.",
+"Một hơi thở ra chậm, hạ vai xuống, mắt mở."
+]
+},
+{
+"title": "Giai đoạn 1 — ánh sáng và khoảng xa (8 phút)",
+"steps": [
+"2 phút: chỉ đứng, ánh nhìn nhẹ nhàng lướt qua những vật ở xa — ngôi nhà, cái cây, đám mây, bầu trời. Không «giữ» gì cả; có thể chớp mắt.",
+"2 phút: toàn cảnh — chọn một điểm ngang tầm mắt, rồi mở rộng sự chú ý ra toàn bộ trường nhìn và giữ nó rộng (xem bài tập «Toàn cảnh»).",
+"2 phút: đi bộ nhẹ tại chỗ hoặc quanh nhà; ánh nhìn tự do, mặt vẫn hướng về phía ánh sáng.",
+"2 phút: giữ ánh sáng + ba hơi thở ra chậm, dài hơn hơi hít vào."
+]
+},
+{
+"title": "Kết thúc (90 giây)",
+"steps": [
+"Đánh giá độ tỉnh táo và sáng suốt theo thang 0–10 (ghi vào «Quan sát»).",
+"Thêm một phút chỉ đứng hoặc ngồi: ánh sáng trong mắt, không làm gì.",
+"Quay lại với ngày của bạn. Chỉ nhìn màn hình sau ánh sáng ít nhất 15 phút, để ánh sáng gần chói không lấn át hiệu quả."
+]
+}
+]
 },
 "uderzhanie-zvuka": {
 "title": "Giữ một âm thanh",
-"summary": "Bạn giữ chú ý trên một nguồn âm như giữ ánh nhìn trên một điểm. Âm thanh là điểm neo, không phải thứ để phân tích."
+"summary": "Bạn giữ chú ý trên một nguồn âm như giữ ánh nhìn trên một điểm. Âm thanh là điểm neo, không phải thứ để phân tích.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Ngồi xuống, nhắm mắt.",
+"Dùng tai tìm nguồn âm thanh của bạn; một hơi thở ra chậm."
+]
+},
+{
+"title": "Giai đoạn 1 — các hiệp giữ âm thanh (2 phút)",
+"steps": [
+"Giữ sự chú ý trên âm thanh trong 30 giây.",
+"Trong lúc giữ, khám phá các phẩm chất của nó: độ to, cao độ, nhịp, khoảng lặng giữa các tiếng.",
+"Nghỉ 10 giây: buông âm thanh, chú ý vào sự im lặng.",
+"Lặp lại hiệp thêm 2 lần (tổng cộng 3).",
+"Để ý ở hiệp nào bạn giữ được lâu hơn — cho đến lần trượt đầu tiên."
+]
+},
+{
+"title": "Giai đoạn 2 — âm thanh trong trường âm (30 giây)",
+"steps": [
+"Giữ nguồn âm trong tiêu điểm — đồng thời cả trường âm xung quanh nó.",
+"Nguồn âm là trung tâm, các âm khác là nền; thử nghe cả hai cùng lúc.",
+"Để ý: tiêu điểm «nuốt» trường âm, hay trường âm «nuốt» tiêu điểm?"
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Buông tiêu điểm; chỉ nghe toàn bộ trường âm trong 10 giây.",
+"Mở mắt; để ý căn phòng nghe «sau đó» như thế nào."
+]
+}
+]
 },
 "medlennoe-dvizhenie": {
 "title": "Chuyển động chậm",
-"summary": "Một hành động bình thường, nâng tay, đứng dậy khỏi ghế, kéo dài thành một phút. Chú ý sống ngay bên trong chuyển động."
+"summary": "Một hành động bình thường, nâng tay, đứng dậy khỏi ghế, kéo dài thành một phút. Chú ý sống ngay bên trong chuyển động.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi trên ghế, tay đặt trên đầu gối.",
+"Ba hơi thở ra thong thả.",
+"Để ý bạn đang thở thế nào trước khi chuyển động."
+]
+},
+{
+"title": "Giai đoạn 1 — cánh tay (2 phút)",
+"steps": [
+"Nâng tay phải ra phía trước trong 40 giây; trên đường đi để ý sức nặng của cánh tay, lực kéo, những khoảng dừng nhỏ.",
+"Ở trên cao, 5 giây, cánh tay chỉ treo ở đó.",
+"Hạ xuống cũng chậm như vậy, trong 35 giây.",
+"Tay trái: lên trong 20 giây, xuống trong 20 giây, đều như vậy.",
+"So sánh: tay nào chuyển động mượt hơn, chỗ nào bạn muốn giật."
+]
+},
+{
+"title": "Giai đoạn 2 — đứng dậy (2 phút)",
+"steps": [
+"Đứng dậy khỏi ghế trong 60 giây: nâng hông, chuyển trọng lượng xuống bàn chân, duỗi thẳng — tất cả liền mạch.",
+"Để ý trọng lượng chảy qua bàn chân như thế nào.",
+"Ngồi xuống lại trong 60 giây, cũng chậm như vậy.",
+"Nếu còn thời gian, lặp lại chu kỳ thêm một lần."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Chuyển động bình thường: đứng lên và ngồi xuống như thường.",
+"Để ý sự tương phản về tốc độ và cảm giác trong cơ thể."
+]
+}
+]
 },
 "glubokij-otdyh": {
 "title": "Nghỉ sâu (NSDR)",
-"summary": "Nghỉ sâu mà không ngủ: nằm xuống, dẫn chú ý bình thản qua cơ thể, buông từng vùng, rồi nghỉ tự do."
+"summary": "Nghỉ sâu mà không ngủ: nằm xuống, dẫn chú ý bình thản qua cơ thể, buông từng vùng, rồi nghỉ tự do.",
+"phases": [
+{
+"title": "Bắt đầu (1 phút)",
+"steps": [
+"Nằm ngửa; tay dọc thân, lòng bàn tay ngửa lên.",
+"Ba hơi thở ra chậm, dài hơn hơi hít vào.",
+"Thả lỏng hàm, vai, bụng."
+]
+},
+{
+"title": "Giai đoạn 1 — đi qua cơ thể (10 phút)",
+"steps": [
+"Bàn chân phải: thả lỏng các ngón, vòm bàn chân, gót.",
+"Cẳng chân phải, đầu gối phải, đùi phải.",
+"Bàn chân trái, cẳng chân trái, đầu gối trái, đùi trái.",
+"Xương chậu, thắt lưng, bụng, ngực.",
+"Tay phải: các ngón, bàn tay, cẳng tay, vai.",
+"Tay trái: các ngón, bàn tay, cẳng tay, vai.",
+"Cổ, gáy, khuôn mặt: hàm, má, mí mắt, trán.",
+"Toàn bộ cơ thể cùng lúc: một trường nặng, ấm, yên."
+]
+},
+{
+"title": "Giai đoạn 2 — hơi thở và sức nặng (5 phút)",
+"steps": [
+"Hơi thở tự diễn ra; đừng dẫn nó.",
+"Mỗi lần thở ra, cơ thể lún thêm một milimét vào chỗ tựa.",
+"Để ý sự ấm và nặng; nếu một ý nghĩ đến, để nó đi qua.",
+"Đếm hơi thở ra đến 10 rồi lại từ đầu, thong thả."
+]
+},
+{
+"title": "Giai đoạn 3 — ý định (2 phút)",
+"steps": [
+"Tạo một câu ngắn cho phần còn lại của ngày: «cơ thể nhẹ nhàng, đầu óc sáng suốt».",
+"Nhắc thầm 3 lần, không cố gắng.",
+"Buông cả câu ấy; nằm trong im lặng."
+]
+},
+{
+"title": "Kết thúc (2 phút)",
+"steps": [
+"Cử động các ngón tay và ngón chân.",
+"Vươn vai, như sau khi ngủ dậy.",
+"Lăn sang một bên, nằm 30 giây; từ từ đứng dậy."
+]
+}
+]
 },
 "dvojnaya-zadacha": {
 "title": "Hai việc cùng lúc",
-"summary": "Hai nhiệm vụ cùng lúc: đi + đếm, nghe + ngón tay. Không phải làm cả hai hoàn hảo mà là nhận ra chú ý chia đôi thế nào."
+"summary": "Hai nhiệm vụ cùng lúc: đi + đếm, nghe + ngón tay. Không phải làm cả hai hoàn hảo mà là nhận ra chú ý chia đôi thế nào.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Đứng dậy, hai bàn chân rộng bằng hông. Ba hơi thở ra thong thả qua mũi.",
+"Đánh giá độ ồn trong đầu theo thang 0–10: 0 là yên lặng, 10 là ồn ào."
+]
+},
+{
+"title": "Giai đoạn 1 — đi bộ + đếm (90 giây)",
+"steps": [
+"Đi chậm, với tốc độ bình thường.",
+"Đồng thời trừ 7 từ 100: 100, 93, 86…",
+"Nếu lạc số, bắt đầu đếm lại. Nếu bước chân lệch nhịp, đưa lại bước đều.",
+"Để ý cái gì bị ảnh hưởng trước: bước chân hay phép đếm.",
+"Sau 90 giây, dừng lại."
+]
+},
+{
+"title": "Giai đoạn 2 — nghe + ngón tay (60 giây)",
+"steps": [
+"Ngồi xuống. Tìm một âm thanh ở xa: tiếng đường phố, quạt, tiếng ù.",
+"Giữ âm thanh trong tiêu điểm và đồng thời cử động ngón tay hai bàn tay lệch nhịp: tay phải từ ngón cái đến ngón út, tay trái từ ngón út đến ngón cái.",
+"Để ý cái gì «rơi ra» trước: âm thanh hay ngón tay."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Dừng mọi thứ, đặt tay lên đầu gối.",
+"Một hơi thở ra chậm. Đánh giá độ ồn sau đó (0–10) và để ý điều gì đã thay đổi."
+]
+}
+]
 },
 "dekoncentraciya-vnimaniya": {
 "title": "Phân tán chú ý",
-"summary": "Bạn dạy chú ý không bám một điểm mà trải đều: trước trên mặt phẳng trước mắt, rồi khắp không gian."
+"summary": "Bạn dạy chú ý không bám một điểm mà trải đều: trước trên mặt phẳng trước mắt, rồi khắp không gian.",
+"phases": [
+{
+"title": "Bắt đầu (1 phút)",
+"steps": [
+"Ngồi thoải mái; mắt mở.",
+"Nhìn căn phòng như bình thường; để ý sự chú ý của bạn lúc này nhảy từ vật này sang vật khác ra sao.",
+"Ba hơi thở ra thong thả; vai và mặt buông căng."
+]
+},
+{
+"title": "Giai đoạn 1 — giải tập trung trên mặt phẳng (3 phút)",
+"steps": [
+"Ánh nhìn yên lặng trên một điểm ở giữa phía trước; có thể chớp mắt.",
+"Trải sự chú ý ra toàn bộ mặt phẳng phía trước cùng lúc: trên, dưới, mép trái, mép phải — đều nhau.",
+"Nếu sự chú ý «gom» lại vào điểm, trải nó ra lần nữa. Đây là sự lặp lại, không phải lỗi.",
+"Để ý khoảnh khắc mặt phẳng tự giữ, không cần cố gắng."
+]
+},
+{
+"title": "Giai đoạn 2 — giải tập trung trong không gian (3 phút)",
+"steps": [
+"Cũng sự đều đặn ấy, nhưng theo chiều sâu: toàn bộ thể tích căn phòng cùng lúc.",
+"Bao gồm gần và xa, sàn và trần, khoảng không sau lưng.",
+"Tường và không khí là một nền chung; đừng biến không gian thành «một toàn cảnh có trung tâm»."
+]
+},
+{
+"title": "Giai đoạn 3 — các kênh khác (2 phút)",
+"steps": [
+"Không rời khỏi không gian, thêm thính giác: toàn bộ trường âm cùng lúc, không chọn nguồn.",
+"Thêm cơ thể: cảm giác trên toàn bộ bề mặt da cùng lúc.",
+"Giữ ba kênh cùng lúc: thị giác + thính giác + cơ thể, đều nhau."
+]
+},
+{
+"title": "Kết thúc (1 phút)",
+"steps": [
+"Gom sự chú ý vào một điểm bình thường — lòng bàn tay trước mặt.",
+"Trở về chế độ điểm; cảm nhận sự tương phản «điểm ↔ trải rộng» trong cơ thể."
+]
+}
+]
 },
 "kolca": {
 "title": "Vòng ngón tay",
-"summary": "Ngón cái lần lượt chạm đầu từng ngón: tiến, lùi, hai tay cùng lúc và lệch nhịp."
+"summary": "Ngón cái lần lượt chạm đầu từng ngón: tiến, lùi, hai tay cùng lúc và lệch nhịp.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Ngồi xuống; đặt hai lòng bàn tay thả lỏng, các ngón hơi tách ra.",
+"Tạo một vòng: ngón cái chạm ngón trỏ; buông ra, về vị trí ban đầu.",
+"Làm tương tự với tay kia. Để ý tay nào nghe lời ngay và tay nào chậm hoặc kéo theo ngón thừa."
+]
+},
+{
+"title": "Giai đoạn 1 — đồng bộ (45 giây)",
+"steps": [
+"Cả hai tay cùng lúc: ngón cái → trỏ → giữa → áp út → út.",
+"Một lần chạm ≈ 1 giây; mỗi lần chạm đưa đến tận đầu ngón.",
+"Thứ tự ngược: út → áp út → giữa → trỏ.",
+"Đi tới và lui 5 lần chậm rãi. Đảm bảo hai tay đi đều, không tay nào vượt trước."
+]
+},
+{
+"title": "Giai đoạn 2 — lệch nhịp (45 giây)",
+"steps": [
+"Tay phải đi xuôi (trỏ → út), tay trái cùng lúc đi ngược (út → trỏ).",
+"Một bước ≈ 1 giây; giữ cả hai tay trong tầm nhìn, đừng đảo mắt qua lại giữa chúng.",
+"Nếu nhầm, dừng lại, đưa cả hai tay về vị trí ban đầu và tiếp tục từ chỗ cũ. Đừng «đuổi kịp» bằng cách tăng tốc.",
+"Đổi chiều: tay trái xuôi, tay phải ngược. Đi qua theo cùng cách."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Vẩy hai bàn tay, mở và nắm các ngón vài lần.",
+"Để ý các ngón tay cảm thấy thế nào «sau đó»: ấm hơn, tự do hơn, nặng hơn — hay không thay đổi."
+]
+}
+]
 },
 "kulak-rebro-ladon": {
 "title": "Nắm tay – cạnh tay – lòng bàn tay",
-"summary": "Bạn đổi tư thế bàn tay theo thứ tự: nắm tay → cạnh tay → lòng bàn tay → nắm tay, nhịp đều. Trước một tay, rồi cả hai."
+"summary": "Bạn đổi tư thế bàn tay theo thứ tự: nắm tay → cạnh tay → lòng bàn tay → nắm tay, nhịp đều. Trước một tay, rồi cả hai.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Đặt tay phải lên bàn.",
+"Chậm rãi đi qua ba tư thế lần lượt: nắm tay, cạnh bàn tay, lòng bàn tay. Nhìn tay và kiểm tra mỗi tư thế đều rõ ràng.",
+"Trở về nắm tay."
+]
+},
+{
+"title": "Giai đoạn 1 — tay thuận (40 giây)",
+"steps": [
+"Làm chuỗi nắm tay → cạnh → lòng bàn tay → nắm tay, mỗi tư thế một giây.",
+"Làm 10 chuỗi, đếm thầm «một-hai-ba» cho mỗi bộ ba.",
+"Nếu nhầm, dừng lại, nắm tay và bắt đầu chuỗi lại."
+]
+},
+{
+"title": "Giai đoạn 2 — tay không thuận (40 giây)",
+"steps": [
+"Tương tự với tay trái (nếu bạn thuận tay trái, đổi tay so với giai đoạn 1).",
+"Ghi nhận thầm ở chuỗi nào bạn nhầm lần đầu."
+]
+},
+{
+"title": "Giai đoạn 3 — hai tay đồng bộ (30 giây)",
+"steps": [
+"Cả hai tay làm chuỗi cùng lúc, như một.",
+"Nhịp chậm hơn một chút: khoảng 1,5 giây mỗi tư thế."
+]
+},
+{
+"title": "Giai đoạn 4 — lệch một nhịp (30 giây)",
+"steps": [
+"Hai tay ở các tư thế khác nhau: khi tay phải là nắm tay, tay trái là cạnh (lệch một tư thế).",
+"Cử động cả hai cùng lúc, giữ độ lệch: tay phải đi nắm tay → cạnh → lòng bàn tay, tay trái cùng lúc cạnh → lòng bàn tay → nắm tay.",
+"Đây là phần khó nhất; nhầm ở đây là bình thường. Nếu nhầm, đưa cả hai về độ lệch ban đầu và tiếp tục."
+]
+},
+{
+"title": "Kết thúc (10 giây)",
+"steps": [
+"Vẩy cả hai tay, mở và nắm các ngón vài lần.",
+"Để ý giai đoạn nào trong bốn giai đoạn dễ nhất."
+]
+}
+]
 },
 "ritm-tepping": {
 "title": "Gõ nhịp",
-"summary": "Gõ một nhịp và đổi mẫu nhịp. Rèn thời điểm vận động, khả năng cơ thể bắt đúng phách và chuyển đổi."
+"summary": "Gõ một nhịp và đổi mẫu nhịp. Rèn thời điểm vận động, khả năng cơ thể bắt đúng phách và chuyển đổi.",
+"phases": [
+{
+"title": "Bắt đầu (15 giây)",
+"steps": [
+"Ngồi xuống, lòng bàn tay đặt trên bàn.",
+"Gõ một nhịp đều bằng lòng bàn tay phải: khoảng một nhịp mỗi giây. Lắng nghe tiếng gõ và độ nảy trong lòng bàn tay."
+]
+},
+{
+"title": "Giai đoạn 1 — nhịp đều (1 phút)",
+"steps": [
+"Tay phải: 30 giây nhịp đều, 1 nhịp/giây.",
+"Tay trái: 30 giây tương tự.",
+"Để ý tay nào bị «trôi» và vào giây thứ mấy."
+]
+},
+{
+"title": "Giai đoạn 2 — các mẫu nhịp (90 giây)",
+"steps": [
+"Valse: «MỘT-hai-ba, MỘT-hai-ba» — nhịp đầu mạnh hơn. 30 giây.",
+"Hành khúc: «một-hai, một-hai» — đều, không nhấn. 30 giây.",
+"Xen kẽ: 4 ô nhịp valse → 4 ô nhịp hành khúc, không dừng. 30 giây.",
+"Để ý mẫu nhịp vỡ ở đâu khi chuyển đổi."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Dừng lại; 10 giây im lặng.",
+"Để ý xem cơ thể có tiếp tục «gõ» bên trong không."
+]
+}
+]
 },
 "sustavnaya-tochnost": {
 "title": "Độ chính xác khớp",
-"summary": "Bạn học cảm nhận khớp đang ở đâu mà không nhìn: nhớ một tư thế, rời khỏi nó, rồi quay lại khi nhắm mắt."
+"summary": "Bạn học cảm nhận khớp đang ở đâu mà không nhìn: nhớ một tư thế, rời khỏi nó, rồi quay lại khi nhắm mắt.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi trên ghế, bàn chân đặt trên sàn, lưng thẳng.",
+"Duỗi tay phải ra phía trước ngang vai; nhìn vào nó.",
+"Ba hơi thở ra thong thả mà không đổi tư thế."
+]
+},
+{
+"title": "Giai đoạn 1 — tay (2 phút)",
+"steps": [
+"Khuỷu tay phải: gập tay thành góc vuông (90°), ghi nhớ tư thế bằng mắt.",
+"Nhắm mắt; duỗi thẳng tay rồi đưa khuỷu về «đúng 90° ấy» bằng cảm giác.",
+"Mở mắt, so sánh và ghi nhận sai số bằng centimét (bàn tay hay cẳng tay lệch bao xa).",
+"Lặp lại 3 lần; rồi khuỷu tay trái, 3 lần.",
+"Vai: nâng tay sang ngang đến 45° — tương tự, 3 lần mỗi tay.",
+"Cổ tay: lòng bàn tay ngửa, gập bàn tay đến 45° — 3 lần mỗi tay."
+]
+},
+{
+"title": "Giai đoạn 2 — chân (1 phút)",
+"steps": [
+"Ngồi, nâng đầu gối phải sao cho cẳng chân song song với sàn; ghi nhớ.",
+"Nhắm mắt; tái tạo góc đó; mở mắt và so sánh.",
+"3 lần chân phải, 3 lần chân trái.",
+"Cổ chân: duỗi mũi chân ra xa đến 30° — 2 lần mỗi chân."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Đứng dậy, vẩy tay và chân.",
+"Để ý xem bạn có cảm nhận các khớp chính xác hơn «sau» so với «trước» không."
+]
+}
+]
 },
 "nevedushchaya-ruka": {
 "title": "Tay không thuận",
-"summary": "Làm việc thường ngày bằng tay không thuận: vẽ, khuấy trà, đánh răng, kéo khóa áo."
+"summary": "Làm việc thường ngày bằng tay không thuận: vẽ, khuấy trà, đánh răng, kéo khóa áo.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi vào bàn, cầm bút bằng tay không thuận.",
+"Để ý cây bút nằm «sai» thế nào: các ngón tìm điểm tựa, cách cầm không chắc.",
+"Một hơi thở ra chậm."
+]
+},
+{
+"title": "Giai đoạn 1 — đường nét và hình (2 phút)",
+"steps": [
+"Bằng tay không thuận, vẽ một vòng tròn — lớn và chậm.",
+"Rồi một hình vuông, số tám, hình xoắn ốc.",
+"Viết tên của bạn.",
+"Để ý: nét run, những cú giật, độ căng thừa ở vai và cổ."
+]
+},
+{
+"title": "Giai đoạn 2 — việc hằng ngày (2 phút)",
+"steps": [
+"Ba việc quen thuộc bằng tay không thuận, mỗi việc 30–40 giây: khuấy trà, chải tóc, kéo khóa.",
+"Làm chậm, chú ý trọn vẹn vào các ngón tay.",
+"Để ý việc nào dễ nhất."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Chuyển đồ vật về tay thuận; so sánh cảm giác — điều gì đã thay đổi.",
+"Vẩy cả hai tay."
+]
+}
+]
 },
 "motornaya-posledovatelnost": {
 "title": "Chuỗi động tác",
-"summary": "Học một chuỗi năm động tác và làm xuôi, ngược, rồi nhanh hơn. Rèn cách não lập kế hoạch vận động."
+"summary": "Học một chuỗi năm động tác và làm xuôi, ngược, rồi nhanh hơn. Rèn cách não lập kế hoạch vận động.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Tự nghĩ ra một chuỗi năm động tác.",
+"Đi qua nó hai lần chậm rãi, nói to: «vỗ tay, vai, đầu gối, búng tay, mũi»."
+]
+},
+{
+"title": "Giai đoạn 1 — học thuộc (1 phút)",
+"steps": [
+"Lặp lại chuỗi theo chiều xuôi, mỗi động tác ≈ 1 giây.",
+"Làm 4–6 lượt không sai.",
+"Nếu sai, đừng làm lại từ đầu, lùi lại một động tác.",
+"Để ý chuỗi bị đứt ở động tác nào."
+]
+},
+{
+"title": "Giai đoạn 2 — ngược lại (1 phút)",
+"steps": [
+"Đi qua chuỗi theo thứ tự ngược: mũi, búng tay, đầu gối, vai, vỗ tay.",
+"Chậm rãi, không theo trí nhớ «danh sách» mà theo trí nhớ của cơ thể: để bàn tay tự nhớ chỗ chạm tiếp theo.",
+"Làm 3–5 lượt; để ý thứ tự ngược bị rời ra ở đâu."
+]
+},
+{
+"title": "Giai đoạn 3 — tốc độ (1 phút)",
+"steps": [
+"Theo chiều xuôi, tăng tốc dần: trước 2 động tác mỗi giây, rồi nhanh hơn.",
+"Tìm ngưỡng nơi bắt đầu sai.",
+"Ở ngay dưới ngưỡng ấy trong 20 giây."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Dừng lại; một hơi thở ra chậm.",
+"Để ý: chuỗi có còn «trong cơ thể» sau khi dừng không — tay có muốn tiếp tục không?"
+]
+}
+]
 },
 "balans": {
 "title": "Thăng bằng",
-"summary": "Đứng một chân với điểm tựa khó dần: trước mở mắt, rồi nhắm mắt."
+"summary": "Đứng một chân với điểm tựa khó dần: trước mở mắt, rồi nhắm mắt.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Đứng gần một chỗ tựa; hai bàn chân rộng bằng hông.",
+"Tìm một điểm để nhìn, ngang tầm mắt, cách 2–3 mét.",
+"Để ý lúc này trọng lượng đè xuống đâu trên bàn chân — gót, mũi, mép ngoài."
+]
+},
+{
+"title": "Giai đoạn 1 — một chân, mắt mở (khoảng 2 phút)",
+"steps": [
+"Chuyển trọng lượng sang chân phải; nhấc chân trái lên khỏi sàn 5 cm.",
+"Giữ ánh nhìn trên điểm; để ý bàn chân điều chỉnh từng chút ra sao.",
+"Đứng 30 giây, trở về hai chân, nghỉ 10 giây.",
+"Tương tự bên trái — 30 giây.",
+"Lặp lại vòng thêm một lần: phải 30 giây, trái 30 giây.",
+"So sánh hai bên: bên nào vững hơn."
+]
+},
+{
+"title": "Giai đoạn 2 — một chân, mắt nhắm (khoảng 2 phút)",
+"steps": [
+"Lại bên phải: đứng một chân, ánh nhìn trên điểm.",
+"Nhắm mắt; giữ 20 giây hoặc lâu nhất có thể.",
+"Mở mắt, trở về hai chân; nghỉ 10 giây.",
+"Bên trái — tương tự.",
+"Lặp lại vòng; so sánh với lúc mắt mở."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Đứng trên hai chân; vẩy chân.",
+"Để ý thăng bằng của bạn cảm thấy thế nào «sau đó»."
+]
+}
+]
 },
 "stabilizaciya-vzglyada": {
 "title": "Ổn định ánh nhìn",
-"summary": "Bạn nhìn một điểm đứng yên trong khi đầu và thân chuyển động. Một nhiệm vụ: điểm đó phải luôn rõ nét."
+"summary": "Bạn nhìn một điểm đứng yên trong khi đầu và thân chuyển động. Một nhiệm vụ: điểm đó phải luôn rõ nét.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Đứng đối diện một điểm cách 1–2 m; bàn chân rộng bằng vai, đầu gối mềm.",
+"Nhìn vào điểm: để mắt lấy nét cho đến khi rõ.",
+"Để ý chính điểm ấy: màu sắc, đường viền — đây là điểm neo của bạn cho cả bài tập."
+]
+},
+{
+"title": "Giai đoạn 1 — đầu (90 giây)",
+"steps": [
+"Không rời mắt khỏi điểm, quay đầu sang trái và phải: một lần quay ≈ 2 giây.",
+"Điểm luôn rõ nét; nếu bị mờ, chậm lại.",
+"Làm 20 lần quay; rồi lên và xuống, 10 lần."
+]
+},
+{
+"title": "Giai đoạn 2 — cơ thể (90 giây)",
+"steps": [
+"Ánh nhìn trên điểm; bước tại chỗ hoặc dồn trọng lượng từ chân này sang chân kia.",
+"Thêm nghiêng thân sang hai bên; điểm vẫn rõ nét.",
+"Thêm tay: những cử động thong thả, như đang chuyển vật gì đó từ chỗ này sang chỗ khác.",
+"Để ý cử động nào «đánh bật» điểm nhiều nhất."
+]
+},
+{
+"title": "Giai đoạn 3 — vùng ngoại vi (60 giây)",
+"steps": [
+"Ánh nhìn trên điểm; cơ thể tiếp tục chuyển động.",
+"Mở rộng sự chú ý ra mép trường nhìn: có gì đang chuyển động ở đó.",
+"Giữ cả hai cùng lúc: một điểm rõ nét ở giữa + vùng ngoại vi sống động."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Dừng lại; chớp mắt vài lần.",
+"Để ý độ trong của ánh nhìn và sự thăng bằng."
+]
+}
+]
 },
 "zhonglirovanie": {
 "title": "Tung bóng",
-"summary": "Hai quả bóng mềm bay theo đường cong trên tầm mắt trong khi ánh nhìn hướng thẳng, bóng được dõi bằng thị giác ngoại vi."
+"summary": "Hai quả bóng mềm bay theo đường cong trên tầm mắt trong khi ánh nhìn hướng thẳng, bóng được dõi bằng thị giác ngoại vi.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Đứng dậy; mỗi tay cầm một quả bóng.",
+"Một lần tung từ tay phải sang tay trái theo đường vòng cao hơn tầm mắt; bắt lấy.",
+"Để ý độ cao đường vòng phù hợp với bạn."
+]
+},
+{
+"title": "Giai đoạn 1 — một quả bóng (90 giây)",
+"steps": [
+"Tung bằng tay phải → bắt bằng tay trái, tung bằng tay trái → bắt bằng tay phải.",
+"Đường vòng cao hơn tầm mắt; ánh nhìn về phía trước.",
+"Đạt đến 30 lần tung không rơi.",
+"Để ý: tay nào tung chính xác hơn, tay nào bắt mềm hơn."
+]
+},
+{
+"title": "Giai đoạn 2 — hai quả bóng, thác nước (150 giây)",
+"steps": [
+"Mỗi tay một quả; tung quả bên phải — và khi nó lên đỉnh, tung quả bên trái bên dưới nó.",
+"Bắt đầu với hai lần tung liền nhau, rồi ba, bốn.",
+"Nếu rơi một quả, nhặt lên và quay lại hai lần tung.",
+"Mục tiêu của buổi tập: một chuỗi 10–20 lần tung không rơi."
+]
+},
+{
+"title": "Kết thúc (30 giây)",
+"steps": [
+"Đặt bóng xuống; vẩy tay, hạ vai.",
+"Một hơi thở ra chậm; để ý cuối cùng sự chú ý của bạn hướng về đâu."
+]
+}
+]
 },
 "vzglyad-za-celyu": {
 "title": "Theo mục tiêu",
-"summary": "Bạn dẫn một mục tiêu bằng tay (ngón tay hoặc bút chì), đầu và ánh nhìn cùng xoay theo."
+"summary": "Bạn dẫn một mục tiêu bằng tay (ngón tay hoặc bút chì), đầu và ánh nhìn cùng xoay theo.",
+"phases": [
+{
+"title": "Bắt đầu (30 giây)",
+"steps": [
+"Ngồi xuống; một ngón tay trên cánh tay duỗi thẳng trước mắt.",
+"Đưa ánh nhìn vào ngón tay cho đến khi rõ nét.",
+"Kiểm tra: vai hạ xuống, cổ tự do."
+]
+},
+{
+"title": "Giai đoạn 1 — dõi theo bằng đầu (90 giây)",
+"steps": [
+"Đưa ngón tay chậm sang trái; đầu quay theo, ánh nhìn trên ngón tay.",
+"Đến giới hạn thoải mái — rồi cũng mượt như vậy sang phải.",
+"Một chu kỳ ≈ 4 giây; làm 10–15 chu kỳ.",
+"Nếu mục tiêu mờ, chậm lại; độ rõ quan trọng hơn biên độ."
+]
+},
+{
+"title": "Giai đoạn 2 — hình chữ thập (45 giây)",
+"steps": [
+"Đưa ngón tay lên và xuống, đầu theo; 5 chu kỳ.",
+"Rồi theo đường chéo: trên-trái ↔ dưới-phải; 5 chu kỳ.",
+"Để ý trên trục nào mục tiêu giữ kém hơn."
+]
+},
+{
+"title": "Kết thúc (15 giây)",
+"steps": [
+"Hạ tay xuống; chớp mắt nhẹ vài lần.",
+"Để ý: chóng mặt, sự sáng rõ, cổ cảm thấy thế nào."
+]
+}
+]
 },
 "dyhanie-mehami": {
 "title": "Thở cơ hoành chủ động («ống bễ»)",
-"summary": "Ngồi thẳng trên chỗ vững, bạn làm ba loạt ngắn, mỗi loạt 20–25 hơi thở nhịp nhàng, chủ động đều."
+"summary": "Ngồi thẳng trên chỗ vững, bạn làm ba loạt ngắn, mỗi loạt 20–25 hơi thở nhịp nhàng, chủ động đều.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và giải phóng chuyển động của cơ hoành (2 phút)",
+"steps": [
+"Nhắm mắt và thở êm, không tiếng qua mũi trong một phút, kiểm tra rằng vai hạ xuống, bụng và các xương sườn dưới nở tự do sang hai bên khi hít vào.",
+"Làm 3–4 chu kỳ thử có độ nảy với nửa sức: một hơi hít rõ qua mũi, mở xương sườn dưới và bụng, và một hơi thở ra nảy dài tương đương qua mũi, hóp bụng vào.",
+"Trở về hơi thở bình thường vài giây, đảm bảo thân không lắc tới lui và mặt vẫn thả lỏng."
+]
+},
+{
+"title": "Giai đoạn 2 — Vòng «ống bễ» đầu tiên và khoảng nghỉ yên (2 phút)",
+"steps": [
+"Làm vòng đầu 20 chu kỳ nhịp nhàng qua mũi (khoảng 1 chu kỳ mỗi giây): hít vào chủ động mở bụng và xương sườn dưới, thở ra chủ động gom chúng lại cân đối.",
+"Đảm bảo hai cánh mũi không xẹp khi hít nhanh và tiếng không khí khi hít và thở có cùng độ dài và độ đặc.",
+"Sau lần thở ra thứ hai mươi, hít một hơi đầy, mượt và êm rồi thở ra dài nhẹ không nín, sau đó buông hơi thở hoàn toàn trong phần còn lại của giai đoạn và quan sát sự tĩnh lặng ấm áp trong cơ thể."
+]
+},
+{
+"title": "Giai đoạn 3 — Vòng «ống bễ» thứ hai và làm đều nhịp (2 phút)",
+"steps": [
+"Nếu đầu hoàn toàn sáng suốt và không chóng mặt, bắt đầu vòng hai gồm 20–25 lần hít vào và thở ra chủ động qua mũi theo cùng một nhịp đều.",
+"Giữ xương ức và vai ổn định: chỉ có vòm cơ hoành, cơ liên sườn dưới và thành bụng làm việc.",
+"Kết thúc vòng bằng một hơi hít sâu nhẹ và một hơi thở ra dài mượt qua mũi, rồi trả hơi thở về sự tự điều chỉnh tự nhiên: nếu trong vài giây nó gần như không nhận thấy, đừng can thiệp và đừng siết cổ họng."
+]
+},
+{
+"title": "Giai đoạn 4 — Vòng «ống bễ» thứ ba và lắng xuống tự nhiên (2 phút)",
+"steps": [
+"Kiểm tra trạng thái: nếu bạn hoàn toàn vững, làm vòng ba gồm 20–25 chu kỳ (nếu ở vòng hai đã có tê nhẹ ở ngón tay hoặc nặng ở thái dương, bỏ vòng chủ động và thở êm).",
+"Giữ cùng biên độ từ chu kỳ đầu đến chu kỳ cuối của vòng — đừng tăng tốc về cuối hay rút ngắn hơi hít.",
+"Sau lần thở ra cuối, hít một hơi chậm để hồi phục và thở ra dài mềm như lụa, thả lỏng hoàn toàn bụng và lòng bàn tay trên đùi."
+]
+},
+{
+"title": "Giai đoạn 5 — Kết thúc tĩnh và trở về trao đổi khí bình thường (2 phút)",
+"steps": [
+"Ngồi hoàn toàn yên với mắt nhắm trong trọn hai phút, để trung tâm hô hấp tự khôi phục nhịp và độ sâu bình thường của hơi hít.",
+"Hướng sự chú ý vào hơi ấm ở trung tâm thân, sức nặng của xương chậu trên chỗ tựa và sự tiếp xúc chắc chắn của bàn chân với sàn hoặc thảm.",
+"Nhẹ nhàng mở mắt và ngồi thêm vài khoảnh khắc với ánh nhìn yên trước khi đứng dậy."
+]
+}
+]
 },
 "rezkij-vydoh-zhivotom": {
 "title": "Thở ra dứt khoát bằng bụng theo nhịp",
-"summary": "Ngực yên và mở thoải mái, bạn làm ba loạt 30–50 hơi thở ra ngắn, gọn do bụng đẩy."
+"summary": "Ngực yên và mở thoải mái, bạn làm ba loạt 30–50 hơi thở ra ngắn, gọn do bụng đẩy.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Đặt ngực yên và bụng tự do (2 phút)",
+"steps": [
+"Nhắm mắt, thẳng lưng, mở và nhẹ nhàng ổn định lồng ngực, thả lỏng hoàn toàn bụng, hàm dưới và cơ mặt.",
+"Đặt một lòng bàn tay lên bụng dưới (ngay dưới rốn) và tay kia giữa ngực, làm 5–6 lần thở ra ngắn thử qua mũi, đẩy bụng vào về phía cột sống và lập tức thả nó ra phía trước mà không chủ ý hít vào.",
+"Đảm bảo bàn tay trên ngực vẫn yên, vai không giật, và giữa các lần thở ra bụng thực sự mềm — rồi đặt cả hai tay về đầu gối."
+]
+},
+{
+"title": "Giai đoạn 2 — Vòng một: 30–40 lần thở ra và sự tĩnh lặng tự do (2 phút)",
+"steps": [
+"Hít một hơi êm, vừa phải vào bụng và làm 30–40 lần thở ra ngắn, rõ qua mũi theo nhịp đều khoảng một nhịp mỗi giây, mỗi lần thả hoàn toàn thành bụng để không khí tự quay lại.",
+"Đừng nhăn mũi hay căng cổ họng: tiếng ngắn của không khí sinh ra ở đầu cánh mũi từ chuyển động của cơ hoành bên dưới, không phải từ sự siết ở vòm họng.",
+"Sau lần thở ra cuối, hít một hơi êm mượt và thở ra đầy nhẹ, rồi buông mọi kiểm soát trong một phút nghỉ và chỉ quan sát khoảng lặng yên và hơi thở nhẹ xuất hiện."
+]
+},
+{
+"title": "Giai đoạn 3 — Vòng hai: 35–50 lần thở ra và quan sát khoảng lặng (2 phút)",
+"steps": [
+"Khi hơi thở tự nhiên đã đều hẳn, làm vòng hai gồm 35–50 lần thở ra bằng bụng theo nhịp, giữ trục cột sống và vai hoàn toàn yên.",
+"Để ý điểm tinh tế chính: nếu đến chu kỳ thứ ba mươi bạn thấy như «thiếu không khí», là bạn quên thả lỏng hoàn toàn bụng giữa các lần đẩy — làm sự thả rõ hơn một chút, và hơi hít sẽ tự lấp đầy phần dưới phổi.",
+"Kết thúc vòng bằng một hơi thở ra êm và buông hơi thở trong một phút: để ý những giây tĩnh lặng tự nhiên khi cơ thể chưa muốn hít vào, nhưng đừng kéo dài sự tĩnh lặng này bằng ý chí."
+]
+},
+{
+"title": "Giai đoạn 4 — Vòng ba: nhịp chính xác không dùng vai (2 phút)",
+"steps": [
+"Kiểm tra không có chóng mặt hay nặng ở thái dương; nếu trạng thái đều và sáng, làm vòng cuối 35–50 lần thở ra ngắn theo nhịp sạch, đều như máy đếm nhịp.",
+"Giữ mặt, mí mắt và cổ hoàn toàn yên — mọi công việc chỉ nằm ở chuyển động nảy của thành bụng trước.",
+"Sau nhịp cuối, hít vào nhẹ, thở ra mượt đến điểm kết thúc thoải mái và dừng mọi hoạt động chủ động của bụng."
+]
+},
+{
+"title": "Giai đoạn 5 — Hồi phục yên và kết thúc sáng rõ (2 phút)",
+"steps": [
+"Ngồi yên với mắt nhắm trong hai phút, để hơi thở tự khôi phục độ sâu và nhịp tự nhiên.",
+"Để ý cảm giác trong mát ở đường mũi, sự nhẹ nhõm quanh trán và hơi ấm yên ở trung tâm bụng.",
+"Cảm nhận sức nặng của xương chậu và bàn chân, nhẹ nhàng mở mắt và đừng vội đứng dậy."
+]
+}
+]
 },
 "levostoronnee-dyhanie": {
 "title": "Hít vào bên trái làm mát",
-"summary": "Trong sự yên tĩnh buổi tối, bạn dẫn hơi thở theo một lộ trình một bên cố định, giúp lắng xuống."
+"summary": "Trong sự yên tĩnh buổi tối, bạn dẫn hơi thở theo một lộ trình một bên cố định, giúp lắng xuống.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định buổi tối và buông căng thẳng của ngày (2 phút)",
+"steps": [
+"Nhắm mắt, đặt hai lòng bàn tay lên đùi và thở 6–8 hơi hít tự nhiên thong thả cùng hơi thở ra mềm, kéo dài qua cả hai lỗ mũi.",
+"Mỗi lần thở ra, chủ ý thả lỏng cơ quanh mắt, nới hàm răng, để sức nặng của vai rơi xuống và bụng mềm ra.",
+"Kiểm tra không khí đi tự do qua lỗ mũi trái và đưa tay phải lên một chỗ tựa đã chuẩn bị dưới khuỷu tay."
+]
+},
+{
+"title": "Giai đoạn 2 — Đường một chiều không dừng: vào bên trái, ra bên phải (2 phút)",
+"steps": [
+"Nhẹ nhàng bịt lỗ mũi phải bằng ngón cái và hít một hơi êm, mát qua lỗ mũi trái trong 4 nhịp đếm mà không nâng vai.",
+"Bịt lỗ mũi trái bằng ngón áp út, mở lỗ phải và nhẹ nhàng, không đẩy, cho không khí ra qua lỗ mũi phải trong 6–8 nhịp đếm.",
+"Lập tức bịt lại lỗ mũi phải và hít qua bên trái trong 4 nhịp đếm; lặp lại 5–6 chu kỳ êm như vậy không dừng, giữ ngón tay mềm và tiết kiệm động tác."
+]
+},
+{
+"title": "Giai đoạn 3 — Các chu kỳ làm việc với khoảng nghỉ nhẹ sau thở ra (4 phút)",
+"steps": [
+"Bịt lỗ mũi phải và hít êm qua bên trái trong 4 nhịp đếm.",
+"Đổi ngón, mở lỗ mũi phải và thở ra qua đó chậm, liên tục trong 6 hoặc 8 nhịp đếm, để xương sườn và bụng lắng hẳn về trung tâm, nhưng không siết.",
+"Cuối hơi thở ra, nhẹ nhàng bịt cả hai lỗ mũi (hoặc chỉ dừng dòng khí mà không siết cổ họng) trong 2–3 nhịp đếm: nghỉ ở điểm thấp tĩnh lặng hoàn toàn này khi cơ hoành thả lỏng hẳn.",
+"Mở lỗ mũi trái và để hơi hít 4 nhịp tiếp theo vào mượt và êm — nếu hơi hít đầu tiên sau khoảng nghỉ gấp và tham, là khoảng nghỉ hoặc hơi thở ra đã quá dài; rút khoảng nghỉ xuống 2 giây."
+]
+},
+{
+"title": "Giai đoạn 4 — Lặng lẽ làm chậm hơi thở ra và khoảng nghỉ, không gắng sức (3 phút)",
+"steps": [
+"Nếu chu kỳ 4–8–2 cảm thấy hoàn toàn tự do và mềm mượt, để khoảng nghỉ thấp nhẹ nhàng nới ra 3–4 nhịp đếm (tỷ lệ 4–8–4), không bao giờ, dù một giây, rơi vào cảm giác đói khí.",
+"Lắng nghe sự mát trong đường mũi trái mỗi lần hít vào và cảm giác sức nặng cơ thể chìm sâu vào xương chậu và bàn chân trong mỗi khoảng nghỉ thấp.",
+"Giữ cổ họng mở và bụng mềm: khoảng nghỉ sau thở ra ở đây không phải là nín giữ sự trống rỗng bằng ý chí mà là một chiếc nôi ngắn của tĩnh lặng giữa các chu kỳ."
+]
+},
+{
+"title": "Giai đoạn 5 — Thở mũi tự do và sự tĩnh lặng buổi tối (1 phút)",
+"steps": [
+"Kết thúc chu kỳ cuối bằng một hơi thở ra êm bên phải và một khoảng nghỉ thấp ngắn, rồi nhẹ nhàng hạ tay phải xuống đùi.",
+"Ngừng đếm và để hơi thở đi qua cả hai lỗ mũi trong một phút, nghỉ ngơi trong trạng thái yên, mát, chậm lại trước khi nhẹ nhàng mở mắt."
+]
+}
+]
 },
 "pauza-na-pustom-vydohe": {
 "title": "Ngừng trên hơi thở ra rỗng",
-"summary": "Hít vào bằng mũi bình thản, không gắng; thở ra mềm đến hết, và ở lại trong khoảng lặng với phổi rỗng."
+"summary": "Hít vào bằng mũi bình thản, không gắng; thở ra mềm đến hết, và ở lại trong khoảng lặng với phổi rỗng.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định trên chỗ tựa khô và hơi thở ra nhẹ (2 phút)",
+"steps": [
+"Nhắm mắt và trong một phút rưỡi đến hai phút thở qua mũi hoàn toàn tự nhiên, không làm sâu hay nhanh hơi hít.",
+"Để ý giây tĩnh lặng tự nhiên tự xuất hiện ở tận đáy mỗi hơi thở ra bình thường, trước khi cơ thể đòi hơi hít mới.",
+"Kiểm tra bụng, cổ và dây thanh âm vẫn mềm, mạch đều và yên."
+]
+},
+{
+"title": "Giai đoạn 2 — Vòng một các khoảng nghỉ ngắn sau thở ra (3 phút)",
+"steps": [
+"Hít một hơi bình thường, êm qua mũi (không nuốt thêm không khí để dự trữ) và nhẹ nhàng, không ép giọt cuối khỏi phổi, thở ra đầy và êm qua mũi.",
+"Dừng ở đáy hơi thở ra trong sự yên lặng hoàn toàn của cơ thể: đừng siết cổ họng, đừng hóp mạnh bụng, đừng căng mặt — chỉ nghỉ trong tĩnh lặng mà không thở.",
+"Chờ thôi thúc hít vào đầu tiên rõ ràng nhưng còn nhẹ (một cử động nhẹ của cơ hoành hoặc lời đề nghị êm của cơ thể — thường từ 6–8 đến 15–20 giây, tùy mức nền của bạn) và ngay lập tức, không vật lộn, để một hơi hít mượt, không tiếng qua mũi.",
+"Nhất định thở 3–4 hơi hồi phục hoàn toàn tự do cho đến khi nhịp đều hẳn, rồi mới chuyển sang khoảng nghỉ tiếp theo (ba phút cho khoảng 4–5 chu kỳ êm)."
+]
+},
+{
+"title": "Giai đoạn 3 — Nghỉ giữa chừng với hơi thở tự do (2 phút)",
+"steps": [
+"Ngừng hoàn toàn các lần nín trong hai phút và để cơ thể thở theo cách nó chọn.",
+"Quan sát sức nặng của lưng hoặc xương chậu trên chỗ tựa, hơi ấm ở tay và độ dày thay đổi của cuộc đối thoại bên trong.",
+"Kiểm tra cảm giác: không được có nặng đầu giật giật, ù tai hay tim đập dồn."
+]
+},
+{
+"title": "Giai đoạn 4 — Vòng hai các khoảng nghỉ đến thôi thúc đầu tiên của cơ hoành (3 phút)",
+"steps": [
+"Tiếp tục các chu kỳ êm: một hơi hít bình thường qua mũi — một hơi thở ra đầy mượt — một khoảng nghỉ yên không thở, đúng cho đến xung động rõ ràng đầu tiên của cơ hoành.",
+"Trong khoảng nghỉ, giữ sự chú ý ở trung tâm cơ thể (đám rối dương và bụng mềm), quan sát tim đập yên ả thế nào trong sự tĩnh lặng xung quanh.",
+"Kết thúc mỗi khoảng nghỉ bằng một hơi hít mềm như nhung qua mũi không hớp, và nghỉ 3–4 hơi thở bình thường giữa các vòng; đừng cố kéo dài thời gian từ vòng này sang vòng khác."
+]
+},
+{
+"title": "Giai đoạn 5 — Khôi phục nhịp và quan sát sự tĩnh lặng (2 phút)",
+"steps": [
+"Buông mọi kiểm soát hơi thở và ngồi yên hai phút với mắt nhắm.",
+"Để ý sự sáng rõ yên ả của sự chú ý và nền ấm, đều trong cơ thể, rồi nhẹ nhàng cử động ngón tay, mở mắt và đừng vội đứng dậy."
+]
+}
+]
 },
 "pravostoronnee-dyhanie": {
 "title": "Hít vào bên phải làm ấm",
-"summary": "Hơi thở chảy nghiêm theo một hướng cố định, không đổi lộ trình giữa các chu kỳ."
+"summary": "Hơi thở chảy nghiêm theo một hướng cố định, không đổi lộ trình giữa các chu kỳ.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định buổi sáng và kiểm tra bên phải thông (2 phút)",
+"steps": [
+"Nhắm mắt, để tay trên đùi và thở 6–8 hơi êm vào ra qua cả hai lỗ mũi, kéo dài cột sống, thả lỏng hàm và bụng.",
+"Nhẹ nhàng kiểm tra không khí đi qua bên phải và bên trái mũi thế nào, và đặt một nhịp đếm giây đều bên trong.",
+"Đưa tay phải lên với chỗ tựa dưới khuỷu, không nhún vai hay nghiêng đầu về phía các ngón."
+]
+},
+{
+"title": "Giai đoạn 2 — Đường một chiều không dừng: vào bên phải, ra bên trái (2 phút)",
+"steps": [
+"Nhẹ nhàng bịt lỗ mũi trái bằng ngón áp út và hít một hơi mượt, không tiếng qua lỗ mũi phải trong 4 nhịp đếm, mở bụng và xương sườn dưới.",
+"Ngay lập tức bịt lỗ mũi phải bằng ngón cái, mở lỗ trái và thở ra êm qua lỗ mũi trái trong 6–8 nhịp đếm thành một dòng đều.",
+"Bịt lại lỗ mũi trái và hít qua bên phải trong 4 nhịp đếm; làm 5–6 chu kỳ làm quen như vậy không dừng, tạo thói quen một chiều cho ngón tay."
+]
+},
+{
+"title": "Giai đoạn 3 — Các chu kỳ làm việc với khoảng nghỉ nhẹ sau hít vào (4 phút)",
+"steps": [
+"Bịt lỗ mũi trái và hít mượt qua bên phải trong 4 nhịp đếm (lấp đầy khoảng ba phần tư dung tích thoải mái, không lấp quá đầy đỉnh phổi).",
+"Nhẹ nhàng bịt cả hai lỗ mũi trong 4 nhịp đếm: thu cằm một centimét về phía cổ, giữ dây thanh âm và mặt thả lỏng, cảm nhận hơi ấm yên ở giữa ngực và đám rối dương.",
+"Mở lỗ mũi trái và thở ra qua đó chậm, hoàn toàn mượt trong 8 nhịp đếm, dần thả xương sườn và hóp bụng vào về cuối hơi thở ra.",
+"Không dừng ở đáy, bịt lại lỗ mũi trái, mở lỗ phải và bắt đầu hơi hít tiếp theo bên phải; tiếp tục vòng 4–4–8 đều đặn này."
+]
+},
+{
+"title": "Giai đoạn 4 — Nhịp vững với hơi thở ra bên trái kéo dài (3 phút)",
+"steps": [
+"Nếu chu kỳ 4–4–8 trôi dễ dàng và giây đầu tiên của hơi thở ra vẫn hoàn toàn không tiếng, nhẹ nhàng nới nhịp đếm thành 5–5–10 (hít bên phải 5 giây, nghỉ nhẹ 5 giây, thở ra bên trái 10 giây), hoặc yên tâm ở lại 4–4–8.",
+"Giữ sự chú ý ở sự tương phản giữa hai bên: một dòng tươi, gom tụ vào bên phải, ấm lên nhẹ trong khoảng nghỉ yên bên trong thân, và ra dài, êm bên trái.",
+"Nếu để ý thấy chút căng nhẹ nhất ở thái dương hay sự vội vàng trong hơi thở ra, lập tức quay lại 4–4–8 hoặc rút khoảng nghỉ xuống 2 giây."
+]
+},
+{
+"title": "Giai đoạn 5 — Thả tay và kiểm tra sự tỉnh táo gom tụ (1 phút)",
+"steps": [
+"Kết thúc chu kỳ cuối bằng một hơi thở ra đầy mượt qua lỗ mũi trái và nhẹ nhàng hạ tay phải xuống đùi.",
+"Thở tự do qua cả hai lỗ mũi trong 40–60 giây, để ý hơi ấm đều trong cơ thể, đầu óc sáng rõ và sự sẵn sàng hành động, rồi mở mắt."
+]
+}
+]
 },
 "zvukovoj-rezonans-v-tishine": {
 "title": "Cộng hưởng âm khi khép giác quan",
-"summary": "Ngồi thẳng, bạn dùng ngón cái khẽ bịt ống tai và ngân, lắng nghe tiếng vang bên trong."
+"summary": "Ngồi thẳng, bạn dùng ngón cái khẽ bịt ống tai và ngân, lắng nghe tiếng vang bên trong.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và âm thử với tay tự do (2 phút)",
+"steps": [
+"Nhắm mắt, để tay nghỉ trên đùi và thở bốn hoặc năm hơi êm, tự nhiên vào ra qua mũi, thả lỏng vai và gáy.",
+"Làm hai lần thở ra ngân thử mà không nâng tay (mỗi lần 6–8 giây) để tìm cao độ trung bình hoặc trung-trầm thoải mái, ở đó sống mũi, vòm miệng và các xoang rung nhẹ mà không làm ngứa cổ họng."
+]
+},
+{
+"title": "Giai đoạn 2 — Nhẹ nhàng che tai và mí mắt: vòng chu kỳ đầu tiên (4 phút)",
+"steps": [
+"Đưa tay lên với khuỷu tay thả lỏng sang hai bên (hoặc tựa trên một gối cao trước ngực), và nhẹ nhàng đóng ống tai bằng cách ấn nắp tai nhỏ bằng đầu ngón cái.",
+"Đặt ngón trỏ và ngón giữa nhẹ như lông vũ lên lông mày và mí mắt trên đang nhắm, tuyệt đối không ấn lên nhãn cầu, và để ngón áp út và ngón út chỉ nghỉ trên gò má cạnh mũi mà không làm hẹp lỗ mũi.",
+"Làm 5 đến 6 chu kỳ thong thả: hít êm không tiếng qua mũi — một hơi thở ra ngân mượt, đều đến điểm kết thúc tự nhiên thoải mái mà không ép phần không khí còn lại — và một hơi thở vào ra bình thường không tiếng trong im lặng hoàn toàn giữa các lần ngân, để nghe dư âm."
+]
+},
+{
+"title": "Giai đoạn 3 — Hạ tay và cho vai nghỉ (2 phút)",
+"steps": [
+"Nhẹ nhàng rời ngón tay khỏi tai và mặt, hạ tay xuống đầu gối hoặc đùi mà không mở mắt.",
+"Buông sức nặng của vai, xương bả vai và cổ; quan sát cảm giác không gian âm thanh xung quanh bỗng rộng ra và hơi ấm tinh tế bên trong mặt và đầu."
+]
+},
+{
+"title": "Giai đoạn 4 — Vòng ngân thứ hai với khoảng lắng nghe (2 phút)",
+"steps": [
+"Lại nhẹ nhàng đóng nắp tai bằng ngón cái và đặt ngón tay nhẹ như không trên lông mày và mí mắt mà không ấn vào mắt (nếu vai mỏi, chỉ đóng nắp tai bằng ngón cái hoặc ngón trỏ, khuỷu tay hạ xuống).",
+"Làm thêm 3 đến 5 lần thở ra ngân đều, mềm như nhung với âm lượng vừa, làm âm thanh nhỏ và mảnh hơn một chút về chu kỳ cuối và lắng nghe kỹ sự cộng hưởng xương ở trung tâm đầu."
+]
+},
+{
+"title": "Giai đoạn 5 — Sự im lặng của dư âm, không ngân (2 phút)",
+"steps": [
+"Sau chu kỳ cuối, nhẹ nhàng hạ tay xuống đùi, giữ mắt nhắm và cơ thể hoàn toàn yên.",
+"Trong hai phút thở tự nhiên, không tiếng, giữ sự chú ý trong sự im lặng trong trẻo bên trong còn lại nơi rung động đã tắt, rồi chậm rãi chớp mắt và mở mắt."
+]
+}
+]
 },
 "dyhanie-s-zaderzhkami": {
 "title": "Thở với khoảng giữ",
-"summary": "Bạn ngồi yên và thở theo đếm: hít vào, giữ, thở ra. Cả bài tập nằm trong khoảng giữ."
+"summary": "Bạn ngồi yên và thở theo đếm: hít vào, giữ, thở ra. Cả bài tập nằm trong khoảng giữ.",
+"phases": [
+{
+"title": "Giai đoạn 1. Ổn định (3 phút)",
+"steps": [
+"Nhắm mắt. Trong hai hoặc ba phút thở như thường, không đếm. Cảm nhận xương ngồi trên chỗ tựa, vươn dài lên qua đỉnh đầu, thả lỏng vai và mặt. Đảm bảo mũi thông và bạn đủ ấm. Nhắc thầm nhịp đếm: bốn — tám — tám."
+]
+},
+{
+"title": "Giai đoạn 2. Hít vào — điều chỉnh hơi hít mượt (2 phút)",
+"steps": [
+"Chậm rãi hút không khí qua mũi trong 4 nhịp đếm. Trước tiên bụng đầy lên nhẹ nhàng, rồi ngực nâng lên. Không giật, như rót nước vào bình."
+]
+},
+{
+"title": "Giai đoạn 3. Nín — vòng đầu các chu kỳ 4–8–8 (3 phút)",
+"steps": [
+"Nhẹ nhàng dừng hơi thở và giữ trong 8 nhịp đếm. Đừng siết cổ họng, đừng căng vai hay mặt — đây là khoảng dừng, không phải cuộc vật lộn. Hạ toàn bộ sự chú ý xuống đáy cột sống. Ở đó chỉ lắng nghe: hơi ấm, sức nặng, nhịp đập nhẹ hay im lặng. Đừng tưởng tượng ra gì — chờ điều tự xuất hiện. Quy tắc chính của giai đoạn này: trong 8 giây không được có đói khí mạnh, và hơi thở ra ở cuối phải vẫn mượt. Nếu bạn muốn thở ra vội vàng, là đã nín quá lâu; rút xuống 6 hoặc 4."
+]
+},
+{
+"title": "Giai đoạn 4. Thở ra — vòng hai với dòng khí đều (3 phút)",
+"steps": [
+"Bịt lỗ mũi phải bằng ngón cái tay phải và thở ra qua bên trái trong 8 nhịp đếm. Giữ cổ họng khép nửa — bạn sẽ có một âm trầm, đều, như hà hơi lên ô kính đọng sương. Bụng hóp dần từ ngay đầu hơi thở ra, không đột ngột ở cuối. Hơi thở ra là một dòng liên tục, đều. Nếu ngón tay trên mũi làm bạn xao nhãng, trong những buổi đầu chỉ cần thở ra qua mũi và thêm lỗ mũi trái khi tư thế đã ổn định."
+]
+},
+{
+"title": "Giai đoạn 5. Lặp lại và kết thúc (2 phút)",
+"steps": [
+"Lặp lại chu kỳ. Sau bốn đến sáu lần lặp, trở về hơi thở bình thường trong một phút và ngồi với mắt nhắm. Để ý điều gì đã thay đổi trong hơi thở và trong đầu.",
+"Khi 4:8:8 trở nên dễ, truyền thống biết đến dạng đầy đủ hơn, 4:16:8 (hít 4, nín 16, thở ra 8). Bạn chuyển sang nó không phải «bằng ý chí» mà khi lần nín 8 nhịp đã trở nên dễ và hơi thở ra vẫn mềm mượt. Những người thực hành lâu năm trong các văn bản này cũng mô tả một sự nín «thuần khiết» tự phát không có hít hay thở chủ ý — nhưng đó không phải mục tiêu hay nhiệm vụ; theo truyền thống, nó tự đến sau thời gian thực hành dài."
+]
+}
+]
 },
 "stupenchatoe-dyhanie": {
 "title": "Thở bậc thang",
-"summary": "Thay vì một hơi hít hay thở liền, bạn chia hơi thở thành ba hoặc bốn bậc bằng nhau với những khoảng ngừng nhỏ."
+"summary": "Thay vì một hơi hít hay thở liền, bạn chia hơi thở thành ba hoặc bốn bậc bằng nhau với những khoảng ngừng nhỏ.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Chỉnh tư thế và nhịp nền (2 phút)",
+"steps": [
+"Nhắm mắt và trong một phút quan sát hơi thở tự nhiên qua mũi, không chỉnh gì.",
+"Cảm nhận ba tầng thể tích của hơi thở: sự nở mềm của các xương sườn dưới hai bên, sự rộng ra ở giữa ngực và sự nâng nhẹ của phần trên xương ức dưới xương đòn.",
+"Kiểm tra cổ họng ở chỗ chuyển bình thường từ hít sang thở ra: ghi nhớ cảm giác dây thanh âm mở, không tiếng, không có tiếng tách hay khóa."
+]
+},
+{
+"title": "Giai đoạn 2 — Hít vào từng phần với thở ra đều (4 phút)",
+"steps": [
+"Sau một hơi thở ra êm, hít phần ba đầu tiên qua mũi vào xương sườn dưới (khoảng 2 giây) và nhẹ nhàng dừng chuyển động 2 giây, giữ xương sườn mở mà không siết cổ họng.",
+"Thêm phần ba thứ hai vào giữa ngực (2 giây) và lại dừng 2 giây trong một khoảng nghỉ yên, rõ.",
+"Đưa phần ba cuối cùng lên xương sườn trên và vùng dưới xương đòn mà không nâng vai (2 giây), ở lại trong điểm dừng mềm hai giây trên đỉnh, không lấp đầy đến giới hạn.",
+"Thả không khí ra trong một hơi thở ra mũi liền mạch, đều và không tiếng từ trên xuống dưới trong 6–8 giây; nếu sau một chu kỳ bạn thấy chút mệt nhẹ nhất, thêm một hơi thở vào ra tự do bình thường trước chu kỳ bậc thang tiếp theo."
+]
+},
+{
+"title": "Giai đoạn 3 — Hít vào đều và thở ra từng phần (4 phút)",
+"steps": [
+"Hít một hơi trọn vẹn, mượt và êm qua mũi từ dưới lên trên trong 5–6 giây, mở ngực đều không giật.",
+"Thở ra phần ba đầu tiên từ ngực trên (2 giây) và nhẹ nhàng dừng dòng khí 2 giây, giữ mặt, hàm và dây thanh âm thả lỏng.",
+"Thở ra phần ba thứ hai từ giữa ngực (2 giây), lại dừng trong một khoảng nghỉ nhỏ hai giây yên lặng mà không khom lưng.",
+"Êm ả thả phần ba còn lại cho đến khi bụng dưới hạ xuống mềm và tự nhiên, nghỉ một giây rồi lại hít một hơi trọn vẹn mượt; xen kẽ các chu kỳ làm việc với hơi thở bình thường khi cần."
+]
+},
+{
+"title": "Giai đoạn 4 — Chu kỳ bậc thang hai chiều (3 phút)",
+"steps": [
+"Ghép cả hai chiều thành một mẫu đều đặn: ba bậc hít mềm với các điểm dừng hai giây từ dưới lên, và ba bậc thở ra cũng mềm như vậy từ trên xuống.",
+"Đảm bảo mỗi phần tiếp theo bắt đầu không đẩy hay hớp — tiếng không khí ở lỗ mũi vẫn gần như không nghe thấy và mềm như nhung.",
+"Giảm độ sâu tổng thể của hơi hút nếu để ý thấy căng ở cổ hay thái dương: độ chính xác và sự nhẹ nhàng của các khoảng nghỉ nhỏ quan trọng hơn độ lớn của hơi hít."
+]
+},
+{
+"title": "Giai đoạn 5 — Buông nhịp đếm và hơi thở êm (1 phút)",
+"steps": [
+"Ngừng chia hơi thở thành bậc và buông hoàn toàn nhịp đếm bên trong.",
+"Ngồi yên một phút với mắt nhắm, quan sát hơi hít và thở ra bình thường đã tự trở nên đều, dài và tự do thế nào, rồi nhẹ nhàng mở mắt."
+]
+}
+]
 },
 "ciklicheskoe-dyhanie-s-pauzoj": {
 "title": "Thở sâu theo chu kỳ với khoảng ngừng sau thở ra",
-"summary": "Nằm phẳng trên thảm hoặc giường khô, bạn qua ba vòng rõ ràng của hơi thở sâu, kết thúc bằng khoảng ngừng sau khi thở ra."
+"summary": "Nằm phẳng trên thảm hoặc giường khô, bạn qua ba vòng rõ ràng của hơi thở sâu, kết thúc bằng khoảng ngừng sau khi thở ra.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Nằm xuống trên bề mặt khô (2 phút)",
+"steps": [
+"Trải sức nặng của gáy, xương bả vai, thắt lưng và chân lên thảm hoặc giường, kiểm tra không có gì xung quanh làm phiền sự nghỉ ngơi hoàn toàn.",
+"Đặt một lòng bàn tay lên bụng và tay kia giữa ngực, để cảm nhận làn sóng lấp đầy hai bước.",
+"Tự thống nhất quy tắc chính cho cả ba vòng: khoảng nghỉ chỉ giữ đến thôi thúc hít vào rõ ràng đầu tiên, không cố thêm bằng ý chí."
+]
+},
+{
+"title": "Giai đoạn 2 — Vòng một: chuỗi hơi thở, khoảng nghỉ sau thở ra và hơi thở hồi phục (4 phút)",
+"steps": [
+"Thở 25–30 hơi sâu nối thành sóng (qua mũi hoặc miệng hé mở): hơi hít mượt mà lấp đầy trước bụng, rồi ngực đến mức đầy thoải mái, còn hơi thở ra tự buông, không gắng sức và không ép hết không khí ra (để lại một thể tích tự nhiên nhỏ).",
+"Ở hơi thứ 25–30, êm ả thả một hơi thở ra tự do, khép miệng, thả lỏng hoàn toàn bụng, vai và cổ họng và ở lại trong khoảng nghỉ yên không thở — chỉ lắng nghe mạch và sự tĩnh lặng trong cơ thể cho đến cái giật rõ ràng đầu tiên của cơ hoành hoặc mong muốn hít vào.",
+"Ở thôi thúc đầu tiên, hít một hơi đầy, mượt, nhẹ nhàng giữ không khí 15 giây mà không căng cổ và thái dương (dây thanh không khóa, mặt thả lỏng) rồi thở ra êm."
+]
+},
+{
+"title": "Giai đoạn 3 — Vòng hai: làn sóng đều và sự tĩnh lặng yên của khoảng nghỉ (4 phút)",
+"steps": [
+"Thở hai hơi bình thường và đi vào chuỗi thứ hai gồm 25–30 hơi sâu như sóng với sự thả hơi thở ra mềm, thụ động, giữ nhịp vừa phải, không đứt quãng.",
+"Sau hơi thở ra tự do cuối cùng, lại dừng trong sự yên lặng cơ bắp hoàn toàn: nếu thấy tê hoặc một sự im lặng ngân nhẹ ở ngón tay, lòng bàn tay hay mặt, êm ả ghi nhận chúng như phản ứng bình thường với sự thay đổi trao đổi khí.",
+"Ở lần co nhẹ đầu tiên của cơ hoành hoặc một cái nuốt, êm ả hít một hơi hồi phục đầy, giữ 15 giây với vai thả lỏng và nhẹ nhàng thả hơi thở ra."
+]
+},
+{
+"title": "Giai đoạn 4 — Vòng ba: không đuổi theo số giây (3 phút)",
+"steps": [
+"Làm chuỗi thứ ba gồm 25–30 hơi hít sâu và thở ra tự do; nếu cảm giác tê hoặc nhẹ đầu đã mạnh, rút chuỗi xuống 20 hơi thở êm qua mũi.",
+"Ở hơi thở ra tự do cuối cùng, đi vào khoảng nghỉ yên cuối mà không so độ dài với các vòng trước, và ra đúng ở lời đề nghị êm đầu tiên của cơ thể.",
+"Kết thúc vòng bằng một hơi hít đầy mượt, giữ mềm mười lăm giây không có áp lực trong đầu, và một hơi thở ra dài thả lỏng."
+]
+},
+{
+"title": "Giai đoạn 5 — Làm đều hơi thở và trở về chỗ tựa của cơ thể (2 phút)",
+"steps": [
+"Buông mọi kiểm soát hơi thở và nằm ngửa yên, để nhịp mũi tự nhiên và sự cân bằng khí tự khôi phục êm ả.",
+"Cảm nhận chỗ tựa chắc chắn dưới xương bả vai và xương chậu, cử động ngón tay ngón chân, mở mắt và nhìn quanh phòng.",
+"Lăn sang một bên, nằm vài giây, và chỉ khi hoàn toàn vững mới từ từ ngồi dậy."
+]
+}
+]
 },
 "poperechnoe-dyhanie-s-pauzoj": {
 "title": "Thở luân phiên có khoảng giữ (1:2:2)",
-"summary": "Ngồi thẳng, bạn dùng ngón tay phải khẽ khép lỗ mũi và thở luân phiên trái, phải."
+"summary": "Ngồi thẳng, bạn dùng ngón tay phải khẽ khép lỗ mũi và thở luân phiên trái, phải.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Chỉnh tư thế và kiểm tra đường mũi (2 phút)",
+"steps": [
+"Nhắm mắt, để hai tay trên đùi và thở 6–8 hơi êm, tự nhiên vào ra qua cả hai lỗ mũi, thả lỏng hàm dưới, lưỡi và cơ bụng.",
+"Để ý sự bất đối xứng tự nhiên: lỗ mũi nào lúc này cho dòng khí rộng hơn, mát hơn khi hít vào, và lỗ nào thở hẹp hơn, ấm hơn một chút.",
+"Nhẹ nhàng xếp thẳng cột sống từ xương ngồi đến đỉnh đầu và đặt một máy đếm nhịp yên lặng bên trong khoảng một giây mỗi nhịp đếm."
+]
+},
+{
+"title": "Giai đoạn 2 — Đổi bên đều đặn không dừng (2 phút)",
+"steps": [
+"Đưa tay phải lên với chỗ tựa dưới khuỷu, nhẹ nhàng bịt lỗ mũi phải bằng ngón cái và hít êm qua bên trái trong 4 nhịp đếm.",
+"Bịt lỗ mũi trái bằng ngón áp út, mở lỗ phải và thở ra mượt qua bên phải trong 6–8 nhịp đếm, không giữ ở đỉnh.",
+"Hít qua chính lỗ mũi phải ấy trong 4 nhịp đếm và thở ra qua bên trái trong 6–8 nhịp đếm; làm 3 vòng làm quen mềm như vậy, tạo sự làm việc không tiếng của các ngón tay."
+]
+},
+{
+"title": "Giai đoạn 3 — Các vòng làm việc với khoảng nghỉ 4–8–8 (5 phút)",
+"steps": [
+"Bắt đầu chu kỳ chính: hít qua lỗ mũi trái trong 4 nhịp đếm, lấp đầy trước bụng dưới, rồi xương sườn dưới mà không nâng xương đòn.",
+"Nhẹ nhàng bịt cả hai lỗ mũi trong 8 nhịp đếm: bên trong, dây thanh âm vẫn mở và thả lỏng; không khí được giữ chỉ bằng trương lực êm của xương sườn và các ngón tay hai bên mũi.",
+"Mở lỗ mũi phải và thả không khí ra thành một dòng liên tục, êm trong 8 nhịp đếm; nếu không khí bật ra với một cú đẩy ở giây đầu, rút khoảng nghỉ xuống 6 nhịp đếm.",
+"Ngay lập tức hít qua lỗ mũi phải trong 4 nhịp đếm, giữ khoảng nghỉ mềm 8 nhịp đếm và thở ra đều qua bên trái trong 8 nhịp đếm — đó là một vòng trọn vẹn; tiếp tục các vòng không vội."
+]
+},
+{
+"title": "Giai đoạn 4 — Làm sâu nhịp lên 5–10–10, hoặc vững vàng giữ 4–8–8 (4 phút)",
+"steps": [
+"Đánh giá chất lượng hơi thở ra: nếu sau khoảng nghỉ tám giây hơi thở ra trôi hoàn toàn không tiếng và không chút hụt hơi, nhẹ nhàng chuyển sang nhịp đếm 5–10–10 (hít 5, nghỉ 10, thở ra 10).",
+"Nếu ở 5–10–10 xuất hiện chút căng nhẹ nhất ở trán, cổ hay bụng, lập tức quay lại tỷ lệ 4–8–8 — sự sạch và mượt của dòng khí quan trọng hơn độ dài của các con số.",
+"Trong mỗi khoảng nghỉ, giữ sự chú ý ở trung tâm yên tĩnh của ngực và thả lỏng da mặt, để sự tĩnh lặng giữa hít và thở ra trở thành một chỗ tựa vững vàng."
+]
+},
+{
+"title": "Giai đoạn 5 — Thả tay và lặng lẽ quan sát sự cân đối (2 phút)",
+"steps": [
+"Kết thúc vòng hiện tại bằng một hơi thở ra đầy, êm qua lỗ mũi trái và nhẹ nhàng hạ tay phải xuống đầu gối hoặc đùi.",
+"Ngừng đếm và buông mọi kiểm soát hơi thở: để không khí vào và ra qua cả hai lỗ mũi cùng lúc.",
+"Để ý cảm giác một dòng chảy đầy, cân đối trong đường mũi và sự sáng rõ tĩnh lặng của sự chú ý trước khi nhẹ nhàng mở mắt."
+]
+}
+]
 },
 "shipyaschee-dyhanie": {
 "title": "Hơi thở rít với cổ họng hẹp lại",
-"summary": "Chỉ thở bằng mũi, môi khép, khẽ thu hẹp thanh môn để tạo âm thanh mềm như tiếng biển."
+"summary": "Chỉ thở bằng mũi, môi khép, khẽ thu hẹp thanh môn để tạo âm thanh mềm như tiếng biển.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và tìm sự thu hẹp mềm khi thở ra (3 phút)",
+"steps": [
+"Nhắm mắt và thở bình thường trong một phút, thả lỏng vai, bụng và gốc lưỡi.",
+"Để tìm vị trí đúng của thanh quản, trong 2–3 hơi thở ra hé môi và thở ra với âm thì thầm ấm, nhẹ «haaa», như nhẹ nhàng hà hơi lên tấm gương lạnh, để ý sự thu hẹp nhẹ sâu trong cổ họng.",
+"Giờ khép môi và giữ đúng vị trí mềm ấy của thanh quản trong khi thả không khí ra qua mũi: một âm rít đều, mềm như nhung ở lại bên trong cổ họng khi thở ra, còn hơi hít tạm thời vẫn bình thường và không tiếng."
+]
+},
+{
+"title": "Giai đoạn 2 — Đưa tiếng rít nhẹ vào cả hít và thở ra (3 phút)",
+"steps": [
+"Giữ nguyên sự thu hẹp tinh tế ấy của dây thanh âm, thêm một tiếng xào xạc rít mềm vào cả hơi hít qua mũi (hơi hít tự nhiên nghe cao hơn một chút, hơi thở ra trầm và ấm hơn một chút).",
+"Kiểm tra âm thanh sinh ra ở đâu: không được có tiếng khịt ở lỗ mũi và không hóp cánh mũi — đường mũi hoàn toàn thả lỏng và rộng, chiếc van mềm chỉ làm việc sâu trong cổ họng ở gốc cổ.",
+"Làm mượt các dòng khí: bỏ các bậc, cú giật ở đầu hơi hít và sự xả khí đột ngột ở đầu hơi thở ra."
+]
+},
+{
+"title": "Giai đoạn 3 — Một sợi âm liên tục có độ dài đều (5 phút)",
+"steps": [
+"Đặt một nhịp êm, thong thả không đếm chặt (khoảng 5–6 giây hít và 6–8 giây thở ra) và lắng nghe kết cấu âm liên tục của mỗi chu kỳ từ khoảnh khắc đầu đến cuối.",
+"Khi hít, cảm nhận dòng khí mảnh mượt mà mở rộng xương sườn dưới và hai bên ra ngoài và lên trên; khi thở ra, để xương sườn và bụng lắng mềm về trung tâm mà không ấn.",
+"Nếu suy nghĩ kéo sự chú ý đi, đừng trách mình — chỉ đưa thính giác về giữa âm rít, kiểm tra xem âm lượng có giữ đều như một dải lụa mượt không."
+]
+},
+{
+"title": "Giai đoạn 4 — Làm mảnh âm và quan sát nó tự lắng xuống (3 phút)",
+"steps": [
+"Làm âm rít nhỏ đi một nửa và mảnh hơn, giảm nỗ lực cơ ở thanh quản đến một chạm mềm như lụa gần như không cảm thấy.",
+"Để ý khi cơ thể dịu lại, thể tích hơi thở tự nhỏ đi, và ở đỉnh hơi hít, đặc biệt ở đáy sau thở ra, xuất hiện những giây im lặng hoàn toàn tự nhiên, không cưỡng ép.",
+"Tuyệt đối không cố ý giữ những khoảng nghỉ này hay khóa cổ họng: chỉ để sự chú ý nghỉ trong những ô cửa im lặng tự phát này đúng lâu bằng khi cơ thể chưa muốn bắt đầu hơi hít tiếp theo."
+]
+},
+{
+"title": "Giai đoạn 5 — Thả lỏng cổ họng và kết thúc êm (1 phút)",
+"steps": [
+"Mở và thả lỏng hoàn toàn dây thanh âm, nuốt nhẹ nếu cần và để hơi thở chuyển sang chế độ hoàn toàn không tiếng, tự nhiên.",
+"Ngồi nửa phút trong sự im lặng tĩnh tại bên trong, để ý sự tương phản giữa âm thanh vừa rồi và sự yên ả không tiếng hiện tại, rồi nhẹ nhàng mở mắt."
+]
+}
+]
 },
 "umenshennoe-tihoe-dyhanie": {
 "title": "Thở nhẹ giảm thiểu và khoảng ngừng kiểm tra",
-"summary": "Bạn ngồi thẳng và thở nghiêm bằng mũi, ở chế độ lặng nhất và tiết kiệm không khí nhất."
+"summary": "Bạn ngồi thẳng và thở nghiêm bằng mũi, ở chế độ lặng nhất và tiết kiệm không khí nhất.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định êm và đo khoảng nghỉ kiểm tra lần đầu (3 phút)",
+"steps": [
+"Ngồi hoàn toàn yên một phút rưỡi với miệng khép, thả lỏng hàm, vai và thành bụng trước, cho đến khi hơi thở về mức nền bình thường.",
+"Sau một hơi thở ra bình thường, nông (không cố ý thở ra đến cùng), nhẹ nhàng kẹp hai cánh mũi bằng hai ngón tay và nhìn số giây.",
+"Giữ khoảng nghỉ này chỉ đến tín hiệu nhẹ đầu tiên của cơ thể — một cái giật gần như không nhận ra của cơ hoành dưới lòng bàn tay hoặc mong muốn nuốt đầu tiên — và thả mũi ngay: dấu hiệu đo đúng là hơi hít đầu tiên sau khoảng nghỉ vẫn êm và nhỏ như trước đó."
+]
+},
+{
+"title": "Giai đoạn 2 — Làn sóng đầu thở giảm qua thả lỏng (5 phút)",
+"steps": [
+"Bắt đầu nhẹ nhàng giảm thể tích mỗi hơi hít khoảng 15–20 phần trăm: tưởng tượng một chiếc lông mảnh nằm dưới lỗ mũi không được lay động cả khi hít lẫn khi thở ra.",
+"Đạt thể tích nhỏ không phải bằng siết ngực mà bằng làm mềm hoàn toàn bụng, vai và cơ liên sườn — hơi thở ra tự trôi đi êm, còn hơi hít tiếp theo lấy ít không khí hơn một chút so với thói quen đòi.",
+"Giữ một cảm giác đều, mềm của «đói khí nhẹ» (khoảng 3 trên 10: bạn muốn thở sâu hơn chút, nhưng có thể yên ổn ngồi trong trạng thái này nhiều phút không lo lắng).",
+"Nếu trung tâm hô hấp «vỡ» và bạn muốn hớp khí, là bạn đã giảm hơi hít quá nhiều; êm ả hít một hơi tự do hơn chút qua mũi và quay lại sự giảm rất nhẹ, gần như không nhận thấy."
+]
+},
+{
+"title": "Giai đoạn 3 — Nghỉ với hơi thở mũi tự nhiên (2 phút)",
+"steps": [
+"Buông sự giảm chủ ý và để cơ thể thở qua mũi như nó muốn lúc này, không can thiệp vào độ sâu hay nhịp.",
+"Để ý các dấu hiệu cơ thể đã thay đổi: ngón tay ấm hơn, độ ẩm nhẹ trong miệng, luồng khí trong mũi tự do hơn."
+]
+},
+{
+"title": "Giai đoạn 4 — Làn sóng thứ hai của đói khí nhẹ (3 phút)",
+"steps": [
+"Lại nhẹ nhàng thả trương lực cơ hoành và biến hơi thở thành một dòng mũi êm, gần như vô hình từ bên ngoài, với cùng cảm giác thoải mái muốn thở đầy hơn chút.",
+"Kiểm tra mặt, cổ và thắt lưng: cơ thân càng mềm, cơ thể dùng càng ít oxy và hơi thở êm càng dễ chịu đựng."
+]
+},
+{
+"title": "Giai đoạn 5 — Đo lại khoảng nghỉ kiểm tra và kết thúc (2 phút)",
+"steps": [
+"Để hơi thở đều lại êm ả trong 40–50 giây không kiểm soát, rồi sau một hơi thở ra mềm bình thường đo lại khoảng nghỉ kiểm tra thoải mái đến tín hiệu nhẹ đầu tiên của cơ hoành.",
+"Thả mũi để hơi hít đầu tiên lại đi qua không tiếng và không giật, ghi nhận sự khác biệt so với lần đo buổi sáng hoặc ban đầu mà không phán xét, và êm ả trở về với ngày của bạn, giữ miệng khép nhẹ."
+]
+}
+]
 },
 "dvizhenie-na-fazah-dyhaniya": {
 "title": "Chuyển động theo pha hơi thở",
-"summary": "Ngồi, bạn làm ba chuỗi động tác tay và ngực đối xứng đơn giản, khớp mỗi đường đi với một pha của hơi thở."
+"summary": "Ngồi, bạn làm ba chuỗi động tác tay và ngực đối xứng đơn giản, khớp mỗi đường đi với một pha của hơi thở.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Đặt trục và nhịp thở bốn phách tự do (3 phút)",
+"steps": [
+"Ngồi yên với lòng bàn tay trên đầu gối, trong một phút quan sát hơi hít và thở ra bình thường qua mũi, thả sự căng ở vai và hàm.",
+"Trong hai phút nhẹ nhàng làm đều nhịp thở mà không cử động tay: hít mượt 4 nhịp đếm từ bụng đến xương sườn giữa — một khoảng nghỉ mềm, mở hai giây không siết cổ họng — một hơi thở ra dài, đều 6 nhịp đếm (có thể để không khí xào xạc khẽ sâu trong cổ họng) — một giây nghỉ trước hơi hít mới."
+]
+},
+{
+"title": "Giai đoạn 2 — Chuỗi thứ nhất: mở ngực và gom về trung tâm (5 phút)",
+"steps": [
+"Đưa tay lên trước ngực dưới, lòng bàn tay hướng vào nhau, như đang ôm một quả bóng nhỏ, khuỷu tay hạ mềm, không nhún vai.",
+"Đúng với phần giây đầu tiên của hơi hít (4 nhịp đếm), nhẹ nhàng mở hai tay đối xứng sang hai bên ngang giữa ngực, xoay lòng bàn tay ra ngoài và lên, nhẹ nhàng mở xương ức và xương sườn hai bên: cử động tay phải kết thúc đúng ở phần giây cuối của hơi hít.",
+"Trong khoảng nghỉ mềm hai giây, ở lại trong hình dáng mở sống động mà không ưỡn thắt lưng và không siết dây thanh âm, cảm nhận sự rộng rãi giữa hai lòng bàn tay và ở giữa ngực.",
+"Đúng với phần giây đầu tiên của hơi thở ra (6 nhịp đếm), bắt đầu nhẹ nhàng đưa tay theo vòng cung về giữa ngực, khẽ khum xương bả vai và gom xương sườn sao cho lòng bàn tay dừng đối diện nhau đúng lúc hơi thở ra hết; nghỉ một giây trong im lặng và lặp lại chu kỳ không vội (khoảng 16–18 chu kỳ đều đặn mỗi giai đoạn)."
+]
+},
+{
+"title": "Giai đoạn 3 — Chuỗi thứ hai: nâng tay theo chiều dọc và hạ xuống mượt (5 phút)",
+"steps": [
+"Hạ tay xuống cạnh đùi, đầu ngón hướng xuống. Đúng khi hơi hít bắt đầu (4 nhịp đếm), đưa hai tay thẳng nhưng khuỷu mềm sang hai bên theo vòng cung rộng lên trên đầu, lòng bàn tay hướng vào nhau, lần lượt lấp đầy bụng, xương sườn hai bên và ngực trên bằng không khí (vai không ép cổ).",
+"Ở đỉnh hơi hít, chạm các đầu ngón vào nhau hoặc giữ lòng bàn tay song song trên đỉnh đầu và dừng 2 giây trong khoảng nghỉ mở, cảm nhận toàn bộ đường thẳng đứng vươn dài từ xương ngồi đến đầu ngón tay.",
+"Đúng khi hơi thở ra dài bắt đầu (6 nhịp đếm), xoay lòng bàn tay xuống và chậm rãi, như vuốt phẳng làn nước đặc trước mặt, ngực và bụng, hạ tay dọc đường giữa xuống đầu gối hoặc đùi, để chúng chạm chỗ tựa đúng với giọt cuối của hơi thở ra; nghỉ một giây và bắt đầu chu kỳ mới (nếu vai mỏi, sau mỗi 4 chu kỳ nghỉ hai hơi thở tự do với tay trên đầu gối)."
+]
+},
+{
+"title": "Giai đoạn 4 — Chuỗi thứ ba: vươn chéo mềm với khoảng nghỉ (3 phút)",
+"steps": [
+"Từ tay ở giữa ngực, khi hít (4 nhịp đếm) nhẹ nhàng mở tay ra phía trước và ra-lên khoảng bốn mươi lăm độ, lòng bàn tay ngửa, khẽ nâng xương ức mà không ngửa đầu ra sau.",
+"Trong khoảng nghỉ hai giây, êm ả cảm nhận điểm tựa chéo từ xương chậu qua xương sườn mở đến lòng bàn tay mở, với cổ họng hoàn toàn mềm.",
+"Khi thở ra dài sáu giây, nhẹ nhàng gập khuỷu và hạ lòng bàn tay qua trung tâm cơ thể xuống bụng dưới (bàn tay này chồng lên bàn tay kia dưới rốn), gom toàn bộ sức nặng và sự chú ý vào trung tâm dưới đúng khi hơi thở ra kết thúc, và nghỉ 2 giây im lặng yên trên hơi thở ra trống mềm trước vòng tiếp theo."
+]
+},
+{
+"title": "Giai đoạn 5 — Ngồi yên và lắng nghe nhịp còn lại (2 phút)",
+"steps": [
+"Để lòng bàn tay nghỉ yên trên đầu gối hoặc bụng dưới, nhắm mắt và ngừng hoàn toàn việc đếm và kiểm soát hơi thở.",
+"Trong hai phút ngồi trong sự yên lặng hoàn toàn, lắng nghe tiếng ngân mảnh của hơi ấm trong lòng bàn tay và vai, quan sát hơi thở tự trôi chậm, không tiếng và trọn vẹn, rồi nhẹ nhàng mở mắt."
+]
+}
+]
 },
 "pauza-mezhdu-vdohom-i-vydohom": {
 "title": "Điểm chuyển giữa hít vào và thở ra",
-"summary": "Mỗi hơi thở tự nhiên như một con lắc tự do: trước khi chuyển động này đổi thành chuyển động kia có một khoảnh khắc tĩnh lặng."
+"summary": "Mỗi hơi thở tự nhiên như một con lắc tự do: trước khi chuyển động này đổi thành chuyển động kia có một khoảnh khắc tĩnh lặng.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Buông sự kiểm soát hơi thở (3 phút)",
+"steps": [
+"Trong những phút đầu, đừng tìm gì ở hai mép của chu kỳ — chỉ để cơ thể thở theo cách nó tự thở khi nghỉ, dù lúc này hơi thở ngắn, dài hay hơi không đều.",
+"Để ý và nhẹ nhàng bỏ thói quen «giúp» quá trình: ngay khi thấy mình hơi kéo dài hơi hít hay đẩy hơi thở ra bằng cơ bụng, bỏ nỗ lực thừa ấy.",
+"Cảm nhận hai vùng vật lý của làn sóng hơi thở: sự mở rộng mềm sâu trong ngực và bụng, và sự tan lặng lẽ của dòng khí ấm thở ra trong không khí vài centimét trước chóp mũi."
+]
+},
+{
+"title": "Giai đoạn 2 — Các điểm chuyển trên và dưới (6 phút)",
+"steps": [
+"Theo hơi hít tự nhiên bằng sự chú ý đến tận cuối và tinh tế để ý khoảnh khắc nhỏ của đỉnh: hơi hít đã tự kết thúc, còn hơi thở ra chưa bắt đầu.",
+"Đừng giữ đỉnh này bằng cổ họng hay xương sườn — để hơi thở ra trôi tự do đến điểm kết thúc tự nhiên trong khoảng không trước lỗ mũi, và cũng nhẹ nhàng như vậy chứng kiến điểm nghỉ dưới, nơi hơi thở ra đã tắt hẳn còn xung động của hơi hít mới mới chỉ đang chín sâu bên trong.",
+"Nếu để ý thấy mình vô tình «giữ» khoảng nghỉ để thấy rõ hơn, lập tức thả lỏng cổ họng: để khoảng nghỉ nhỏ kéo dài nửa giây hay hai giây — đúng như chính cơ thể quyết định.",
+"Tiếp tục đón mỗi điểm chuyển trên và dưới với sự tò mò nhẹ nhàng, không nắm giữ, để ý hơi thở tự trở nên mảnh hơn và êm hơn từ sự lắng nghe cẩn thận ấy."
+]
+},
+{
+"title": "Giai đoạn 3 — Khe im lặng giữa hai ý nghĩ (6 phút)",
+"steps": [
+"Giữ các điểm chuyển mềm của hơi thở ở rìa sự chú ý, để ý điều gì xảy ra vào chính những khoảnh khắc ấy với dòng lời nhận xét và hình ảnh bên trong.",
+"Để ý: ở tận đỉnh hơi hít và đặc biệt ở đáy yên của hơi thở ra đã xong, người bình luận bên trong im lặng trong chốc lát — một ý nghĩ đã xong và đi, ý nghĩ tiếp theo chưa thành hình.",
+"Đừng chống lại hay xua đuổi các ý nghĩ xuất hiện: chỉ chuyển sự quan tâm từ nội dung các câu sang khe hở trong trẻo, yên lặng giữa chúng, trùng với điểm nghỉ của con lắc hơi thở.",
+"Khi chính hơi thở trở nên gần như không nhận thấy và các ô cửa yên lặng đều lại, chỉ nghỉ trong sự tĩnh lặng trong trẻo, tỉnh táo này giữa các chuyển động."
+]
+},
+{
+"title": "Giai đoạn 4 — Sự hiện diện rộng và kết thúc (3 phút)",
+"steps": [
+"Buông sự nhắm tinh tế vào các điểm chuyển và mở rộng sự chú ý ra toàn bộ cơ thể đang ngồi và không gian âm thanh của căn phòng xung quanh.",
+"Để ý sự im lặng yên ả tìm thấy trong khe nhỏ giờ cảm thấy như một nền chung đều đặn, trên đó hơi thở và âm thanh diễn ra mà không làm phiền nhau.",
+"Để cơ thể thở một hai hơi tự nhiên đầy hơn chút, nhẹ nhàng cử động ngón tay, êm ả mở mắt và đừng vội đứng dậy trong nửa phút đầu."
+]
+}
+]
 },
 "teplo-v-centre-zhivota": {
 "title": "Giữ hơi ấm ở giữa bụng",
-"summary": "Sau một hơi thở ra buông nhẹ, bạn hít vào mềm, đầy xuống bụng dưới và để chú ý nghỉ ở đó như một hơi ấm."
+"summary": "Sau một hơi thở ra buông nhẹ, bạn hít vào mềm, đầy xuống bụng dưới và để chú ý nghỉ ở đó như một hơi ấm.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Xếp thẳng trục dọc và giải phóng hơi thở ra (3 phút)",
+"steps": [
+"Nhắm mắt và trong một phút kiểm tra trục cơ thể từ xương ngồi đến đỉnh đầu: thả lỏng vai, hàm và da trán, chuyển cảm giác sức nặng xuống dưới — vào xương chậu và đáy bụng.",
+"Thở ba chu kỳ làm sạch êm qua mũi: một hơi hít tự nhiên đều và một hơi thở ra dài, thong thả cho đến khi bụng nhẹ nhàng trống, như thả ra không khí ấm cũ và căng thẳng thừa của ngày.",
+"Hạ sự chú ý xuống trung tâm cách rốn ba bốn ngón tay về phía dưới (sâu hơn thành bụng trước một chút, gần trục giữa của xương chậu hơn) và chỉ ở lại đó với hơi thở tự do trong nửa phút."
+]
+},
+{
+"title": "Giai đoạn 2 — Học hình dáng mềm của chiếc bình ở bụng dưới (4 phút)",
+"steps": [
+"Bắt đầu một hơi hít mượt, không tiếng qua mũi (trong 4–5 giây), hướng sự nở ra không phải lên xương đòn mà xuống dưới: vòm cơ hoành nhẹ nhàng hạ xuống, bụng dưới và hai bên eo tròn ra khoảng 70–75% thể tích, không lấp quá đầy ngực.",
+"Cuối hơi hít, nhẹ nhàng thêm một trương lực đối nhẹ của sàn chậu từ dưới lên (15–20% nỗ lực), để áp lực hơi thở từ trên và chỗ tựa mềm từ dưới gặp nhau thành một «chiếc bình» tròn, đàn hồi dưới rốn.",
+"Giữ khoảng nghỉ yên này chỉ 4–6 giây với cổ họng hoàn toàn mở, không siết và mặt mềm, rồi trước tiên nhẹ nhàng thả sàn chậu và thở ra dài, đều qua mũi.",
+"Nghỉ hai hơi thở tự do bình thường giữa các chu kỳ thử, kiểm tra không có chút căng nhỏ nhất ở thái dương hay cổ."
+]
+},
+{
+"title": "Giai đoạn 3 — Chuỗi chính các khoảng nghỉ chiếc bình vừa phải (6 phút)",
+"steps": [
+"Làm một chuỗi chu kỳ làm việc đều đặn với sự nghỉ bắt buộc (một hai hơi thở tự do giữa mỗi chu kỳ chiếc bình): hít mượt vào bụng dưới — nhẹ nhàng gom «chiếc bình» từ trên và dưới — một khoảng nghỉ yên 6–10 giây không vật lộn vì không khí.",
+"Trong mỗi khoảng nghỉ, giữ toàn bộ sự chú ý bên trong trung tâm tròn ấm dưới rốn: đừng đẩy cảm giác lên đầu, để hơi ấm và một sự vững vàng đặc, sống động gom lại ngay trong lòng bát dưới của bụng.",
+"Thở ra qua mũi rất mượt và đều (trong 6–8 giây), trong tâm trí để lại hơi ấm đã gom bên trong trung tâm bụng, như thể không khí đi ra còn cục than hồng bên dưới vẫn tiếp tục cháy êm."
+]
+},
+{
+"title": "Giai đoạn 4 — Thả trương lực cơ và lan tỏa hơi ấm (3 phút)",
+"steps": [
+"Ngừng hoàn toàn các lần nín và sự nâng cơ sàn chậu, chuyển sang hơi thở hoàn toàn tự do, tự nhiên qua mũi.",
+"Để hơi ấm đã gom ở bụng dưới tự lan tỏa mềm mại qua thắt lưng, xương chậu, đùi, ngực và đầu ngón tay, không đẩy gì bằng ý chí."
+]
+},
+{
+"title": "Giai đoạn 5 — Kết thúc êm và làm vững chỗ tựa (2 phút)",
+"steps": [
+"Cảm nhận sức nặng chắc chắn của xương chậu trên gối hoặc ghế, sự mát của hơi hít bình thường ở lỗ mũi và sự im lặng đều, tỉnh táo trong đầu.",
+"Nhẹ nhàng vuốt lòng bàn tay lên đùi và đầu gối, chậm rãi mở mắt và ngồi yên thêm nửa phút trước khi đứng dậy."
+]
+}
+]
 },
 "vertikal-vnimaniya-k-makushke": {
 "title": "Chú ý theo trục dọc lên đỉnh đầu",
-"summary": "Ngồi, bạn dựng một trục dọc bên trong rõ ràng của cơ thể, từ tâm ấm ở bụng dưới lên đến đỉnh đầu."
+"summary": "Ngồi, bạn dựng một trục dọc bên trong rõ ràng của cơ thể, từ tâm ấm ở bụng dưới lên đến đỉnh đầu.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và xếp thẳng trục dọc trung tâm (4 phút)",
+"steps": [
+"Nhắm mắt, cảm nhận sức nặng cân đối của xương ngồi trên chỗ tựa và hạ sự chú ý xuống trung tâm yên ở bụng dưới, khoảng ba ngón tay dưới rốn và gần giữa thân hơn.",
+"Trong vài chu kỳ thở mềm, tự nhiên vào điểm thấp này, cảm nhận bụng ấm lên một chút và trở thành nền móng của một cột trụ bên trong.",
+"Trong tâm trí vẽ một đường thẳng đứng, rỗng, tự do bên trong thân — không dọc theo xương lưng, mà đúng qua giữa hình học của cơ thể, từ bụng dưới qua giữa ngực, giữa cổ họng và chiều sâu của đầu lên đến tận đỉnh đầu."
+]
+},
+{
+"title": "Giai đoạn 2 — Vẽ đường đi lên đến đỉnh đầu (5 phút)",
+"steps": [
+"Giữ hơi thở đều, không giật mạnh và không cố nín khí, trên một hơi hít êm gom sự sáng rõ của sự chú ý ở điểm thấp của bụng.",
+"Trên một hơi thở ra dài tự do, nhẹ nhàng dẫn tia chú ý thẳng lên theo trục dọc trung tâm qua ngực và cổ đến một điểm ở tận đỉnh đầu, như một bọt khí ấm, nhẹ tự do nổi lên trong một ống thẳng đứng lên mặt nước.",
+"Đảm bảo chỉ có sự chú ý đi lên, không phải vai, lông mày hay ngực: mặt, hàm và dây thanh âm vẫn hoàn toàn mềm.",
+"Lặp lại mười đến mười hai lần đi lên êm như vậy, mỗi lần cảm thấy trục dọc thẳng hơn, trong hơn và thoát khỏi các vách ngăn bên trong."
+]
+},
+{
+"title": "Giai đoạn 3 — Buông vào khoảng không mở phía trên đầu (5 phút)",
+"steps": [
+"Khi đường đi lên đã rõ và dễ, ở hơi thở ra mềm tiếp theo dẫn sự chú ý từ bụng dưới lên đỉnh đầu và đừng dừng nó ở da đầu, mà êm ả để nó đi tiếp lên trên — vào khoảng không mở hai mươi đến ba mươi centimét phía trên đầu và rộng hơn, như vào vòm cao của bầu trời trong.",
+"Sau ba bốn hơi thở ra buông nhẹ như vậy, ngừng đưa tia lên và chỉ để sự chú ý nghỉ trong thể tích rộng rãi, sáng, không bị giới hạn này phía trên đỉnh đầu.",
+"Để ý sự thay đổi góc nhìn lặng lẽ: sự chật chội quen thuộc ở thái dương và ngực trải rộng ra, suy nghĩ không gặp bức tường cứng nào và lắng xuống trong trường mở rộng.",
+"Giữ sự tỉnh táo êm: bạn không vươn cổ lên và không mất ý thức về cơ thể đang ngồi bên dưới sự rộng rãi này."
+]
+},
+{
+"title": "Giai đoạn 4 — Bắt buộc đưa sức nặng vững chắc về bụng và bàn chân (4 phút)",
+"steps": [
+"Chủ ý kết thúc giai đoạn trên: trên một hơi hít êm và một hơi thở ra dài mềm, gom sự chú ý đã trải phía trên đầu, nhẹ nhàng dẫn nó trở lại qua đỉnh đầu xuống theo trục giữa và đặt nó vững ở tận đáy bụng dưới rốn.",
+"Trong tâm trí «đóng» điểm trên đỉnh đầu — tưởng tượng đỉnh đầu đã trở nên yên, ấm và được che chở tốt, và toàn bộ trọng tâm cơ thể đã lắng sâu vào xương chậu.",
+"Đặt hai lòng bàn tay lên bụng dưới, cảm nhận hơi ấm sống của bàn tay qua quần áo, và với lực vừa phải ấn hai bàn chân xuống sàn, cảm nhận chỗ tựa chắc chắn dưới lòng bàn chân.",
+"Mở mắt, nhìn sàn, bàn và chính bàn tay mình, nắm và mở các ngón tay và ngồi thêm nửa phút trong sự hiện diện cơ thể đặc, có sức nặng này trước khi đứng dậy."
+]
+}
+]
 },
 "chetyre-stupeni-sobrannosti": {
 "title": "Bốn bậc của sự thu nhiếp",
-"summary": "Bài tập ngồi trong đó bạn để tâm tự gom lại, từng bậc, từ tản mạn thường ngày đến tĩnh lặng."
+"summary": "Bài tập ngồi trong đó bạn để tâm tự gom lại, từng bậc, từ tản mạn thường ngày đến tĩnh lặng.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Bắt đầu (2 phút)",
+"steps": [
+"Ngồi xuống, nhắm mắt, thở vài hơi chậm vào ra. Hạ vai, cảm nhận chỗ cơ thể chạm ghế và sàn. Đặt sự chú ý lên điểm neo. Để ý bạn đang ở đâu lúc này: giọng nói bên trong nghe thế nào, cơ thể cảm thấy ra sao."
+]
+},
+{
+"title": "Giai đoạn 2 — Bậc thứ nhất: sự gom tụ sống động (6 phút)",
+"steps": [
+"Lặp đi lặp lại hướng sự chú ý về điểm neo: với tới hơi thở, trôi đi, đưa về. Tâm trí đang hoạt động — nó với tới hơi thở và giữ lấy. Giọng nói bên trong vẫn còn «lái». Vậy mà có sự sống động: một hơi ấm nhẹ trong ngực, có thể một nụ cười gần như không nhận ra, cảm giác «điều này thú vị». Bậc này sinh ra từ việc lùi khỏi sự xô đẩy «muốn — không muốn»."
+]
+},
+{
+"title": "Giai đoạn 3 — Bậc thứ hai và thứ ba: lắng xuống và dịu lại (7 phút)",
+"steps": [
+"Đến một lúc nào đó nỗ lực «lái» tự rơi đi: sự chú ý nghỉ trên hơi thở, không cần đẩy nữa. Cuộc trò chuyện bên trong thưa dần, xuất hiện một sự yên ả đều, nhất tâm, một sự đầy đặn yên lặng trong ngực hay trên mặt. Rồi sắc thái niềm vui phấn khích lắng xuống — còn lại một sự hài lòng đều đặn: hơi ấm mềm hoặc sự đầy đặn trong cơ thể, không phải sự hân hoan. Sự nhận biết trong trẻo và không gắng sức, cảm giác «mọi thứ đều ổn, không cần sửa gì»."
+]
+},
+{
+"title": "Giai đoạn 4 — Bậc thứ tư: sự bình đẳng (3 phút)",
+"steps": [
+"Ngay cả cảm giác dễ chịu cũng được buông. Còn lại một sự bình đẳng bao la — không dễ chịu cũng không khó chịu. Im lặng, sáng rõ, cân bằng hoàn toàn. Cơ thể có thể cảm thấy rất nhẹ, như thể ranh giới của nó đã mềm đi. Đây là bậc sâu nhất; nhiều buổi không đến được, và điều đó là bình thường."
+]
+},
+{
+"title": "Giai đoạn 5 — Kết thúc (2 phút)",
+"steps": [
+"Nhẹ nhàng buông điểm neo. Cảm nhận toàn bộ cơ thể: sức nặng trên ghế, bàn chân, bàn tay. Chậm rãi mở mắt, nhìn vào một điểm. Ở như vậy một phút trước khi đứng dậy. Để ý cơ thể bạn cảm thấy thế nào lúc này.",
+"Hình ảnh sáng. Đôi khi, khi tâm lắng xuống, xuất hiện một hình ảnh bên trong sáng, không màu — như mặt trăng ló ra sau mây, như một vỏ sò bóng hay một tấm gương. Nó không có màu hay hình dạng, và trong hơn bất cứ thứ gì mắt thấy. Nếu nó xuất hiện, ở với nó nhẹ nhàng, đừng nắm lấy hay mổ xẻ nó. Nếu không, cũng không sao; bài tập không vì thế mà kém thật."
+]
+}
+]
 },
 "dyhanie-po-osi-pozvonochnika": {
 "title": "Thở dọc cột sống",
-"summary": "Ngồi với cột sống vững và thẳng tự nhiên, bạn nối hơi thở bình thản, kéo dài với chú ý di chuyển dọc theo nó."
+"summary": "Ngồi với cột sống vững và thẳng tự nhiên, bạn nối hơi thở bình thản, kéo dài với chú ý di chuyển dọc theo nó.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Xếp thẳng trục dọc từ xương cùng đến gáy (3 phút)",
+"steps": [
+"Nhắm mắt và cảm nhận nền móng của tư thế: áp lực đều của hai xương ngồi trên chỗ tựa và sức nặng yên của đôi chân.",
+"Trong tâm trí vẽ trục từ chóp xương cụt và xương cùng thẳng lên qua giữa thân và cổ đến đáy hộp sọ, như thể các đốt sống nhẹ nhàng nổi lên chồng lên nhau mà không có sự siết cơ.",
+"Để hơi thở đi qua mũi tự do và đều, thả lỏng bụng, cơ liên sườn và da mặt."
+]
+},
+{
+"title": "Giai đoạn 2 — Làm quen các đoạn của trục cột sống với hơi thở bình thường (3 phút)",
+"steps": [
+"Không đổi nhịp tự nhiên của hơi thở, lần lượt soi sáng bằng sự chú ý cơ thể năm vùng tựa dọc cột sống (mỗi vùng 30–35 giây): xương cùng và xương cụt, giữa thắt lưng đối diện rốn, giữa lưng trên giữa hai xương bả vai, gốc cổ, rồi đáy hộp sọ ngang với điểm giữa hai lông mày.",
+"Đừng vẽ hình dạng hay màu sắc phức tạp — tìm cảm giác vật lý thật về chiều sâu của mô, hơi ấm, nhịp đập hay sự đặc yên lặng bên trong mỗi đoạn của trục."
+]
+},
+{
+"title": "Giai đoạn 3 — Đưa sự chú ý lên khi hít và xuống khi thở ra (9 phút)",
+"steps": [
+"Chuyển sang hơi thở đều đặn, mượt và gần như không tiếng qua mũi (khoảng 5–7 giây hít và 5–7 giây thở ra, đúng theo mức thoải mái của riêng bạn, không đói khí).",
+"Với giây đầu tiên của hơi hít, bắt đầu nhẹ nhàng dẫn tia chú ý lên trên bên trong trục cột sống: từ xương cùng — qua thắt lưng — qua giữa lưng trên — qua cổ — đến đáy hộp sọ và một điểm sâu sau lông mày, đúng khi hơi hít kết thúc.",
+"Ở điểm chuyển tự nhiên một giây trên đỉnh, đừng khóa cổ họng; với giây đầu tiên của hơi thở ra, dẫn sự chú ý cũng liên tục và mềm mại như vậy xuống theo cùng đường dọc bên trong: từ gáy và cổ — giữa hai xương bả vai — qua thắt lưng — về lại xương cùng, đúng khi hơi thở ra kết thúc.",
+"Giữ cảm giác một ống rỗng, mượt hay một sợi dây mảnh bên trong thân: hơi thở trong mũi và chuyển động của sự chú ý dọc trục đồng bộ một đối một, không giật và không đẩy bằng cơ lưng."
+]
+},
+{
+"title": "Giai đoạn 4 — Sự hiện diện yên lặng dọc toàn trục không dẫn dắt (3 phút)",
+"steps": [
+"Buông việc chủ ý đưa sự chú ý lên xuống, và để hơi thở trở nên mảnh và êm như nó đã tự trở nên sau chín phút theo nhịp.",
+"Cảm nhận toàn bộ trục dọc từ xương cùng đến gáy cùng lúc, như một thanh yên tĩnh duy nhất, tĩnh lặng, trong suốt ở trung tâm cơ thể đang thở."
+]
+},
+{
+"title": "Giai đoạn 5 — Hạ sức nặng vào xương chậu và kết thúc nhẹ (2 phút)",
+"steps": [
+"Nhẹ nhàng chuyển trung tâm chú ý xuống — vào xương cùng, xương chậu, đùi và bàn chân, cảm nhận sự tiếp xúc tin cậy với sàn và sức nặng sống của nửa dưới cơ thể.",
+"Thở hai hơi tự nhiên sâu hơn chút vào ra, cử động ngón tay, nhẹ nhàng xoa lòng bàn tay và chậm rãi mở mắt."
+]
+}
+]
 },
 "holodnaya-voda": {
 "title": "Nước lạnh và sự minh mẫn",
-"summary": "Nước lạnh không phải để chịu đựng mà là điều xảy ra khi cơ thể phải gom toàn bộ mình vào một khoảnh khắc."
+"summary": "Nước lạnh không phải để chịu đựng mà là điều xảy ra khi cơ thể phải gom toàn bộ mình vào một khoảnh khắc.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Chuẩn bị và cởi đồ (0–3 phút)",
+"steps": [
+"Cởi đồ. Thở 5–8 hơi thở ra chậm qua mũi, dài hơn hơi hít. Đừng gồng mình để «chịu đựng» — chỉ để ý cơ thể: chỗ nào ấm, chỗ nào đã mát. Kiểm tra khăn, quần áo ấm và thảm ở trong tầm tay, và có người ở gần hoặc bạn đã báo cho người nhà."
+]
+},
+{
+"title": "Giai đoạn 2 — Vào nước từ từ (3–6 phút)",
+"steps": [
+"Vào từ từ. Trước là bàn chân và cẳng chân, rồi xương chậu, bụng, ngực. Cho cơ thể 10–15 giây cho mỗi vùng mới. Đừng nhúng đầu xuống nước: mặt và đầu vẫn khô và ở trên mặt nước. Điều này quan trọng cả theo nguồn gốc lẫn vì an toàn. Thở suốt thời gian: hít chậm qua mũi, thở ra đầy, êm qua miệng hoặc mũi. Đừng nín thở dù một khoảnh khắc — chính trong lúc nín cái lạnh «đánh» mạnh nhất và sự sáng rõ mất đi. Trong những giây đầu cơ thể sẽ muốn há miệng hớp khí — đừng cãi với nó, mà quay ngay về một hơi thở ra chậm."
+]
+},
+{
+"title": "Giai đoạn 3 — Ở lại (6–9 phút)",
+"steps": [
+"Khi nước đã phủ ngực và bạn ngâm đến cổ, dừng lại. Đừng cử động đột ngột, đừng vung tay. Cảm nhận làn da kêu lên vì lạnh, trong khi bên trong, dưới làn da ấy, cơ thể gom hơi ấm. Để ý ranh giới: bên ngoài — lạnh, bên trong — hơi ấm sống. Ở lại trên ranh giới này. Một hai phút hiện diện thật ở đây đáng giá hơn mười phút vật lộn. Nếu cơ thể bắt đầu run mạnh hay đầu mờ đi, đi ra ngay."
+]
+},
+{
+"title": "Giai đoạn 4 — Ra khỏi nước và làm ấm (9–20 phút)",
+"steps": [
+"Tự ra, đừng chờ đến khi không chịu nổi. Đứng lên thảm, quấn khăn ngay, mặc quần áo và tất ấm. Làm ấm bằng vận động: squat chậm, vung tay, bước tại chỗ — cho đến khi cảm thấy da không còn lạnh buốt. Rồi một đồ uống ấm. Để ý khoảnh khắc hơi ấm trở lại từ bên trong — đây không phải «được sưởi ấm», mà là công việc của chính cơ thể bạn."
+]
+}
+]
 },
 "malyj-krug-vnimaniya": {
 "title": "Vòng nhỏ của chú ý dọc lưng và ngực",
-"summary": "Cho người đã ngồi lâu: chú ý chậm rãi đi lên theo lưng và xuống phía trước cơ thể cùng hơi thở."
+"summary": "Cho người đã ngồi lâu: chú ý chậm rãi đi lên theo lưng và xuống phía trước cơ thể cùng hơi thở.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Gom sự chú ý ở bụng dưới (4 phút)",
+"steps": [
+"Gom sự chú ý ở bụng dưới, hai ba ngón tay dưới rốn. Đừng ấn, đừng vẽ gì ở đó — chỉ cảm nhận chỗ này từ bên trong: nó rộng ra khi hít và hạ xuống khi thở ra thế nào. Thở như bạn đang thở, không làm chậm gì bằng sức. Ở đây vài phút cho đến khi hơi thở tự êm hơn và trong bụng xuất hiện hơi ấm nhẹ, sự đầy đặn hoặc ít nhất cảm giác «sống động». Nếu không có gì xuất hiện, cứ tiếp tục: đó cũng là một phần của bài tập."
+]
+},
+{
+"title": "Giai đoạn 2 — Đi lên theo lưng (3 phút)",
+"steps": [
+"Khi bụng đã «bật lên», bắt đầu dẫn sự chú ý lên theo lưng: từ xương cụt và đáy thắt lưng — lên dọc cột sống, từng đốt một, qua giữa lưng, giữa hai xương bả vai, vào cổ, đến gáy. Đi chậm, như vuốt một lòng bàn tay dọc bên trong. Đừng nín thở hay căng cơ."
+]
+},
+{
+"title": "Giai đoạn 3 — Qua đỉnh đầu và đi xuống phía trước (3 phút)",
+"steps": [
+"Qua gáy lên đến đỉnh đầu. Đừng dừng lâu ở đây — nhẹ nhàng lăn qua đỉnh đầu và bắt đầu đi xuống phía trước: trán, mặt, cổ họng, ngực, bụng — trở về nơi bắt đầu."
+]
+},
+{
+"title": "Giai đoạn 4 — Vòng tròn khép kín (7 phút)",
+"steps": [
+"Đó là một vòng. Đi quanh nó thêm vài lần, êm ả, theo nhịp của bạn. Vòng tròn không cần rõ nét: thường nó chỉ là một vệt chú ý gần như không nhận ra. Sau vài vòng, buông việc «lái» nó và xem vòng tròn có tự tiếp tục không. Đôi khi sự chú ý bắt đầu tự trượt theo lộ trình không cần nỗ lực — như một bánh xe đã quay đà và tự lăn. Nếu vậy, chỉ quan sát. Nếu không, tiếp tục nhẹ nhàng dẫn nó."
+]
+},
+{
+"title": "Giai đoạn 5 — Kết thúc (3 phút)",
+"steps": [
+"Kết thúc trước hai ba phút: dừng vòng tròn, đưa sự chú ý về bụng dưới, ngồi yên, rồi chậm rãi mở mắt."
+]
+}
+]
 },
 "molitva-serdca-na-dyhanii": {
 "title": "Một câu lặng theo nhịp tim và hơi thở",
-"summary": "Bạn lặp lại thầm một câu ngắn và đặt nó lên hơi thở, như đặt giai điệu lên nhịp."
+"summary": "Bạn lặp lại thầm một câu ngắn và đặt nó lên hơi thở, như đặt giai điệu lên nhịp.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Bắt đầu (khoảng 3 phút)",
+"steps": [
+"Chọn câu nói từ trước. Một câu ngắn — vừa một hơi thở ra êm, khoảng năm đến bảy âm tiết. Đó phải là câu mà trái tim bạn đồng ý, câu mang nghĩa với bạn «tôi trọn vẹn, tôi ở nhà, tôi an toàn». Trong truyền thống đó là lời khẩn cầu Danh; nếu điều đó gần gũi với bạn, hãy dùng; nếu không, chọn câu của riêng bạn, cũng ngắn và chân thật như vậy.",
+"Ngồi hoặc đứng như mô tả trong phần chuẩn bị. Giữ lòng bàn tay trên xương ức hoặc đặt tay trên đùi. Nhắm mắt hoặc khép hờ, ánh nhìn không lấy nét trên sàn trước mặt.",
+"Ba bốn hơi thở bình thường, hơi thở ra dài hơn hơi hít một chút. Tìm chuyển động của ngực dưới lòng bàn tay — đây là nơi sự chú ý của bạn sẽ lắng lại."
+]
+},
+{
+"title": "Giai đoạn 2 — Phần cốt lõi (khoảng 14 phút)",
+"steps": [
+"Bắt đầu nói câu ấy thầm — không thành tiếng, chỉ bằng «đôi môi bên trong». Để nó trôi theo nhịp tự nhiên, không ép hơi thở.",
+"Nhẹ nhàng đặt câu lên hơi thở: nửa đầu khi hít, nửa sau khi thở ra; hoặc cả câu khi thở ra, im lặng khi hít. Thử cả hai cách và giữ cách mà câu tự «thở», không cần điều chỉnh. Đừng nín hay kéo dài hơi thở bằng sức — nó chỉ mang câu đi, như dòng sông mang một chiếc lá.",
+"Giữ sự chú ý không ở trán mà ở ngực — nơi câu được nghe thấy. Mỗi lần để ý mình đã «bay đi» vào một ý nghĩ, nhẹ nhàng quay về ngực và hơi hít tiếp theo cùng câu. Quay về chính là bài tập, không phải thất bại.",
+"Thỉnh thoảng lắng nghe nhịp tim — không phải mạch ở thái dương, mà nhịp đập trầm trong ngực. Bạn không cần khớp câu với nhịp đập; chỉ cần thỉnh thoảng để ý rằng câu và trái tim cùng đập trong một cơ thể, cạnh nhau.",
+"Nếu hơi ấm xuất hiện trong ngực, đừng nắm lấy, chỉ ghi nhận: «ấm». Nếu không, cũng chỉ ghi nhận và tiếp tục. Đứng trong đó như một cột trụ yên: gió suy nghĩ thổi, và bạn không ngã."
+]
+},
+{
+"title": "Giai đoạn 3 — Kết thúc (khoảng 3 phút)",
+"steps": [
+"Ngừng lặp câu, chỉ để lại hơi thở và hơi ấm (hoặc sự vắng mặt của nó). Ngồi như vậy, không cố đạt gì.",
+"Chậm rãi mở mắt. Ngồi thêm vài giây trước khi đứng dậy, để sự chuyển về đời sống thường ngày không đột ngột."
+]
+}
+]
 },
 "obraznaya-peresborka-na-dyhanii": {
 "title": "Hình dung theo hơi thở để thay một thói quen",
-"summary": "Hơi thở bình thản và hình ảnh sống động giúp tập dượt một phản ứng mới thay cho thói quen tự động."
+"summary": "Hơi thở bình thản và hình ảnh sống động giúp tập dượt một phản ứng mới thay cho thói quen tự động.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Thu hẹp tiêu điểm bằng hơi thở và chọn một mắt xích (4 phút)",
+"steps": [
+"Nhắm mắt và chuyển hơi thở sang nhịp hãm mềm: hít êm qua mũi 4 nhịp đếm, thở ra dài mượt 6–7 nhịp đếm, không có khoảng nghỉ gắng sức.",
+"Mỗi lần thở ra buông sự xô bồ ở rìa: mí mắt nặng, hàm nới ra, vai hạ, âm thanh bên ngoài lùi vào nền.",
+"Giữ ở trung tâm sự chú ý tình huống cụ thể bạn chọn cho hôm nay, để mọi thứ khác ra ngoài hai mươi phút này."
+]
+},
+{
+"title": "Giai đoạn 2 — Tìm tín hiệu cơ thể báo trước phản ứng cũ (4 phút)",
+"steps": [
+"Nhớ lại một tình huống thật gần đây, hai ba giây trước khi thói quen cũ kích hoạt: bạn ở đâu, thấy gì trước mặt, lúc đó là mấy giờ trong ngày.",
+"Làm chậm khung hình này và tìm tín hiệu cơ thể đầu tiên: một sự thắt nhẹ ở vùng thượng vị, sự ngứa ngáy nóng ruột ở ngón tay, một hơi hít bị nín hay sự nặng trong ngực.",
+"Đừng trách mình hay thổi phồng kịch tính — chỉ nhận ra rõ dấu hiệu cơ thể sớm này: «đây là tín hiệu mà chế độ lái tự động từng khởi động từ đó»."
+]
+},
+{
+"title": "Giai đoạn 3 — Ba lần diễn tập hình ảnh-cơ thể hành động mới (8 phút)",
+"steps": [
+"Lần một: lại gọi lên khung cảnh quen thuộc và cùng tín hiệu cơ thể sớm ấy, nhưng ngay tại điểm tín hiệu thở ra một hơi thật, êm, dài và, ở ngôi thứ nhất (qua chính mắt và cơ của bạn, không phải nhìn mình từ bên ngoài), sống qua hành động mới — cảm nhận chuyển động của bàn tay, sự xoay của thân, chỗ tựa của bàn chân và sự nhẹ nhõm yên ả sau lựa chọn.",
+"Thở hai hơi đều như một khoảng nghỉ, lau sạch màn hình.",
+"Lần hai: làm cảnh khó hơn chút (bạn mệt hơn một chút hoặc xung quanh ồn), lại nhận ra tín hiệu trong cơ thể, thở ra và, cũng bằng cơ thể, từng bước, thực hiện phản ứng mới từ đầu đến một kết thúc yên ả.",
+"Lần ba: diễn toàn bộ chuỗi «tín hiệu → thở ra dài → hành động mới» theo nhịp tự nhiên của đời thật, cảm nhận con đường mới trở nên đơn giản, quen thuộc và thường ngày."
+]
+},
+{
+"title": "Giai đoạn 4 — Kiểm tra đầu óc tỉnh táo và đếm ra để tỉnh hẳn (4 phút)",
+"steps": [
+"Buông mọi cảnh và đưa sự chú ý về chiếc ghế thật bên dưới và không khí ở lỗ mũi.",
+"Đếm thầm từ một đến năm, mỗi số mang lại trương lực ban ngày bình thường của bạn: «một» — hít sâu vào xương sườn; «hai» — cử động ngón tay ngón chân; «ba» — vươn vai và lưng; «bốn» — sự mát ở mí mắt; «năm» — mắt mở hẳn, ánh nhìn trong và sắc.",
+"Nhìn quanh phòng, đứng dậy, đi vài bước và kiểm tra không còn sự uể oải hay «sương mù» nào trong cơ thể."
+]
+}
+]
 },
 "odnorodnoe-pole-vospriyatiya": {
 "title": "Trường ánh sáng và âm thanh đồng nhất",
-"summary": "Trong hai mươi phút bạn tạo một trường hoàn toàn đồng đều cho đôi mắt mở và đôi tai, không biên, không bóng, không sự kiện."
+"summary": "Trong hai mươi phút bạn tạo một trường hoàn toàn đồng đều cho đôi mắt mở và đôi tai, không biên, không bóng, không sự kiện.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Chuẩn bị môi trường: ánh sáng khuếch tán và tiếng ồn đều (3 phút)",
+"steps": [
+"Tựa thân và đầu vào chỗ tựa, đeo tai nghe với tiếng ồn hồng nhẹ, đặt một tấm khuếch tán mờ trước mắt và chỉnh đèn bên ngoài sao cho nhìn trái, phải, lên và xuống độ sáng vẫn như nhau và êm.",
+"Để mắt mở tự nhiên bên trong trường ánh sáng mờ; để mí mắt chớp hiếm và nhẹ khi mắt cần độ ẩm, không cố giữ mắt mở to.",
+"Kiểm tra hàm, vai và tay: thả trương lực cơ và để hơi thở lắng thành nhịp đều, nông."
+]
+},
+{
+"title": "Giai đoạn 2 — Làm đều trường thị giác và thính giác (7 phút)",
+"steps": [
+"Nhìn thẳng qua ánh sáng đều, không cố lấy nét vào mặt trong của tấm khuếch tán — để bề mặt mất đi khoảng cách xác định.",
+"Êm ả để ý những giai đoạn thích nghi đều đặn đầu tiên: sắc ấm của ánh sáng dần phai thành sương mù trung tính trắng nhạt hoặc xám bạc, và tiếng ồn đều trong tai nghe thôi được nhận ra như một âm thanh riêng bên ngoài.",
+"Nếu trong vài giây bạn có ấn tượng lạ rằng ánh sáng đã biến mất hoặc bạn không còn biết mắt đang mở hay không (sự phai tạm thời của một trường đồng nhất), đừng hoảng và đừng đảo mắt mạnh — chỉ tiếp tục thở; ở lần chớp mắt nhẹ tiếp theo trường sáng sẽ xuất hiện lại và lại nhòe thành sương."
+]
+},
+{
+"title": "Giai đoạn 3 — Quan sát tri giác lấp chỗ trống, không dính vào (7 phút)",
+"steps": [
+"Giữ ánh nhìn mở, toàn cảnh bên trong làn sương vô biên này và quan sát tri giác bắt đầu tìm thứ để bám vào: trong trường đều có thể xuất hiện những làn sóng chiều sâu mượt, xoáy màu, lưới hình học hay những cảnh thị giác ngắn, và trong tiếng ồn hồng đơn điệu — nhịp ma, tiếng mưa rơi hay những mảnh ngữ điệu xa xôi.",
+"Xem mọi bóng hình hay mẫu âm thanh xuất hiện là bộ não đang tự hoàn thiện: bạn để ý một hình dạng đã thành từ tiếng ồn, không bịa chuyện cho nó, và để nó cũng tự do vỡ ra trở lại nền đồng nhất.",
+"Giữ một kết nối cơ thể tinh tế với sức nặng thật của lưng và đầu trên ghế, để không trôi vào giấc ngủ và vẫn là người khám phá tỉnh táo của quá trình."
+]
+},
+{
+"title": "Giai đoạn 4 — Gỡ màn chắn và trở về đường viền cơ thể bằng xúc giác (3 phút)",
+"steps": [
+"Khi bản nhạc kết thúc hoặc hẹn giờ báo nhẹ, trước tiên nhắm mí dưới tấm khuếch tán, vặn nhỏ hoặc tắt tiếng ồn hồng và tháo tai nghe, lắng nghe sự im lặng thật, đầy đặn của căn phòng.",
+"Tháo tấm khuếch tán với mắt nhắm, nắm chặt rồi mở các ngón tay, xoa hai lòng bàn tay vào nhau, vuốt lên mặt, cẳng tay và đầu gối, khôi phục ranh giới xúc giác rõ ràng của cơ thể.",
+"Nhẹ nhàng mở mắt, êm ả di ánh nhìn từ mép gần của ghế đến góc xa của phòng và ở lại một phút, để ý sự trở lại của các cạnh sắc, bóng đổ và chiều sâu ba chiều của đồ vật."
+]
+}
+]
 },
 "osoznannoe-snovidenie-vhod": {
 "title": "Thức dậy với ý định nhận ra giấc mơ",
-"summary": "Bạn thức dậy sau 4,5–6 giờ ngủ, tỉnh táo bình thản 15–20 phút trong ánh sáng mờ, rồi ngủ lại cùng một ý định."
+"summary": "Bạn thức dậy sau 4,5–6 giờ ngủ, tỉnh táo bình thản 15–20 phút trong ánh sáng mờ, rồi ngủ lại cùng một ý định.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Dậy êm ả và ghi lại giấc mơ cuối (5 phút)",
+"steps": [
+"Khi báo thức reo, nằm yên nửa phút với mắt nhắm và êm ả kéo từ trí nhớ cốt truyện, hình ảnh hay cuộc trò chuyện cuối cùng bạn vừa mơ.",
+"Ngồi dậy hoặc ra khỏi giường, bật một đèn ngủ ấm tối thiểu, nhấp chút nước nếu muốn, và ghi các chi tiết chính của giấc mơ vào sổ ở thì hiện tại — không chỉnh sửa văn chương, chỉ các cảnh neo, khuôn mặt, nơi chốn và cảm giác.",
+"Tỉnh hẳn trong đầu trong khi giữ cơ thể ấm và yên: đừng đi nhanh, đừng bật đèn trần và đừng làm việc nhà, để cơn buồn ngủ không biến mất hẳn mà sương mù của lúc mới thức tan đi."
+]
+},
+{
+"title": "Giai đoạn 2 — Rà các dấu hiệu giấc mơ của riêng bạn (5 phút)",
+"steps": [
+"Xem lại ghi chép mới (hoặc một ghi chép trước trong sổ nếu giấc mơ hôm nay đã trôi mất) và chọn ra một hai dấu hiệu giấc mơ rõ ràng — một chi tiết không thể hoặc bất thường trong đời thức: căn phòng đổi ngay lập tức, một đồ vật hoạt động kỳ lạ, sự có mặt của ai đó từ quá khứ xa.",
+"Êm ả để ý chính xác trong giấc mơ tâm trí đã chấp nhận sự vô lý này như lẽ đương nhiên và thậm chí không đặt câu hỏi như thế nào.",
+"Chọn một cảnh cụ thể từ giấc mơ này làm điểm mốc cho giai đoạn tiếp theo, tắt đèn ngủ và trở về chiếc giường ấm."
+]
+},
+{
+"title": "Giai đoạn 3 — Điều chỉnh trí nhớ và nhẹ nhàng trở lại giấc ngủ (10 phút)",
+"steps": [
+"Nằm vào tư thế thoải mái để ngủ, thả lỏng cơ mặt, vai và bụng, để hơi thở trở nên tự nhiên và chậm.",
+"Tự tạo một câu ý định đơn giản, êm cho một hành động tương lai: «Lần tới khi tôi đang mơ, tôi sẽ nhớ để ý rằng mình đang mơ.» Đừng lặp lại máy móc như câu nói líu lưỡi — đặt vào đó cảm giác chính xác của một nhiệm vụ ghi nhớ thật.",
+"Trong tâm trí trở lại cảnh giấc mơ vừa ghi, thấy lại sự vô lý đã tìm ra, và sống qua một khoảnh khắc khám phá yên ả bên trong cảnh ấy: bạn nhìn quanh không gian, cảm nhận kết cấu của nó và hiểu rõ «đây là giấc mơ».",
+"Nếu suy nghĩ trôi vào kế hoạch ban ngày, nhẹ nhàng quay về chuỗi «cảnh giấc mơ + nhận ra + ý định yên lặng», và khi cảm thấy một làn sóng ấm buồn ngủ tự nhiên, buông mọi nỗ lực và cho phép mình tự do chìm vào giấc ngủ."
+]
+}
+]
 },
 "otmechanie": {
 "title": "Ghi nhận: thấy mọi thứ sinh và diệt",
-"summary": "Mọi thứ bạn nhận ra đều xuất hiện và biến mất. Bạn nhẹ nhàng ghi nhận từng trải nghiệm và nhìn nó trôi qua."
+"summary": "Mọi thứ bạn nhận ra đều xuất hiện và biến mất. Bạn nhẹ nhàng ghi nhận từng trải nghiệm và nhìn nó trôi qua.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và hơi thở (0–5 phút)",
+"steps": [
+"Nhắm mắt hoặc giữ ánh nhìn mềm, không lấy nét hướng xuống, để hơi thở đi như nó đi. Đặt sự chú ý lên bụng và ghi nhận thầm «phồng… xẹp… phồng… xẹp» — từ ngữ đi cùng chuyển động, không đi trước nó. Nếu tâm lang thang vào một ý nghĩ, ghi nhận «suy nghĩ» và quay về. Năm phút này chỉ để ổn định: cơ thể lắng xuống, sự chú ý quen dần với điểm neo."
+]
+},
+{
+"title": "Giai đoạn 2 — Ghi nhận bất cứ điều gì khởi lên (5–15 phút)",
+"steps": [
+"Mở rộng việc ghi nhận: bất cứ điều gì khởi lên — ngứa, ý nghĩ, âm thanh, chán, bực, ấm — gọi tên ngắn bằng từ đầu tiên đến, không phán xét và không xếp loại «thích/không thích». Đã gọi tên — nhẹ nhàng buông và quay về bụng. Nếu tâm chạy vào một ý nghĩ dài và bạn chỉ quay về «ở cuối câu chuyện», chỉ ghi nhận «đã suy nghĩ» và quay về — không bao giờ là quá muộn."
+]
+},
+{
+"title": "Giai đoạn 3 — Sinh và diệt, kết thúc (15–20 phút)",
+"steps": [
+"Theo cặp «khởi lên — đã đi»: cơn ngứa tăng rồi phai, ý nghĩ xong rồi rời đi, âm thanh vang lên rồi tan. Đừng cố chờ sự «diệt» — chỉ để ý rằng nó đã xảy ra rồi. Trong phút cuối, trở về «phồng… xẹp» đơn giản, và khi có tín hiệu thì mở mắt, ngồi vài giây và đứng dậy êm ả."
+]
+}
+]
 },
 "ritmicheskoe-dyhanie-so-slovom": {
 "title": "Thở theo nhịp với từ neo",
-"summary": "Bạn nối ba yếu tố đơn giản thành một con lắc: hơi thở liền mạch bình thản, nhịp đều và một từ neo."
+"summary": "Bạn nối ba yếu tố đơn giản thành một con lắc: hơi thở liền mạch bình thản, nhịp đều và một từ neo.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và chọn câu hai phần (3 phút)",
+"steps": [
+"Thở ba chu kỳ êm với hơi thở ra kéo dài nhẹ, cảm nhận sức nặng của xương chậu trên chỗ tựa và bàn chân chạm sàn.",
+"Nói thầm câu hai phần bạn đã chọn hai ba lần mà không gắn với hơi thở, kiểm tra rằng các từ nghe đơn giản, trung tính và không khơi lên tranh cãi bên trong.",
+"Để ý một điểm chú ý sau xương ức ở giữa ngực — đây là điểm kết thúc của mỗi nhịp đưa của hơi thở."
+]
+},
+{
+"title": "Giai đoạn 2 — Tạo con lắc hơi thở (4 phút)",
+"steps": [
+"Chuyển sang hơi thở liền mạch, đều qua mũi: một hơi hít êm, độ sâu vừa phải mượt mà, không dừng và không giật, chuyển thành một hơi thở ra êm dài tương đương (khoảng 4–5 giây mỗi pha).",
+"Đừng phồng ngực đến giới hạn — thể tích hơi hít vẫn bình thường và thoải mái; chính nhịp con lắc liên tục làm nên công việc.",
+"Thêm một gợi ý nhịp cơ thể gần như không nhận ra: khi hít để đầu hoặc thân nghiêng đúng vài milimét sang phải, khi thở ra trở về mềm đúng trục dọc trung tâm, về phía xương ức."
+]
+},
+{
+"title": "Giai đoạn 3 — Ghép nhịp, lời và đường về giữa ngực (10 phút)",
+"steps": [
+"Đặt câu hai phần lên con lắc hơi thở: khi hít, phần đầu vang lên («điều thừa rời đi») — sự chú ý như quét tiếng ồn bên lề của suy nghĩ khỏi các rìa; khi thở ra, phần hai vang lên («sự trong sáng ở lại») — sự chú ý nhẹ nhàng lắng xuống và bén rễ ở giữa ngực.",
+"Sau 2–3 phút, ngừng hẳn cử động nhỏ bên ngoài của đầu, chỉ giữ chuyển động không gian bên trong của sự chú ý: hít từ các rìa — thở ra thẳng vào trung tâm sau xương ức.",
+"Nếu tâm bị cuốn vào chuỗi suy nghĩ hoặc bắt đầu tăng tốc hơi thở, êm ả để ý điều đó và ở hơi hít tiếp theo lại vào nhịp đếm hai phách đều, không bực bội.",
+"Giữ dây thanh âm, môi và lưỡi thả lỏng: lời chỉ vang trong thính giác bên trong, không biến thành sự phát âm căng thẳng."
+]
+},
+{
+"title": "Giai đoạn 4 — Im lặng sau nhịp và kết thúc (3 phút)",
+"steps": [
+"Buông câu nói và đường không gian, để hơi thở trở nên hoàn toàn tự do và êm.",
+"Lắng nghe dư âm ở giữa ngực — cảm giác đặc gom tụ, hơi ấm đều và thân thẳng vững.",
+"Cảm nhận sức nặng của bàn chân và lòng bàn tay, nhẹ nhàng mở mắt và ngồi yên nửa phút trước khi đứng dậy."
+]
+}
+]
 },
 "shag-navstrechu-strahu": {
 "title": "Một bước về phía nỗi sợ: nới lỏng phòng thủ",
-"summary": "Khi lo âu, xấu hổ hay sợ hãi trỗi dậy, cơ thể dựng phòng thủ trong tích tắc. Ở đây bạn nhẹ nhàng làm mềm nó và ở lại hiện diện."
+"summary": "Khi lo âu, xấu hổ hay sợ hãi trỗi dậy, cơ thể dựng phòng thủ trong tích tắc. Ở đây bạn nhẹ nhàng làm mềm nó và ở lại hiện diện.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Chỗ tựa trong sức nặng cơ thể và chọn một tín hiệu vừa phải (4 phút)",
+"steps": [
+"Cảm nhận sức nặng chắc chắn của xương chậu trên ghế và lòng bàn chân trên sàn, thở vài hơi thở ra êm tự nhiên, để ý căn phòng xung quanh vững vàng thế nào.",
+"Nhẹ nhàng, bằng một cảnh rõ ràng hoặc một câu ngắn, nhớ lại tình huống né tránh mà bạn đã chọn — không kể lại cả câu chuyện và không tranh cãi với nó trong đầu.",
+"Ngay khi cái nhói thật đầu tiên của lo âu, cảnh giác hay miễn cưỡng xuất hiện trong cơ thể, buông câu chuyện bằng lời: bạn không cần nó nữa; từ đây bạn chỉ làm việc với dấu vết cơ thể sống động."
+]
+},
+{
+"title": "Giai đoạn 2 — Bản đồ chính xác của sự co phòng vệ (5 phút)",
+"steps": [
+"Hướng một tia chú ý êm, khám phá đến nơi cơ thể lập tức dựng áo giáp quanh tín hiệu khó chịu: kiểm tra đám rối dương, bụng dưới, xương sườn, cổ họng, vai và hàm.",
+"Phân biệt hai lớp: chính cảm giác thô, dễ tổn thương (ớn lạnh, trống rỗng ở vùng thượng vị, mạch nhanh, nóng rát) và lớp vỏ cơ thứ cấp quanh nó — cơ thể cứng lại, nín hơi thở ra và siết chặt thế nào để «không cho» cảm giác vào.",
+"Để ý xung động nhỏ kèm theo muốn né tránh: thôi thúc lùi lại, khom ngực, nuốt, hay bắt đầu tự biện minh trong đầu ngay lập tức.",
+"Ở lại với bản đồ này một cách trung thực và chính xác, chưa thay đổi gì: đây là tín hiệu, và đây là bao nhiêu sức lực mỗi phút dành để giữ tấm khiên quanh nó."
+]
+},
+{
+"title": "Giai đoạn 3 — Quay về phía nó và tự nguyện nới lớp vỏ (6 phút)",
+"steps": [
+"Làm một cú xoay bên trong một trăm tám mươi độ: thay vì đẩy cảm giác đi hay che chắn khỏi nó, nói với nó trong tâm «ở đây có chỗ» và ngừng canh giữ trung tâm đang co thắt.",
+"Mỗi hơi thở ra êm, chủ ý nới đường viền bên ngoài của áo giáp — thả bụng, hạ vai, làm mềm gốc lưỡi và xương ức ngay quanh tâm của lo âu, như mở một nắm tay đang siết, lòng bàn tay ngửa lên.",
+"Để cảm giác thô của sự dễ tổn thương tự do lan vào khoảng không mở của toàn thân và căn phòng, không một lần cố sửa, giảm hay giải thích nó.",
+"Nếu lớp vỏ lại đóng sập theo thói quen, êm ả để ý phản xạ phòng vệ này và lần nữa nhẹ nhàng nới các cơ quanh trung tâm, quan sát khi không có gì đẩy lại, khối đặc bắt đầu mất các cạnh cứng và biến thành một làn sóng ấm hay rung động chảy trôi đơn giản."
+]
+},
+{
+"title": "Giai đoạn 4 — Nghỉ trong sự rộng mở và neo vào căn phòng (5 phút)",
+"steps": [
+"Khi cuộc vật lộn gay gắt giữa cảm giác và phòng vệ đã lắng, buông việc tìm kiếm có mục tiêu trong ngực và bụng và ngồi ba phút trong sự chú ý rộng rãi, đều đặn đến toàn bộ cơ thể.",
+"Để ý sự thay đổi kết cấu: sự dễ tổn thương không còn được trải nghiệm như kẻ thù cần trốn, và hơi thở đi tự do từ trên xuống dưới không có bậc co thắt.",
+"Trong hai phút cuối, trở về vững vàng với ranh giới vật lý: ấn bàn chân xuống sàn, vuốt lòng bàn tay lên đùi và cẳng tay, cảm nhận sức nặng và hơi ấm của cơ thể sống.",
+"Mở mắt hẳn, êm ả nhìn các góc phòng, cửa sổ và đồ vật trước mặt, hít một hơi sâu và kết thúc bài tập sáng rõ và gom tụ."
+]
+}
+]
 },
 "stoyanie-stolbom": {
 "title": "Đứng như cây",
-"summary": "Đứng yên như một cái cây và không làm gì, nhưng làm trọn vẹn bằng cơ thể và chú ý. Chân như rễ, đỉnh đầu vươn lên."
+"summary": "Đứng yên như một cái cây và không làm gì, nhưng làm trọn vẹn bằng cơ thể và chú ý. Chân như rễ, đỉnh đầu vươn lên.",
+"phases": [
+{
+"title": "Bậc 1 — Bắt đầu (0–3 phút)",
+"steps": [
+"Hai bàn chân rộng khoảng bằng hông, song song, trọng lượng đều trên hai chân, hơi dồn về phía trước bàn chân. Đầu gối mềm, hơi gập, nhưng không xoay vào trong. Xương chậu thu vừa đủ để thắt lưng không ưỡn cũng không khom. Đỉnh đầu vươn lên, cằm hơi thu vào, như được một sợi chỉ nhẹ kéo về phía trần. Hai tay khum trước mặt như ôm một quả bóng lớn: lòng bàn tay hướng vào thân, khuỷu tay buông tự do, vai hạ, không nhún. Mắt khép hờ hoặc nhìn mềm về phía trước. Thở qua mũi, đều, không gắng sức. Lưỡi nằm nhẹ sau răng trên. Thả lỏng mọi thứ trong cơ thể có thể thả — hàm, trán, vai, bụng."
+]
+},
+{
+"title": "Bậc 2 — Đứng (3–18 phút)",
+"steps": [
+"Đừng chỉnh những thứ nhỏ, đừng gãi trừ khi cần, đừng đổi chân. Nếu một phần cơ thể đòi cử động, trước hết chỉ để ý nó; đừng cử động. Để tư thế thở, để cơ thể đung đưa nhẹ, như cái cây trong gió. Suốt thời gian này bạn chỉ đứng và quan sát điều đang xảy ra: sức nặng trong bàn chân, hơi thở trong mũi, âm thanh xung quanh. Khi sự chú ý trôi đi, nhẹ nhàng đưa nó về một trong các điểm neo."
+]
+},
+{
+"title": "Bậc 3 — Kết thúc (18–20 phút)",
+"steps": [
+"Đừng nhảy ra khỏi tư thế. Chậm rãi hạ tay, từ từ duỗi thẳng đầu gối, dồn trọng lượng từ chân này sang chân kia, vẩy tay và bàn chân. Thở vài hơi êm vào ra, mở mắt, nhìn quanh. Để cơ thể trở lại trước khi bước đi."
+]
+}
+]
 },
 "svyaznoe-dyhanie-otpuskanie": {
 "title": "Thở liền mạch và buông căng thẳng",
-"summary": "Nằm ngửa, bạn tạo một vòng thở liên tục, mềm qua mũi và để căng thẳng tan đi."
+"summary": "Nằm ngửa, bạn tạo một vòng thở liên tục, mềm qua mũi và để căng thẳng tan đi.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Nằm xuống và kiểm tra mũi thông (3 phút)",
+"steps": [
+"Cảm nhận sức nặng của gáy, xương bả vai, xương chậu và gót chân trên chỗ tựa; kiểm tra răng không cắn chặt và lưỡi nằm mềm trong miệng.",
+"Thở năm sáu hơi êm bình thường qua mũi, để ý dưới lòng bàn tay biên độ chuyển động tự nhiên của xương sườn và xương ức.",
+"Để ý khoảng dừng nhỏ quen thuộc mà cơ thể thường làm ở cuối hơi thở ra hoặc ở đỉnh hơi hít, vẫn chưa thay đổi gì."
+]
+},
+{
+"title": "Giai đoạn 2 — Khép một vòng tròn mũi mềm (4 phút)",
+"steps": [
+"Nối hít và thở ra qua mũi thành một vòng liên tục không dừng: một hơi hít lấp đầy mềm mại dâng mượt từ xương sườn dưới lên ngực trên dưới lòng bàn tay trên.",
+"Ở tận đỉnh hơi hít đừng giữ không khí dù một phần giây — chỉ tắt nỗ lực hít ngay một lúc, để ngực tự hạ xuống, như một chiếc lò xo được thả.",
+"Ở tận đáy của sự hạ tự nhiên, đừng ép phần không khí còn lại bằng cơ bụng và đừng chờ khoảng nghỉ — nhẹ nhàng đón ngay hơi hít mũi tiếp theo."
+]
+},
+{
+"title": "Giai đoạn 3 — Tìm và thả các phanh trên hơi thở ra (9 phút)",
+"steps": [
+"Giữ nhịp mũi êm, đều đặn (không khịt hay hóp mạnh cánh mũi) và hướng toàn bộ sự chú ý vào chất lượng của hơi thở ra thụ động.",
+"Rà các điểm phanh ẩn điển hình: dây thanh âm có giữ dòng khí trong cổ họng không, xương sườn trên có đông cứng «theo bậc» không, đám rối dương hay hàm có căng không?",
+"Mỗi lần thấy hơi thở ra theo bậc hoặc bị kìm, ở chu kỳ sau buông sức nặng của xương ức dưới lòng bàn tay trọn vẹn hơn nữa — như một tiếng thở phào nhẹ nhõm, nhưng chỉ qua mũi.",
+"Nếu xuất hiện tê nhẹ ở ngón tay hay làn sóng ấm trong ngực, xem chúng như một nền yên ả; nếu tê tăng lên, làm hơi hít mảnh hơn và chậm hơn chút mà không phá vòng liền mạch."
+]
+},
+{
+"title": "Giai đoạn 4 — Chuyển sang hơi thở êm tự nhiên và kết thúc (4 phút)",
+"steps": [
+"Hạ hai tay dọc thân, lòng bàn tay ngửa, và dần buông việc chủ ý khép vòng, trả lại cho hơi thở những khoảng nghỉ tự nhiên của nó.",
+"Quan sát hơi thở bình thường đã trở nên tự do, mềm và gần như không trọng lượng thế nào khi sự siết của ngực và cổ họng không còn.",
+"Cảm nhận sự tiếp xúc chắc chắn của toàn bộ mặt sau cơ thể với sàn, nhẹ nhàng cử động ngón tay, mở mắt và chậm rãi ngồi dậy bằng cách lăn sang bên phải hoặc trái."
+]
+}
+]
 },
 "vzglyad-sverhu": {
 "title": "Nhìn từ trên cao",
-"summary": "Khi một chuyện nhỏ bóp nghẹt bạn, nó lớn lên chiếm hết mọi thứ. Bạn bay lên cao trong tưởng tượng cho đến khi nó trở về đúng kích thước."
+"summary": "Khi một chuyện nhỏ bóp nghẹt bạn, nó lớn lên chiếm hết mọi thứ. Bạn bay lên cao trong tưởng tượng cho đến khi nó trở về đúng kích thước.",
+"phases": [
+{
+"title": "Giai đoạn 1. Gọi tên điều nhỏ (2 phút)",
+"steps": [
+"Bằng một câu, gọi tên điều đang lấp đầy bạn: «cuộc cãi vã này», «nỗi sợ này». Cảm nhận nó giữ cơ thể bạn thế nào — sự thắt, cục nghẹn, sức nóng. Đừng chống lại nó, chỉ để ý kích thước của nó: lúc này nó là tất cả."
+]
+},
+{
+"title": "Giai đoạn 2. Mở rộng dần (6 phút)",
+"steps": [
+"Đừng vội lao ngay ra toàn trái đất. Trước tiên để ánh nhìn nâng từ điều này lên căn phòng. Rồi đến cửa sổ, bầu trời, thành phố bên ngoài. Ở mỗi bước cảm nhận mình như một điểm trong không gian lớn hơn này. Điều ấy không biến mất — nó chỉ trở nên cân xứng: nhỏ hơn so với khung mà giờ bạn nhìn nó."
+]
+},
+{
+"title": "Giai đoạn 3. Khung rộng (5 phút)",
+"steps": [
+"Ở lại trong tầm nhìn rộng vài hơi thở. Tất cả những việc của con người này — cả của bạn — đều ngắn ngủi, nhỏ bé và nhiều vô số. Đây không phải phán quyết «chẳng có gì quan trọng», chỉ là một sự thật về tỷ lệ. Để cơ thể ghi nhận điều đó: thường hơi thở tự sâu thêm một hơi, vai hạ, hàm nới ra. Đừng đuổi theo bức tranh — nếu một hình ảnh tự đến, để nó, nhưng đừng bám vào. Sự chuyển dịch không phải là bức tranh, mà là sự nới lỏng của cái nắm chặt."
+]
+},
+{
+"title": "Giai đoạn 4. Trở về (4 phút)",
+"steps": [
+"Đây là phần chính, không phải rút lui. Trở về góc nhỏ của bạn: cơ thể này, khoảnh khắc này, một việc này thật sự nằm trong tầm tay bạn. Đây là nơi giá trị lắng lại: bạn thấy sự việc với kích thước thật và thấy một bước cụ thể là của bạn. Nói ra: «đây là điều tôi thật sự có thể làm»."
+]
+},
+{
+"title": "Giai đoạn 5. Làm hoặc mang theo (3 phút)",
+"steps": [
+"Hoặc làm ngay một việc nhỏ ấy, hoặc mang sự yên ả đã sáng tỏ vào giờ tiếp theo. Bài tập kết thúc không phải bằng một tầm nhìn mà bằng sự trở về với hành động."
+]
+}
+]
 },
 "yasnost-na-poroge-sna": {
 "title": "Minh mẫn ở ngưỡng cửa giấc ngủ",
-"summary": "Trên giường, tắt đèn, bạn buông hết sức nặng của cơ, và với sự rõ ràng mềm mại nhìn sự tỉnh thức chuyển thành giấc ngủ."
+"summary": "Trên giường, tắt đèn, bạn buông hết sức nặng của cơ, và với sự rõ ràng mềm mại nhìn sự tỉnh thức chuyển thành giấc ngủ.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Để nệm đỡ lấy sức nặng cơ thể (5 phút)",
+"steps": [
+"Nhắm mắt, hít hai hơi nông mềm qua mũi với hơi thở ra dài tự do, và để nệm đỡ trọn sức nặng của đầu, xương bả vai, xương chậu và chân.",
+"Đưa sự chú ý từ trên xuống dưới không gắng sức: nới chân răng và lưỡi, làm phẳng da quanh mắt và giữa hai lông mày, hạ vai, thả thành bụng trước.",
+"Để hơi thở hoàn toàn tự chủ — đừng kéo dài hay đếm; cơ thể bắt đầu thở êm và đều như người đã ngủ."
+]
+},
+{
+"title": "Giai đoạn 2 — Một điểm neo mảnh của sự hiện diện yên lặng (5 phút)",
+"steps": [
+"Đặt một cảm giác hiện diện rất nhẹ, gần như không nhận ra vào hơi ấm mềm ở giữa ngực hoặc chuyển động êm của không khí ở gốc cổ họng — nỗ lực không quá mười phần trăm của một bài tập chú ý ban ngày.",
+"Để ý những suy nghĩ ban ngày vẫn đến theo quán tính như những câu và kế hoạch liền mạch; đừng cãi với chúng hay nghĩ cho xong, chỉ quay về hơi ấm yên trong ngực.",
+"Nếu bắt gặp mắt dưới mí đang nhắm căng thẳng «nhìn» về phía trước, nhẹ nhàng để nhãn cầu lún về hốc mắt, như thể ánh nhìn rơi về phía gáy."
+]
+},
+{
+"title": "Giai đoạn 3 — Quan sát lời nói tan thành hình ảnh trước giấc ngủ (7 phút)",
+"steps": [
+"Ở yên và để ý bước ngoặt đặc trưng ở rìa giấc ngủ: các câu bằng lời trở nên rời rạc và phi lý, và trên nền tối của mí mắt nhắm tự hiện lên những mảng màu, đường nét, khuôn mặt thoáng qua, phong cảnh hay những mẩu âm thanh ngắn.",
+"Nhìn những hình ảnh trước giấc ngủ này với sự hờ hững nhẹ nhàng, như bóng phản chiếu trên mặt nước: đừng soi vào chi tiết và đừng nói thầm «có hình ảnh!», kẻo lời bình luận sẽ lập tức đưa bạn về trạng thái thức hẳn.",
+"Nếu một cơ chân giật hoặc xuất hiện cảm giác rơi hay chao thoáng qua, xem đó là dấu hiệu sinh lý bình thường của hệ thần kinh đang chuyển vào giấc ngủ và giữ bình tĩnh."
+]
+},
+{
+"title": "Giai đoạn 4 — Tự do trượt vào giấc ngủ tự nhiên (3 phút)",
+"steps": [
+"Buông cả điểm neo cơ thể mảnh ở ngực hay cổ họng, chỉ để lại sự đồng ý im lặng, rộng mở với giấc ngủ.",
+"Để những bức tranh trước giấc ngủ dày lên hoặc nhường chỗ cho sự im lặng tối hoàn toàn, không chút cố gắng giữ kiểm soát.",
+"Tự do chìm vào giấc ngủ đêm sâu bình thường cho đến sáng."
+]
+}
+]
 },
 "pamyat-o-smerti": {
 "title": "Buổi sáng nhớ về sự hữu hạn",
-"summary": "Một bài tập sáng ngắn: trước khi ngày cuốn bạn đi, dừng lại và để cơ thể cảm nhận rằng thời gian có hạn."
+"summary": "Một bài tập sáng ngắn: trước khi ngày cuốn bạn đi, dừng lại và để cơ thể cảm nhận rằng thời gian có hạn.",
+"phases": [
+{
+"title": "Giai đoạn 1. Trở về cơ thể (2–3 phút)",
+"steps": [
+"Ngồi xuống. Cảm nhận ghế hoặc giường đỡ sức nặng của bạn thế nào, bàn chân ấn xuống sàn ra sao. Hai ba hơi thở chậm vào ra, không thay đổi gì. Để ý: bạn đã tỉnh, bạn đang ở đây lúc này."
+]
+},
+{
+"title": "Giai đoạn 2. Điểm neo «lúc này tôi đang sống» (3–4 phút)",
+"steps": [
+"Đặt lòng bàn tay lên ngực, nơi bạn cảm thấy tim. Đừng ấn — chỉ giữ ở đó. Cảm nhận nhịp đập dưới lòng bàn tay. Đếm mười nhịp, rồi mười nhịp nữa, không vội. Với mỗi nhịp, ghi nhận thầm: «sống». Cảm nhận ngực nâng lên hạ xuống theo hơi hít và thở ra. Đây là điểm neo của bạn — không phải một ý nghĩ, mà chính sự thật: ngay lúc này bạn đang sống, và có thể cảm nhận được."
+]
+},
+{
+"title": "Giai đoạn 3. Cái chết như một sự thật (6–8 phút)",
+"steps": [
+"Giữ tay ở đó hoặc hạ xuống, tùy bạn, để một điều đơn giản đi vào: những nhịp đập này một ngày nào đó sẽ dừng. Hơi thở này có con số của nó, và sẽ có hơi thở cuối cùng. Đừng gọi nỗi sợ đến và đừng xua nó đi. Nhìn bàn tay — làn da, các đường chỉ, hơi ấm. Cơ thể này là tạm thời. Để sự thật lắng vào cơ thể: «một ngày tôi sẽ không còn ở đây — chắc chắn như tôi đang ở đây lúc này». Nếu khởi lên sự thắt trong ngực, cục nghẹn trong cổ, hơi ấm hay nước mắt, ở lại với chúng; chúng sẽ qua. Nếu nỗi sợ khởi lên, đó không phải mục tiêu cũng không phải lỗi; chỉ để ý nó và quay về hơi thở. Đừng tưởng tượng cảnh tang lễ hay chìm vào những câu chuyện u ám: bạn cần chính sự thật, không phải một bộ phim về nó."
+]
+},
+{
+"title": "Giai đoạn 4. Trở về và lựa chọn (5–6 phút)",
+"steps": [
+"Chậm rãi trở về. Mở mắt nếu đang nhắm. Nhìn quanh phòng, tìm ba thứ cụ thể. Lặng lẽ tự hỏi: «nếu hôm nay là ngày bình thường cuối cùng, tôi không muốn trì hoãn điều gì? Tôi đang làm gì chỉ vì thói quen? Tôi muốn dành sự chú ý cho ai hay cho điều gì?» Đừng lập danh sách — để một hai điều tự hiện lên. Chọn một việc nhỏ bạn sẽ làm hôm nay và nói thầm như một lời hứa. Một hơi thở chậm — và bước vào ngày."
+]
+}
+]
 },
 "kto-sejchas-smotrit": {
 "title": "Ai đang nhìn: xem xét người quan sát",
-"summary": "Có vẻ hiển nhiên rằng một «chủ nhân» nhỏ riêng biệt ngồi sau đôi mắt. Ở đây bạn tìm nó thật kỹ."
+"summary": "Có vẻ hiển nhiên rằng một «chủ nhân» nhỏ riêng biệt ngồi sau đôi mắt. Ở đây bạn tìm nó thật kỹ.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Ổn định và một điểm neo sống động (3 phút)",
+"steps": [
+"Thở ba hơi thở ra êm, dài, cảm nhận sức nặng của xương chậu trên chỗ tựa và bàn chân ấn chắc xuống sàn.",
+"Cảm nhận nhiệt độ sống của cơ thể: lòng bàn tay ấm trên đùi, chuyển động của xương sườn, không khí ở lỗ mũi.",
+"Để ý một cảm giác nền đơn giản: «lúc này tôi đang ngồi trong căn phòng này và nhận biết rõ điều đang xảy ra»."
+]
+},
+{
+"title": "Giai đoạn 2 — Kiểm tra cơ thể và sắc thái cảm giác (4 phút)",
+"steps": [
+"Hướng sự chú ý vào bàn tay, rồi ngực, mặt và hơi thở, đặt một câu hỏi kiểm tra lặng lẽ: «Phần cơ thể này là người đang nhìn, hay là cái mà sự chú ý đang thấy lúc này?»",
+"Để ý sự thật hiển nhiên: bàn tay, bờ vai căng hay một hơi hít được quan sát đúng như một âm thanh ngoài cửa sổ; khi cảm giác thay đổi, chính sự nhận biết không đi đâu cả.",
+"Chuyển sự chú ý sang sắc thái nền «dễ chịu / khó chịu / trung tính» và kiểm tra nó theo cùng cách: đó là màu sắc của khoảnh khắc đến rồi đi, không phải một chủ nhân riêng bên trong."
+]
+},
+{
+"title": "Giai đoạn 3 — Kiểm tra suy nghĩ, phán xét và xung động ý chí (4 phút)",
+"steps": [
+"Chờ ý nghĩ, lời bình luận bên trong hay hình ảnh tiếp theo và nhìn nó như một dòng chữ trên màn hình.",
+"Kiểm tra ngay lúc này: ý nghĩ có tự biết mình không, hay nó xuất hiện trong trường chú ý, vang lên vài giây và tan đi không dấu vết?",
+"Để ý xung động kiểm soát tinh tế («giờ tôi sẽ cố hiểu», «tôi cần tập trung») — thấy rằng thôi thúc này cũng tự khởi lên và cũng có thể nhìn thấy từ bên ngoài như vậy."
+]
+},
+{
+"title": "Giai đoạn 4 — Xoay sự chú ý về phía chính người quan sát (6 phút)",
+"steps": [
+"Giờ ngừng rà các lớp và xoay tia chú ý 180 độ — về nơi mà cái nhìn vừa xuất phát: «Ai đang thấy tất cả điều này lúc này? Người đang nhìn ở đâu?»",
+"Đừng trả lời bằng lời và đừng dựng hình ảnh cái đầu từ bên trong; chỉ nhìn vào chính điểm hiện diện, như con mắt cố nhìn thấy chính mình mà không có gương.",
+"Khi tâm đứng lại trong một giây, không tìm thấy vật thể hay ranh giới rắn nào ở đó, đừng hoảng và đừng lấp đầy gì — êm ả ở lại trong sự trong suốt rõ ràng, rộng mở này, trong đó âm thanh căn phòng vẫn vang và hơi thở vẫn trôi.",
+"Nếu ý nghĩ «à, tôi hiểu rồi!» lại hiện lên, nhẹ nhàng để ý ý nghĩ này đến với ai, và lại buông việc dựa vào cái nhãn."
+]
+},
+{
+"title": "Giai đoạn 5 — Trở về hơi ấm sống và sự tiếp xúc với cơ thể (5 phút)",
+"steps": [
+"Chuyển ánh nhìn sang đồ vật thật trong phòng: để ý màu tường, ánh sáng, các cạnh sắc của bàn hay cửa sổ.",
+"Nhẹ nhàng nắm rồi mở các ngón tay, ấn bàn chân xuống sàn, cảm nhận mạch và hơi ấm sống trong lòng bàn tay và ngực.",
+"Ghép cả hai cực mà không tách chúng: không có «người điều khiển nhỏ» nào bị nhốt trong hộp sọ, vậy mà nó ở đây — một cơ thể hoàn toàn sống động, ấm áp, vững vàng, ở đây và bây giờ."
+]
+}
+]
 },
 "pustota-veschej": {
 "title": "Tháo rời một vật đến tính không",
-"summary": "Bạn lấy một vật bình thường, cái cốc, hòn đá, đồng xu, và khám phá nó bằng cơ thể và chú ý cho đến khi nó tan thành các phần và các mối quan hệ."
+"summary": "Bạn lấy một vật bình thường, cái cốc, hòn đá, đồng xu, và khám phá nó bằng cơ thể và chú ý cho đến khi nó tan thành các phần và các mối quan hệ.",
+"phases": [
+{
+"title": "Gặp đồ vật (2–3 phút)",
+"steps": [
+"Cầm một đồ vật và chỉ nhìn nó. Đừng gọi tên. Cảm nhận nó bằng tay: sức nặng, nhiệt độ, sự thô ráp hay trơn nhẵn. Để ý tâm lập tức treo lên nó một cái nhãn: «đây là cái cốc», «đây là của tôi». Chỉ để ý sự vật nhanh chóng trở nên rắn chắc, hoàn chỉnh, «một vật tự thân» thế nào."
+]
+},
+{
+"title": "Tách thành các phần (3 phút)",
+"steps": [
+"Cái cốc là quai, thân, men, đất sét. «Cái cốc» ở đâu ở đây? Không phần nào tự nó là cái cốc. Tất cả cùng nhau không có tên — chỉ là một tập hợp các phần. «Cái cốc» chỉ xuất hiện khi tâm gom các phần lại và dán nhãn. Cái tên giữ sự vật lại với nhau."
+]
+},
+{
+"title": "Tách theo nguyên nhân (3–4 phút)",
+"steps": [
+"Vật này từ đâu đến? Đất sét từ lòng đất, bàn tay người thợ gốm, lửa lò nung, tiền, cửa hàng, công việc của bạn để kiếm số tiền ấy. Cứ lùi lại và lùi lại. Trong cái cốc này có đất, lửa, bàn tay người khác, thị trường, những giờ làm việc buổi sáng của bạn. Không có một khoảnh khắc nào «cái cốc» tự khởi lên, từ hư không."
+]
+},
+{
+"title": "Tách theo thời gian (3 phút)",
+"steps": [
+"Cái cốc đang thay đổi ngay lúc này: nguội đi trong tay, già đi, mòn đi vô hình. Cái của một phút trước và cái này đã không còn là một. Một ngày nó sẽ nứt và trở về cát bụi. Không có gì thường hằng trong nó để có thể bám giữ."
+]
+},
+{
+"title": "Tách ranh giới và «của tôi» (5 phút)",
+"steps": [
+"Cái cốc kết thúc ở đâu? Không khí chạm vào nó, ánh sáng rơi lên nó, hơi ấm lòng bàn tay bạn chảy vào nó. Không có mép sạch nào nơi «cái cốc» dừng lại và «thế giới» bắt đầu. Nó được dệt vào mọi thứ cùng lúc. Rồi cảm nhận một sự siết nhẹ trong ngực hay ngón tay — đó là «cái cốc của tôi». Tìm nó bằng cơ thể. Nhẹ nhàng buông: sự vật không thuộc về «bạn» hơn là nó thuộc về chính nó."
+]
+},
+{
+"title": "Ở lại trong sự rộng mở và trở về cơ thể (4–5 phút)",
+"steps": [
+"Nhìn lại cái cốc. Nó không đi đâu cả: nó ở đây, bạn có thể uống từ nó, nó nguyên vẹn. Nhưng giờ nó được thấy như sự đan kết của các nhân và duyên — sáng trong, không có lõi rắn ẩn giấu. Để ý: đây không phải tánh không như một cái lỗ. Mà chính là sự rộng mở nhờ đó cái cốc có thể tồn tại, được rót đầy, vỡ, phục vụ. Tánh không là sự viên mãn của khả năng. Cuối cùng, cảm nhận cùng sự rộng mở ấy thở trong cơ thể bạn: nó cũng được làm từ các phần, nguyên nhân, đổi thay, không có mép sạch giữa bạn và không khí. Đừng tự tách mình ra — chỉ để ý rằng chính tấm vải giữ cái cốc cũng đang giữ bạn."
+]
+}
+]
 },
 "nastavlenie-starshego": {
 "title": "Lá thư từ chính bạn khi lớn tuổi hơn",
-"summary": "Bạn viết cho mình một lá thư từ người mà bạn đang trở thành, chính bạn lớn tuổi hơn, người đã đi qua những gì ở phía trước."
+"summary": "Bạn viết cho mình một lá thư từ người mà bạn đang trở thành, chính bạn lớn tuổi hơn, người đã đi qua những gì ở phía trước.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Bắt đầu và neo vào thân (2 phút)",
+"steps": [
+"Trong một phút chỉ ngồi. Cảm nhận bàn chân trên sàn, xương ngồi trên ghế, hơi thở thấp trong bụng. Đừng đổi hơi thở — chỉ để ý nó. Rồi gọi tên ngưỡng cửa bằng một câu, thầm hoặc thì thào: «Tôi đang đứng trước…». Đừng giải thích, đừng biện minh — chỉ gọi tên."
+]
+},
+{
+"title": "Giai đoạn 2 — Vị trí của người đi trước (3 phút)",
+"steps": [
+"Tưởng tượng bản thân mười đến hai mươi năm sau — không lý tưởng, mà thật: cùng cơ thể, cùng câu chuyện, cộng thêm những năm đã sống. Đừng ép một bức tranh; một cảm giác mơ hồ rằng người này ở đâu đó gần — phía trước, bên cạnh hay ngay sau mắt bạn — là đủ. Để mình cảm thấy người đi trước này đang nhìn bạn với sự quan tâm, không phải phán xét."
+]
+},
+{
+"title": "Giai đoạn 3 — Lá thư (15 phút)",
+"steps": [
+"Bắt đầu bằng một lời gọi trực tiếp — bất cứ gì bạn thấy đúng: «người thân yêu của tôi», «con của tôi», «nghe này». Rồi để người đi trước viết: điều gì cần giữ, điều gì cần buông, điều gì đừng quên. Dẫn dắt, đừng trách mắng. Viết tay cho đến khi bạn cảm thấy lá thư đã xong, hoặc đến khi hết giờ."
+]
+},
+{
+"title": "Giai đoạn 4 — Đọc to và kết thúc (5 phút)",
+"steps": [
+"Đặt bút xuống, hít vào. Đọc lá thư cho chính mình chậm rãi, bằng giọng vừa mềm vừa vững. Để mỗi câu thấm vào: ngực, cổ họng, lòng bàn tay. Ngồi với điều đã đến và để ý câu nào đáp xuống đâu trong cơ thể — có sự nhẹ nhõm, cục nghẹn trong cổ, hơi ấm, hay lưng thẳng lên. Khép lại: cảm ơn chính mình bằng một từ hoặc một cái gật đầu, một hơi thở ra. Cất lá thư đi hoặc giữ lại, tùy bạn."
+]
+}
+]
 },
 "nepreryvnoe-svyaznoe-dyhanie": {
 "title": "Thở liền mạch không ngắt (chu kỳ dài)",
-"summary": "Nằm ngửa trên tấm thảm phẳng, trong pha chính bạn duy trì một làn sóng thở liền mạch không đứt."
+"summary": "Nằm ngửa trên tấm thảm phẳng, trong pha chính bạn duy trì một làn sóng thở liền mạch không đứt.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Nằm có chỗ tựa và thống nhất ngưỡng (3 phút)",
+"steps": [
+"Cảm nhận toàn bộ vùng gáy, xương bả vai, xương cùng và gót chân chạm thảm, để sức nặng cơ thể lắng xuống hoàn toàn.",
+"Thở bốn năm hơi êm bình thường với hơi thở ra mềm kéo dài, kiểm tra và thả lỏng hàm, vai và bụng.",
+"Ghi nhận mức căng cơ và tiếng ồn tâm trí ban đầu, không phán xét."
+]
+},
+{
+"title": "Giai đoạn 2 — Đi vào làn sóng liên tục không dừng (5 phút)",
+"steps": [
+"Bắt đầu thở liền mạch, không dừng ở đỉnh và đáy: hơi hít lấp đầy tròn ngay thành hơi thở ra tự do, và cuối hơi thở ra không chờ đợi mà chảy vào hơi hít mới.",
+"Thở qua mũi hoặc miệng hé mềm (nếu dòng khí mũi không đủ cho làn sóng đều), làm hơi hít đầy hơn bình thường chút — từ bụng đến xương sườn dưới và giữa.",
+"Để hơi thở ra đi hoàn toàn nhờ độ đàn hồi tự nhiên của lồng ngực: đừng đẩy không khí ra bằng cơ bụng và đừng siết cổ họng."
+]
+},
+{
+"title": "Giai đoạn 3 — Chu kỳ đều, dài trong biên độ vừa phải (11 phút)",
+"steps": [
+"Giữ nhịp liên tục đã tìm được như bánh xe quay đều: không giật, không nín và không tăng tốc giả tạo.",
+"Êm ả quan sát các cảm giác cơ thể xuất hiện — làn sóng ấm, rung nhẹ hay tê quanh môi và ở tay, mong muốn tự phát muốn thở dài sâu hơn hay mở vai.",
+"Điều chỉnh cường độ theo phản hồi của cơ thể: nếu tay hay mặt bắt đầu co rõ rệt hoặc đầu trở nên quá nhẹ, lập tức giảm độ sâu hơi hít một phần ba và chậm nhịp lại, giữ chính vòng tròn liền mạch.",
+"Nếu cảm xúc, run rẩy hay mệt mỏi khởi lên, đừng đè nén hay thổi phồng nó bằng câu chuyện trong đầu — chỉ tiếp tục đều đặn thả mỗi hơi thở ra vào sức nặng của lưng trên sàn."
+]
+},
+{
+"title": "Giai đoạn 4 — Chậm lại mượt mà và làm đều trao đổi khí (3 phút)",
+"steps": [
+"Dần dần, trong 8–10 chu kỳ, giảm độ sâu và tốc độ hơi hít, đưa hơi thở trở về hẳn một dòng mũi êm.",
+"Để các khoảng nghỉ tự nhiên sau thở ra tự trở lại — trong vài giây cơ thể có thể thở rất nông và thưa, khôi phục sự cân bằng carbon dioxide bình thường.",
+"Đắp chăn nếu một cơn ớn lạnh chạy qua người, và buông hoàn toàn việc kiểm soát hơi thở."
+]
+},
+{
+"title": "Giai đoạn 5 — Nghỉ yên và hòa nhập cơ thể (3 phút)",
+"steps": [
+"Nằm yên với mắt nhắm, lắng nghe sự tĩnh lặng trong cơ thể, sự mềm trong ngực và sức nặng đã lắng của tay chân.",
+"Chậm rãi cử động ngón tay ngón chân, vươn mình nhẹ, mở mắt và lăn sang một bên.",
+"Nằm nghiêng thêm vài hơi thở rồi mới từ từ ngồi dậy, không bật dậy."
+]
+}
+]
 },
 "peshij-vyhod-bez-svyazi": {
 "title": "Đi bộ ra ngoài không kết nối",
-"summary": "Ban ngày, bạn đi theo một lộ trình thiên nhiên rõ ràng dài 10–15 km, không có thông báo từ điện thoại."
+"summary": "Ban ngày, bạn đi theo một lộ trình thiên nhiên rõ ràng dài 10–15 km, không có thông báo từ điện thoại.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Bắt đầu lộ trình: kiểm tra đồ và đặt ý định cho quãng đường (5 phút)",
+"steps": [
+"Đứng ở đầu đường mòn, kiểm tra nước và bản đồ, nhắn ngắn cho một người thân rằng bạn đang lên đường, ngay sau đó chuyển điện thoại sang chế độ máy bay và cất vào túi trong của ba lô.",
+"Đứng yên trong im lặng hai phút: cảm nhận sức nặng ba lô trên vai, lòng bàn chân trên mặt đất, nhiệt độ của gió trên mặt và độ rộng của không gian phía trước.",
+"Đặt một quy tắc đơn giản, rõ ràng cho cả 10–15 km: không chụp ảnh, không ghi âm, không tranh cãi tưởng tượng trong đầu, và mỗi lần trôi vào suy nghĩ, nhẹ nhàng quay về nhịp bước chân, hơi thở và tầm nhìn rộng của đường mòn; kết thúc giai đoạn khởi đầu của hẹn giờ và lên đường với nhịp êm, đều."
+]
+},
+{
+"title": "Giai đoạn 2 — Nghỉ yên lặng ở giữa đường (15 phút)",
+"steps": [
+"Đi được nửa quãng đường dự định (sau khoảng một tiếng rưỡi đến hai tiếng đi đều), chọn một chỗ khô, an toàn có tầm nhìn mở — khúc gỗ, ghế băng, tảng đá hay gò đất xa người qua lại — tháo ba lô, uống nước, thong thả ăn nhẹ mà không đọc hay xem thông báo, và bắt đầu giai đoạn hai của hẹn giờ.",
+"Ngồi thoải mái, có tựa hoặc tự do, và trong mười lăm phút chỉ nhìn phong cảnh sống động bằng ánh nhìn toàn cảnh rộng: để ý lá cây lay động, mây, nước, tiếng chim gọi và sự im lặng giữa các âm thanh.",
+"Để ý sự tương phản đặc trưng sau vài km đi bộ: đôi chân ngân nga dễ chịu với hơi ấm sống, và sự vội vã thành phố quen thuộc trong ngực và đầu đã lắng xuống rõ rệt; đừng ghi những kết luận thông minh — chỉ là một phần của nơi rộng mở một lúc, rồi để điện thoại lại chế độ máy bay và lên đường cho nửa sau lộ trình."
+]
+},
+{
+"title": "Giai đoạn 3 — Ghi lại trạng thái ở cuối lộ trình (5 phút)",
+"steps": [
+"Khi đến điểm cuối, đừng bật kết nối di động ngay giây đầu khi còn đang đi: dừng ở một chỗ yên, uống nước và bắt đầu giai đoạn năm phút cuối của hẹn giờ.",
+"Êm ả đưa sự chú ý qua toàn bộ cơ thể, từ bàn chân và đùi đã ấm đến vai, mặt và mắt, ghi nhớ dấu ấn cơ thể của sự im lặng dài, độ rộng của ánh nhìn và tốc độ lời nói bên trong trước khi tin nhắn lại tràn vào.",
+"Thở ba hơi đều, sâu vào ra, viết hai ba dòng quan sát ngắn vào ghi chú, rồi tắt chế độ máy bay và nhắn cho người thân rằng lộ trình đã kết thúc tốt đẹp."
+]
+}
+]
 },
 "slovo-na-dyhanii": {
 "title": "Một từ trên hơi thở",
-"summary": "Một từ hai âm tiết và hơi thở: một âm khi hít vào, âm kia khi thở ra, không gì khác."
+"summary": "Một từ hai âm tiết và hơi thở: một âm khi hít vào, âm kia khi thở ra, không gì khác.",
+"phases": [
+{
+"title": "Lời và hơi thở riêng rẽ (7 phút)",
+"steps": [
+"Để hơi thở như nó là. Đừng kéo dài, làm sâu hay làm đều nó. Chỉ để ý: không khí vào, không khí ra, ngực hay bụng nâng lên hạ xuống nhẹ.",
+"Khi hít, nói thầm «Bud». Khi thở ra — «dho». Lời cưỡi trên hơi thở: không trước nó và không sau nó. Hít — «Bud». Thở ra — «dho».",
+"Lời nói êm, như tiếng thì thầm bên trong. Bạn không cần phát âm bằng môi hay cổ họng. Nó chỉ là một âm thanh bên trong mềm mại đi kèm hơi thở.",
+"Ở giai đoạn này tâm lang thang thường nhất. Khi để ý nó đã đi — vào một kỷ niệm, một kế hoạch, một phán xét — đó không phải thất bại. Đó chính là công việc của bài tập. Quay về: «Bud» — hít, «dho» — thở ra. Không trách móc, chỉ quay về."
+]
+},
+{
+"title": "Lời và hơi thở hòa làm một (10 phút)",
+"steps": [
+"Tiếp tục giữ lời trên hơi thở. Dần dần lời và hơi thở bắt đầu chuyển động cùng nhau, như một làn sóng: lời là bọt trên con sóng hơi thở.",
+"Lời tự trở nên êm hơn, và hơi thở trong hơn, sống động hơn. Bạn không làm lời im lặng — nó tự lắng xuống.",
+"Tâm vẫn lang thang, nhưng bạn để ý sớm hơn, và sự quay về trở nên mềm mại hơn.",
+"Cơ thể lắng xuống, hơi thở tự đều lại không cần bạn kiểm soát."
+]
+},
+{
+"title": "Buông lời (8 phút)",
+"steps": [
+"Đôi khi lời tự rơi đi — còn lại chỉ là thở, chỉ là ngồi, chỉ là biết. Điều này bình thường: ở lại với hơi thở.",
+"Bên dưới tất cả điều này có sự biết — cái biết «tôi đang thở», biết «cơ thể đang ngồi», biết «một ý nghĩ vừa đi qua». Bạn không tạo ra sự biết này: nó đã ở đây. Hãy để ý nó.",
+"Nếu tâm lại lang thang, cầm lại «Bud-dho». Lời luôn có thể được mang trở lại, và đó không phải bước lùi.",
+"Khi hẹn giờ reo, dừng lời, thở vài hơi đầy, chậm rãi mở mắt, cử động ngón tay ngón chân."
+]
+}
+]
 },
 "sozercanie-tela-i-brennosti": {
 "title": "Cơ thể như nó là: quán vô thường",
-"summary": "Bạn nhìn thẳng vào cơ thể, như nó là, không như bạn quen hình dung, và thấy sự thay đổi không ngừng của nó."
+"summary": "Bạn nhìn thẳng vào cơ thể, như nó là, không như bạn quen hình dung, và thấy sự thay đổi không ngừng của nó.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Điểm neo (3 phút)",
+"steps": [
+"Vài phút thở. Cảm nhận toàn bộ cơ thể cùng lúc: sức nặng, hơi ấm, sự tiếp xúc với chỗ tựa."
+]
+},
+{
+"title": "Giai đoạn 2 — Bốn phẩm chất của thân (6 phút)",
+"steps": [
+"Đi qua bốn phẩm chất, cảm nhận từng cái trong cơ thể sống, không phải trong tưởng tượng. Rắn: ấn lưỡi vào răng — cảm nhận độ đặc của chúng; cảm nhận xương trong bàn tay, hộp sọ, xương ngồi trên ghế. Lỏng: nước bọt trong miệng, độ ẩm của mắt, mồ hôi, hơi ấm lỏng của máu. Nóng: hơi ấm trong ngực, trong lòng bàn tay, hơi ấm tiêu hóa trong bụng. Động: hơi thở, mạch, những cử động gần như không nhận ra bên trong. Nhìn điều này một cách trung tính, như các phần, không phải như «tôi». Nếu hiện lên hình ảnh người đồ tể xẻ một con vật thành từng phần, hãy dùng nó: cùng sự trung tính ấy, không ghê sợ."
+]
+},
+{
+"title": "Giai đoạn 3 — Sự thật vô thường (3 phút)",
+"steps": [
+"Giữ trước mặt một ý nghĩ đơn giản: cơ thể này được làm từ cùng chất liệu như mọi thứ sinh trưởng và hoại diệt. Nó sẽ già đi, hư hỏng, chết và phân rã. Đừng tự dọa mình — chỉ để sự thật được thấy."
+]
+},
+{
+"title": "Giai đoạn 4 — Hình ảnh sự phân rã (5 phút)",
+"steps": [
+"Gọi lên hình ảnh cụ thể của một tử thi ở giai đoạn phân rã sớm — bắt đầu từ nhẹ nhất (một thân thể vừa chết, còn nguyên vẹn nhưng bất động). So sánh với chính mình: «thân này cùng bản chất ấy, nó sẽ trở thành như vậy, nó không vượt khỏi điều ấy». Đi qua các giai đoạn chỉ đến mức chịu được hôm nay. Thứ tự, tăng dần: (1) vừa chết, nguyên vẹn; (2) trương phình; (3) đổi màu; (4) đang phân hủy; (5) bị ăn một phần / rải rác; (6) bộ xương còn sót thịt; (7) xương trơ; (8) xương rải rác; (9) cát bụi. Bắt đầu với một hai giai đoạn; đừng đi đến các giai đoạn mạnh cho đến khi các giai đoạn sớm đã vững qua nhiều buổi."
+]
+},
+{
+"title": "Giai đoạn 5 — Điệp khúc (4 phút)",
+"steps": [
+"Ở mỗi giai đoạn, lặng lẽ bên trong: «thân này có bản chất này, nó sẽ trở thành thế này, nó không vượt khỏi điều này». Rồi cảm nhận cơ thể sống của bạn bên cạnh hình ảnh — hơi thở, mạch, hơi ấm. Giữ cả hai: cơ thể sống và số phận của nó, không thiên vị."
+]
+},
+{
+"title": "Giai đoạn 6 — Trở về (4 phút)",
+"steps": [
+"Cất hình ảnh đi. Trở về cơ thể sống, hơi thở, sự tiếp xúc với sàn hay ghế. Để hơi ấm và sự sống động lấp đầy sự chú ý. Để ý sự thật đơn giản: bạn đang sống, ở đây, lúc này. Nghỉ ở đây một hai phút."
+]
+}
+]
 },
 "svecha-i-vnutrennij-otpechatok": {
 "title": "Ngọn nến và dấu sáng bên trong",
-"summary": "Trong căn phòng mờ và tĩnh, bạn đặt ngọn nến đang cháy ngang tầm mắt, nhìn nó, rồi giữ dấu ấn bên trong khi nhắm mắt."
+"summary": "Trong căn phòng mờ và tĩnh, bạn đặt ngọn nến đang cháy ngang tầm mắt, nhìn nó, rồi giữ dấu ấn bên trong khi nhắm mắt.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Đặt tư thế và ánh nhìn trong căn phòng mờ, không gió lùa (3 phút)",
+"steps": [
+"Thắp nến, ngồi lưng thẳng vai hạ, kiểm tra cổ không ngửa lên cũng không cúi xuống, và nhắm mắt một phút, buông sự vội vã của ngày.",
+"Làm vài cử động mềm với mắt nhắm sang trái phải và theo vòng tròn, rồi chớp mắt tự do, làm ẩm bề mặt mắt.",
+"Hạ ánh nhìn mềm, không lấy nét xuống chân nến, kiểm tra ngọn lửa đứng yên và ổn định trong hơi thở mũi êm."
+]
+},
+{
+"title": "Giai đoạn 2 — Chu kỳ một: nhìn ngọn lửa êm và dư ảnh đầu tiên (6 phút)",
+"steps": [
+"Trong khoảng hai phút rưỡi êm ả nhìn vào phần giữa, đều và sáng nhất của ngọn lửa ngay trên đầu bấc: đừng trợn mắt, đừng cau mày, và để mí mắt thỉnh thoảng khép nhẹ nếu mắt khô, nhưng đừng đưa ánh nhìn sang bên.",
+"Để ý các rìa căn phòng tối đi chút và lắng xuống, trong khi đường nhìn dừng lại trên lưỡi lửa ấm.",
+"Nhẹ nhàng hạ mí mắt mà không nhắm chặt trong ba phút rưỡi còn lại của chu kỳ: tìm dấu ấn sáng của ngọn lửa trong bóng tối trước mắt và chỉ giữ nó ở trung tâm sự chú ý.",
+"Nếu dấu ấn bắt đầu trôi lên, xuống hay sang bên, đừng đuổi theo bằng cách căng cơ mắt — nhẹ nhàng đưa sự chú ý về trung tâm, quan sát đốm vàng đổi sắc sang tím, xanh lam hay xanh lục và dần tan biến."
+]
+},
+{
+"title": "Giai đoạn 3 — Chu kỳ hai: tim ngọn lửa và dấu ấn vững hơn (6 phút)",
+"steps": [
+"Nhẹ nhàng mở mí, để mắt chớp tự do vài lần và lại đặt ánh nhìn êm, không gắng sức lên chính đầu bấc đang hồng bên trong ngọn lửa trong hai ba phút.",
+"Đảm bảo hàm dưới, lưỡi và gáy vẫn hoàn toàn thả lỏng: bạn nhìn không phải bằng nỗ lực cơ của trán mà như chỉ đơn giản đón ánh sáng vào mắt.",
+"Lại nhẹ nhàng nhắm mí trong ba bốn phút và quan sát dư ảnh thứ hai: thường nó rõ hình hơn, ở trung tâm lâu hơn và có một viền tương phản mảnh bao quanh.",
+"Khi độ sáng của đốm bắt đầu phai, giữ sự chú ý ở đúng điểm trong không gian nơi nó vừa sáng, giữ lời nói bên trong im lặng."
+]
+},
+{
+"title": "Giai đoạn 4 — Chu kỳ ba: tinh tế giữ điểm sáng trong bóng tối của mí mắt (6 phút)",
+"steps": [
+"Mở mắt cho lần nhìn ra ngoài cuối cùng trong hai phút (hoặc ít hơn chút nếu mắt đòi nghỉ sớm hơn): ánh nhìn đều và yên, hơi thở gần như không nhận thấy.",
+"Hạ mí trong bốn phút và đồng hành với dấu ấn bên trong thứ ba từ tia sáng đầu tiên đến dấu vết mảnh nhất còn đọng lại.",
+"Khi vệt màu đã tan hẳn vào nền nhung tối, đừng tìm lại nó — ở lại trong sự im lặng bên trong gom tụ, trong trẻo này cho đến tín hiệu chuyển sang kết thúc."
+]
+},
+{
+"title": "Giai đoạn 5 — Đặt lòng bàn tay ấm lên mí mắt và kết thúc nhẹ nhàng (4 phút)",
+"steps": [
+"Không đột ngột mở mắt ra ánh sáng chói, mở mắt chỉ một giây, nhìn xuống, và êm ả tắt nến bằng chụp tắt nến hoặc hơi thổi (đừng để bấc âm ỉ bốc khói gần mặt).",
+"Xoa hai lòng bàn tay khô vào nhau nhanh cho đến khi nóng và khum chúng mềm lên mắt đang nhắm sao cho gốc bàn tay tựa trên gò má, ngón tay bắt chéo trên trán, và hoàn toàn không có áp lực lên nhãn cầu.",
+"Trong hai ba phút thở vào ra êm, để hơi ấm lòng bàn tay và bóng tối hoàn toàn thả lỏng hẳn cơ mắt và dây thần kinh thị giác.",
+"Hạ tay, chớp mắt nhẹ vài lần trong bóng mờ, đưa ánh nhìn đến những đường nét xa của căn phòng, rồi mới bật ánh sáng mềm bình thường."
+]
+}
+]
 },
 "nochnoe-bdenie": {
 "title": "Thức đêm trong tĩnh lặng",
-"summary": "Ban đêm, khi nhà và phố đã yên, bạn dậy và đứng trong bóng tối, im lặng 20–40 phút."
+"summary": "Ban đêm, khi nhà và phố đã yên, bạn dậy và đứng trong bóng tối, im lặng 20–40 phút.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Thức dậy và đứng lên (2–3 phút)",
+"steps": [
+"Bạn đã thức dậy theo báo thức. Đừng xem điện thoại, đừng bật đèn. Ngồi lên mép giường và cảm nhận: đây là cơ thể vừa ngủ — nặng, ấm, không muốn dậy. Để ý «không muốn» này như một cảm giác, không phải một mệnh lệnh. Rồi đứng hẳn dậy, trên cả hai chân. Đi tất, khoác áo choàng nếu lạnh. Đứng, hoặc ngồi trên ghế lưng thẳng — nhưng đừng nằm và đừng tựa lưng ghế. Bạn đang đứng vững: đó là sự canh thức."
+]
+},
+{
+"title": "Giai đoạn 2 — Giữ tỉnh thức (ít nhất 20 phút)",
+"steps": [
+"Không làm gì đặc biệt — chỉ giữ tỉnh thức. Cơ thể sẽ muốn quay về giường: cảm nhận điều này như một lực kéo trong ngực và sức nặng trên mí mắt. Tâm sẽ bắt đầu gợi ý: «để làm gì», «nằm xuống đi», «nhớ lại hôm qua». Không điều nào trong số đó là sự quấy nhiễu; đó chính là đối tượng của bài tập.",
+"Quan sát chuỗi. Bốn giai đoạn mà qua đó một thôi thúc trở thành hành động:",
+"Một ý nghĩ hay thôi thúc khởi lên (nằm xuống, bỏ cuộc, ngủ gật khi đứng).",
+"Ý chí nghiêng về phía nó — điều gì đó bên trong đồng ý: «ừ, có lẽ».",
+"Ý chí gần sẵn sàng hành động — cơ thể nghiêng nhẹ về phía giường, một bàn tay vươn ra.",
+"Hành động đã xong — bạn đã lại nằm trên giường.",
+"Nhiệm vụ của bạn là để ý thôi thúc ở giai đoạn một hoặc hai, khi nó vẫn là ý nghĩ và sự nghiêng về, chưa phải cử động. Không đè nén nó bằng sức, mà thấy: «vừa rồi tôi muốn nằm xuống — và đây là cảm giác của nó trong cơ thể». Thấy là đủ; không cần làm gì thêm với nó."
+]
+},
+{
+"title": "Giai đoạn 3 — Kết thúc và trở lại giấc ngủ (2–3 phút)",
+"steps": [
+"Khi hết giờ, êm ả trở về giường và nằm xuống. Đừng tua lại trong đầu xem «có được hay không». Ngủ đến sáng như thường."
+]
+}
+]
 },
 "den-tishiny-i-posta": {
 "title": "Một ngày im lặng và ăn nhẹ",
-"summary": "Một ngày, từ lúc thức đến lúc ngủ, bạn sống trong im lặng và ăn nhẹ: không nói, không nhắn tin, không lướt."
+"summary": "Một ngày, từ lúc thức đến lúc ngủ, bạn sống trong im lặng và ăn nhẹ: không nói, không nhắn tin, không lướt.",
+"phases": [
+{
+"title": "Buổi sáng — từ lúc thức dậy đến trưa (bắt đầu 3 phút)",
+"steps": [
+"Bạn đã thức dậy — đừng nói một lời; thậm chí đừng bình luận với chính mình («nào, dậy thôi» đã là lời nói). Uống ly nước đầu tiên chậm rãi, cảm nhận cái mát trên lưỡi và nó trôi xuống thế nào. Để ý lực kéo muốn cầm điện thoại — và đừng cầm. Đi qua buổi sáng như thường, chỉ là trong im lặng: rửa mặt, trà, những việc không vội. Mỗi thôi thúc muốn nói hay viết — một khoảng dừng, và sự chú ý đến nơi thôi thúc này sống trong cơ thể (sự thắt ở cổ họng, bàn tay đã vươn ra)."
+]
+},
+{
+"title": "Ban ngày — từ trưa đến tối (cốt lõi của im lặng, 20 phút)",
+"steps": [
+"Giữa ngày, một bữa ăn. Ăn không điện thoại, không sách, không âm thanh — chỉ bạn và thức ăn. Nhai từng miếng, để ý vị: trong lúc nhịn ăn nhẹ, món cháo đơn giản bỗng có vị rõ rệt bất ngờ. Sau bữa ăn — không gì cho đến tối, không ăn vặt tự động.",
+"Hai mươi phút chính thức (cốt lõi của ngày). Ngồi hai mươi phút: lưng thẳng, mắt nhắm hoặc khép hờ, chú ý vào hơi thở. Suy nghĩ và thôi thúc muốn nói sẽ đến — để ý chúng và quay về hơi thở. Đó vẫn là kỹ năng bạn đã luyện nhiều tháng, chỉ là hôm nay xung quanh yên lặng hơn.",
+"Đi dạo. Đi chậm, không tai nghe. Lắng nghe điều thật sự đang vang: bước chân, gió, chim, hơi thở. Thôi thúc muốn nói, viết hay xem điện thoại — một khoảng dừng; nhìn nó như một con sóng, để nó đi qua."
+]
+},
+{
+"title": "Buổi tối — từ tối đến lúc ngủ (viết và kết thúc, 5 phút)",
+"steps": [
+"Một bữa nhẹ — trái cây, bánh mì, trà. Trước khi ngủ viết vài dòng về ngày (viết không phải «lời nói»; được phép): điều gì làm bạn ngạc nhiên, khi nào khó nhất, âm thanh nào bạn nhớ. Ngủ như thường — ngày này không phải về việc mất ngủ.",
+"Cả ngày nhớ điều chính: nếu bạn thấy không khỏe — hãy ăn, uống, nói. Đó không phải là sự đổ vỡ, đó là bình thường."
+]
+}
+]
 },
 "predelnoe-zatihanie-vospriyatiya": {
 "title": "Lắng cảm nhận đến tận cùng (điểm tựa vi tế)",
-"summary": "Khi chú ý đã có thể nghỉ lâu trong sự thu nhiếp lặng, bạn chuyển sang những điểm tựa ngày càng vi tế."
+"summary": "Khi chú ý đã có thể nghỉ lâu trong sự thu nhiếp lặng, bạn chuyển sang những điểm tựa ngày càng vi tế.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Sự đều đặn vững vàng và ý định cho thời điểm kết thúc (4 phút)",
+"steps": [
+"Nhắm mắt, để sức nặng cơ thể đi vào chỗ tựa và gom sự chú ý trên hơi thở êm, không kiểm soát độ sâu của nó.",
+"Để cuộc trò chuyện bên trong lắng thành sự điềm tĩnh yên lặng, đều đặn, nơi hít và thở ra đi gần như không trọng lượng và cơ thể cảm thấy như một đường viền vững vàng duy nhất.",
+"Một lần nữa lặng lẽ xác nhận ý định với chính mình: khi có tín hiệu âm thanh, sự kết thúc sẽ mượt mà, cẩn trọng và sáng rõ."
+]
+},
+{
+"title": "Giai đoạn 2 — Điểm neo tinh tế thứ nhất: không gian mở không biên giới (6 phút)",
+"steps": [
+"Để ý rằng việc cảm nhận đường viền của da và các bức tường căn phòng cần một nỗ lực tinh tế để tách «trong và ngoài».",
+"Nhẹ nhàng buông sự chú ý vào ranh giới cơ thể và chuyển nó sang chính thể tích mở của không gian — yên, trong suốt và không gặp mép nào ở bất kỳ hướng nào.",
+"Nếu hiện lên bức tranh vũ trụ hay một sảnh tối, buông cả bức tranh — ở lại với sự rộng rãi vô biên đơn giản."
+]
+},
+{
+"title": "Giai đoạn 3 — Điểm neo tinh tế thứ hai: chính trường của sự biết (6 phút)",
+"steps": [
+"Để ý sự thật đơn giản: không gian vô biên đang được biết ngay lúc này và hiện diện trong trường chú ý.",
+"Buông sự quan tâm đến «độ rộng» của không gian và chuyển điểm neo sang chính sự biết trong suốt — sang sự trong sáng yên lặng mà không gian này rộng mở với nó.",
+"Đừng nghĩ về ý thức bằng lời; chỉ nghỉ trong sự hiện diện đều đặn, không màu của chính sự biết."
+]
+},
+{
+"title": "Giai đoạn 4 — Điểm neo tinh tế thứ ba: sự vắng mặt của các đối tượng rõ ràng (6 phút)",
+"steps": [
+"Để ý rằng ngay cả việc dựa vào «trường biết rộng» vẫn mang một sự đầy nhẹ và một sự căng tinh tế của việc giữ.",
+"Chuyển sự chú ý sang sự vắng mặt yên ả của mọi sự vật, hình dạng và sự kiện riêng biệt — trong trường này không gì nổi bật, không gì cần nắm.",
+"Để tâm nghỉ trong sự im lặng không trọng lượng của sự không bận rộn này, nơi không cần bám giữ gì."
+]
+},
+{
+"title": "Giai đoạn 5 — Ngưỡng thứ tư: sự lắng dịu mảnh nhất của sự phân biệt (4 phút)",
+"steps": [
+"Buông cả cái nhãn «vắng mặt đối tượng»: đừng gọi trạng thái là im lặng, tánh không hay bài tập.",
+"Để sự chú ý ở ngưỡng yên lặng nhất, nơi việc gọi tên chủ động đã im nhưng cũng không có khoảng trống buồn ngủ — một sự yên ả cực kỳ mảnh, gần như không phân biệt được, không chút thúc đẩy của ý chí.",
+"Nếu một khoảng dừng tự nhiên của sự tĩnh lặng im ắng hoàn toàn khởi lên, đừng kiểm tra nó bằng ý nghĩ «giờ tôi đang ở đâu» — để nó kéo dài đúng bằng nó tự kéo dài, cho đến tín hiệu."
+]
+},
+{
+"title": "Giai đoạn 6 — Trở về mượt mà với hơi thở, sức nặng và căn phòng (4 phút)",
+"steps": [
+"Ở tín hiệu mềm đầu tiên, đừng mở bừng mắt hay bật dậy: trước tiên để ý sự trở lại của cảm giác đơn giản nhất, «tôi ở đây, cơ thể đang thở».",
+"Cảm nhận sức nặng của xương chậu trên gối hoặc ghế, độ chắc của sàn dưới chân, hơi ấm dưới chăn và chuyển động của xương sườn khi hít vào.",
+"Chậm rãi cử động ngón tay ngón chân, xoa hai lòng bàn tay, mở mắt nhìn xuống sàn, để ánh nhìn quen với ánh sáng và êm ả nhìn quanh phòng."
+]
+}
+]
 },
 "pyat-sloev-vnimaniya-lyozha": {
 "title": "Không đồng nhất khi nằm: năm lớp trải nghiệm",
-"summary": "Nằm hoàn toàn bất động, bạn dẫn chú ý qua năm lớp trải nghiệm nối tiếp nhau."
+"summary": "Nằm hoàn toàn bất động, bạn dẫn chú ý qua năm lớp trải nghiệm nối tiếp nhau.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Nằm yên và lớp thứ nhất: bản đồ cơ thể (7 phút)",
+"steps": [
+"Nhắm mắt, thở ba hơi thở ra đầy, êm, để gáy, xương bả vai, xương chậu và gót chân trao toàn bộ sức nặng cho sàn, và đặt ý định yên ả là ở lại như người quan sát tỉnh thức cho đến tín hiệu kết thúc.",
+"Bắt đầu một vòng tuần tự bên phải cơ thể không một cử động cơ nào: ngón cái tay phải, ngón thứ hai, thứ ba, thứ tư, ngón út, lòng bàn tay, cổ tay, cẳng tay, khuỷu tay, vai, sườn phải, đùi, đầu gối, cẳng chân, bàn chân và năm ngón chân.",
+"Cũng như vậy, nhẹ nhàng đưa tia chú ý dọc tay trái, sườn trái và chân trái, rồi dọc lưng từ gót chân đến gáy, và dọc phía trước từ mặt đến bụng.",
+"Đón nhận toàn bộ cơ thể vật lý như một trường cảm giác yên tĩnh duy nhất trên chỗ tựa, và để ý: bản đồ cơ thể được cảm nhận rõ, vậy cái nhận biết nó rộng hơn từng cơ riêng lẻ."
+]
+},
+{
+"title": "Giai đoạn 2 — Lớp thứ hai: làn sóng sống của hơi thở (5 phút)",
+"steps": [
+"Chuyển sự chú ý từ sức nặng tĩnh của cơ thể sang chuyển động tự nhiên của hơi thở, không kéo dài hay làm đều gì.",
+"Theo làn sóng không khí liên tục từ sự mát ở lỗ mũi đến sự nâng lên hạ xuống mềm của bụng trước và ngực.",
+"Đếm các chu kỳ thở ngược từ hai mươi bảy về một: hít và thở ra — hai mươi bảy, hít và thở ra — hai mươi sáu; nếu lạc số, êm ả bắt đầu lại từ hai mươi bảy.",
+"Để ý lớp thứ hai này như nhịp sống tự phát trong một cơ thể yên tĩnh: hơi thở tự trôi, và sự hiện diện đều đặn đồng hành với nó."
+]
+},
+{
+"title": "Giai đoạn 3 — Lớp thứ ba: các cặp cảm giác đối lập (6 phút)",
+"steps": [
+"Gom sự chú ý vào phẩm chất nặng hoàn toàn: cảm nhận toàn bộ cơ thể đầy lên với độ đặc như chì và ấn sâu vào thảm, ở lại trong cảm giác này khoảng một phút, rồi buông hẳn.",
+"Gọi lên phẩm chất đối lập của sự không trọng lượng và nhẹ bẫng — như thể thân, tay và chân đã trở nên như không khí và gần như không chạm vào vải chăn; sống qua nó rồi lại buông về trung tính.",
+"Chuyển sang cặp thứ hai: nhớ lại một cái mát buổi sáng sống động trên da và trong hơi thở, giữ một phút, thả ra, rồi cảm nhận một hơi ấm mềm lan tỏa ở đám rối dương, lòng bàn tay và bàn chân, và rồi cũng buông hơi ấm ấy.",
+"Để ý sự chuyển dịch chính của lớp thứ ba: các trạng thái đối lập thay đổi trong cơ thể theo lời mời của bạn, trong khi chính trường chú ý không đông cứng hay nặng đi và vẫn đều đặn."
+]
+},
+{
+"title": "Giai đoạn 4 — Lớp thứ tư: màn hình của những hình ảnh tự phát (6 phút)",
+"steps": [
+"Hướng một ánh nhìn bên trong êm vào không gian tối trước mắt đang nhắm — như nhìn một màn hình đêm rộng mà không chờ đợi bức tranh nào.",
+"Quan sát mọi thứ tự hiện lên ở rìa sự nghỉ ngơi: những mảng sáng, hoa văn hình học, mẩu ký ức ban ngày, khuôn mặt hay phong cảnh ngẫu nhiên.",
+"Đừng dựng câu chuyện và đừng xua đuổi những hình ảnh khó chịu hay kỳ lạ — để mỗi khung hình hiện ra từ bóng tối và tự tan đi, như đám mây ngoài cửa sổ tàu.",
+"Để ý sự không đồng nhất với lớp thứ tư: hình ảnh và suy nghĩ là bộ phim trên màn hình bên trong, không phải người xem."
+]
+},
+{
+"title": "Giai đoạn 5 — Lớp thứ năm: chứng nhân tỉnh thức và sự trở về mượt mà (6 phút)",
+"steps": [
+"Buông sự quan tâm cả đến màn hình sau mí mắt và xoay sự chú ý về chính sự trong sáng yên lặng, đã tỉnh thức suốt thời gian qua cơ thể, hơi thở, cảm giác và hình ảnh.",
+"Ở lại ba phút trong sự hiện diện không lời đơn giản này hoàn toàn không có nhiệm vụ: không cần gọi lên, giữ hay kiểm tra gì.",
+"Bắt đầu trở về từng lớp theo thứ tự ngược: nghe lại âm thanh căn phòng, cảm nhận chuyển động hơi thở trong bụng, cảm nhận sức nặng thật của gót chân, xương chậu và đầu trên sàn cứng.",
+"Thở hai hơi sâu hơn, nhẹ nhàng cử động ngón tay ngón chân, vươn toàn thân, lăn sang một bên và chỉ sau nửa phút êm ả mở mắt."
+]
+}
+]
 },
 "zhar-i-ochischenie": {
 "title": "Hơi nóng và thanh lọc: buổi xông nóng",
-"summary": "Bạn chủ ý để cơ thể ấm lên hoàn toàn, trong bồn nước nóng, phòng xông khô hay xông hơi mà bạn đã quen."
+"summary": "Bạn chủ ý để cơ thể ấm lên hoàn toàn, trong bồn nước nóng, phòng xông khô hay xông hơi mà bạn đã quen.",
+"phases": [
+{
+"title": "Giai đoạn 1. Bước vào và làm ấm (10 phút)",
+"steps": [
+"Đi vào hơi nóng và ngồi thoải mái. Thở qua mũi, để hơi thở tự chậm lại và sâu hơn — hơi nóng tự làm sâu hơi thở; đừng ép nó.",
+"Để hơi ấm thấm vào trong 5–10 phút. Để ý nó đáp xuống đâu trước: vai, gáy, thắt lưng, mặt sau đùi. Trước là da, rồi một hơi ấm sâu hơn lan vào trong."
+]
+},
+{
+"title": "Giai đoạn 2. Chuyển động và giãn nhẹ (10 phút)",
+"steps": [
+"Khi cảm thấy đã ấm thấu — da nóng, mồ hôi xuất hiện, cơ mềm ra — bắt đầu chuyển động và giãn chậm, nhẹ nhàng ở những chỗ thường giữ căng: xoay và nghiêng đầu, xoay vai, cúi chậm về phía ngón chân, vặn mình mềm, xoay cổ chân. Mục đích không phải giãn sâu, mà để mô đã ấm dài ra dễ dàng. Chuyển động thong thả, thở ra dài với mỗi lần giãn.",
+"Ở với từng chỗ một. Nếu chỗ nào đặc biệt căng, giữ sự chú ý ấm, mềm lên nó, thở, để nó mềm ra."
+]
+},
+{
+"title": "Giai đoạn 3. Làm mát (8 phút)",
+"steps": [
+"Khi cảm thấy đủ — hoặc hết giờ, hoặc xuất hiện bất kỳ dấu hiệu dừng nào — ra từ từ. Làm mát dần dần: ngồi quấn khăn hoặc sang phòng mát hơn. Đừng dội lạnh đột ngột lên cơ thể đang nóng nếu bạn chưa quen."
+]
+},
+{
+"title": "Giai đoạn 4. Tự xoa bóp và kết thúc (7 phút)",
+"steps": [
+"Nằm hoặc ngồi, chậm rãi thoa dầu hoặc xoa bóp tay chân bằng những đường vuốt dài về phía tim. Đây chính là sự xoa bóp sau khi tắm từ nguồn gốc — giờ chỉ đơn giản là một sự chạm nhẹ nhàng với chính mình.",
+"Uống nước ấm từng ngụm nhỏ. Nằm hoặc ngồi vài phút trước khi đứng dậy."
+]
+}
+]
 },
 "chas-polnoj-temnoty": {
 "title": "Một giờ hoàn toàn tối và im lặng",
-"summary": "Bạn ở đúng sáu mươi phút tỉnh táo với mắt mở trong căn phòng tối hoàn toàn và yên tĩnh."
+"summary": "Bạn ở đúng sáu mươi phút tỉnh táo với mắt mở trong căn phòng tối hoàn toàn và yên tĩnh.",
+"phases": [
+{
+"title": "Giai đoạn 1 — Bước vào bóng tối và thích nghi giác quan (10 phút)",
+"steps": [
+"Ngồi vững, thẳng cột sống, đặt lòng bàn tay trên đùi, tắt nguồn sáng cuối cùng và để mắt mở êm, để mí mắt chớp tự nhiên và thưa.",
+"Trong những phút đầu, chỉ lắng nghe quán tính của ngày lắng xuống: để ý sự tiếp xúc của bàn chân hay xương chậu với chỗ tựa, sự mát của không khí ở lỗ mũi và sự phai dần của những đốm sáng còn lại từ chiếc đèn vừa tắt.",
+"Đừng cố phân biệt gì trong bóng tối: buông sự căng lấy nét của thủy tinh thể, như nhìn vào bầu trời đêm không đáy ở một khoảng cách vô tận ở giữa."
+]
+},
+{
+"title": "Giai đoạn 2 — Quan sát nhiễu thị giác của võng mạc và hình ảnh của tâm (30 phút)",
+"steps": [
+"Giữ mắt mở và thả lỏng; để ý trường phía trước không đen tuyệt đối mà đầy một nền tối sống động («ánh sáng xám riêng» của võng mạc) — gợn mảnh, những làn sóng sương hay những tia sáng nhỏ li ti.",
+"Để ý vỏ não thị giác theo thói quen cố đoán trong sự gợn ấy đường nét của tường, bàn tay mình, bóng di chuyển hay những bức tranh thoáng qua từ ký ức.",
+"Mỗi lần một hình ảnh thành hình từ bóng tối lấm tấm, êm ả nhận ra chính cơ chế lấp đầy: đừng đè nén bức tranh và đừng đưa mắt theo nó — nhìn xuyên qua nó, và vài giây sau nó sẽ tự tan trở lại nền tối đều.",
+"Nếu mắt vô tình nhắm lại hoặc đầu bắt đầu gật gù vào cơn ngủ, nhẹ nhàng nâng đỉnh đầu khi hít vào và lại mở mí mà không gắng sức ở trán."
+]
+},
+{
+"title": "Giai đoạn 3 — Nghỉ ngơi rộng mở không dựa vào đường nét (15 phút)",
+"steps": [
+"Ngừng theo cả sự gợn mảnh của trường thị giác và mở rộng sự chú ý ra toàn bộ thể tích bóng tối và im lặng cùng lúc — phía trước, hai bên và phía sau bạn.",
+"Để ý một cảm giác cơ thể khác thường: không có những bức tường nhìn thấy được, ranh giới giữa «bên trong cơ thể» và «bên ngoài trong căn phòng» trở nên mềm, và người bình luận bằng lời bên trong cạn nhiên liệu và lặng đi rõ rệt.",
+"Nghỉ trong sự hiện diện tỉnh thức đơn giản này, dựa vào, mỗi khi thấy không rõ, hơi ấm sống của lòng bàn tay và chuyển động êm của hơi thở trong bụng."
+]
+},
+{
+"title": "Giai đoạn 4 — Trở ra mượt mà với ánh sáng mềm (5 phút)",
+"steps": [
+"Khi nghe tín hiệu kết thúc phần chính (hoặc năm phút trước khi hết giờ), trước tiên nhẹ nhàng nhắm mí, hít một hơi sâu và xoa hai lòng bàn tay cho đến khi ấm rõ.",
+"Đặt hai lòng bàn tay khum ấm lên mắt đang nhắm mà không ấn lên nhãn cầu, cử động ngón chân, nhẹ nhàng nới vai và cổ, mang lại cảm giác cơ thể vững chắc.",
+"Giữ tay ở đó hoặc mắt nhắm, bật ánh sáng ấm mờ nhất, tránh xa mặt; chỉ sau một phút chậm rãi mở mí vào bóng mờ, để đồng tử co lại êm, rồi mới trở về ánh sáng bình thường."
+]
+}
+]
 }
 },
 "programs": {
