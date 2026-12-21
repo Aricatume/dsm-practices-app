@@ -685,7 +685,13 @@
   Object.assign(D.en, {"scan.breath": "Breathing: {a} → {b} per minute", "scan.title":"Body scan","scan.kicker":"Body · the light crosses the water from you to the horizon","scan.v1":"Lie on your back, arms by your sides.","scan.v2":"The lake is you: the crown at the shore, the soles at the horizon.","scan.v3":"A warm light will cross the water zone by zone. Just notice what is there.","scan.v4":"Feel something — touch the water. Nothing there is an answer too.","scan.v5":"Rest a finger on the water and the light will wait.","scan.v6":"You can lay the phone on your chest: it will feel your breathing.","scan.go":"lie down","scan.len3":"3 minutes","scan.len5":"5 minutes","scan.len10":"10 minutes","scan.arrive":"The body on its support","scan.arriveHint":"A couple of ordinary out-breaths. Close your eyes if you like.","scan.all":"The whole body, one field","scan.allHint":"Crown, soles and everything between, all at once.","scan.out":"Open your eyes when you want","scan.stay":"The light waits. Press the zone into the support or move it slightly.","scan.done":"done","scan.back":"Let's go on: {z}","scan.z.crown":"Crown","scan.z.skull":"The skull","scan.z.brow":"Forehead","scan.z.lids":"Eyelids","scan.z.eyes":"Eyes","scan.z.temples":"Temples","scan.z.ears":"Ears","scan.z.nose":"Air at the nostrils","scan.z.jaw":"Jaw","scan.z.mouth":"Tongue, lips","scan.z.nape":"Back of the head and neck","scan.z.throat":"Throat","scan.z.shoulders":"Shoulders. Compare them","scan.z.armR":"Right arm","scan.z.handR":"Right hand","scan.z.fingersR":"Fingers, one by one","scan.z.armL":"Left arm","scan.z.handL":"Left hand","scan.z.fingersL":"Fingers. Which hand is warmer?","scan.z.chest":"The chest rises by itself","scan.z.ribs":"Ribs, right and left","scan.z.belly":"Belly","scan.z.lowback":"Lower back on the support","scan.z.upperback":"Between the shoulder blades","scan.z.spine":"The spine as one line","scan.z.pelvis":"Pelvis on the support","scan.z.legR":"Right leg","scan.z.footR":"Right foot: heel, arch, toes","scan.z.legL":"Left leg","scan.z.footL":"Left foot","scan.z.head":"Head","scan.z.arms":"Shoulders and arms","scan.z.torso":"Torso","scan.z.legs":"Legs and feet","rite.skanirovanie-tela":"Body scan"});
 
   function t(key, vars) {
-    let s = (D[current] && D[current][key]) ?? D.en[key] ?? key;
+    let s = D[current] && D[current][key];
+    if (s == null && key.startsWith("rite.")) {
+      // имя живого сюжета: если у сюжета нет своих слов на этом языке, берём переведённое название практики
+      const c = content[current], id = key.slice(5);
+      s = (c && c.rites && c.rites[id] && c.rites[id].title) || (c && c.practices && c.practices[id] && c.practices[id].title);
+    }
+    s = s ?? D.en[key] ?? key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
     return s;
   }
@@ -693,7 +699,7 @@
   async function loadContent(lang) {
     if (lang === "ru" || content[lang] !== undefined) return content[lang];
     try {
-      const r = await fetch(`./i18n/content.${lang}.json?v=620`, { cache: "force-cache" });
+      const r = await fetch(`./i18n/content.${lang}.json?v=621`, { cache: "force-cache" });
       content[lang] = r.ok ? await r.json() : null;
     } catch (_) { content[lang] = null; }
     return content[lang];
@@ -744,6 +750,9 @@
     let T = overlay(TX.en, TX[l]);
     const c = content[l] && content[l].rites && content[l].rites[id];
     if (c) T = overlay(T, c);
+    // нет своих слов сюжета на этом языке — хотя бы название из переведённой практики
+    const pt = !TX[l] && !(c && c.title) && content[l] && content[l].practices && content[l].practices[id];
+    if (pt && pt.title && T && typeof T.title === "string") T = Object.assign({}, T, { title: pt.title });
     return T;
   }
 
