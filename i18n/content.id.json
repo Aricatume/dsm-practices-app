@@ -122,307 +122,3080 @@
 },
 "kasina-prostranstva": {
 "title": "Ruang terbuka (latar tanpa batas)",
-"summary": "Objek perhatian adalah volume ruang di antara benda-benda, bukan bendanya sendiri. Menggeser persepsi dari fokus sempit pada objek ke kehadiran yang tenang dan luas."
+"summary": "Objek perhatian adalah volume ruang di antara benda-benda, bukan bendanya sendiri. Menggeser persepsi dari fokus sempit pada objek ke kehadiran yang tenang dan luas.",
+"phases": [
+{
+"title": "Fase 1 — masuk (2 mnt)",
+"steps": [
+"Duduklah, lepaskan rahang dan bahumu, biarkan \"menggantung\". Rasakan kakimu di lantai atau bantal, rasakan beratnya.",
+"Tiga napas lambat, embusan lebih panjang dari tarikan; sadari bagaimana udara menyejukkan lubang hidung saat menarik napas dan menghangatkannya saat mengembuskan.",
+"Lihat ruangan seperti biasa dan sadari dengan jujur: saat ini kamu melihat benda-benda, bukan ruang. Ini titik awal, bukan kegagalan."
+]
+},
+{
+"title": "Fase 2 — ruangan sebagai volume (5 mnt)",
+"steps": [
+"Pindahkan perhatian dari dinding dan benda ke udara di antaranya: lantai, langit-langit, dan dinding adalah batas, udara adalah isinya.",
+"Sadari ketinggiannya — jarak dari lantai ke langit-langit sebagai satu kesatuan. Rasakan bahwa di atas kepalamu ada volume, bukan sekadar \"langit-langit\".",
+"Sadari kedalamannya — dari dirimu ke dinding terjauh sebagai satu kesatuan. Sadari udara di depan wajahmu dan di belakang punggungmu.",
+"Tahan seluruh volume: bukan \"benda-benda di ruangan\" tetapi \"ruangan dengan benda-benda di dalamnya\". Pandangan lembut, tidak fokus, tidak membidik.",
+"Saat volume runtuh menjadi satu benda atau pikiran, kumpulkan lagi: batas → isi → keseluruhan."
+]
+},
+{
+"title": "Fase 3 — perluasan (8 mnt)",
+"steps": [
+"Dorong batas keluar: ruangan → seluruh apartemen atau gedung; bayangkan volume di balik dinding.",
+"Gedung → lingkungan: jalan, halaman, atap sebagai satu volume.",
+"Lingkungan → kota atau lanskap sampai cakrawala.",
+"Di setiap lompatan, sadari saat ruang berhenti menjadi latar dan menjadi apa yang kamu persepsikan — \"pembalikan\" itu sendiri. Bisa berlangsung sepersekian detik; jangan menunggu kilatan atau drama.",
+"Jika perluasan putus, mundur satu tahap (ruangan) dan coba lagi, lebih lambat."
+]
+},
+{
+"title": "Fase 4 — menahan yang terbesar (4 mnt)",
+"steps": [
+"Tahan volume terbesar yang bisa kamu tahan, tanpa menambahkan apa pun.",
+"Sadari batas tubuhmu di dalam volume ini: di mana \"aku\" dan di mana ruang. Sering batasnya kabur — cukup sadari.",
+"Sadari pikiran: apakah datang di volume besar atau menjadi sunyi? Jangan diusir, cukup sadari.",
+"Jika lelah, jangan menyusut mendadak: kembali perlahan ke volume ruangan."
+]
+},
+{
+"title": "Fase 5 — keluar (1 mnt)",
+"steps": [
+"Kembalikan perhatian ke napas: tiga napas lambat.",
+"Rasakan kakimu di lantai, berat tubuhmu pada tumpuan, tanganmu di lutut.",
+"Biarkan pandanganmu kembali normal; duduk 30 detik dan sadari bagaimana ruangan terasa \"sesudahnya\"."
+]
+}
+]
 },
 "tishina-bez-obekta": {
 "title": "Hening tanpa objek",
-"summary": "Perhatian tanpa pegangan, bersandar pada kenyataan bahwa kamu sadar. Pegangan dilepas lapis demi lapis: napas → tubuh → ruang."
+"summary": "Perhatian tanpa pegangan, bersandar pada kenyataan bahwa kamu sadar. Pegangan dilepas lapis demi lapis: napas → tubuh → ruang.",
+"phases": [
+{
+"title": "Fase 1 — jangkar: napas (5 mnt)",
+"steps": [
+"Duduklah, pasang pengatur waktu 20 menit, mata tertutup atau setengah tertutup.",
+"Perhatian di lubang hidung: tarikan napas sedikit lebih sejuk, embusan lebih hangat.",
+"Hitung embusan sampai 10, lalu mulai lagi dari 1; jika hitungan hilang, mulai dari 1 tanpa kesal.",
+"Menit terakhir fase ini: ikuti tarikan dan embusan sebagai satu kesatuan, tanpa angka lagi."
+]
+},
+{
+"title": "Fase 2 — jangkar: tubuh (5 mnt)",
+"steps": [
+"Pindahkan perhatian dari lubang hidung ke seluruh tubuh sekaligus, sebagai satu bidang.",
+"Sadari titik-titik tumpuan: tulang duduk, kaki, lutut; berat di masing-masing.",
+"Sadari napas kini sebagai bagian dari tubuh: dada dan perut bergerak bersamanya.",
+"Tahan tubuh sebagai satu kesatuan; jika perhatian jatuh ke satu area, kembali dengan lembut ke keseluruhan."
+]
+},
+{
+"title": "Fase 3 — jangkar: ruang (5 mnt)",
+"steps": [
+"Perluas perhatian dari tubuh ke luar: tempat di sekitarmu sebagai volume tempat kamu duduk.",
+"Suara adalah bagian dari ruang ini, dekat dan jauh; jangan melekat pada sumbernya.",
+"Sadari batas \"tubuh — ruang\" dan apa yang terjadi padanya saat kamu tidak menekannya."
+]
+},
+{
+"title": "Fase 4 — tanpa jangkar (5 mnt)",
+"steps": [
+"Lepaskan juga ruang; tidak ada jangkar yang tersisa.",
+"Yang tersisa adalah fakta sederhana \"aku sadar\": sadari tanpa mencari atau memeriksa apakah \"berhasil\".",
+"Sebuah pikiran datang — lihat, jangan ditahan; pergi — jangan cari yang berikutnya.",
+"Sadari celah di antara pikiran: apakah makin panjang?",
+"Saat pengatur waktu berbunyi, jangan melompat bangun: duduk 30 dtk dengan mata tertutup, lalu buka perlahan."
+]
+}
+]
 },
 "kasina-sveta": {
 "title": "Titik cahaya (menahan bayangan)",
-"summary": "Kerja bertahap dengan citra visual: pandangan lembut ke sumber cahaya hangat → pengamatan tenang bayangan sisa dengan mata tertutup."
+"summary": "Kerja bertahap dengan citra visual: pandangan lembut ke sumber cahaya hangat → pengamatan tenang bayangan sisa dengan mata tertutup.",
+"phases": [
+{
+"title": "Fase 1 — masuk (2 mnt)",
+"steps": [
+"Duduk dengan punggung tegak, cahaya setinggi mata.",
+"Tutup mata setengah menit: tiga embusan lebih panjang dari tarikan.",
+"Sadari apa yang ada di layar batinmu sekarang, \"sebelum\" latihan — nanti kamu punya pembanding."
+]
+},
+{
+"title": "Fase 2 — fiksasi dan bayangan susulan (8 mnt)",
+"steps": [
+"Buka mata dan istirahatkan pandangan pada nyala api (atau lampu); jarang berkedip, hanya jika mata tidak nyaman.",
+"Perhatikan nyala api: bentuknya, warna intinya, lingkarannya, kedipannya; pandangan lembut, tidak menusuk.",
+"Setelah satu atau dua menit, tutup mata: sebuah bayangan susulan menggantung di layar batin — ini tanda awal.",
+"Saat tanda memudar, buka mata, kembalikan pandangan ke api dan ulangi. Lakukan dua atau tiga putaran seperti ini.",
+"Sadari: apa warna tandanya, di mana ia \"menggantung\", bagaimana ia memudar."
+]
+},
+{
+"title": "Fase 3 — menstabilkan tanda (8 mnt)",
+"steps": [
+"Mata tertutup; amati bagaimana bayangan susulan berubah: warna, tepi, kilau.",
+"Saat yang tersisa hanya bercak cahaya jernih tanpa detail, itulah tanda yang stabil.",
+"Jangan sengaja menunggunya: jika detail tidak hilang, amati saja apa yang ada.",
+"Sadari berapa detik tanda bertahan tanpa melompat atau larut."
+]
+},
+{
+"title": "Fase 4 — memperluas tanda (5 mnt)",
+"steps": [
+"Mulai perluas tanda di benakmu dengan lembut: sebesar roda.",
+"Lalu sebesar ruangan.",
+"Lalu sebesar rumah.",
+"Lalu kota, langit. Setiap langkah tanpa tegang, seolah tanda itu sendiri mengisi ruang.",
+"Sadari di skala mana tanda runtuh: itulah batasmu hari ini."
+]
+},
+{
+"title": "Fase 5 — menahan (2 mnt)",
+"steps": [
+"Tahan tanda terbesar yang berhasil kamu capai.",
+"Jika runtuh, kumpulkan lagi dari ukuran kecil dan perluas sekali lagi.",
+"Sadari pikiran: apa yang terjadi padanya dengan tanda yang diperluas."
+]
+},
+{
+"title": "Fase 6 — keluar (5 mnt)",
+"steps": [
+"Lepaskan tanda; mata tertutup, lima menit hening.",
+"Jangan menahan apa pun dan jangan mencari apa pun — hanya apa yang ada.",
+"Buka mata perlahan, lihat ke ruangan yang gelap; sadari bagaimana cahaya terasa \"sesudahnya\"."
+]
+}
+]
 },
 "sozercanie-neba": {
 "title": "Memandang langit",
-"summary": "Mata yang diam beristirahat di langit terbuka: bidang terang yang rata meringankan sistem penglihatan, dan pikiran mengendap dengan sendirinya."
+"summary": "Mata yang diam beristirahat di langit terbuka: bidang terang yang rata meringankan sistem penglihatan, dan pikiran mengendap dengan sendirinya.",
+"phases": [
+{
+"title": "Fase 1 — masuk (3 mnt)",
+"steps": [
+"Berbaringlah atau duduk dengan kepala bersandar; langit memenuhi bidang pandangmu.",
+"Periksa dengan mata: matahari di luar bidang pandang; pandangan tanpa tegang.",
+"Tiga embusan lambat lebih panjang dari tarikan; lepaskan wajahmu: dahi, kelopak mata, rahang."
+]
+},
+{
+"title": "Fase 2 — bidang yang diam (10 mnt)",
+"steps": [
+"Tatap sepetak langit yang cerah; mata rileks dan diam, tidak memindai.",
+"Tangkap seluruh bidang sekaligus: warna, awan, jarak, tepi.",
+"Sadari bagaimana kecerahan dan kedalaman langit berubah dengan sendirinya.",
+"Jika matamu melirik ke samping, kembali ke titik awal dan lembutkan pandangan.",
+"Pikiran datang — biarkan lewat di depan latar bidang, jangan dikejar."
+]
+},
+{
+"title": "Fase 3 — fenomena (10 mnt)",
+"steps": [
+"Tanpa mencarinya, sadari di bidang itu: titik-titik cahaya, rantai, bercak, \"derau\".",
+"Namai dalam hati apa yang kamu lihat, tanpa menilai: \"titik\", \"rantai\", \"garis terang\".",
+"Sadari reaksimu — minat, takut, bosan — sebagai peristiwa, bukan perintah.",
+"Fenomena bergerak — biarkan; jangan kejar dengan mata."
+]
+},
+{
+"title": "Fase 4 — mengikuti dengan lembut (2 mnt)",
+"steps": [
+"Jika ingin mengikuti suatu fenomena, ikuti perlahan, tanpa lompatan mata.",
+"Saat fenomena menghilang, kembalikan pandangan ke titik awal bidang.",
+"Kembali ke pandangan diam: bidang tanpa kejar-kejaran."
+]
+},
+{
+"title": "Fase 5 — keluar (5 mnt)",
+"steps": [
+"Tutup mata 2–3 mnt: sadari apa yang tersisa di layar batin.",
+"Sadari apakah ada rasa \"langit yang memandang, bukan aku\".",
+"Buka mata perlahan, turunkan pandangan; duduk 30 dtk sebelum bangun."
+]
+}
+]
 },
 "zevok": {
 "title": "Menguap",
-"summary": "Menguap adalah tarikan napas refleks yang dalam dengan peregangan dan pelepasan. Latihannya: undang kuapan dan sadari apa yang dilakukannya pada tubuh."
+"summary": "Menguap adalah tarikan napas refleks yang dalam dengan peregangan dan pelepasan. Latihannya: undang kuapan dan sadari apa yang dilakukannya pada tubuh.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Duduk atau berdiri; tidak ada yang ketat di lehermu.",
+"Dua napas biasa, dengan tenang."
+]
+},
+{
+"title": "Fase 1 — mengundang (30 dtk)",
+"steps": [
+"Buka mulut lebih lebar dari biasanya dan tarik napas seolah sedang menguap.",
+"Tambahkan peregangan: bahu naik, punggung sedikit melengkung — seperti kuapan sungguhan.",
+"Ulangi 2–3 kali. Sadari saat yang \"pura-pura\" menjadi sungguhan: napas datang sendiri, lebih dalam dari yang kamu minta."
+]
+},
+{
+"title": "Fase 2 — gelombang kuapan (1 mnt)",
+"steps": [
+"Biarkan kuapan lewat sepenuhnya: tarik → regangkan → embuskan, jangan dipotong.",
+"Sadari apa yang terjadi di tubuh: bahu, leher, wajah, kelopak mata. Jika air mata keluar, itu wajar.",
+"Biarkan kuapan datang beruntun, sebanyak yang mereka mau. Jangan kunci rahang, jangan ditahan."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Dua atau tiga napas biasa.",
+"Sadari keadaanmu: wajah, bahu, kejernihan di kepala."
+]
+}
+]
 },
 "myagkoe-dyhanie": {
 "title": "Napas lembut",
-"summary": "Bernapas seperti orang tidur: pelan, ringan, menghirup sedikit lebih sedikit udara dari biasanya dan tanpa usaha. Yang bekerja bukan volumenya, tetapi kemudahannya."
+"summary": "Bernapas seperti orang tidur: pelan, ringan, menghirup sedikit lebih sedikit udara dari biasanya dan tanpa usaha. Yang bekerja bukan volumenya, tetapi kemudahannya.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduklah dengan nyaman, tutup mata.",
+"Ambil dua napas biasa. Sadari seberapa banyak udara yang kamu ambil sekarang — ini ukuran \"biasa\"-mu."
+]
+},
+{
+"title": "Fase 1 — temukan usahanya (1 mnt)",
+"steps": [
+"Saat menarik napas, sadari siapa yang bernapas: dada, bahu, leher.",
+"Temukan otot yang \"membantu\" tarikan napas tanpa perlu.",
+"Saat mengembuskan, biarkan otot itu turun: bahu turun, leher memanjang."
+]
+},
+{
+"title": "Fase 2 — bernapas lebih sedikit (1 mnt)",
+"steps": [
+"Tarik sepertiga lebih sedikit udara dari yang kamu inginkan; saat mengembuskan cukup lepaskan, jangan meniup.",
+"Biarkan napas menjadi lebih senyap: usahakan tarikan dan embusan tanpa suara.",
+"Sadari sedikit rasa lapar udara. Ini tidak boleh bertambah; jika bertambah, tarik napas sedikit lebih dalam."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Kembali ke napas biasa.",
+"Satu napas tenang. Buka mata. Sadari bagaimana kamu bernapas \"sesudahnya\"."
+]
+}
+]
 },
 "dyhanie-volna": {
 "title": "Gelombang napas",
-"summary": "Napas bergerak melalui tubuh seperti gelombang: tarikan dari bawah ke atas, embusan dari atas ke bawah. Perhatian ikut bersama napas."
+"summary": "Napas bergerak melalui tubuh seperti gelombang: tarikan dari bawah ke atas, embusan dari atas ke bawah. Perhatian ikut bersama napas.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduk atau berbaring; tutup mata.",
+"Dua napas biasa; sadari di mana kamu merasakan napas saat ini."
+]
+},
+{
+"title": "Fase 1 — gelombang di depan (2 mnt)",
+"steps": [
+"Saat menarik napas, gerakkan perhatian ke atas dari perineum: perut → dada → tenggorokan.",
+"Saat mengembuskan, kembali ke bawah: tenggorokan → dada → perut → perineum.",
+"Satu gelombang = satu tarikan dan embusan; jangan terburu-buru.",
+"Jika gelombang putus, mulai lagi dari bawah; itu bukan kesalahan.",
+"Sadari di mana gelombang lewat dengan mudah dan di mana ia \"tersandung\"."
+]
+},
+{
+"title": "Fase 2 — gelombang sepanjang tulang belakang (2 mnt)",
+"steps": [
+"Saat menarik napas, gerakkan perhatian dari tulang ekor naik sepanjang punggung ke ubun-ubun.",
+"Saat mengembuskan, dari ubun-ubun turun sepanjang punggung ke tulang ekor.",
+"Bandingkan dengan bagian depan: gelombang mana yang lebih mudah?",
+"Sadari area yang kaku — jangan dipaksa lewat, cukup lewati lebih lambat."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Lepaskan gelombang; rasakan seluruh tubuh sebagai satu bidang.",
+"Satu tarikan dalam, embusan lambat; buka mata."
+]
+}
+]
 },
 "kogerentnoe-dyhanie": {
 "title": "Napas koheren",
-"summary": "Napas rata dan pelan dengan hitungan: tarikan dan embusan sama panjang, masing-masing sekitar 5–6 detik, kira-kira lima napas per menit."
+"summary": "Napas rata dan pelan dengan hitungan: tarikan dan embusan sama panjang, masing-masing sekitar 5–6 detik, kira-kira lima napas per menit.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduk tegak; mata tertutup atau setengah tertutup.",
+"Embuskan napas sepenuhnya sekali.",
+"Periksa hitungan detikmu: hitung \"satu-dua-tiga-empat-lima\" dengan tempo nyaman — ini metronommu."
+]
+},
+{
+"title": "Fase 1 — membangun ritme (2 mnt)",
+"steps": [
+"Tarik napas lewat hidung selama 5–6 hitungan, dalam aliran yang rata.",
+"Embuskan lewat hidung selama 5–6 hitungan yang sama, dalam aliran yang rata.",
+"Tanpa jeda antara tarikan dan embusan: embusan dimulai begitu tarikan selesai.",
+"Jaga agar sama: jika embusan lebih pendek dari tarikan, kurangi hitungan satu.",
+"Napasnya dangkal: lebih sedikit udara dari napas biasa."
+]
+},
+{
+"title": "Fase 2 — aliran rata (2 mnt)",
+"steps": [
+"Pertahankan ritme tanpa putus: hitungannya seperti metronom.",
+"Jika tergelincir, kembali ke hitungan yang sama dan lanjutkan; itu bukan kesalahan.",
+"Sadari telapak tanganmu: hangat, berat, denyut.",
+"Pikiran memberi ruang pada hitungan — sadari bahwa dialog batin mereda dengan sendirinya."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Lepaskan hitungan; bernapas dengan ritme biasa selama 30 detik.",
+"Sadari perbedaan antara ritme dan napas biasa; buka mata."
+]
+}
+]
 },
 "nablyudenie-dyhaniya": {
 "title": "Mengamati napas",
-"summary": "Menyadari tarikan dan embusan tanpa mengubah apa pun. Bukan latihan mengendalikan napas, melainkan latihan perhatian."
+"summary": "Menyadari tarikan dan embusan tanpa mengubah apa pun. Bukan latihan mengendalikan napas, melainkan latihan perhatian.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduk atau berbaring; tutup mata.",
+"Ambil satu napas biasa.",
+"Tanyakan pada dirimu: \"bagaimana aku bernapas sekarang?\" — dan jangan jawab dengan kata-kata, cukup tinggal bersamanya."
+]
+},
+{
+"title": "Fase 1 — mengamati (2 mnt)",
+"steps": [
+"Temukan tarikan napas: di mana kamu pertama merasakannya — di lubang hidung, dada, perut.",
+"Temukan embusan: di mana kamu terakhir merasakannya.",
+"Sadari perbedaannya: udara lebih sejuk saat ditarik, lebih hangat saat diembuskan.",
+"Hitung siklus dalam hati sampai 10 lalu ulangi — hitungan hanya menyorot, tidak mengubah apa pun.",
+"Jika pikiran membawamu pergi, kembali ke tarikan napas berikutnya. Itu bukan kesalahan, itulah latihannya."
+]
+},
+{
+"title": "Fase 2 — melembut (2 mnt)",
+"steps": [
+"Sadari di mana dalam tubuh bernapas butuh usaha: bahu, leher, perut.",
+"Setiap embusan, biarkan bahumu turun setengah sentimeter.",
+"Bernapaslah pelan, tanpa suara — seolah seseorang mengamatimu tanpa kamu tahu.",
+"Biarkan embusan memanjang dengan sendirinya, tanpa hitungan atau perintah.",
+"Sadari: apakah napas berubah dibanding fase 1 — dan apakah kamu yang mengubahnya?"
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Biarkan perhatianmu meninggalkan napas.",
+"Satu tarikan dalam, embusan lambat; buka mata."
+]
+}
+]
 },
 "nadi-shodhana": {
 "title": "Napas lubang hidung bergantian (kiri ↔ kanan)",
-"summary": "Bernapas bergantian lewat lubang hidung kiri dan kanan dengan ritme rata dan pelan (tarik = embus). Peralihan dan penyeimbangan yang lembut."
+"summary": "Bernapas bergantian lewat lubang hidung kiri dan kanan dengan ritme rata dan pelan (tarik = embus). Peralihan dan penyeimbangan yang lembut.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduklah; mata tertutup atau setengah tertutup.",
+"Embuskan napas lewat kedua lubang hidung.",
+"Periksa lubang hidung mana yang bernapas lebih lega saat ini."
+]
+},
+{
+"title": "Fase 1 — membangun siklus (2 mnt)",
+"steps": [
+"Tutup lubang hidung kanan dengan ibu jari; tarik napas lewat kiri selama 4 hitungan.",
+"Tutup yang kiri dengan jari manis; embuskan lewat kanan selama 4 hitungan.",
+"Tarik napas lewat kanan selama 4 hitungan.",
+"Tutup yang kanan; embuskan lewat kiri selama 4 hitungan. Itu satu siklus.",
+"Lakukan 4–5 siklus perlahan; pastikan jarimu tidak menekan hidung, hanya menutup."
+]
+},
+{
+"title": "Fase 2 — aliran (2 mnt)",
+"steps": [
+"Lanjutkan siklus dengan ritme rata, tarikan = embusan.",
+"Dengarkan suara udara di tiap lubang hidung: di mana lebih senyap, di mana lebih penuh.",
+"Jika pikiran membawamu pergi, kembali ke hitungan; itu bukan kesalahan.",
+"Sadari telapak tangan dan dahimu: adakah kehangatan, kejernihan?"
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Turunkan tanganmu; bernapas lewat kedua lubang hidung.",
+"Bernapas dengan ritme biasa selama 30 detik; buka mata."
+]
+}
+]
 },
 "pauza-posle-vydoha": {
 "title": "Jeda setelah embusan",
-"summary": "Kamu hanya menyadari hening singkat yang datang sendiri setelah embusan, saat udara sudah keluar dan tarikan berikutnya belum dimulai."
+"summary": "Kamu hanya menyadari hening singkat yang datang sendiri setelah embusan, saat udara sudah keluar dan tarikan berikutnya belum dimulai.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduklah; tutup mata.",
+"Tiga embusan lambat lebih panjang dari tarikan.",
+"Lepaskan kendali: biarkan napas berjalan sendiri."
+]
+},
+{
+"title": "Fase 1 — temukan jedanya (2 mnt)",
+"steps": [
+"Embuskan napas dengan tenang, tanpa memeras udara keluar.",
+"Di ujung embusan ada keheningan: celah pendek di mana tak ada yang bergerak.",
+"Temukan keheningan ini 5–10 kali, satu siklus satu kali.",
+"Sadari panjang jedanya — jangan ditahan, cukup sadari."
+]
+},
+{
+"title": "Fase 2 — biarkan napas datang (2 mnt)",
+"steps": [
+"Jangan memulai tarikan sendiri: biarkan ia datang.",
+"Amati jeda sebagai \"lantai\" siklus — tarikan napas naik darinya.",
+"Sadari: apakah jeda memanjang dengan sendirinya atau tidak?",
+"Pikiran seperti biasa: disadari, kembali ke jeda."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Satu tarikan dalam, embusan lambat.",
+"Buka mata; sadari bagaimana kamu bernapas \"sesudahnya\"."
+]
+}
+]
 },
 "svyaznoe-dyhanie": {
 "title": "Napas bersambung",
-"summary": "Napas tanpa jeda: tarikan langsung menjadi embusan dan embusan menjadi tarikan, seperti lingkaran."
+"summary": "Napas tanpa jeda: tarikan langsung menjadi embusan dan embusan menjadi tarikan, seperti lingkaran.",
+"phases": [
+{
+"title": "Masuk (1 mnt)",
+"steps": [
+"Berbaring telentang; lutut boleh ditekuk; satu tangan di perut.",
+"Ambil dua atau tiga embusan lambat lebih panjang dari tarikan, untuk mendarat."
+]
+},
+{
+"title": "Fase 1 — lingkaran tersambung (4 mnt)",
+"steps": [
+"Tarik napas lewat hidung atau mulut — aktif, tapi tanpa tegang.",
+"Langsung embuskan — lepaskan, jangan didorong.",
+"Tarik-embus-tarik tanpa jeda, seperti roda: embusan mengalir ke tarikan tanpa celah.",
+"Tempo sedikit lebih cepat dari biasa, ritme rata; jangan kencangkan tenggorokan.",
+"Perhatian pada sambungannya: di mana embusan menjadi tarikan tanpa celah."
+]
+},
+{
+"title": "Fase 2 — tubuh dalam lingkaran (3 mnt)",
+"steps": [
+"Pertahankan lingkaran; sadari apa yang datang: hangat, kesemutan, gemetar.",
+"Jika tanganmu kram, jangan dilawan; biarkan tangan dan wajahmu apa adanya.",
+"Jika kramnya makin kuat, perlambat lingkaran sepertiga.",
+"Embusan lembut; jangan siulkan udara keluar."
+]
+},
+{
+"title": "Fase 3 — turun perlahan (1 mnt)",
+"steps": [
+"Perlambat lingkaran bertahap, selama 3–4 siklus.",
+"Beralih ke napas biasa.",
+"Bernapas lambat: embusan lebih panjang dari tarikan, 5–6 kali."
+]
+},
+{
+"title": "Keluar (1 mnt)",
+"steps": [
+"Berbaring dengan mata tertutup selama 1 menit; sadari keadaanmu.",
+"Bangun perlahan, berguling ke samping."
+]
+}
+]
 },
 "sakkady": {
 "title": "Sakade",
-"summary": "Lompatan mata yang cepat dan tepat di antara dua titik. Melatih sistem sakade, dasar dari memindai dengan mata."
+"summary": "Lompatan mata yang cepat dan tepat di antara dua titik. Melatih sistem sakade, dasar dari memindai dengan mata.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Duduklah; temukan dua titik pada garis horizontal.",
+"Jaga kepala tetap diam — hanya pandangan yang bekerja.",
+"Periksa: kedua titik terlihat tanpa memutar kepala."
+]
+},
+{
+"title": "Fase 1 — horizontal (60 dtk)",
+"steps": [
+"Pindahkan pandangan dari titik kiri ke kanan dalam satu lompatan yang tepat.",
+"Ketajaman seketika di titik — dan langsung lompat kembali.",
+"Satu lompatan ≈ 1 dtk; lakukan 30–40 lompatan.",
+"Jika kamu \"meleset\" atau \"menggeser\", perlambat sepertiga; ketepatan lebih penting dari kecepatan."
+]
+},
+{
+"title": "Fase 2 — vertikal dan diagonal (45 dtk)",
+"steps": [
+"Sama antara titik atas dan bawah: 15–20 lompatan.",
+"Lalu antara sudut yang berseberangan: 15–20 lompatan.",
+"Sadari ke arah mana pendaratanmu lebih tepat."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Berkedip lembut beberapa kali.",
+"Lihat ke kejauhan 10 dtk; sadari bagaimana matamu terasa."
+]
+}
+]
 },
 "vizualnaya-fiksaciya": {
 "title": "Fiksasi visual",
-"summary": "Menahan pandangan pada satu titik kecil secara berseri: melatih “sorot” perhatian yang sempit, sisi lain dari panorama."
+"summary": "Menahan pandangan pada satu titik kecil secara berseri: melatih “sorot” perhatian yang sempit, sisi lain dari panorama.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Duduk menghadap titik.",
+"Tiga embusan tenang; sadari di mana perhatianmu saat ini."
+]
+},
+{
+"title": "Fase 1 — set fiksasi (2 mnt)",
+"steps": [
+"Tatap titik itu; perhatikan detailnya: tepi, warna, kontras dengan latar.",
+"Tahan perhatian pada titik selama 40 dtk: jika melayang, kembalikan tanpa kesal.",
+"Jeda 10 dtk: lihat ke kejauhan, berkedip beberapa kali.",
+"Ulangi set 2 kali lagi (total 3 set).",
+"Sadari: di set mana penahanan lebih lama."
+]
+},
+{
+"title": "Fase 2 — menyempit dan melebar (45 dtk)",
+"steps": [
+"15 dtk: fokus sempit pada titik.",
+"15 dtk: panorama seluruh bidang, titik hanya bagian dari latar.",
+"15 dtk: titik lagi.",
+"Sadari bagaimana mode berganti dan apa yang terjadi pada pikiranmu."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Lepaskan titik; lihat ke kejauhan.",
+"Satu embusan lambat; sadari keadaanmu."
+]
+}
+]
 },
 "utrennij-svet": {
 "title": "Cahaya pagi",
-"summary": "10 menit cahaya luar ruangan di jam-jam pertama setelah bangun. Kamu cukup berada di tempat terang dengan mata terbuka."
+"summary": "10 menit cahaya luar ruangan di jam-jam pertama setelah bangun. Kamu cukup berada di tempat terang dengan mata terbuka.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Keluarlah ke tempat yang terang dan berdiri menghadap langit.",
+"Periksa dengan mata: matahari tidak berada di garis pandang langsung — lihat langit dan benda jauh di dekatnya, bukan cakram matahari.",
+"Satu embusan lambat, turunkan bahu, mata terbuka."
+]
+},
+{
+"title": "Fase 1 — cahaya dan jarak (8 mnt)",
+"steps": [
+"2 mnt: cukup berdiri, pandangan berkelana lembut di benda-benda jauh — rumah, pohon, awan, langit. Jangan \"menahan\" apa pun; boleh berkedip.",
+"2 mnt: panorama — pilih titik setinggi mata, lalu perluas perhatian ke seluruh bidang pandang dan pertahankan lebar (lihat latihan Panorama).",
+"2 mnt: berjalan santai di tempat atau di sekitar rumah; pandangan bebas, wajah tetap menghadap cahaya.",
+"2 mnt: tetap dalam cahaya + tiga embusan lambat lebih panjang dari tarikan."
+]
+},
+{
+"title": "Keluar (90 dtk)",
+"steps": [
+"Nilai kesegaran dan kejernihanmu pada skala 0–10 (tulis di \"Pengamatan\").",
+"Satu menit lagi cukup berdiri atau duduk: cahaya di matamu, jangan melakukan apa pun.",
+"Kembali ke harimu. Layar paling cepat 15 menit setelah cahaya, agar cahaya terang dari dekat tidak menimpa efeknya."
+]
+}
+]
 },
 "uderzhanie-zvuka": {
 "title": "Menahan satu suara",
-"summary": "Kamu menahan perhatian pada satu sumber suara seperti menahan pandangan pada satu titik. Suara itu jangkar, bukan objek untuk dianalisis."
+"summary": "Kamu menahan perhatian pada satu sumber suara seperti menahan pandangan pada satu titik. Suara itu jangkar, bukan objek untuk dianalisis.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Duduklah, tutup mata.",
+"Temukan sumber suaramu dengan telinga; satu embusan lambat."
+]
+},
+{
+"title": "Fase 1 — set menahan (2 mnt)",
+"steps": [
+"Tahan perhatian pada suara selama 30 dtk.",
+"Sambil menahan, jelajahi kualitasnya: keras-pelan, tinggi nada, ritme, jeda antarperistiwa.",
+"Jeda 10 dtk: lepaskan suara, perhatian ke keheningan.",
+"Ulangi set 2 kali lagi (total 3).",
+"Sadari di set mana penahanan lebih lama — sampai tergelincir pertama."
+]
+},
+{
+"title": "Fase 2 — suara dalam bidang (30 dtk)",
+"steps": [
+"Jaga sumber tetap dalam fokus — dan sekaligus seluruh bidang suara di sekitarnya.",
+"Sumber adalah pusat, suara lain latar; coba dengar keduanya sekaligus.",
+"Sadari: apakah fokus \"memakan\" bidang, atau bidang \"memakan\" fokus?"
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Lepaskan fokus; cukup dengarkan seluruh bidang selama 10 dtk.",
+"Buka mata; sadari bagaimana ruangan terdengar \"sesudahnya\"."
+]
+}
+]
 },
 "medlennoe-dvizhenie": {
 "title": "Gerak lambat",
-"summary": "Gerakan biasa, mengangkat tangan, bangkit dari kursi, diregangkan sampai satu menit. Perhatian tinggal di dalam gerakan itu sendiri."
+"summary": "Gerakan biasa, mengangkat tangan, bangkit dari kursi, diregangkan sampai satu menit. Perhatian tinggal di dalam gerakan itu sendiri.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduk di kursi, tangan di lutut.",
+"Tiga embusan tenang.",
+"Sadari bagaimana kamu bernapas sebelum bergerak."
+]
+},
+{
+"title": "Fase 1 — lengan (2 mnt)",
+"steps": [
+"Angkat lengan kanan ke depan selama 40 dtk; sepanjang jalan sadari berat lengan, usaha menarik, jeda-jeda mikro.",
+"Di atas, 5 dtk, lengan cukup menggantung di sana.",
+"Turunkan sama lambatnya, selama 35 dtk.",
+"Lengan kiri: naik 20 dtk, turun 20 dtk, sama ratanya.",
+"Bandingkan: lengan mana yang bergerak lebih mulus, di mana kamu ingin menyentak."
+]
+},
+{
+"title": "Fase 2 — berdiri (2 mnt)",
+"steps": [
+"Berdiri dari kursi selama 60 dtk: mengangkat panggul, memindahkan berat ke kaki, menegakkan badan — semuanya tanpa putus.",
+"Sadari bagaimana berat mengalir melalui telapak kakimu.",
+"Duduk kembali selama 60 dtk, sama lambatnya.",
+"Jika masih ada waktu, ulangi siklus sekali lagi."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Gerakan biasa: berdiri dan duduk seperti biasa.",
+"Sadari kontras kecepatan dan bagaimana tubuhmu terasa."
+]
+}
+]
 },
 "glubokij-otdyh": {
 "title": "Istirahat dalam (NSDR)",
-"summary": "Istirahat dalam tanpa tidur: berbaring, perhatian melewati tubuh dengan tenang sambil melepas tiap bagian, lalu istirahat bebas."
+"summary": "Istirahat dalam tanpa tidur: berbaring, perhatian melewati tubuh dengan tenang sambil melepas tiap bagian, lalu istirahat bebas.",
+"phases": [
+{
+"title": "Masuk (1 mnt)",
+"steps": [
+"Berbaring telentang; lengan di samping tubuh, telapak menghadap atas.",
+"Tiga embusan lambat lebih panjang dari tarikan.",
+"Lepaskan rahang, bahu, perut."
+]
+},
+{
+"title": "Fase 1 — menyusuri tubuh (10 mnt)",
+"steps": [
+"Kaki kanan: lepaskan jari-jari, lengkung, tumit.",
+"Betis kanan, lutut kanan, paha kanan.",
+"Kaki kiri, betis kiri, lutut kiri, paha kiri.",
+"Panggul, punggung bawah, perut, dada.",
+"Lengan kanan: jari, tangan, lengan bawah, bahu.",
+"Lengan kiri: jari, tangan, lengan bawah, bahu.",
+"Leher, belakang kepala, wajah: rahang, pipi, kelopak mata, dahi.",
+"Seluruh tubuh sekaligus: bidang yang berat, hangat, dan tenang."
+]
+},
+{
+"title": "Fase 2 — napas dan berat (5 mnt)",
+"steps": [
+"Napas berjalan sendiri; jangan dipimpin.",
+"Setiap embusan, tubuh tenggelam satu milimeter ke tumpuan.",
+"Sadari hangat dan berat; jika pikiran datang, biarkan lewat.",
+"Hitung embusan sampai 10 lalu ulangi, dengan malas."
+]
+},
+{
+"title": "Fase 3 — niat (2 mnt)",
+"steps": [
+"Bentuk satu frasa pendek untuk sisa hari: \"tubuh ringan, kepala jernih\".",
+"Ulangi dalam hati 3 kali, tanpa usaha.",
+"Lepaskan juga frasanya; berbaring dalam hening."
+]
+},
+{
+"title": "Keluar (2 mnt)",
+"steps": [
+"Gerakkan jari tangan dan kaki.",
+"Menggeliatlah, seperti sehabis tidur.",
+"Berguling ke samping, berbaring di sana 30 dtk; bangun perlahan."
+]
+}
+]
 },
 "dvojnaya-zadacha": {
 "title": "Tugas ganda",
-"summary": "Dua tugas sekaligus: berjalan + berhitung, mendengar + jari. Intinya bukan melakukan keduanya dengan sempurna, tetapi menyadari bagaimana perhatian terbagi."
+"summary": "Dua tugas sekaligus: berjalan + berhitung, mendengar + jari. Intinya bukan melakukan keduanya dengan sempurna, tetapi menyadari bagaimana perhatian terbagi.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Berdirilah, kaki selebar pinggul. Tiga embusan tenang lewat hidung.",
+"Nilai kebisingan di kepalamu pada skala 0–10: 0 hening, 10 berdengung."
+]
+},
+{
+"title": "Fase 1 — berjalan + menghitung (90 dtk)",
+"steps": [
+"Berjalan perlahan, dengan tempo biasa.",
+"Sekaligus, kurangi 7 dari 100: 100, 93, 86…",
+"Jika hitungan hilang, mulai menghitung lagi. Jika langkah kacau, kembalikan langkah yang rata.",
+"Sadari mana yang lebih dulu terganggu: langkah atau hitungan.",
+"Setelah 90 dtk, berhenti."
+]
+},
+{
+"title": "Fase 2 — pendengaran + jari (60 dtk)",
+"steps": [
+"Duduklah. Temukan suara yang jauh: jalan di luar, kipas, dengung.",
+"Jaga suara dalam fokus dan sekaligus gerakkan jari kedua tangan tidak serempak: kanan dari ibu jari ke kelingking, kiri dari kelingking ke ibu jari.",
+"Sadari mana yang lebih dulu \"lepas\": suara atau jari."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Hentikan semuanya, letakkan tangan di lutut.",
+"Satu embusan lambat. Nilai kebisingan sesudahnya (0–10) dan sadari apa yang berubah."
+]
+}
+]
 },
 "dekoncentraciya-vnimaniya": {
 "title": "Dekonsentrasi perhatian",
-"summary": "Kamu mengajari perhatian untuk tidak melekat pada satu titik, tetapi menyebar merata: mula-mula ke bidang di depan mata, lalu ke seluruh ruang."
+"summary": "Kamu mengajari perhatian untuk tidak melekat pada satu titik, tetapi menyebar merata: mula-mula ke bidang di depan mata, lalu ke seluruh ruang.",
+"phases": [
+{
+"title": "Masuk (1 mnt)",
+"steps": [
+"Duduk dengan nyaman; mata terbuka.",
+"Lihat ruangan seperti biasa; sadari bagaimana perhatianmu sekarang melompat dari benda ke benda.",
+"Tiga embusan tenang; bahu dan wajah melepas ketegangan."
+]
+},
+{
+"title": "Fase 1 — dekonsentrasi pada bidang datar (3 mnt)",
+"steps": [
+"Pandangan beristirahat diam pada titik tengah di depanmu; berkedip boleh.",
+"Sebarkan perhatian ke seluruh bidang di depanmu sekaligus: atas, bawah, tepi kiri, tepi kanan — merata.",
+"Jika perhatian \"berkumpul\" kembali ke titik, sebarkan lagi. Ini pengulangan, bukan kesalahan.",
+"Sadari saat bidang itu bertahan dengan sendirinya, tanpa usaha."
+]
+},
+{
+"title": "Fase 2 — dekonsentrasi dalam volume (3 mnt)",
+"steps": [
+"Kemerataan yang sama, tapi dalam kedalaman: seluruh volume ruangan sekaligus.",
+"Sertakan yang dekat dan jauh, lantai dan langit-langit, ruang di belakang punggungmu.",
+"Dinding dan udara adalah satu latar; jangan ubah volume menjadi \"panorama dengan pusat\"."
+]
+},
+{
+"title": "Fase 3 — saluran lain (2 mnt)",
+"steps": [
+"Tanpa meninggalkan volume, tambahkan pendengaran: seluruh bidang suara sekaligus, tanpa memilih sumber.",
+"Tambahkan tubuh: sensasi di seluruh permukaan kulit sekaligus.",
+"Tahan tiga saluran bersamaan: penglihatan + pendengaran + tubuh, merata."
+]
+},
+{
+"title": "Keluar (1 mnt)",
+"steps": [
+"Kumpulkan perhatian ke satu titik biasa — di telapak tanganmu di depanmu.",
+"Kembali ke mode titik; rasakan kontras \"titik ↔ tersebar\" di tubuhmu."
+]
+}
+]
 },
 "kolca": {
 "title": "Cincin",
-"summary": "Ibu jari menyentuh ujung tiap jari bergantian: maju, mundur, kedua tangan bersamaan dan tidak serempak."
+"summary": "Ibu jari menyentuh ujung tiap jari bergantian: maju, mundur, kedua tangan bersamaan dan tidak serempak.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Duduklah; letakkan telapak tangan dengan longgar, jari sedikit renggang.",
+"Buat satu cincin: ibu jari menyentuh telunjuk; lepaskan, kembali ke awal.",
+"Lakukan hal yang sama dengan tangan lain. Sadari tangan mana yang langsung patuh dan mana yang tertinggal atau menyeret jari lain."
+]
+},
+{
+"title": "Fase 1 — serempak (45 dtk)",
+"steps": [
+"Kedua tangan bersamaan: ibu jari → telunjuk → tengah → manis → kelingking.",
+"Satu sentuhan ≈ 1 dtk; tuntaskan setiap sentuhan sampai ujung jari bertemu.",
+"Urutan terbalik: kelingking → manis → tengah → telunjuk.",
+"Maju dan mundur 5 kali perlahan. Pastikan kedua tangan bergerak rata, tak ada yang mendahului."
+]
+},
+{
+"title": "Fase 2 — tidak serempak (45 dtk)",
+"steps": [
+"Tangan kanan maju (telunjuk → kelingking), tangan kiri sekaligus mundur (kelingking → telunjuk).",
+"Satu langkah ≈ 1 dtk; jaga kedua tangan dalam pandangan sekaligus, jangan sentakkan pandangan di antaranya.",
+"Jika tergelincir, berhenti, kembalikan kedua tangan ke awal dan lanjutkan dari tempat yang sama. Jangan \"mengejar\" dengan mempercepat.",
+"Tukar arah: kiri maju, kanan mundur. Lalui dengan cara yang sama."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Kibaskan tangan, buka dan tutup jari beberapa kali.",
+"Sadari bagaimana jarimu terasa \"sesudahnya\": lebih hangat, lebih bebas, lebih berat — atau tidak berubah."
+]
+}
+]
 },
 "kulak-rebro-ladon": {
 "title": "Kepalan–sisi–telapak",
-"summary": "Kamu mengganti posisi tangan bergantian: kepalan → sisi telapak → telapak → kepalan, dengan tempo rata. Mula-mula satu tangan, lalu keduanya."
+"summary": "Kamu mengganti posisi tangan bergantian: kepalan → sisi telapak → telapak → kepalan, dengan tempo rata. Mula-mula satu tangan, lalu keduanya.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Tangan kanan di meja.",
+"Perlahan lalui tiga posisi satu per satu: kepalan, sisi, telapak. Lihat tanganmu dan periksa bahwa tiap posisi jelas.",
+"Kembali ke kepalan."
+]
+},
+{
+"title": "Fase 1 — tangan dominan (40 dtk)",
+"steps": [
+"Lakukan seri kepalan → sisi → telapak → kepalan, satu posisi per detik.",
+"Lakukan 10 seri, menghitung \"satu-dua-tiga\" dalam hati untuk tiap rangkaian.",
+"Jika tergelincir, berhenti, kepalkan tangan dan mulai seri lagi."
+]
+},
+{
+"title": "Fase 2 — tangan nondominan (40 dtk)",
+"steps": [
+"Sama dengan tangan kiri (jika kamu kidal, tukar tangan dari fase 1).",
+"Catat dalam hati di seri mana kamu pertama tergelincir."
+]
+},
+{
+"title": "Fase 3 — kedua tangan serempak (30 dtk)",
+"steps": [
+"Kedua tangan melakukan seri bersamaan, seperti satu.",
+"Tempo sedikit lebih lambat: sekitar 1,5 detik per posisi."
+]
+},
+{
+"title": "Fase 4 — dengan selisih (30 dtk)",
+"steps": [
+"Tangan berada di posisi berbeda: saat kanan kepalan, kiri sisi (selisih satu posisi).",
+"Gerakkan keduanya bersamaan, menjaga selisih: kanan kepalan → sisi → telapak, kiri pada saat yang sama sisi → telapak → kepalan.",
+"Ini bagian tersulit; salah di sini wajar. Jika tergelincir, kembalikan keduanya ke selisih awal dan lanjutkan."
+]
+},
+{
+"title": "Keluar (10 dtk)",
+"steps": [
+"Kibaskan kedua tangan, buka dan tutup jari beberapa kali.",
+"Sadari fase mana dari keempatnya yang paling mudah."
+]
+}
+]
 },
 "ritm-tepping": {
 "title": "Mengetuk ritme",
-"summary": "Mengetuk ritme sambil mengganti polanya. Melatih ketepatan waktu gerak, kemampuan tubuh untuk tepat ketukan dan berganti."
+"summary": "Mengetuk ritme sambil mengganti polanya. Melatih ketepatan waktu gerak, kemampuan tubuh untuk tepat ketukan dan berganti.",
+"phases": [
+{
+"title": "Masuk (15 dtk)",
+"steps": [
+"Duduklah, telapak tangan di meja.",
+"Ketuk denyut yang rata dengan telapak kanan: sekitar satu ketukan per detik. Dengarkan bunyi ketukan dan pantulan di telapakmu."
+]
+},
+{
+"title": "Fase 1 — denyut rata (1 mnt)",
+"steps": [
+"Kanan: 30 detik denyut rata, 1 ketukan/dtk.",
+"Kiri: 30 detik yang sama.",
+"Sadari tangan mana yang \"melenceng\" dan di detik ke berapa."
+]
+},
+{
+"title": "Fase 2 — pola (90 dtk)",
+"steps": [
+"Wals: \"SATU-dua-tiga, SATU-dua-tiga\" — ketukan pertama lebih keras. 30 dtk.",
+"Mars: \"satu-dua, satu-dua\" — rata, tanpa aksen. 30 dtk.",
+"Bergantian: 4 birama wals → 4 birama mars, tanpa berhenti. 30 dtk.",
+"Sadari di mana pola rusak saat berganti."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Berhenti; 10 detik hening.",
+"Sadari apakah tubuhmu terus \"mengetuk\" di dalam."
+]
+}
+]
 },
 "sustavnaya-tochnost": {
 "title": "Ketepatan sendi",
-"summary": "Kamu belajar merasakan letak sendi tanpa melihatnya: ingat satu posisi, tinggalkan, kembali ke sana dengan mata tertutup."
+"summary": "Kamu belajar merasakan letak sendi tanpa melihatnya: ingat satu posisi, tinggalkan, kembali ke sana dengan mata tertutup.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduk di kursi, kaki di lantai, punggung tegak.",
+"Rentangkan lengan kanan ke depan setinggi bahu; lihatlah.",
+"Tiga embusan tenang tanpa mengubah posisi."
+]
+},
+{
+"title": "Fase 1 — lengan (2 mnt)",
+"steps": [
+"Siku kanan: tekuk lengan menjadi sudut siku (90°), hafalkan posisinya dengan mata.",
+"Tutup mata; luruskan lengan dan kembalikan siku ke \"90° yang persis itu\" dengan rasa.",
+"Buka mata, bandingkan, dan catat selisihnya dalam sentimeter (seberapa jauh tangan atau lengan bawah meleset).",
+"Ulangi 3 kali; lalu siku kiri, 3 kali.",
+"Bahu: angkat lengan ke samping sampai 45° — sama, 3 kali dengan tiap lengan.",
+"Pergelangan: telapak menghadap atas, tekuk tangan 45° — 3 kali dengan tiap tangan."
+]
+},
+{
+"title": "Fase 2 — kaki (1 mnt)",
+"steps": [
+"Sambil duduk, angkat lutut kanan sampai tulang kering sejajar lantai; hafalkan.",
+"Tutup mata; ulangi sudutnya; buka dan bandingkan.",
+"3 kali dengan kanan, 3 kali dengan kiri.",
+"Pergelangan kaki: arahkan ujung kaki menjauh sampai 30° — 2 kali dengan tiap kaki."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Berdiri, kibaskan lengan dan kaki.",
+"Sadari apakah kamu merasakan sendimu lebih tepat \"sesudah\" dibanding \"sebelum\"."
+]
+}
+]
 },
 "nevedushchaya-ruka": {
 "title": "Tangan yang tidak dominan",
-"summary": "Melakukan hal sehari-hari dengan tangan yang tidak dominan: menggambar, mengaduk teh, menyikat gigi, menutup ritsleting jaket."
+"summary": "Melakukan hal sehari-hari dengan tangan yang tidak dominan: menggambar, mengaduk teh, menyikat gigi, menutup ritsleting jaket.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduk di meja, ambil pena dengan tangan nondominan.",
+"Sadari bagaimana pena terasa \"salah\": jari mencari tumpuan, genggaman tidak yakin.",
+"Satu embusan lambat."
+]
+},
+{
+"title": "Fase 1 — garis dan bentuk (2 mnt)",
+"steps": [
+"Dengan tangan nondominan gambar lingkaran — besar dan lambat.",
+"Lalu persegi, angka delapan, spiral.",
+"Tulis namamu.",
+"Sadari: getaran garis, sentakan, ketegangan berlebih di bahu dan leher."
+]
+},
+{
+"title": "Fase 2 — kegiatan sehari-hari (2 mnt)",
+"steps": [
+"Tiga kegiatan biasa dengan tangan nondominan, masing-masing 30–40 detik: aduk teh, sisir rambut, tutup ritsleting.",
+"Lakukan perlahan, dengan perhatian penuh pada jari.",
+"Sadari kegiatan mana yang paling mudah."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Pindahkan benda kembali ke tangan dominan; bandingkan sensasinya — apa yang berubah.",
+"Kibaskan kedua tangan."
+]
+}
+]
 },
 "motornaya-posledovatelnost": {
 "title": "Urutan gerak",
-"summary": "Pelajari rangkaian lima gerakan dan jalankan maju, mundur, dan lebih cepat. Melatih cara otak merencanakan gerakan."
+"summary": "Pelajari rangkaian lima gerakan dan jalankan maju, mundur, dan lebih cepat. Melatih cara otak merencanakan gerakan.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Buat rantai lima gerakanmu sendiri.",
+"Lalui dua kali perlahan sambil mengucapkannya keras: \"tepuk, bahu, lutut, jentik, hidung\"."
+]
+},
+{
+"title": "Fase 1 — pelajari (1 mnt)",
+"steps": [
+"Ulangi rantai ke depan, satu elemen ≈ 1 dtk.",
+"Lakukan 4–6 putaran tanpa salah.",
+"Jika salah, jangan ulang semuanya, mundur satu elemen.",
+"Sadari di elemen mana rantai putus."
+]
+},
+{
+"title": "Fase 2 — mundur (1 mnt)",
+"steps": [
+"Lalui rantai dengan urutan terbalik: hidung, jentik, lutut, bahu, tepuk.",
+"Perlahan, bukan dari ingatan \"daftar\" tetapi dari ingatan tubuh: biarkan tanganmu sendiri mengingat tempat sentuhan berikutnya.",
+"Lakukan 3–5 putaran; sadari di mana urutan terbalik berantakan."
+]
+},
+{
+"title": "Fase 3 — kecepatan (1 mnt)",
+"steps": [
+"Ke depan, bertahap makin cepat: mula-mula 2 elemen per detik, lalu lebih cepat.",
+"Temukan ambang di mana kesalahan mulai muncul.",
+"Bertahan tepat di bawah ambang selama 20 detik."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Berhenti; satu embusan lambat.",
+"Sadari: apakah rantai tetap \"di tubuh\" setelah berhenti — apakah tanganmu ingin melanjutkan?"
+]
+}
+]
 },
 "balans": {
 "title": "Keseimbangan",
-"summary": "Berdiri dengan satu kaki dengan tumpuan yang makin sulit: mula-mula mata terbuka, lalu tertutup."
+"summary": "Berdiri dengan satu kaki dengan tumpuan yang makin sulit: mula-mula mata terbuka, lalu tertutup.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Berdiri di dekat penopang; kaki selebar panggul.",
+"Temukan titik untuk dilihat, setinggi mata, 2–3 meter jauhnya.",
+"Sadari di mana beratmu kini menekan di telapak kaki — tumit, bantalan depan, tepi luar."
+]
+},
+{
+"title": "Fase 1 — satu kaki, mata terbuka (sekitar 2 mnt)",
+"steps": [
+"Pindahkan berat ke kaki kanan; angkat kaki kiri 5 cm dari lantai.",
+"Jaga pandangan di titik; sadari bagaimana telapak kaki melakukan koreksi mikro.",
+"Berdiri 30 dtk, kembali ke dua kaki, jeda 10 dtk.",
+"Sama di kiri — 30 dtk.",
+"Ulangi putaran sekali lagi: kanan 30 dtk, kiri 30 dtk.",
+"Bandingkan sisinya: mana yang lebih stabil."
+]
+},
+{
+"title": "Fase 2 — satu kaki, mata tertutup (sekitar 2 mnt)",
+"steps": [
+"Kanan lagi: berdiri satu kaki, pandangan di titik.",
+"Tutup mata; tahan 20 dtk atau selama kamu bisa.",
+"Buka, kembali ke dua kaki; jeda 10 dtk.",
+"Kiri — sama.",
+"Ulangi putaran; bandingkan dengan mata terbuka."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Berdiri dengan dua kaki; kibaskan kaki.",
+"Sadari bagaimana keseimbanganmu terasa \"sesudahnya\"."
+]
+}
+]
 },
 "stabilizaciya-vzglyada": {
 "title": "Menstabilkan pandangan",
-"summary": "Kamu menatap titik yang diam sambil menggerakkan kepala dan tubuh. Satu tugas: titik itu harus tetap tajam sepanjang waktu."
+"summary": "Kamu menatap titik yang diam sambil menggerakkan kepala dan tubuh. Satu tugas: titik itu harus tetap tajam sepanjang waktu.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Berdiri menghadap titik berjarak 1–2 m; kaki selebar bahu, lutut lembut.",
+"Tatap titiknya: biarkan matamu fokus sampai tajam.",
+"Perhatikan titik itu sendiri: warna, tepi — inilah jangkarmu untuk seluruh latihan."
+]
+},
+{
+"title": "Fase 1 — kepala (90 dtk)",
+"steps": [
+"Tanpa melepas pandangan dari titik, putar kepala ke kiri dan kanan: satu putaran ≈ 2 dtk.",
+"Titik tetap tajam sepanjang waktu; jika kabur, perlambat.",
+"Lakukan 20 putaran; lalu atas dan bawah, 10 kali."
+]
+},
+{
+"title": "Fase 2 — tubuh (90 dtk)",
+"steps": [
+"Pandangan di titik; berbaris di tempat atau pindahkan berat dari kaki ke kaki.",
+"Tambahkan tekukan badan ke samping; titik tetap tajam.",
+"Tambahkan lengan: gerakan tenang, seolah memindahkan sesuatu dari satu tempat ke tempat lain.",
+"Sadari gerakan mana yang paling \"menggeser\" titik."
+]
+},
+{
+"title": "Fase 3 — tepi pandangan (60 dtk)",
+"steps": [
+"Pandangan di titik; tubuh terus bergerak.",
+"Perluas perhatian ke tepi bidang pandang: apa yang bergerak di sana.",
+"Tahan keduanya sekaligus: titik tajam di tengah + tepi yang hidup."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Berhenti; berkedip beberapa kali.",
+"Sadari kejernihan pandangan dan keseimbanganmu."
+]
+}
+]
 },
 "zhonglirovanie": {
 "title": "Juggling",
-"summary": "Dua bola lembut melayang melengkung di atas garis mata sementara pandangan tetap ke depan, bola diikuti dengan penglihatan tepi."
+"summary": "Dua bola lembut melayang melengkung di atas garis mata sementara pandangan tetap ke depan, bola diikuti dengan penglihatan tepi.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Berdirilah; satu bola di tiap tangan.",
+"Satu lemparan dari kanan ke kiri dalam lengkung di atas garis mata; tangkap.",
+"Sadari tinggi lengkung yang cocok untukmu."
+]
+},
+{
+"title": "Fase 1 — satu bola (90 dtk)",
+"steps": [
+"Lempar dengan kanan → tangkap dengan kiri, lempar dengan kiri → tangkap dengan kanan.",
+"Lengkung di atas garis mata; pandangan ke depan.",
+"Tingkatkan sampai 30 lemparan tanpa jatuh.",
+"Sadari: tangan mana yang melempar lebih tepat, mana yang menangkap lebih lembut."
+]
+},
+{
+"title": "Fase 2 — dua bola, kaskade (150 dtk)",
+"steps": [
+"Satu bola di tiap tangan; lempar yang kanan — dan saat di puncak, lempar yang kiri di bawahnya.",
+"Mulai dengan dua lemparan berturut-turut, lalu tiga, empat.",
+"Jika satu jatuh, ambil dan kembali ke dua lemparan.",
+"Target sesi: rangkaian 10–20 lemparan tanpa jatuh."
+]
+},
+{
+"title": "Keluar (30 dtk)",
+"steps": [
+"Letakkan bolanya; kibaskan lengan, turunkan bahu.",
+"Satu embusan lambat; sadari ke mana perhatianmu terarah di akhir."
+]
+}
+]
 },
 "vzglyad-za-celyu": {
 "title": "Mengikuti sasaran",
-"summary": "Kamu menggerakkan sasaran dengan tangan (jari atau pensil), dan kepala serta pandangan berbelok mengikutinya bersama-sama."
+"summary": "Kamu menggerakkan sasaran dengan tangan (jari atau pensil), dan kepala serta pandangan berbelok mengikutinya bersama-sama.",
+"phases": [
+{
+"title": "Masuk (30 dtk)",
+"steps": [
+"Duduklah; satu jari di ujung lengan yang terulur di depan matamu.",
+"Bawa pandangan ke jari sampai tajam.",
+"Periksa: bahu turun, leher bebas."
+]
+},
+{
+"title": "Fase 1 — mengikuti dengan kepala (90 dtk)",
+"steps": [
+"Gerakkan jari perlahan ke kiri; kepalamu berputar mengikutinya, pandangan di jari.",
+"Sampai batas nyaman — dan sama mulusnya ke kanan.",
+"Satu siklus ≈ 4 dtk; lakukan 10–15 siklus.",
+"Jika target kabur, perlambat; ketajaman lebih penting dari jangkauan."
+]
+},
+{
+"title": "Fase 2 — salib (45 dtk)",
+"steps": [
+"Gerakkan jari ke atas dan bawah, kepala mengikuti; 5 siklus.",
+"Lalu diagonal: kiri atas ↔ kanan bawah; 5 siklus.",
+"Sadari pada sumbu mana target lebih sulit ditahan."
+]
+},
+{
+"title": "Keluar (15 dtk)",
+"steps": [
+"Turunkan lengan; berkedip lembut beberapa kali.",
+"Sadari: pusing, kejernihan, bagaimana lehermu terasa."
+]
+}
+]
 },
 "dyhanie-mehami": {
 "title": "Napas diafragma aktif (“bellows”)",
-"summary": "Duduk tegak di atas alas yang stabil, kamu melakukan tiga seri pendek 20–25 napas berirama yang aktif dan rata."
+"summary": "Duduk tegak di atas alas yang stabil, kamu melakukan tiga seri pendek 20–25 napas berirama yang aktif dan rata.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan membebaskan gerak diafragma (2 mnt)",
+"steps": [
+"Tutup mata dan bernapaslah tenang tanpa suara lewat hidung selama satu menit, periksa bahwa bahumu turun dan perut serta rusuk bawah mengembang bebas ke samping saat menarik napas.",
+"Lakukan 3–4 siklus pegas percobaan dengan setengah tenaga: tarikan napas yang jelas lewat hidung yang membuka rusuk bawah dan perut, dan embusan pegas yang sama panjang lewat hidung yang menarik perut ke dalam.",
+"Kembali ke napas biasa beberapa detik, pastikan badan tidak bergoyang maju-mundur dan wajah tetap rileks."
+]
+},
+{
+"title": "Fase 2 — putaran pertama \"puputan\" dan jeda istirahat yang tenang (2 mnt)",
+"steps": [
+"Lakukan putaran pertama 20 siklus berirama lewat hidung (sekitar 1 siklus per detik): tarikan aktif membuka perut dan rusuk bawah, embusan aktif mengumpulkannya kembali secara simetris.",
+"Pastikan cuping hidung tidak mengempis saat tarikan cepat dan bunyi udara saat tarikan dan embusan sama panjang dan padat.",
+"Setelah embusan kedua puluh, ambil satu tarikan penuh yang mulus dan tenang serta embusan panjang yang lembut tanpa menahan, lalu lepaskan napas sepenuhnya selama sisa fase dan amati keheningan hangat di tubuhmu."
+]
+},
+{
+"title": "Fase 3 — putaran kedua \"puputan\" dan meratakan ritme (2 mnt)",
+"steps": [
+"Jika kepalamu benar-benar jernih dan tidak pusing, mulai putaran kedua 20–25 tarikan dan embusan aktif lewat hidung dengan metronom rata yang sama.",
+"Jaga tulang dada dan bahu tetap stabil: hanya kubah diafragma, otot antarrusuk bawah, dan dinding perut yang bekerja.",
+"Akhiri putaran dengan satu tarikan dalam yang lembut dan embusan panjang yang mulus lewat hidung, lalu kembalikan napas ke pengaturan alaminya: jika beberapa detik napas menjadi hampir tak terasa dengan sendirinya, jangan campur tangan dan jangan kencangkan tenggorokan."
+]
+},
+{
+"title": "Fase 4 — putaran ketiga \"puputan\" dan mereda secara alami (2 mnt)",
+"steps": [
+"Periksa keadaanmu: jika sepenuhnya stabil, lakukan putaran ketiga 20–25 siklus (jika di putaran kedua sudah muncul kesemutan ringan di jari atau rasa berat di pelipis, lewati putaran aktif dan bernapaslah tenang).",
+"Jaga amplitudo yang sama dari siklus pertama sampai terakhir — jangan mempercepat di akhir atau memendekkan tarikan.",
+"Setelah embusan terakhir, ambil satu tarikan pemulihan yang lambat dan embusan panjang yang halus, rilekskan sepenuhnya perut dan telapak tangan di pahamu."
+]
+},
+{
+"title": "Fase 5 — keluar dalam diam dan kembali ke pertukaran gas normal (2 mnt)",
+"steps": [
+"Duduk benar-benar diam dengan mata tertutup selama dua menit penuh, biarkan pusat napas memulihkan ritme dan kedalaman tarikan yang biasa dengan sendirinya.",
+"Arahkan perhatian ke kehangatan di tengah badan, berat panggul di tumpuan, dan kontak kokoh kaki dengan lantai atau matras.",
+"Buka mata dengan lembut dan duduk beberapa saat lagi dengan pandangan tenang sebelum bangun."
+]
+}
+]
 },
 "rezkij-vydoh-zhivotom": {
 "title": "Embusan perut tajam berirama",
-"summary": "Dengan dada yang diam dan terbuka tenang, kamu melakukan tiga seri 30–50 embusan pendek dan cepat yang digerakkan perut."
+"summary": "Dengan dada yang diam dan terbuka tenang, kamu melakukan tiga seri 30–50 embusan pendek dan cepat yang digerakkan perut.",
+"phases": [
+{
+"title": "Fase 1 — mengatur dada yang diam dan perut yang bebas (2 mnt)",
+"steps": [
+"Tutup mata, tegakkan punggung, buka dan stabilkan dada dengan lembut, rilekskan sepenuhnya perut, rahang bawah, dan otot wajah.",
+"Letakkan satu telapak di perut bawah (tepat di bawah pusar) dan satu lagi di tengah dada, lalu lakukan 5–6 embusan pendek percobaan lewat hidung, dorong perut ke arah tulang belakang dan langsung lepaskan ke depan tanpa tarikan yang disengaja.",
+"Pastikan telapak di dada tetap diam, bahu tidak menyentak, dan di antara embusan perut benar-benar melunak — lalu kembalikan kedua telapak ke lutut."
+]
+},
+{
+"title": "Fase 2 — putaran pertama: 30–40 embusan dan keheningan bebas (2 mnt)",
+"steps": [
+"Ambil tarikan napas sebagian yang tenang ke perut dan lakukan 30–40 embusan pendek yang jelas lewat hidung dengan ritme rata sekitar satu denyut per detik, setiap kali melepas dinding perut sepenuhnya agar udara kembali secara pasif.",
+"Jangan mengerutkan hidung atau menegangkan tenggorokan: bunyi pendek udara lahir di ujung lubang hidung dari gerak diafragma di bawah, bukan dari himpitan di rongga hidung.",
+"Setelah embusan terakhir, ambil satu tarikan mulus yang tenang dan embusan penuh yang lembut, lalu lepaskan semua kendali selama satu menit istirahat dan cukup amati jeda ketenangan dan napas senyap yang muncul."
+]
+},
+{
+"title": "Fase 3 — putaran kedua: 35–50 embusan dan mengamati jeda (2 mnt)",
+"steps": [
+"Saat napas alami sudah benar-benar rata, lakukan putaran kedua 35–50 embusan perut berirama, menjaga sumbu tulang belakang dan bahu benar-benar diam.",
+"Perhatikan kehalusan utamanya: jika di siklus ketiga puluh terasa \"kurang udara\", kamu lupa merilekskan perut sepenuhnya di antara dorongan — buat pelepasannya sedikit lebih jelas, dan tarikan akan mengisi paru bawah dengan sendirinya.",
+"Akhiri putaran dengan embusan tenang dan lepaskan napas selama satu menit: sadari detik-detik keheningan alami saat tubuh belum ingin menarik napas, tapi jangan perpanjang keheningan ini dengan kemauan."
+]
+},
+{
+"title": "Fase 4 — putaran ketiga: ritme tepat tanpa bahu (2 mnt)",
+"steps": [
+"Periksa tidak ada pusing atau rasa berat di pelipis; jika keadaanmu rata dan jernih, lakukan putaran terakhir 35–50 embusan pendek dengan ritme bersih, stabil seperti metronom.",
+"Jaga wajah, kelopak mata, dan leher sepenuhnya tenang — semua kerja hanya ada di gerak pegas dinding perut depan.",
+"Setelah denyut terakhir, tarik napas lembut, embuskan mulus sampai akhir yang nyaman dan hentikan semua kerja aktif perut."
+]
+},
+{
+"title": "Fase 5 — pemulihan tenang dan keluar dengan jernih (2 mnt)",
+"steps": [
+"Tetap duduk diam dengan mata tertutup selama dua menit, biarkan napas memulihkan kedalaman dan ritme alaminya sendiri.",
+"Sadari rasa jernih yang sejuk di saluran hidung, ringan di sekitar dahi, dan hangat tenang di tengah perut.",
+"Rasakan berat panggul dan kakimu, buka mata dengan lembut dan jangan buru-buru bangun."
+]
+}
+]
 },
 "levostoronnee-dyhanie": {
 "title": "Tarikan menyejukkan lewat sisi kiri",
-"summary": "Dalam ketenangan malam kamu mengarahkan napas lewat jalur satu sisi yang tetap, yang membantu tubuh melambat."
+"summary": "Dalam ketenangan malam kamu mengarahkan napas lewat jalur satu sisi yang tetap, yang membantu tubuh melambat.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri di malam hari dan melepas nada hari (2 mnt)",
+"steps": [
+"Tutup mata, letakkan kedua telapak di paha dan ambil 6–8 tarikan alami yang tidak terburu-buru dan embusan lembut yang diperpanjang lewat kedua lubang hidung.",
+"Setiap embusan, sengaja lepaskan otot di sekitar mata, renggangkan gigi, jatuhkan berat bahu dan biarkan perut melunak.",
+"Periksa bahwa udara mengalir bebas di lubang hidung kiri dan angkat tangan kanan ke penopang yang disiapkan di bawah siku."
+]
+},
+{
+"title": "Fase 2 — rute satu arah tanpa jeda: masuk kiri, keluar kanan (2 mnt)",
+"steps": [
+"Tutup lubang hidung kanan dengan lembut memakai ibu jari dan ambil tarikan sejuk yang senyap lewat lubang hidung kiri selama 4 hitungan tanpa mengangkat bahu.",
+"Tutup lubang hidung kiri dengan jari manis, lepaskan yang kanan dan dengan mulus, tanpa mendorong, keluarkan udara lewat lubang hidung kanan selama 6–8 hitungan.",
+"Langsung tutup lagi lubang hidung kanan dan tarik napas lewat kiri selama 4 hitungan; ulangi 5–6 siklus tenang seperti ini tanpa jeda, menjaga jari tetap lembut dan hemat gerak."
+]
+},
+{
+"title": "Fase 3 — siklus kerja dengan jeda istirahat lembut setelah embusan (4 mnt)",
+"steps": [
+"Tutup lubang hidung kanan dan tarik napas tenang lewat kiri selama 4 hitungan.",
+"Ganti jari, buka lubang hidung kanan dan embuskan lewat sana perlahan dan tanpa putus selama 6 atau 8 hitungan, biarkan rusuk dan perut mengendap ke tengah sepenuhnya, tapi tanpa memeras.",
+"Di ujung embusan, tutup kedua lubang hidung dengan lembut (atau cukup hentikan aliran tanpa mengencangkan tenggorokan) selama 2–3 hitungan: beristirahat di titik bawah keheningan penuh ini selagi diafragma benar-benar rileks.",
+"Buka lubang hidung kiri dan biarkan tarikan 4 hitungan berikutnya masuk mulus dan senyap — jika tarikan pertama setelah jeda tajam dan rakus, jeda atau embusan terlalu panjang; pendekkan jeda menjadi 2 detik."
+]
+},
+{
+"title": "Fase 4 — memperlambat embusan dan jeda dengan senyap, tanpa usaha (3 mnt)",
+"steps": [
+"Jika siklus 4–8–2 terasa benar-benar bebas dan halus, biarkan jeda istirahat bawah melebar dengan lembut menjadi 3–4 hitungan (rasio 4–8–4), tanpa sedetik pun masuk ke lapar udara.",
+"Dengarkan kesejukan di saluran hidung kiri di setiap tarikan dan rasa berat tubuh yang tenggelam dalam ke panggul dan kaki selama setiap jeda bawah.",
+"Jaga tenggorokan terbuka dan perut lembut: jeda setelah embusan di sini bukan menahan kekosongan dengan kemauan, tapi buaian keheningan singkat di antara siklus."
+]
+},
+{
+"title": "Fase 5 — napas hidung bebas dan keheningan malam (1 mnt)",
+"steps": [
+"Akhiri siklus terakhir dengan embusan tenang di kanan dan jeda bawah yang singkat, lalu turunkan tangan kanan ke paha dengan mulus.",
+"Berhenti menghitung dan biarkan napas mengalir lewat kedua lubang hidung selama satu menit, beristirahat dalam keadaan senyap, sejuk, dan melambat sebelum membuka mata dengan lembut."
+]
+}
+]
 },
 "pauza-na-pustom-vydohe": {
 "title": "Jeda pada embusan kosong",
-"summary": "Tarikan tenang tanpa paksaan lewat hidung, embusan lembut yang penuh, dan kamu tinggal dalam jeda yang hening dengan paru kosong."
+"summary": "Tarikan tenang tanpa paksaan lewat hidung, embusan lembut yang penuh, dan kamu tinggal dalam jeda yang hening dengan paru kosong.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri di tumpuan kering dan embusan lembut (2 mnt)",
+"steps": [
+"Tutup mata dan selama satu setengah sampai dua menit bernapaslah lewat hidung sepenuhnya alami, tanpa memperdalam atau mempercepat tarikan.",
+"Sadari detik keheningan alami yang muncul sendiri di dasar setiap embusan biasa, sebelum tubuh meminta tarikan baru.",
+"Periksa bahwa perut, leher, dan pita suara tetap lembut, dan denyut nadimu rata dan tenang."
+]
+},
+{
+"title": "Fase 2 — putaran pertama jeda pendek setelah embusan (3 mnt)",
+"steps": [
+"Ambil tarikan biasa yang tenang lewat hidung (tanpa menelan udara ekstra sebagai cadangan) dan dengan mulus, tanpa memeras tetes terakhir dari paru, keluarkan embusan penuh yang tenang lewat hidung.",
+"Berhenti di dasar embusan dalam keheningan tubuh yang penuh: jangan kencangkan tenggorokan, jangan tarik perut kuat-kuat, jangan tegangkan wajah — cukup beristirahat dalam keheningan tanpa bernapas.",
+"Tunggu dorongan pertama yang jelas tapi masih lembut untuk menarik napas (gerak ringan diafragma atau permintaan tenang dari tubuh — biasanya antara 6–8 sampai 15–20 detik, tergantung kondisi awalmu) dan langsung, tanpa berjuang, biarkan tarikan mulus yang senyap masuk lewat hidung.",
+"Pastikan mengambil 3–4 napas pemulihan yang benar-benar bebas sampai ritme sepenuhnya rata, baru lanjut ke jeda berikutnya (tiga menit memberi sekitar 4–5 siklus tenang)."
+]
+},
+{
+"title": "Fase 3 — istirahat sela dengan napas bebas (2 mnt)",
+"steps": [
+"Hentikan penahanan sepenuhnya selama dua menit dan biarkan tubuh bernapas sesukanya.",
+"Amati berat punggung atau panggulmu di tumpuan, hangat di tanganmu, dan kepadatan dialog batin yang berubah-ubah.",
+"Periksa perasaanmu: tidak boleh ada rasa berat berdenyut di kepala, telinga berdenging, atau jantung berdebar."
+]
+},
+{
+"title": "Fase 4 — putaran kedua jeda sampai dorongan pertama diafragma (3 mnt)",
+"steps": [
+"Lanjutkan siklus tenang: tarikan biasa lewat hidung — embusan penuh yang mulus — jeda senyap tanpa bernapas tepat sampai dorongan diafragma pertama yang jelas.",
+"Selama jeda, jaga perhatian di pusat tubuh (ulu hati dan perut yang lembut), amati betapa tenangnya jantung berdetak dalam keheningan di sekitarnya.",
+"Akhiri setiap jeda dengan tarikan lembut yang beludru lewat hidung tanpa terengah, dan istirahat 3–4 napas biasa di antara putaran; jangan coba memperpanjang waktu dari putaran ke putaran."
+]
+},
+{
+"title": "Fase 5 — memulihkan ritme dan mengamati keheningan (2 mnt)",
+"steps": [
+"Lepaskan semua kendali napas dan tetap diam selama dua menit dengan mata tertutup.",
+"Sadari kejernihan perhatian yang tenang dan latar yang rata dan hangat di tubuh, lalu gerakkan jari dengan lembut, buka mata dan jangan buru-buru bangun."
+]
+}
+]
 },
 "pravostoronnee-dyhanie": {
 "title": "Tarikan menghangatkan lewat sisi kanan",
-"summary": "Napas mengalir tegas ke satu arah yang tetap, tanpa mengganti jalur dari siklus ke siklus."
+"summary": "Napas mengalir tegas ke satu arah yang tetap, tanpa mengganti jalur dari siklus ke siklus.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri di pagi hari dan memeriksa sisi kanan lega (2 mnt)",
+"steps": [
+"Tutup mata, biarkan tangan di paha dan ambil 6–8 napas tenang lewat kedua lubang hidung, memanjangkan tulang belakang dan melepas rahang serta perut.",
+"Periksa dengan lembut bagaimana udara melewati sisi kanan dan kiri hidung, dan atur hitungan detik yang rata di dalam.",
+"Angkat tangan kanan dengan penopang di bawah siku, tanpa menaikkan bahu atau memiringkan kepala ke arah jari."
+]
+},
+{
+"title": "Fase 2 — rute satu arah tanpa jeda: masuk kanan, keluar kiri (2 mnt)",
+"steps": [
+"Tutup lubang hidung kiri dengan lembut memakai jari manis dan ambil tarikan mulus yang senyap lewat lubang hidung kanan selama 4 hitungan, membuka perut dan rusuk bawah.",
+"Langsung tutup lubang hidung kanan dengan ibu jari, lepaskan yang kiri dan embuskan tenang lewat lubang hidung kiri selama 6–8 hitungan dalam satu aliran rata.",
+"Tutup lagi lubang hidung kiri dan tarik napas lewat kanan selama 4 hitungan; lakukan 5–6 siklus pengantar seperti ini tanpa jeda, membiasakan jari pada arah tunggal."
+]
+},
+{
+"title": "Fase 3 — siklus kerja dengan jeda lembut setelah tarikan (4 mnt)",
+"steps": [
+"Tutup lubang hidung kiri dan tarik napas mulus lewat kanan selama 4 hitungan (mengisi sekitar tiga perempat volume nyaman, tanpa memenuhi puncak paru berlebihan).",
+"Tutup kedua lubang hidung dengan lembut selama 4 hitungan: tarik dagu satu sentimeter ke arah leher, jaga pita suara dan wajah rileks, rasakan kehangatan tenang di tengah dada dan ulu hati.",
+"Buka lubang hidung kiri dan embuskan lewat sana perlahan dan benar-benar mulus selama 8 hitungan, bertahap melepas rusuk dan menarik perut menjelang akhir embusan.",
+"Tanpa jeda di bawah, tutup lagi lubang hidung kiri, buka yang kanan dan mulai tarikan berikutnya di kanan; lanjutkan lingkaran 4–4–8 yang terukur ini."
+]
+},
+{
+"title": "Fase 4 — ritme stabil dengan embusan kiri yang diperpanjang (3 mnt)",
+"steps": [
+"Jika siklus 4–4–8 mengalir mudah dan detik pertama embusan tetap benar-benar senyap, lebarkan hitungan dengan mulus menjadi 5–5–10 (tarik di kanan 5 detik, jeda lembut 5 detik, embus di kiri 10 detik), atau tetap tenang di 4–4–8.",
+"Jaga perhatian pada kontras antarsisi: aliran segar yang terkumpul masuk di kanan, menghangat lembut dalam jeda diam di dalam badan, dan keluar panjang dan tenang di kiri.",
+"Jika kamu merasakan sedikit saja ketegangan di pelipis atau tergesa di embusan, langsung kembali ke 4–4–8 atau pendekkan jeda menjadi 2 detik."
+]
+},
+{
+"title": "Fase 5 — melepas tangan dan memeriksa kesiagaan yang terkumpul (1 mnt)",
+"steps": [
+"Akhiri siklus terakhir dengan embusan penuh yang mulus lewat lubang hidung kiri dan turunkan tangan kanan ke paha dengan lembut.",
+"Bernapaslah bebas lewat kedua lubang hidung selama 40–60 detik, sadari kehangatan rata di tubuh, kepala jernih, dan kesiapan bertindak, lalu buka mata."
+]
+}
+]
 },
 "zvukovoj-rezonans-v-tishine": {
 "title": "Resonansi suara dengan indra tertutup",
-"summary": "Duduk tegak, kamu menutup lubang telinga dengan ibu jari dengan lembut dan bersenandung, mendengarkan resonansi di dalam."
+"summary": "Duduk tegak, kamu menutup lubang telinga dengan ibu jari dengan lembut dan bersenandung, mendengarkan resonansi di dalam.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan bunyi percobaan dengan tangan bebas (2 mnt)",
+"steps": [
+"Tutup mata, biarkan tangan beristirahat di paha dan ambil empat atau lima napas tenang yang alami lewat hidung, melepas bahu dan belakang kepala.",
+"Lakukan dua embusan dengungan percobaan tanpa mengangkat tangan (masing-masing 6–8 detik) untuk menemukan nada tengah atau tengah-rendah yang nyaman, di mana pangkal hidung, langit-langit mulut, dan sinus bergetar lembut tanpa menggelitik tenggorokan."
+]
+},
+{
+"title": "Fase 2 — menutup telinga dan kelopak mata dengan lembut: putaran siklus pertama (4 mnt)",
+"steps": [
+"Angkat tangan dengan siku longgar ke samping (atau bertumpu pada bantal tinggi di depan dada), dan tutup liang telinga dengan lembut dengan menekan katup kecil telinga memakai ujung ibu jari.",
+"Letakkan telunjuk dan jari tengah tanpa beban, seperti bulu, di alis dan kelopak mata atas yang tertutup, sama sekali tanpa menekan bola mata, dan biarkan jari manis dan kelingking cukup beristirahat di tulang pipi di samping hidung tanpa menyempitkan lubang hidung.",
+"Lakukan 5 sampai 6 siklus tanpa tergesa: tarikan tenang yang senyap lewat hidung — embusan dengungan yang mulus dan rata sampai akhir alaminya yang nyaman tanpa memeras sisa udara — dan satu napas biasa yang senyap dalam keheningan penuh di antara dengungan, untuk mendengar gemanya."
+]
+},
+{
+"title": "Fase 3 — menurunkan tangan dan mengistirahatkan bahu (2 mnt)",
+"steps": [
+"Lepaskan jari dari telinga dan wajah dengan mulus, turunkan tangan ke lutut atau paha tanpa membuka mata.",
+"Lepaskan berat bahu, tulang belikat, dan leher; amati rasa ruang akustik sekitar yang tiba-tiba melebar dan kehangatan halus di dalam wajah dan kepala."
+]
+},
+{
+"title": "Fase 4 — putaran dengungan kedua dengan jeda mendengar (2 mnt)",
+"steps": [
+"Tutup lagi katup telinga dengan lembut memakai ibu jari dan letakkan jari tanpa beban di alis dan kelopak mata tanpa menekan mata (jika bahu lelah, cukup tutup katup telinga dengan ibu jari atau telunjuk, siku ke bawah).",
+"Lakukan 3 sampai 5 embusan dengungan lagi yang rata dan beludru dengan volume sedang, membuat bunyi sedikit lebih pelan dan halus menjelang siklus terakhir dan mendengarkan baik-baik resonansi tulang di tengah kepala."
+]
+},
+{
+"title": "Fase 5 — keheningan gema, tanpa dengungan (2 mnt)",
+"steps": [
+"Setelah siklus terakhir, turunkan tangan ke paha dengan lembut, jaga mata tertutup dan tubuh benar-benar diam.",
+"Selama dua menit bernapaslah alami dan senyap, jaga perhatian di keheningan batin yang bersih yang tersisa di tempat getaran memudar, lalu berkedip perlahan dan buka mata."
+]
+}
+]
 },
 "dyhanie-s-zaderzhkami": {
 "title": "Napas dengan jeda",
-"summary": "Kamu duduk diam dan bernapas dengan hitungan: tarik, jeda, embus. Seluruh latihan ada di jeda itu."
+"summary": "Kamu duduk diam dan bernapas dengan hitungan: tarik, jeda, embus. Seluruh latihan ada di jeda itu.",
+"phases": [
+{
+"title": "Fase 1. Menenangkan diri (3 mnt)",
+"steps": [
+"Tutup mata. Selama dua atau tiga menit bernapaslah seperti biasa, tanpa menghitung. Rasakan tulang duduk di tumpuan, memanjang ke atas lewat ubun-ubun, lepaskan bahu dan wajah. Pastikan hidungmu lega dan kamu merasa hangat. Ucapkan hitungannya dalam hati: empat — delapan — delapan."
+]
+},
+{
+"title": "Fase 2. Tarikan — menyetel asupan yang mulus (2 mnt)",
+"steps": [
+"Tarik udara perlahan lewat hidung selama 4 hitungan. Mula-mula perut terisi lembut, lalu dada naik. Tanpa sentakan, seperti menuang air ke kendi."
+]
+},
+{
+"title": "Fase 3. Tahan — putaran pertama siklus 4–8–8 (3 mnt)",
+"steps": [
+"Hentikan napas dengan lembut dan tahan selama 8 hitungan. Jangan menjepit tenggorokan, jangan tegangkan bahu atau wajah — ini jeda, bukan perjuangan. Turunkan seluruh perhatian ke dasar tulang belakang. Di sana, cukup dengarkan: hangat, berat, denyut ringan, atau hening. Jangan mengarang apa pun — tunggu apa yang muncul dengan sendirinya. Aturan utama fase ini: dalam 8 detik tidak boleh ada lapar udara yang kuat, dan embusan di akhir harus tetap mulus. Jika kamu ingin mengembuskan dengan tergesa, penahanannya terlalu lama; pendekkan menjadi 6 atau 4."
+]
+},
+{
+"title": "Fase 4. Embusan — putaran kedua dengan aliran rata (3 mnt)",
+"steps": [
+"Tutup lubang hidung kanan dengan ibu jari kanan dan embuskan lewat kiri selama 8 hitungan. Jaga tenggorokan setengah tertutup — akan terdengar bunyi rendah yang rata, seperti bernapas ke kaca yang berembun. Perut tertarik ke dalam bertahap sejak awal embusan, bukan mendadak di akhir. Embusan adalah satu aliran rata yang tanpa putus. Jika jari di hidung mengganggumu, di sesi-sesi pertama cukup embuskan lewat hidung dan tambahkan lubang hidung kiri setelah posturnya mantap."
+]
+},
+{
+"title": "Fase 5. Ulangi dan keluar (2 mnt)",
+"steps": [
+"Ulangi siklusnya. Setelah empat sampai enam kali, kembali ke napas biasa selama satu menit dan duduk dengan mata tertutup. Sadari apa yang berubah di napas dan di kepalamu.",
+"Setelah 4:8:8 menjadi mudah, tradisi mengenal bentuk yang lebih penuh, 4:16:8 (tarik 4, tahan 16, embus 8). Kamu beralih ke sana bukan \"dengan kemauan\", tapi saat penahanan 8 hitungan sudah mudah dan embusan tetap halus. Praktisi berpengalaman dalam teks-teks ini juga menggambarkan penahanan \"murni\" yang spontan tanpa tarikan atau embusan yang disengaja — tapi ini bukan tujuan atau tugas; menurut tradisi, ia datang sendiri setelah latihan panjang."
+]
+}
+]
 },
 "stupenchatoe-dyhanie": {
 "title": "Napas bertangga",
-"summary": "Alih-alih satu tarikan atau embusan utuh, kamu membagi napas menjadi tiga atau empat anak tangga sama panjang dengan jeda kecil."
+"summary": "Alih-alih satu tarikan atau embusan utuh, kamu membagi napas menjadi tiga atau empat anak tangga sama panjang dengan jeda kecil.",
+"phases": [
+{
+"title": "Fase 1 — meluruskan postur dan ritme dasar (2 mnt)",
+"steps": [
+"Tutup mata dan selama satu menit amati napas alami lewat hidung, tanpa membetulkan apa pun.",
+"Rasakan tiga tingkat volume napas: rusuk samping bawah yang melebar lembut, bagian tengah dada yang meluas, dan tulang dada atas yang sedikit terangkat di bawah tulang selangka.",
+"Periksa tenggorokan pada peralihan biasa dari tarikan ke embusan: ingat rasa pita suara yang terbuka dan senyap tanpa bunyi klik atau terkunci."
+]
+},
+{
+"title": "Fase 2 — menarik napas bertahap dengan embusan rata (4 mnt)",
+"steps": [
+"Setelah embusan tenang, ambil sepertiga pertama tarikan lewat hidung ke rusuk bawah (sekitar 2 detik) dan hentikan gerakan dengan lembut selama 2 detik, menjaga rusuk tetap terbuka tanpa mengencangkan tenggorokan.",
+"Tambahkan sepertiga kedua tarikan ke tengah dada (2 detik) dan berhenti lagi 2 detik dalam jeda yang tenang dan jernih.",
+"Bawa sepertiga terakhir tarikan ke rusuk atas dan area di bawah tulang selangka tanpa mengangkat bahu (2 detik), tinggal dalam berhenti lembut dua detik di puncak, tanpa mengisi sampai batas.",
+"Lepaskan udara dalam satu embusan hidung yang menyatu, rata, dan senyap dari atas ke bawah selama 6–8 detik; jika merasa sedikit saja lelah setelah satu siklus, tambahkan satu napas bebas biasa sebelum siklus bertingkat berikutnya."
+]
+},
+{
+"title": "Fase 3 — tarikan rata dan embusan bertahap (4 mnt)",
+"steps": [
+"Ambil satu tarikan utuh yang mulus dan senyap lewat hidung dari bawah ke atas selama 5–6 detik, membuka dada merata tanpa sentakan.",
+"Embuskan sepertiga pertama volume dari dada atas (2 detik) dan hentikan aliran dengan lembut selama 2 detik, menjaga wajah, rahang, dan pita suara rileks.",
+"Embuskan sepertiga kedua dari tengah dada (2 detik), berhenti lagi dalam jeda mikro dua detik yang senyap tanpa membungkukkan tulang belakang.",
+"Lepaskan tenang sepertiga udara yang tersisa sampai perut bawah turun lembut dan alami, beristirahat sedetik dan ambil lagi tarikan utuh yang mulus; selingi siklus kerja dengan napas biasa sesuai kebutuhan."
+]
+},
+{
+"title": "Fase 4 — siklus bertingkat dua arah (3 mnt)",
+"steps": [
+"Gabungkan kedua sisi menjadi satu pola terukur: tiga langkah tarikan lembut dengan berhenti dua detik dari bawah ke atas, dan tiga langkah embusan yang sama lembutnya dari atas ke bawah.",
+"Pastikan setiap bagian berikutnya dimulai tanpa dorongan atau terengah — bunyi udara di lubang hidung tetap nyaris tak terdengar dan beludru.",
+"Kurangi kedalaman asupan keseluruhan jika kamu merasakan ketegangan di leher atau pelipis: ketepatan dan kemudahan jeda mikro lebih penting dari besarnya tarikan."
+]
+},
+{
+"title": "Fase 5 — melepas hitungan dan napas senyap (1 mnt)",
+"steps": [
+"Berhenti membagi napas menjadi langkah-langkah dan lepaskan hitungan batin sepenuhnya.",
+"Duduk diam satu menit dengan mata tertutup, amati betapa rata, panjang, dan bebasnya tarikan dan embusan biasa dengan sendirinya, lalu buka mata dengan lembut."
+]
+}
+]
 },
 "ciklicheskoe-dyhanie-s-pauzoj": {
 "title": "Napas dalam bersiklus dengan jeda setelah embusan",
-"summary": "Berbaring telentang di matras kering atau kasur, kamu melewati tiga putaran jelas napas dalam yang berakhir dengan jeda setelah embusan."
+"summary": "Berbaring telentang di matras kering atau kasur, kamu melewati tiga putaran jelas napas dalam yang berakhir dengan jeda setelah embusan.",
+"phases": [
+{
+"title": "Fase 1 — berbaring di permukaan yang kering (2 mnt)",
+"steps": [
+"Sebarkan berat belakang kepala, tulang belikat, punggung bawah, dan kaki di matras atau kasur, periksa bahwa tak ada apa pun di sekitarmu yang akan mengganggu istirahat penuh.",
+"Letakkan satu telapak di perut dan satu lagi di tengah dada, untuk merasakan gelombang pengisian dua langkah.",
+"Sepakati dengan dirimu aturan utama ketiga putaran: jeda ditahan hanya sampai dorongan jelas pertama untuk menarik napas, tanpa memaksa dengan kemauan."
+]
+},
+{
+"title": "Fase 2 — putaran pertama: rangkaian napas, jeda setelah embusan, dan napas pemulihan (4 mnt)",
+"steps": [
+"Ambil 25–30 napas dalam yang tersambung dalam gelombang (lewat hidung atau mulut sedikit terbuka): tarikan mengisi mulus mula-mula perut, lalu dada sampai penuh yang nyaman, dan embusan cukup lepas sendiri, tanpa tegang dan tanpa memeras udara sampai habis (menyisakan sedikit volume alami).",
+"Di napas ke-25–30, keluarkan embusan bebas dengan tenang, tutup mulut, rilekskan sepenuhnya perut, bahu, dan tenggorokan, dan tinggal dalam jeda senyap tanpa bernapas — cukup dengarkan denyut dan keheningan di tubuh sampai kedutan diafragma pertama yang jelas atau keinginan menarik napas.",
+"Pada dorongan pertama, ambil satu tarikan penuh yang mulus, tahan udara dengan lembut selama 15 detik tanpa menegangkan leher dan pelipis (pita suara tidak terjepit, wajah rileks) lalu embuskan dengan tenang."
+]
+},
+{
+"title": "Fase 3 — putaran kedua: gelombang rata dan keheningan tenang jeda (4 mnt)",
+"steps": [
+"Ambil dua napas biasa dan masuk ke rangkaian kedua 25–30 napas dalam seperti gelombang dengan embusan yang dilepas lembut dan pasif, menjaga tempo sedang yang tak terputus.",
+"Setelah embusan bebas terakhir, berhenti lagi dalam keheningan otot penuh: jika merasakan kesemutan atau hening yang berdenging ringan di jari, telapak, atau wajah, catat dengan tenang sebagai respons normal terhadap pergeseran pertukaran gas.",
+"Pada kontraksi lembut pertama diafragma atau saat menelan, ambil tenang satu tarikan pemulihan penuh, tahan 15 detik dengan bahu rileks dan lepaskan embusan dengan mulus."
+]
+},
+{
+"title": "Fase 4 — putaran ketiga: tanpa mengejar detik (3 mnt)",
+"steps": [
+"Lakukan rangkaian ketiga 25–30 tarikan dalam dan embusan bebas; jika kesemutan atau ringan di kepala sudah kuat, pendekkan rangkaian menjadi 20 napas tenang lewat hidung.",
+"Pada embusan bebas terakhir, masuk ke jeda senyap terakhir tanpa membandingkan panjangnya dengan putaran sebelumnya, dan keluar tepat pada permintaan tenang pertama dari tubuh.",
+"Akhiri putaran dengan tarikan penuh yang mulus, penahanan lima belas detik yang lembut tanpa tekanan di kepala, dan embusan panjang yang rileks."
+]
+},
+{
+"title": "Fase 5 — meratakan napas dan kembali ke tumpuan tubuh (2 mnt)",
+"steps": [
+"Lepaskan semua kendali napas dan berbaring diam telentang, biarkan ritme hidung alami dan keseimbangan gas pulih dengan tenang.",
+"Rasakan tumpuan kokoh di bawah tulang belikat dan panggul, gerakkan jari tangan dan kaki, buka mata dan lihat sekeliling ruangan.",
+"Berguling ke samping, berbaring di sana beberapa detik, dan hanya saat benar-benar stabil, duduklah perlahan."
+]
+}
+]
 },
 "poperechnoe-dyhanie-s-pauzoj": {
 "title": "Napas bergantian dengan jeda (1:2:2)",
-"summary": "Duduk tegak, kamu menutup lubang hidung dengan jari tangan kanan dengan lembut dan bernapas bergantian kiri dan kanan."
+"summary": "Duduk tegak, kamu menutup lubang hidung dengan jari tangan kanan dengan lembut dan bernapas bergantian kiri dan kanan.",
+"phases": [
+{
+"title": "Fase 1 — meluruskan postur dan memeriksa saluran hidung (2 mnt)",
+"steps": [
+"Tutup mata, biarkan kedua tangan di paha dan ambil 6–8 napas tenang yang alami lewat kedua lubang hidung, melepas rahang bawah, lidah, dan otot perut.",
+"Sadari asimetri alaminya: lubang hidung mana yang saat ini meloloskan aliran lebih lebar dan sejuk saat menarik napas, dan mana yang bernapas sedikit lebih sempit dan hangat.",
+"Luruskan tulang belakang dengan lembut dari tulang duduk sampai ubun-ubun dan atur metronom batin yang senyap sekitar satu detik per hitungan."
+]
+},
+{
+"title": "Fase 2 — berganti sisi secara rata tanpa jeda (2 mnt)",
+"steps": [
+"Angkat tangan kanan dengan penopang di bawah siku, tutup lubang hidung kanan dengan lembut memakai ibu jari dan ambil tarikan tenang lewat kiri selama 4 hitungan.",
+"Tutup lubang hidung kiri dengan jari manis, lepaskan yang kanan dan embuskan mulus lewat kanan selama 6–8 hitungan tanpa menahan di puncak.",
+"Tarik napas lewat lubang hidung kanan yang sama selama 4 hitungan dan embuskan lewat kiri selama 6–8 hitungan; lakukan 3 putaran pengantar lembut seperti ini, membiasakan kerja jari yang senyap."
+]
+},
+{
+"title": "Fase 3 — putaran kerja dengan jeda 4–8–8 (5 mnt)",
+"steps": [
+"Mulai siklus utama: tarik napas lewat lubang hidung kiri selama 4 hitungan, mula-mula mengisi perut bawah, lalu rusuk bawah tanpa mengangkat tulang selangka.",
+"Tutup kedua lubang hidung dengan lembut selama 8 hitungan: di dalam, pita suara tetap terbuka dan rileks; udara ditahan hanya oleh tonus tenang rusuk dan jari di sisi hidung.",
+"Buka lubang hidung kanan dan keluarkan udara dalam satu aliran senyap tanpa putus selama 8 hitungan; jika udara menyembur dengan dorongan di detik pertama, pendekkan jeda menjadi 6 hitungan.",
+"Langsung tarik napas lewat lubang hidung kanan selama 4 hitungan, tahan jeda lembut selama 8 hitungan dan embuskan rata lewat kiri selama 8 hitungan — itu satu putaran lengkap; lanjutkan putaran tanpa tergesa."
+]
+},
+{
+"title": "Fase 4 — memperdalam ritme ke 5–10–10, atau tetap mantap di 4–8–8 (4 mnt)",
+"steps": [
+"Nilai kualitas embusan: jika setelah jeda delapan detik embusan mengalir benar-benar senyap dan tanpa sesak sedikit pun, beralihlah mulus ke hitungan 5–10–10 (tarik 5, jeda 10, embus 10).",
+"Jika di 5–10–10 muncul sedikit saja ketegangan di dahi, leher, atau perut, langsung kembali ke rasio 4–8–8 — kebersihan dan kemulusan aliran lebih penting dari panjangnya angka.",
+"Selama setiap jeda, jaga perhatian di pusat dada yang diam dan lepaskan kulit wajah, biarkan keheningan antara tarikan dan embusan menjadi tumpuan yang mantap."
+]
+},
+{
+"title": "Fase 5 — melepas tangan dan mengamati simetri dengan senyap (2 mnt)",
+"steps": [
+"Akhiri putaran saat ini dengan embusan penuh yang tenang lewat lubang hidung kiri dan turunkan tangan kanan dengan mulus ke lutut atau paha.",
+"Berhenti menghitung dan lepaskan semua kendali napas: biarkan udara masuk dan keluar lewat kedua lubang hidung sekaligus.",
+"Sadari rasa aliran penuh yang simetris di saluran hidung dan kejernihan perhatian yang diam sebelum membuka mata dengan lembut."
+]
+}
+]
 },
 "shipyaschee-dyhanie": {
 "title": "Napas berdesis dengan tenggorokan menyempit",
-"summary": "Kamu bernapas hanya lewat hidung dengan bibir tertutup, menyempitkan celah suara dengan lembut hingga terdengar bunyi lembut seperti ombak."
+"summary": "Kamu bernapas hanya lewat hidung dengan bibir tertutup, menyempitkan celah suara dengan lembut hingga terdengar bunyi lembut seperti ombak.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan menemukan penyempitan lembut saat embusan (3 mnt)",
+"steps": [
+"Tutup mata dan bernapaslah biasa selama satu menit, melepas bahu, perut, dan pangkal lidah.",
+"Untuk menemukan posisi laring yang tepat, selama 2–3 embusan renggangkan bibir sedikit dan embuskan dengan bunyi bisikan hangat yang pelan \"haaa\", seolah meniup lembut ke cermin dingin, sadari penyempitan ringan jauh di tenggorokan.",
+"Sekarang tutup bibir dan jaga posisi laring lembut yang persis sama sambil mengeluarkan udara lewat hidung: bunyi desis yang rata dan beludru tetap di dalam tenggorokan saat embusan, sementara tarikan untuk sementara tetap biasa dan senyap."
+]
+},
+{
+"title": "Fase 2 — membawa desis pelan ke tarikan dan embusan (3 mnt)",
+"steps": [
+"Dengan penyempitan halus pita suara yang sama, tambahkan desir desis yang lembut juga pada tarikan lewat hidung (tarikan wajarnya terdengar sedikit lebih tinggi, embusan sedikit lebih rendah dan hangat).",
+"Periksa di mana bunyi lahir: tidak boleh ada mendengus di lubang hidung dan cuping hidung tidak boleh tertarik — saluran hidung sepenuhnya rileks dan lebar, dan katup lembut hanya bekerja jauh di tenggorokan di pangkal leher.",
+"Haluskan alirannya: hilangkan anak tangga, sentakan di awal tarikan, dan semburan udara mendadak di awal embusan."
+]
+},
+{
+"title": "Fase 3 — benang bunyi tanpa putus dengan panjang rata (5 mnt)",
+"steps": [
+"Atur ritme tenang yang tidak tergesa tanpa hitungan ketat (kira-kira 5–6 detik untuk tarikan dan 6–8 detik untuk embusan) dan dengarkan tekstur bunyi yang tanpa putus di setiap siklus dari detik pertama sampai terakhir.",
+"Saat tarikan, rasakan aliran tipis melebarkan rusuk bawah dan samping dengan mulus ke luar dan ke atas; saat embusan, biarkan rusuk dan perut mengendap lembut ke tengah tanpa menekan.",
+"Jika pikiran membawa perhatianmu pergi, jangan memarahi diri — cukup kembalikan pendengaran ke tengah bunyi desis, periksa apakah volumenya tetap rata, seperti pita yang mulus."
+]
+},
+{
+"title": "Fase 4 — menghaluskan bunyi dan mengamati ia mereda alami (3 mnt)",
+"steps": [
+"Buat bunyi desis setengah lebih pelan dan halus, kurangi usaha otot di laring menjadi sentuhan sutra yang nyaris tak terasa.",
+"Sadari bagaimana, saat tubuh tenang, volume napas mengecil dengan sendirinya, dan di puncak tarikan dan terutama di dasar setelah embusan muncul detik-detik keheningan penuh yang alami dan tak dipaksa.",
+"Sama sekali jangan menahan jeda ini dengan sengaja atau mengunci tenggorokan: cukup istirahatkan perhatian di jendela-jendela keheningan spontan ini selama tubuh belum ingin memulai tarikan berikutnya."
+]
+},
+{
+"title": "Fase 5 — melepas tenggorokan dan keluar dengan tenang (1 mnt)",
+"steps": [
+"Buka dan rilekskan pita suara sepenuhnya, telan dengan lembut bila perlu dan biarkan napas masuk ke mode alami yang benar-benar senyap.",
+"Duduk setengah menit dalam keheningan batin yang diam, sadari kontras antara bunyi tadi dan ketenangan tanpa bunyi sekarang, lalu buka mata dengan lembut."
+]
+}
+]
 },
 "umenshennoe-tihoe-dyhanie": {
 "title": "Napas pelan yang dikurangi dan jeda kontrol",
-"summary": "Kamu duduk tegak dan bernapas hanya lewat hidung dalam mode sehening dan sehemat mungkin."
+"summary": "Kamu duduk tegak dan bernapas hanya lewat hidung dalam mode sehening dan sehemat mungkin.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan pengukuran jeda kontrol pertama (3 mnt)",
+"steps": [
+"Duduk benar-benar tenang selama satu setengah menit dengan mulut tertutup, melepas rahang, bahu, dan dinding depan perut, sampai napas mencapai tingkat latarnya yang biasa.",
+"Setelah embusan biasa yang dangkal (tidak sengaja mengembuskan sampai habis), jepit cuping hidung dengan lembut memakai dua jari dan lihat detiknya.",
+"Tahan jeda ini hanya sampai sinyal ringan pertama dari tubuh — kedutan diafragma yang nyaris tak terasa di bawah telapak atau keinginan pertama untuk menelan — dan langsung lepaskan hidung: tanda pengukuran benar adalah tarikan pertama setelah jeda tetap sesenyap dan sekecil sebelumnya."
+]
+},
+{
+"title": "Fase 2 — gelombang pertama napas dikurangi lewat relaksasi (5 mnt)",
+"steps": [
+"Mulai kurangi volume tiap tarikan dengan lembut sekitar 15–20 persen: bayangkan sehelai bulu tipis di bawah lubang hidung yang tidak boleh bergerak, baik saat tarikan maupun embusan.",
+"Capai volume kecil bukan dengan mengencangkan dada tapi dengan melunakkan sepenuhnya perut, bahu, dan otot antarrusuk — embusan menyelinap pergi dengan senyap sendiri, dan tarikan berikutnya mengambil sedikit lebih sedikit udara dari yang diminta kebiasaan.",
+"Jaga rasa \"sedikit lapar udara\" yang rata dan lembut (sekitar 3 dari 10: kamu ingin bernapas sedikit lebih dalam, tapi bisa duduk tenang dalam keadaan ini bermenit-menit tanpa cemas).",
+"Jika pusat napas \"jebol\" dan kamu ingin menelan udara, tarikan terlalu banyak dikurangi; ambil tenang satu tarikan yang sedikit lebih bebas lewat hidung dan kembali ke pengurangan yang sangat ringan dan nyaris tak terasa."
+]
+},
+{
+"title": "Fase 3 — istirahat dengan napas hidung alami (2 mnt)",
+"steps": [
+"Lepaskan pengurangan yang disengaja dan biarkan tubuh bernapas lewat hidung sesukanya saat ini, tanpa mencampuri kedalaman atau ritme.",
+"Sadari penanda tubuh yang berubah: jari lebih hangat, kelembapan lembut di mulut, aliran udara lebih bebas di hidung."
+]
+},
+{
+"title": "Fase 4 — gelombang kedua sedikit lapar udara (3 mnt)",
+"steps": [
+"Lepaskan lagi tonus diafragma dengan lembut dan ubah napas menjadi tetesan hidung yang senyap, nyaris tak terlihat dari luar, dengan rasa nyaman yang sama berupa sedikit keinginan bernapas lebih penuh.",
+"Periksa wajah, leher, dan punggung bawahmu: makin lembut otot badan, makin sedikit oksigen yang dipakai tubuh dan makin tenang napas senyap diterima."
+]
+},
+{
+"title": "Fase 5 — mengukur jeda kontrol lagi dan keluar (2 mnt)",
+"steps": [
+"Biarkan napas merata dengan tenang selama 40–50 detik tanpa kendali, lalu setelah embusan lembut biasa ukur lagi jeda kontrol yang nyaman sampai sinyal ringan pertama diafragma.",
+"Lepaskan hidung agar tarikan pertama kembali lewat dengan senyap dan tanpa sentakan, catat perbedaan dari pengukuran pagi atau awal tanpa menilai, dan kembali tenang ke harimu dengan mulut tertutup lembut."
+]
+}
+]
 },
 "dvizhenie-na-fazah-dyhaniya": {
 "title": "Gerak selaras dengan napas",
-"summary": "Sambil duduk kamu melakukan tiga rangkaian sederhana yang simetris untuk lengan dan dada, mencocokkan tiap lintasan dengan fase napas."
+"summary": "Sambil duduk kamu melakukan tiga rangkaian sederhana yang simetris untuk lengan dan dada, mencocokkan tiap lintasan dengan fase napas.",
+"phases": [
+{
+"title": "Fase 1 — mengatur sumbu dan napas empat ketukan yang bebas (3 mnt)",
+"steps": [
+"Duduk diam dengan telapak di lutut, selama satu menit amati tarikan dan embusan biasa lewat hidung, lepaskan kekakuan di bahu dan rahang.",
+"Selama dua menit ratakan ketukan napas dengan lembut tanpa menggerakkan tangan: tarikan mulus 4 hitungan dari perut ke rusuk tengah — jeda terbuka yang lembut dua detik tanpa mengencangkan tenggorokan — embusan panjang yang rata 6 hitungan (udara boleh berdesir samar jauh di tenggorokan) — titik istirahat satu detik sebelum tarikan baru."
+]
+},
+{
+"title": "Fase 2 — rangkaian pertama: membuka dada dan mengumpulkan ke tengah (5 mnt)",
+"steps": [
+"Angkat tangan di depan dada bawah, telapak saling berhadapan, seolah memegang balon kecil, siku turun lembut, bahu tidak terangkat.",
+"Tepat bersama sepersekian detik pertama tarikan (4 hitungan), buka lengan secara simetris ke samping setinggi tengah dada dengan mulus, putar telapak ke luar dan atas dan renggangkan tulang dada serta rusuk samping dengan lembut: gerakan lengan harus berakhir tepat di sepersekian detik terakhir tarikan.",
+"Dalam jeda lembut dua detik, tinggal dalam bentuk terbuka yang hidup tanpa melengkungkan punggung bawah dan tanpa mengencangkan pita suara, rasakan keluasan di antara telapak dan di tengah dada.",
+"Tepat bersama sepersekian detik pertama embusan (6 hitungan), mulai kembalikan lengan dengan mulus dalam lengkung ke tengah dada, bulatkan tulang belikat dengan lembut dan kumpulkan rusuk sehingga telapak berhenti saling berhadapan tepat saat embusan habis; istirahat sedetik dalam hening dan ulangi siklus tanpa tergesa (sekitar 16–18 siklus terukur per fase)."
+]
+},
+{
+"title": "Fase 3 — rangkaian kedua: mengangkat lengan vertikal dan menurunkannya mulus (5 mnt)",
+"steps": [
+"Turunkan tangan di samping paha, ujung jari ke bawah. Tepat saat tarikan dimulai (4 hitungan), gerakkan lengan yang lurus tapi sikunya lembut ke samping dalam lengkung lebar ke atas kepala, telapak saling berhadapan, isi udara bergantian ke perut, rusuk samping, dan dada atas (bahu tidak menjepit leher).",
+"Di puncak tarikan satukan ujung jari atau jaga telapak sejajar di atas ubun-ubun dan berhenti 2 detik dalam jeda terbuka, rasakan seluruh garis vertikal meregang dari tulang duduk sampai ujung jari.",
+"Tepat saat embusan panjang dimulai (6 hitungan), putar telapak ke bawah dan perlahan, seolah meratakan air yang kental di depan wajah, dada, dan perut, turunkan tangan sepanjang garis tengah sampai ke lutut atau paha, sehingga menyentuh tumpuan tepat dengan tetes terakhir embusan; istirahat sedetik dan mulai siklus baru (jika bahu lelah, setiap 4 siklus istirahat dua napas bebas dengan tangan di lutut)."
+]
+},
+{
+"title": "Fase 4 — rangkaian ketiga: regangan diagonal lembut dengan jeda istirahat (3 mnt)",
+"steps": [
+"Dari tangan di tengah dada, saat tarikan (4 hitungan) buka lengan dengan mulus ke depan dan ke luar-atas sekitar empat puluh lima derajat, telapak ke atas, angkat tulang dada dengan lembut tanpa mendongakkan kepala.",
+"Dalam jeda dua detik, rasakan dengan tenang tumpuan diagonal dari panggul lewat rusuk yang terbuka sampai telapak yang terbuka, dengan tenggorokan benar-benar lembut.",
+"Pada embusan panjang enam detik, tekuk siku dengan mulus dan turunkan telapak lewat tengah tubuh tepat ke perut bawah (satu telapak di atas yang lain di bawah pusar), kumpulkan seluruh berat dan perhatian ke pusat bawah tepat di akhir embusan dan istirahat 2 detik dalam hening tenang pada embusan kosong yang lembut sebelum putaran berikutnya."
+]
+},
+{
+"title": "Fase 5 — duduk diam dan mendengarkan ritme yang tersisa (2 mnt)",
+"steps": [
+"Biarkan telapak beristirahat tenang di lutut atau perut bawah, tutup mata dan hentikan sepenuhnya menghitung dan mengendalikan napas.",
+"Selama dua menit duduk dalam diam penuh, dengarkan dengung halus kehangatan di telapak dan bahu dan amati napas mengalir pelan, senyap, dan utuh dengan sendirinya, lalu buka mata dengan lembut."
+]
+}
+]
 },
 "pauza-mezhdu-vdohom-i-vydohom": {
 "title": "Titik balik antara tarikan dan embusan",
-"summary": "Setiap napas alami seperti bandul bebas: sebelum satu gerak berubah menjadi yang lain, ada sekejap diam."
+"summary": "Setiap napas alami seperti bandul bebas: sebelum satu gerak berubah menjadi yang lain, ada sekejap diam.",
+"phases": [
+{
+"title": "Fase 1 — melepas kendali napas (3 mnt)",
+"steps": [
+"Di menit-menit pertama jangan mencari apa pun di tepi siklus — cukup biarkan tubuh bernapas sebagaimana ia bernapas sendiri saat istirahat, entah napasnya kini pendek, panjang, atau sedikit tidak rata.",
+"Sadari dan lepaskan dengan lembut kebiasaan \"membantu\" prosesnya: begitu kamu mendapati dirimu sedikit memanjangkan tarikan atau mendorong embusan dengan otot perut, hilangkan usaha berlebih itu.",
+"Rasakan dua wilayah fisik gelombang napas: pelebaran lembut jauh di dada dan perut, dan larutnya aliran hangat yang diembuskan dengan senyap di udara beberapa sentimeter di depan ujung hidung."
+]
+},
+{
+"title": "Fase 2 — titik balik atas dan bawah (6 mnt)",
+"steps": [
+"Ikuti tarikan alami dengan perhatian sampai ujungnya dan sadari dengan halus momen kecil di puncak: tarikan sudah selesai sendiri, dan embusan belum mulai.",
+"Jangan tahan puncak ini dengan tenggorokan atau rusuk — biarkan embusan mengalir bebas sampai akhir alaminya di ruang depan lubang hidung, dan dengan kelembutan yang sama saksikan titik istirahat bawah, di mana embusan sudah sepenuhnya padam dan dorongan tarikan baru baru matang jauh di dalam.",
+"Jika kamu sadar tanpa sengaja \"menahan\" jeda agar lebih jelas terlihat, langsung rilekskan tenggorokan: biarkan jeda mikro berlangsung setengah detik atau dua detik — tepat selama tubuh sendiri memutuskan.",
+"Terus sambut setiap balikan atas dan bawah dengan rasa ingin tahu yang ringan dan tidak mencengkeram, sadari bagaimana napas sendiri makin halus dan senyap dari mendengarkan yang begitu cermat."
+]
+},
+{
+"title": "Fase 3 — celah hening di antara dua pikiran (6 mnt)",
+"steps": [
+"Sambil menjaga titik balik napas yang lembut di tepi perhatian, sadari apa yang terjadi pada saat yang sama dengan aliran komentar dan gambaran batin.",
+"Sadari: tepat di puncak tarikan dan terutama di dasar tenang embusan yang selesai, komentator batin diam sejenak — satu pikiran sudah selesai dan pergi, dan yang berikutnya belum terbentuk.",
+"Jangan melawan pikiran yang muncul atau mengusirnya: cukup pindahkan minatmu dari isi kalimat ke celah jernih dan senyap di antaranya, yang bertepatan dengan titik istirahat bandul napas.",
+"Saat napas sendiri menjadi nyaris tak terasa dan jendela-jendela senyap merata, cukup beristirahat dalam keheningan jernih dan waspada di antara gerakan ini."
+]
+},
+{
+"title": "Fase 4 — kehadiran luas dan keluar (3 mnt)",
+"steps": [
+"Lepaskan bidikan halus ke titik balik dan perluas perhatian ke seluruh tubuh yang duduk dan volume suara ruangan di sekitarmu.",
+"Sadari bagaimana keheningan tenang yang ditemukan di celah mikro kini terasa seperti latar bersama yang rata, tempat napas dan suara terjadi tanpa saling mengganggu.",
+"Biarkan tubuh mengambil satu atau dua napas alami yang sedikit lebih penuh, gerakkan jari dengan lembut, buka mata dengan tenang dan jangan buru-buru bangun di setengah menit pertama."
+]
+}
+]
 },
 "teplo-v-centre-zhivota": {
 "title": "Menahan hangat di tengah perut",
-"summary": "Setelah embusan yang tenang dan melepas, kamu menarik napas lembut dan penuh ke perut bawah dan mengistirahatkan perhatian di sana sebagai kehangatan."
+"summary": "Setelah embusan yang tenang dan melepas, kamu menarik napas lembut dan penuh ke perut bawah dan mengistirahatkan perhatian di sana sebagai kehangatan.",
+"phases": [
+{
+"title": "Fase 1 — meluruskan vertikal dan membebaskan embusan (3 mnt)",
+"steps": [
+"Tutup mata dan selama satu menit periksa sumbu tubuh dari tulang duduk sampai ubun-ubun: lepaskan bahu, rahang, dan kulit dahi, pindahkan rasa berat ke bawah — ke panggul dan dasar perut.",
+"Lakukan tiga siklus pembersihan yang tenang lewat hidung: tarikan alami yang rata dan embusan panjang tanpa tergesa sampai perut kosong dengan lembut, seolah melepaskan udara hangat yang pengap dan ketegangan berlebih hari ini.",
+"Turunkan perhatian ke pusat tiga atau empat jari di bawah pusar (sedikit lebih dalam dari dinding depan perut, lebih dekat ke sumbu tengah panggul) dan cukup tinggal di sana dengan napas bebas selama setengah menit."
+]
+},
+{
+"title": "Fase 2 — mempelajari bentuk lembut sebuah wadah di perut bawah (4 mnt)",
+"steps": [
+"Mulai tarikan yang mulus dan senyap lewat hidung (selama 4–5 detik), arahkan pengembangan bukan ke atas ke tulang selangka tapi ke bawah: kubah diafragma turun lembut, perut bawah dan sisi pinggang membulat sampai sekitar 70–75% volume, tanpa mengisi dada berlebihan.",
+"Di akhir tarikan tambahkan dengan lembut tonus-lawan ringan dasar panggul dari bawah (usaha 15–20%), sehingga tekanan napas dari atas dan tumpuan lembut dari bawah bertemu dalam \"wadah\" bulat yang elastis di bawah pusar.",
+"Tahan jeda tenang ini hanya 4–6 detik dengan tenggorokan benar-benar terbuka dan tak terjepit serta wajah lembut, lalu lepaskan dulu dasar panggul dengan mulus dan keluarkan embusan panjang yang rata lewat hidung.",
+"Istirahat dua napas bebas biasa di antara siklus percobaan, periksa bahwa tak ada ketegangan sedikit pun di pelipis atau leher."
+]
+},
+{
+"title": "Fase 3 — rangkaian utama jeda wadah yang sedang (6 mnt)",
+"steps": [
+"Lakukan rangkaian siklus kerja yang terukur dengan istirahat wajib (satu atau dua napas bebas di antara tiap siklus wadah): tarikan mulus ke perut bawah — pengumpulan \"wadah\" yang lembut dari atas dan bawah — jeda tenang 6–10 detik tanpa berjuang mencari udara.",
+"Selama setiap jeda, jaga seluruh perhatian di dalam pusat bulat yang hangat di bawah pusar: jangan dorong sensasinya naik ke kepala, biarkan kehangatan dan kestabilan yang padat dan hidup berkumpul tepat di mangkuk bawah perut.",
+"Embuskan lewat hidung dengan sangat mulus dan rata (selama 6–8 detik), dalam benak meninggalkan kehangatan yang terkumpul di pusat perut, seolah udara pergi sementara bara hangat di bawah terus menyala dengan tenang."
+]
+},
+{
+"title": "Fase 4 — melepas tonus otot dan menyebarkan kehangatan (3 mnt)",
+"steps": [
+"Hentikan sepenuhnya penahanan dan angkatan otot dasar panggul, beralih ke napas hidung yang benar-benar bebas dan alami.",
+"Biarkan kehangatan yang terkumpul di perut bawah menyebar spontan dan lembut lewat punggung bawah, panggul, paha, dada, dan ujung jari, tanpa mendorong apa pun dengan kemauan."
+]
+},
+{
+"title": "Fase 5 — keluar dengan tenang dan memantapkan tumpuan (2 mnt)",
+"steps": [
+"Rasakan berat kokoh panggulmu di bantal atau kursi, kesejukan tarikan biasa di lubang hidung, dan keheningan rata yang sadar di kepala.",
+"Usapkan telapak dengan lembut di paha dan lutut, buka mata perlahan dan duduk tenang setengah menit lagi sebelum bangun."
+]
+}
+]
 },
 "vertikal-vnimaniya-k-makushke": {
 "title": "Perhatian di garis tegak sampai ubun-ubun",
-"summary": "Sambil duduk kamu membangun garis tegak batin yang jelas di tubuh, dari pusat hangat di perut bawah sampai ubun-ubun."
+"summary": "Sambil duduk kamu membangun garis tegak batin yang jelas di tubuh, dari pusat hangat di perut bawah sampai ubun-ubun.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan meluruskan vertikal tengah (4 mnt)",
+"steps": [
+"Tutup mata, rasakan berat simetris tulang duduk di tumpuan dan turunkan perhatian ke pusat tenang di perut bawah, sekitar tiga jari di bawah pusar dan lebih dekat ke tengah badan.",
+"Selama beberapa siklus bernapaslah lembut dan alami ke titik bawah ini, rasakan perut sedikit menghangat dan menjadi dasar sebuah tiang batin.",
+"Dalam benak tarik garis vertikal yang lurus, berongga, dan bebas di dalam badan — bukan sepanjang tulang punggung, tapi persis lewat tengah geometris tubuh, dari perut bawah lewat tengah dada, tengah tenggorokan, dan kedalaman kepala sampai puncak ubun-ubun."
+]
+},
+{
+"title": "Fase 2 — menarik garis naik sampai ubun-ubun (5 mnt)",
+"steps": [
+"Menjaga napas rata, tanpa sentakan dan tanpa memaksa menahan udara, pada tarikan yang tenang kumpulkan kejernihan perhatian di titik bawah perut.",
+"Pada embusan yang panjang dan bebas, bimbing berkas perhatian dengan mulus lurus ke atas sepanjang vertikal tengah lewat dada dan leher ke titik di puncak kepala, seolah gelembung udara yang ringan dan hangat naik bebas di tabung vertikal ke permukaan.",
+"Pastikan hanya perhatian yang naik, bukan bahu, alis, atau dadamu: wajah, rahang, dan pita suara tetap benar-benar lembut.",
+"Ulangi sepuluh sampai dua belas lintasan naik yang tenang seperti ini, setiap kali merasakan sumbu vertikal makin lurus, jernih, dan bebas dari sekat batin."
+]
+},
+{
+"title": "Fase 3 — melepas ke ruang terbuka di atas kepala (5 mnt)",
+"steps": [
+"Saat jalur vertikal sudah jelas dan mudah, pada embusan lembut berikutnya bimbing perhatian dari perut bawah ke ubun-ubun dan jangan berhenti di kulit kepala, tapi biarkan dengan tenang terus ke atas — ke ruang terbuka dua puluh sampai tiga puluh sentimeter di atas kepala dan lebih luas, seperti ke kubah tinggi langit yang cerah.",
+"Setelah tiga atau empat embusan pelepasan yang lembut seperti ini, berhenti menggerakkan berkas ke atas dan cukup istirahatkan perhatian di volume yang luas, terang, dan tak terbatas di atas ubun-ubunmu.",
+"Sadari perubahan sudut pandang yang tenang: sesak biasa di pelipis dan dada menyebar, pikiran tidak menemukan dinding keras dan mereda di bidang yang lebar dan terbuka.",
+"Tetap sadar dengan tenang: kamu tidak meregangkan leher ke atas dan tidak kehilangan kesadaran akan tubuh yang duduk di bawah keluasan ini."
+]
+},
+{
+"title": "Fase 4 — kembalinya berat ke perut dan kaki yang wajib dan mantap (4 mnt)",
+"steps": [
+"Akhiri fase atas dengan sadar: pada tarikan tenang dan embusan panjang yang lembut kumpulkan perhatian yang tersebar di atas kepala, bimbing dengan mulus kembali lewat ubun-ubun turun sepanjang sumbu tengah dan tempatkan dengan mantap di dasar perut di bawah pusar.",
+"Dalam benak \"tutup\" titik di ubun-ubun — bayangkan puncak kepalamu menjadi tenang, hangat, dan terlindungi dengan baik, dan seluruh pusat gravitasi tubuh mengendap dalam ke panggul.",
+"Pindahkan kedua telapak ke perut bawah, rasakan kehangatan hidup tangan lewat pakaian, dan dengan usaha sedang tekan kedua kaki ke lantai, rasakan tumpuan kokoh di bawah telapak kaki.",
+"Buka mata, lihat lantai, meja, dan tanganmu sendiri, kepal dan buka jari dan duduk setengah menit lagi dalam kehadiran tubuh yang padat dan berbobot ini sebelum bangun."
+]
+}
+]
 },
 "chetyre-stupeni-sobrannosti": {
 "title": "Empat tangga keterkumpulan",
-"summary": "Latihan duduk di mana kamu membiarkan pikiran terkumpul dengan sendirinya, tangga demi tangga, dari keadaan terpencar biasa sampai hening."
+"summary": "Latihan duduk di mana kamu membiarkan pikiran terkumpul dengan sendirinya, tangga demi tangga, dari keadaan terpencar biasa sampai hening.",
+"phases": [
+{
+"title": "Fase 1 — Masuk (2 mnt)",
+"steps": [
+"Duduklah, tutup mata, ambil beberapa napas lambat. Turunkan bahu, rasakan di mana tubuh menyentuh dudukan dan lantai. Istirahatkan perhatian di jangkar. Sadari di mana kamu sekarang: bagaimana suara batinmu terdengar, bagaimana tubuhmu terasa."
+]
+},
+{
+"title": "Fase 2 — Tahap pertama: pengumpulan yang hidup (6 mnt)",
+"steps": [
+"Berulang kali arahkan perhatian ke jangkar: meraih napas, melayang, membawanya kembali. Pikiran aktif — ia meraih napas dan memegangnya. Suara batin masih \"mengemudi\". Namun ada kehidupan: hangat ringan di dada, mungkin senyum yang nyaris tak terlihat, rasa \"ini menarik\". Tahap ini lahir dari mundur dari dorong-dorongan \"mau — tidak mau\"."
+]
+},
+{
+"title": "Fase 3 — Tahap kedua dan ketiga: mengendap dan melunak (7 mnt)",
+"steps": [
+"Pada suatu saat usaha \"mengemudi\" jatuh sendiri: perhatian beristirahat di napas, tak perlu lagi didorong. Percakapan batin menipis, muncul ketenangan yang rata dan terpusat satu titik, kepenuhan yang senyap di dada atau wajah. Lalu warna gembira yang bersemangat mereda — yang tersisa adalah rasa puas yang rata: kehangatan atau kepenuhan lembut di tubuh, bukan euforia. Kesadaran jernih dan tanpa tegang, rasa \"semuanya baik, tak ada yang perlu diperbaiki\"."
+]
+},
+{
+"title": "Fase 4 — Tahap keempat: keseimbangan (3 mnt)",
+"steps": [
+"Bahkan rasa menyenangkan itu sendiri dilepaskan. Yang tersisa adalah keseimbangan yang luas — tidak menyenangkan, tidak pula tidak menyenangkan. Hening, jernih, seimbang penuh. Tubuh bisa terasa sangat ringan, seolah batasnya melunak. Ini tahap terdalam; banyak sesi tidak mencapainya, dan itu wajar."
+]
+},
+{
+"title": "Fase 5 — Keluar (2 mnt)",
+"steps": [
+"Lepaskan jangkar dengan lembut. Rasakan seluruh tubuh: berat di dudukan, kaki, tangan. Buka mata perlahan, lihat satu titik. Tetap begini satu menit sebelum bangun. Sadari bagaimana tubuhmu terasa sekarang.",
+"Gambaran terang. Kadang, saat pikiran mengendap, muncul gambaran batin yang terang dan tak berwarna — seperti bulan keluar dari balik awan, seperti kerang yang mengilap atau cermin. Ia tak punya warna atau bentuk, dan lebih jernih dari apa pun yang dilihat mata. Jika muncul, tinggal bersamanya dengan ringan, jangan dicengkeram atau dibongkar. Jika tidak, tak apa; latihannya tidak menjadi kurang nyata karenanya."
+]
+}
+]
 },
 "dyhanie-po-osi-pozvonochnika": {
 "title": "Napas di sepanjang tulang belakang",
-"summary": "Duduk dengan tulang belakang yang stabil dan lurus dengan bebas, kamu menghubungkan napas tenang yang memanjang dengan perhatian yang bergerak di sepanjangnya."
+"summary": "Duduk dengan tulang belakang yang stabil dan lurus dengan bebas, kamu menghubungkan napas tenang yang memanjang dengan perhatian yang bergerak di sepanjangnya.",
+"phases": [
+{
+"title": "Fase 1 — meluruskan vertikal dari sakrum ke tengkuk (3 mnt)",
+"steps": [
+"Tutup mata dan rasakan fondasi postur: tekanan rata kedua tulang duduk di tumpuan dan berat tenang kakimu.",
+"Dalam benak tarik sumbu dari ujung tulang ekor dan sakrum lurus ke atas lewat tengah badan dan leher sampai dasar tengkorak, seolah ruas-ruas tulang belakang melayang lembut satu di atas yang lain tanpa jepitan otot.",
+"Biarkan napas mengalir lewat hidung dengan bebas dan rata, lepaskan perut, otot antarrusuk, dan kulit wajah."
+]
+},
+{
+"title": "Fase 2 — mengenal ruas-ruas sumbu tulang belakang dengan napas biasa (3 mnt)",
+"steps": [
+"Tanpa mengubah ritme alami napas, terangi dengan perhatian tubuh lima area tumpuan di sepanjang tulang belakang bergantian (masing-masing 30–35 detik): sakrum dan tulang ekor, tengah punggung bawah di seberang pusar, tengah punggung atas di antara tulang belikat, pangkal leher, lalu dasar tengkorak, setinggi titik di antara alis.",
+"Jangan gambar bentuk visual atau warna yang rumit — cari rasa fisik nyata dari kedalaman jaringan, hangat, denyut, atau kepadatan senyap di dalam tiap ruas sumbu."
+]
+},
+{
+"title": "Fase 3 — menggerakkan perhatian naik saat tarikan dan turun saat embusan (9 mnt)",
+"steps": [
+"Beralih ke napas hidung yang terukur, mulus, dan nyaris senyap (sekitar 5–7 detik untuk tarikan dan 5–7 detik untuk embusan, sesuai ukuran nyamanmu sendiri, tanpa lapar udara).",
+"Bersama detik pertama tarikan mulai bimbing berkas perhatian dengan mulus naik di dalam sumbu tulang belakang: dari sakrum — lewat punggung bawah — lewat tengah punggung atas — lewat leher — sampai dasar tengkorak dan titik jauh di belakang alis, tepat saat tarikan berakhir.",
+"Di titik balik alami satu detik di atas, jangan kunci tenggorokan; bersama detik pertama embusan bimbing perhatian dengan sama tanpa putus dan lembut turun sepanjang vertikal batin yang sama: dari tengkuk dan leher — di antara tulang belikat — lewat punggung bawah — kembali ke sakrum, tepat saat embusan berakhir.",
+"Jaga rasa tabung berongga yang licin atau senar tipis di dalam badan: napas di hidung dan gerak perhatian sepanjang sumbu tersinkron satu banding satu, tanpa sentakan dan tanpa mendorong dengan otot punggung."
+]
+},
+{
+"title": "Fase 4 — kehadiran senyap di sepanjang sumbu tanpa membimbing (3 mnt)",
+"steps": [
+"Lepaskan gerakan perhatian naik-turun yang disengaja, dan biarkan napas menjadi sehalus dan sesenyap yang terjadi sendiri setelah sembilan menit ritme.",
+"Rasakan seluruh vertikal dari sakrum ke tengkuk sekaligus, sebagai satu batang ketenangan yang diam dan bening di pusat tubuh yang bernapas."
+]
+},
+{
+"title": "Fase 5 — menurunkan berat ke panggul dan keluar dengan lembut (2 mnt)",
+"steps": [
+"Geser pusat perhatian dengan mulus ke bawah — ke sakrum, panggul, paha, dan kaki, rasakan kontak yang andal dengan lantai dan berat hidup separuh bawah tubuh.",
+"Ambil dua napas alami yang sedikit lebih dalam, gerakkan jari, pijat lembut telapak tangan dan buka mata perlahan."
+]
+}
+]
 },
 "holodnaya-voda": {
 "title": "Air dingin dan kejernihan",
-"summary": "Air dingin bukan soal menahan diri, melainkan soal apa yang terjadi saat tubuh harus mengumpulkan seluruh dirinya dalam satu saat."
+"summary": "Air dingin bukan soal menahan diri, melainkan soal apa yang terjadi saat tubuh harus mengumpulkan seluruh dirinya dalam satu saat.",
+"phases": [
+{
+"title": "Fase 1 — bersiap dan melepas pakaian (0–3 mnt)",
+"steps": [
+"Lepaskan pakaian. Lakukan 5–8 embusan lambat lewat hidung, lebih panjang dari tarikan. Jangan menguatkan diri untuk \"bertahan\" — cukup sadari tubuh: di mana hangat, di mana sudah sejuk. Periksa handuk, pakaian hangat, dan alas ada dalam jangkauan, dan ada seseorang di dekatmu atau kamu sudah memberi tahu orang di rumah."
+]
+},
+{
+"title": "Fase 2 — masuk bertahap (3–6 mnt)",
+"steps": [
+"Masuklah bertahap. Mula-mula kaki dan betis, lalu panggul, perut, dada. Beri tubuh 10–15 detik untuk tiap area baru. Jangan masukkan kepala ke air: wajah dan kepala tetap kering dan di atas air. Ini penting menurut sumbernya maupun untuk keamanan. Bernapaslah terus: tarikan lambat lewat hidung, embusan penuh yang tenang lewat mulut atau hidung. Jangan tahan napas sedetik pun — justru saat menahan dingin \"menghantam\" paling keras dan kejernihan hilang. Di detik-detik pertama tubuh akan ingin megap-megap — jangan berdebat dengannya, tapi langsung kembali ke embusan lambat."
+]
+},
+{
+"title": "Fase 3 — bertahan (6–9 mnt)",
+"steps": [
+"Saat air sudah menutupi dada dan kamu di dalamnya sampai leher, berhentilah. Jangan bergerak mendadak, jangan kibaskan lengan. Rasakan bagaimana kulit menjerit karena dingin, sementara di dalam, di bawah kulit itu, tubuh mengumpulkan kehangatan. Sadari batasnya: di luar — dingin, di dalam — kehangatan hidup. Tinggal di batas ini. Satu atau dua menit kehadiran nyata di sini lebih berharga dari sepuluh menit perjuangan. Jika tubuh mulai menggigil hebat atau kepala berkabut, segera menuju keluar."
+]
+},
+{
+"title": "Fase 4 — keluar dan menghangatkan diri (9–20 mnt)",
+"steps": [
+"Keluarlah sendiri, tanpa menunggu sampai tak tertahankan. Berdiri di alas, langsung bungkus diri dengan handuk, kenakan pakaian hangat dan kaus kaki. Hangatkan diri dengan gerakan: jongkok perlahan, ayunan lengan, berjalan di tempat — sampai kulit terasa tidak lagi sedingin es. Lalu minuman hangat. Sadari saat kehangatan kembali dari dalam — ini bukan \"menghangatkan badan\", ini kerja tubuhmu sendiri."
+]
+}
+]
 },
 "malyj-krug-vnimaniya": {
 "title": "Lingkaran kecil perhatian di punggung dan dada",
-"summary": "Untuk yang sudah berpengalaman duduk: perhatian beredar pelan naik di punggung dan turun di depan tubuh bersama napas."
+"summary": "Untuk yang sudah berpengalaman duduk: perhatian beredar pelan naik di punggung dan turun di depan tubuh bersama napas.",
+"phases": [
+{
+"title": "Fase 1 — mengumpulkan perhatian di perut bawah (4 mnt)",
+"steps": [
+"Kumpulkan perhatian di perut bawah, dua atau tiga jari di bawah pusar. Jangan menekan, jangan menggambar apa pun di sana — cukup rasakan tempat ini dari dalam: bagaimana ia melebar saat tarikan dan turun saat embusan. Bernapaslah seperti kamu bernapas, tanpa memperlambat apa pun dengan paksa. Tinggal di sini beberapa menit sampai napas menjadi lebih senyap sendiri dan muncul hangat samar, kepenuhan, atau setidaknya rasa \"hidup\" di perut. Jika tidak muncul apa-apa, lanjutkan: itu juga bagian dari latihan."
+]
+},
+{
+"title": "Fase 2 — naik lewat punggung (3 mnt)",
+"steps": [
+"Saat perut sudah \"menyala\", mulai bimbing perhatian naik lewat punggung: dari tulang ekor dan bagian bawah punggung bawah — naik sepanjang tulang belakang, ruas demi ruas, lewat tengah punggung, di antara tulang belikat, ke leher, ke tengkuk. Pelan-pelan, seolah menyusurkan telapak dari dalam. Jangan tahan napas atau tegangkan otot."
+]
+},
+{
+"title": "Fase 3 — melintasi ubun-ubun dan turun di depan (3 mnt)",
+"steps": [
+"Dari tengkuk naik ke ubun-ubun. Jangan berlama-lama di sini — bergulirlah lembut melewati puncak kepala dan mulai turun di depan: dahi, wajah, tenggorokan, dada, perut — kembali ke tempat kamu mulai."
+]
+},
+{
+"title": "Fase 4 — lingkaran yang tertutup (7 mnt)",
+"steps": [
+"Itu satu lingkaran. Kelilingi beberapa kali lagi, dengan tenang, dengan temponya sendiri. Lingkaran tak perlu jelas: sering hanya jejak perhatian yang nyaris tak terasa. Setelah beberapa lingkaran, berhenti \"mengendarainya\" dan lihat apakah lingkaran berlanjut sendiri. Kadang perhatian mulai meluncur di rutenya tanpa usaha — seperti roda yang sudah berputar dan menggelinding sendiri. Jika begitu, cukup amati. Jika tidak, terus bimbing dengan lembut."
+]
+},
+{
+"title": "Fase 5 — menyelesaikan (3 mnt)",
+"steps": [
+"Selesaikan dua atau tiga menit sebelum akhir: hentikan lingkaran, kembalikan perhatian ke perut bawah, duduk diam, lalu buka mata perlahan."
+]
+}
+]
 },
 "molitva-serdca-na-dyhanii": {
 "title": "Kalimat hening seirama jantung dan napas",
-"summary": "Kamu mengulang satu kalimat pendek dalam hati dan meletakkannya di atas napas, seperti melodi diletakkan di atas ritme."
+"summary": "Kamu mengulang satu kalimat pendek dalam hati dan meletakkannya di atas napas, seperti melodi diletakkan di atas ritme.",
+"phases": [
+{
+"title": "Fase 1 — Masuk (sekitar 3 menit)",
+"steps": [
+"Pilih frasanya sebelumnya. Yang pendek — untuk satu embusan tenang, sekitar lima sampai tujuh suku kata. Harus frasa yang disetujui hatimu, yang bagimu berarti \"aku utuh, aku di rumah, aku aman\". Dalam tradisi ini adalah seruan Nama; jika itu dekat denganmu, pakailah; jika tidak, pakai sesuatu milikmu sendiri, sama pendek dan benarnya.",
+"Duduk atau berdiri seperti dijelaskan dalam persiapan. Jaga telapak di tulang dada atau letakkan tangan di paha. Tutup mata atau biarkan setengah tertutup, pandangan tak fokus ke lantai di depanmu.",
+"Tiga atau empat napas biasa, embusan sedikit lebih panjang dari tarikan. Temukan gerak dada di bawah telapak — di sinilah perhatianmu akan mengendap."
+]
+},
+{
+"title": "Fase 2 — Inti (sekitar 14 menit)",
+"steps": [
+"Mulailah mengucapkan frasa dalam hati — bukan dengan suara, hanya dengan \"bibir batin\". Biarkan mengalir dengan tempo alaminya, tanpa memaksa napas.",
+"Letakkan frasa dengan lembut di atas napas: separuh pertama saat tarikan, separuh kedua saat embusan; atau seluruh frasa saat embusan, dengan hening saat tarikan. Coba keduanya dan pakai yang membuat frasa \"bernapas\" sendiri, tanpa disesuaikan. Jangan tahan atau regangkan napas dengan paksa — ia hanya membawa frasa, seperti sungai membawa daun.",
+"Jaga perhatian bukan di dahi tapi di dada — tempat frasa terdengar. Setiap kali sadar kamu \"terbang\" ke sebuah pikiran, kembalilah lembut ke dada dan tarikan berikutnya dengan frasa. Kembali adalah latihannya, bukan kegagalan.",
+"Sesekali dengarkan detak jantungmu — bukan denyut di pelipis, tapi ketukan teredam di dada. Kamu tak perlu mencocokkan frasa dengan ketukan; cukup sesekali sadari bahwa frasa dan jantung berdetak dalam satu tubuh, berdampingan.",
+"Jika muncul hangat di dada, jangan dicengkeram, cukup catat: \"hangat\". Jika tidak, catat itu juga dan lanjutkan. Berdirilah dalam hal ini seperti tiang yang diam: angin pikiran bertiup, dan kamu tidak roboh."
+]
+},
+{
+"title": "Fase 3 — Keluar (sekitar 3 menit)",
+"steps": [
+"Berhenti mengulang frasa, sisakan hanya napas dan kehangatan (atau ketiadaannya). Duduk begini, tanpa mengejar apa pun.",
+"Buka mata perlahan. Duduk beberapa detik lagi sebelum bangun, agar peralihan ke kehidupan biasa tidak mendadak."
+]
+}
+]
 },
 "obraznaya-peresborka-na-dyhanii": {
 "title": "Imajinasi bersama napas untuk menyusun ulang kebiasaan",
-"summary": "Napas tenang dan gambaran yang hidup membantu melatih respons baru sebagai ganti kebiasaan otomatis."
+"summary": "Napas tenang dan gambaran yang hidup membantu melatih respons baru sebagai ganti kebiasaan otomatis.",
+"phases": [
+{
+"title": "Fase 1 — menyempitkan fokus dengan napas dan memilih satu mata rantai (4 mnt)",
+"steps": [
+"Tutup mata dan pindahkan napas ke ritme pengereman yang lembut: tarikan tenang lewat hidung 4 hitungan, embusan panjang yang mulus 6–7 hitungan, tanpa jeda yang dipaksakan.",
+"Setiap embusan, lepaskan kesibukan di tepi: kelopak mata memberat, rahang merenggang, bahu turun, suara luar mundur ke latar.",
+"Tahan di pusat perhatian situasi spesifik yang kamu pilih untuk hari ini, tinggalkan semua yang lain di luar dua puluh menit ini."
+]
+},
+{
+"title": "Fase 2 — menemukan pertanda tubuh dari reaksi lama (4 mnt)",
+"steps": [
+"Ingat satu episode nyata baru-baru ini, dua atau tiga detik sebelum kebiasaan lama muncul: di mana kamu, apa yang kamu lihat di depanmu, jam berapa.",
+"Perlambat bingkai ini dan temukan pemicu tubuh yang paling awal: sedikit mengencang di ulu hati, gatal tak sabar di jari, tarikan napas tertahan, atau berat di dada.",
+"Jangan memarahi diri atau membuat drama — cukup kenali dengan jelas penanda tubuh awal ini: \"inilah sinyal dari mana autopilot dulu mulai\"."
+]
+},
+{
+"title": "Fase 3 — tiga gladi tubuh-imajinatif untuk tindakan baru (8 mnt)",
+"steps": [
+"Lintasan pertama: panggil lagi suasana yang akrab dan sinyal tubuh awal yang sama, tapi tepat di titik sinyal ambil embusan nyata yang tenang dan panjang dan, sebagai orang pertama (lewat mata dan ototmu sendiri, bukan menonton dirimu dari luar), jalani tindakan baru — rasakan gerak tangan, putaran badan, tumpuan kaki, dan kelegaan tenang setelah memilih.",
+"Ambil dua napas rata sebagai jeda, menghapus layar.",
+"Lintasan kedua: buat adegan sedikit lebih sulit (kamu sedikit lebih lelah atau sekitarmu bising), kenali lagi pemicunya di tubuh, embuskan dan, sama ragawinya, langkah demi langkah, jalankan respons baru dari awal sampai akhir yang tenang.",
+"Lintasan ketiga: mainkan seluruh mata rantai \"sinyal → embusan panjang → tindakan baru\" dengan tempo alami kehidupan nyata, rasakan jalan baru menjadi sederhana, akrab, dan sehari-hari."
+]
+},
+{
+"title": "Fase 4 — memeriksa kesadaran dan menghitung keluar ke kesiagaan (4 mnt)",
+"steps": [
+"Lepaskan semua adegan dan kembalikan perhatian ke kursi nyata di bawahmu dan udara di lubang hidung.",
+"Hitung dalam hati dari satu sampai lima, dan tiap hitungan kembalikan nada siangmu yang biasa: \"satu\" — napas dalam ke rusuk; \"dua\" — gerakkan jari tangan dan kaki; \"tiga\" — regangkan bahu dan punggung; \"empat\" — sejuk di kelopak mata; \"lima\" — mata terbuka penuh, pandangan jernih dan tajam.",
+"Lihat sekeliling ruangan, berdiri, ambil beberapa langkah dan periksa tak ada sisa lamban atau \"kabut\" di tubuhmu."
+]
+}
+]
 },
 "odnorodnoe-pole-vospriyatiya": {
 "title": "Medan cahaya dan suara yang seragam",
-"summary": "Selama dua puluh menit kamu menciptakan medan yang benar-benar rata untuk mata terbuka dan telinga, tanpa tepi, bayangan, atau peristiwa."
+"summary": "Selama dua puluh menit kamu menciptakan medan yang benar-benar rata untuk mata terbuka dan telinga, tanpa tepi, bayangan, atau peristiwa.",
+"phases": [
+{
+"title": "Fase 1 — menyiapkan suasana: cahaya tersebar dan derau rata (3 mnt)",
+"steps": [
+"Sandarkan badan dan kepala, pakai headphone dengan derau merah muda yang lembut, pasang difuser buram di depan mata dan atur lampu luar agar saat melihat ke kiri, kanan, atas, dan bawah kecerahannya sama dan tenang.",
+"Biarkan mata terbuka secara alami di dalam bidang cahaya buram; biarkan kelopak berkedip jarang dan lembut sesuai kebutuhan mata akan kelembapan, tanpa memaksa membuka lebar.",
+"Periksa rahang, bahu, dan tangan: lepaskan tonus otot dan biarkan napas mengendap ke tempo yang rata dan dangkal."
+]
+},
+{
+"title": "Fase 2 — meratakan bidang penglihatan dan pendengaran (7 mnt)",
+"steps": [
+"Lihat lurus ke depan menembus cahaya yang rata, tanpa mencoba fokus pada permukaan dalam difuser — biarkan permukaan kehilangan jarak yang pasti.",
+"Sadari dengan tenang tahap-tahap awal adaptasi yang teratur: warna hangat cahaya perlahan memudar menjadi kabut netral keputihan atau abu-abu keperakan, dan derau rata di headphone berhenti terasa sebagai suara luar yang terpisah.",
+"Jika beberapa detik kamu mendapat kesan aneh bahwa cahaya menghilang atau kamu tak tahu lagi apakah mata terbuka (padamnya sementara bidang yang seragam), jangan cemas dan jangan putar mata mendadak — cukup terus bernapas; pada kedipan lembut berikutnya bidang terang akan muncul lagi dan kembali kabur menjadi kabut."
+]
+},
+{
+"title": "Fase 3 — mengamati persepsi mengisi celah, tanpa terlibat (7 mnt)",
+"steps": [
+"Jaga pandangan terbuka dan panoramik di dalam kabut tanpa batas ini dan amati bagaimana persepsi mulai mencari pegangan: di bidang yang rata bisa muncul gelombang kedalaman yang lembut, pusaran berwarna, kisi geometris, atau adegan visual singkat, dan di derau merah muda yang monoton — ritme hantu, desir hujan, atau potongan intonasi yang jauh.",
+"Perlakukan setiap siluet atau pola suara yang muncul sebagai kerja pelengkap otomatis otak: kamu sadar ada bentuk terbentuk dari derau, kamu tidak mengarang cerita untuknya, dan membiarkannya dengan sama bebasnya hancur kembali ke latar yang seragam.",
+"Jaga hubungan tubuh yang halus dengan berat nyata punggung dan kepala di kursi, agar tidak tergelincir ke tidur dan tetap menjadi penjelajah proses yang sadar."
+]
+},
+{
+"title": "Fase 4 — melepas layar dan kembali ke garis tubuh lewat sentuhan (3 mnt)",
+"steps": [
+"Saat trek berakhir atau pengatur waktu memberi sinyal lembut, mula-mula tutup kelopak mata di bawah difuser, kecilkan atau matikan derau merah muda dan lepaskan headphone, dengarkan keheningan ruangan yang nyata dan penuh.",
+"Lepaskan difuser buram dengan mata tertutup, kepal dan buka jari dengan kuat, gosok telapak tangan, usapkan ke wajah, lengan bawah, dan lutut, pulihkan batas sentuhan tubuh yang jelas.",
+"Buka mata dengan lembut, pindahkan pandangan dengan tenang dari tepi kursi yang dekat ke sudut ruangan yang jauh dan tinggal satu menit, sadari kembalinya tepi yang tajam, bayangan, dan kedalaman tiga dimensi benda-benda."
+]
+}
+]
 },
 "osoznannoe-snovidenie-vhod": {
 "title": "Bangun dengan niat mengenali mimpi",
-"summary": "Kamu bangun setelah 4,5–6 jam tidur, tetap terjaga dengan tenang 15–20 menit dalam cahaya redup, lalu kembali tidur dengan satu niat."
+"summary": "Kamu bangun setelah 4,5–6 jam tidur, tetap terjaga dengan tenang 15–20 menit dalam cahaya redup, lalu kembali tidur dengan satu niat.",
+"phases": [
+{
+"title": "Fase 1 — bangun dengan tenang dan menulis mimpi terakhir (5 mnt)",
+"steps": [
+"Saat alarm berbunyi, berbaring diam setengah menit dengan mata tertutup dan dengan tenang tarik dari ingatan alur, gambaran, atau percakapan terakhir yang baru kamu mimpikan.",
+"Duduk atau turun dari kasur, nyalakan lampu malam hangat yang paling redup, minum sedikit air jika mau, dan tulis detail kunci mimpi di buku catatan dalam bentuk kini — tanpa suntingan sastra, hanya adegan jangkar, wajah, tempat, dan sensasi.",
+"Bangunlah sepenuhnya di kepala sambil menjaga tubuh hangat dan tenang: jangan berjalan cepat, jangan nyalakan lampu atas dan jangan kerjakan pekerjaan rumah, agar kantuk tidak lenyap seluruhnya tapi kabut bangun pertama tersingkap."
+]
+},
+{
+"title": "Fase 2 — menelusuri tanda-tanda mimpimu sendiri (5 mnt)",
+"steps": [
+"Lihat catatan segar itu (atau catatan sebelumnya di buku jika mimpi hari ini lolos) dan pilih satu atau dua tanda mimpi yang jelas — detail yang mustahil atau tak biasa dalam keadaan terjaga: ruangan yang berganti seketika, benda yang bekerja aneh, kehadiran seseorang dari masa lalu yang jauh.",
+"Sadari dengan tenang bagaimana persisnya, dalam mimpi, pikiran menerima ketidaksesuaian ini sebagai hal biasa dan bahkan tidak bertanya.",
+"Pilih satu adegan spesifik dari mimpi ini sebagai titik acuan untuk fase berikutnya, matikan lampu malam dan kembali ke kasur yang hangat."
+]
+},
+{
+"title": "Fase 3 — menyetel ingatan dan kembali tidur dengan lembut (10 mnt)",
+"steps": [
+"Ambil posisi nyaman untuk tertidur, lepaskan otot wajah, bahu, dan perut, biarkan napas menjadi alami dan lambat.",
+"Bentuk untuk dirimu frasa niat yang sederhana dan tenang untuk tindakan masa depan: \"Lain kali saat aku bermimpi, aku akan ingat untuk menyadari bahwa aku sedang bermimpi.\" Jangan ulangi secara mekanis seperti pelesetan lidah — masukkan ke dalamnya rasa tepat dari tugas ingatan yang nyata.",
+"Dalam benak kembali ke adegan mimpi yang baru kamu tulis, lihat sekali lagi ketidaksesuaian yang kamu temukan, dan jalani momen penemuan yang tenang di dalam adegan ini: kamu melihat sekeliling ruang, merasakan teksturnya, dan memahami dengan jelas \"ini mimpi\".",
+"Jika pikiran melayang ke rencana siang, kembali dengan lembut ke mata rantai \"adegan mimpi + pengenalan + niat senyap\", dan saat merasakan gelombang alami kehangatan mengantuk, lepaskan semua usaha dan biarkan dirimu tertidur dengan bebas."
+]
+}
+]
 },
 "otmechanie": {
 "title": "Mencatat: melihat segala sesuatu muncul dan berlalu",
-"summary": "Semua yang kamu sadari muncul dan menghilang. Kamu mencatat setiap pengalaman dengan ringan dan melihatnya berlalu."
+"summary": "Semua yang kamu sadari muncul dan menghilang. Kamu mencatat setiap pengalaman dengan ringan dan melihatnya berlalu.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan napas (0–5 mnt)",
+"steps": [
+"Tutup mata atau jaga pandangan lembut tak fokus ke bawah, biarkan napas berjalan sebagaimana adanya. Istirahatkan perhatian di perut dan catat dalam hati \"naik… turun… naik… turun\" — kata itu menyertai gerakan, tidak mendahuluinya. Jika pikiran melayang ke sebuah pikiran, catat \"berpikir\" dan kembali. Lima menit ini hanya untuk mengendap: tubuh tenggelam, perhatian terbiasa dengan jangkar."
+]
+},
+{
+"title": "Fase 2 — mencatat apa pun yang muncul (5–15 mnt)",
+"steps": [
+"Perluas pencatatan: apa pun yang muncul — gatal, pikiran, suara, bosan, kesal, hangat — namai singkat dengan kata pertama yang datang, tanpa vonis dan tanpa memilah \"suka/tidak suka\". Sudah dinamai — lepaskan lembut dan kembali ke perut. Jika pikiran kabur ke pikiran panjang dan kamu baru kembali \"di akhir cerita\", cukup catat \"tadi berpikir\" dan kembali — tak pernah terlambat."
+]
+},
+{
+"title": "Fase 3 — muncul dan lenyap, menyelesaikan (15–20 mnt)",
+"steps": [
+"Ikuti pasangan \"muncul — hilang\": gatal menguat lalu memudar, pikiran selesai lalu pergi, suara berbunyi lalu meleleh. Jangan sengaja menunggu \"lenyap\"-nya — cukup sadari bahwa itu sudah terjadi. Di menit terakhir kembali ke \"naik… turun\" yang sederhana, dan saat sinyal buka mata, duduk beberapa detik dan bangun dengan tenang."
+]
+}
+]
 },
 "ritmicheskoe-dyhanie-so-slovom": {
 "title": "Napas berirama dengan kata jangkar",
-"summary": "Kamu menyatukan tiga unsur sederhana menjadi satu bandul: napas tenang yang bersambung, ritme yang mantap, dan kata jangkar."
+"summary": "Kamu menyatukan tiga unsur sederhana menjadi satu bandul: napas tenang yang bersambung, ritme yang mantap, dan kata jangkar.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan memilih frasa dua bagian (3 mnt)",
+"steps": [
+"Ambil tiga siklus napas tenang dengan embusan yang diperpanjang lembut, rasakan berat panggul di tumpuan dan kaki menyentuh lantai.",
+"Ucapkan dalam hati frasa dua bagian pilihanmu dua atau tiga kali tanpa mengikatnya ke napas, periksa bahwa katanya terdengar sederhana, netral, dan tidak memicu perdebatan batin.",
+"Sadari titik perhatian di belakang tulang dada di tengah dada — ini titik akhir tiap ayunan napas."
+]
+},
+{
+"title": "Fase 2 — membangun bandul napas (4 mnt)",
+"steps": [
+"Beralih ke napas hidung yang rata dan tersambung: tarikan tenang dengan kedalaman sedang berubah mulus, tanpa jeda dan tanpa sentakan, menjadi embusan tenang yang sama panjang (sekitar 4–5 detik tiap fase).",
+"Jangan gembungkan dada sampai batas — volume tarikan tetap biasa dan nyaman; ketukan bandul yang tanpa putus itulah yang bekerja.",
+"Tambahkan isyarat ritme tubuh yang nyaris tak terlihat: saat tarikan biarkan kepala atau badan condong benar-benar beberapa milimeter ke kanan, dan saat embusan kembali lembut tepat ke vertikal tengah, ke arah tulang dada."
+]
+},
+{
+"title": "Fase 3 — menyatukan ritme, kata, dan garis ke tengah dada (10 mnt)",
+"steps": [
+"Letakkan frasa dua bagian di atas bandul napas: saat tarikan bagian pertama berbunyi (\"yang berlebih pergi\") — perhatian seolah menyapu derau samping pikiran dari tepi; saat embusan bagian kedua berbunyi (\"kejernihan tinggal\") — perhatian mengendap lembut dan berakar di tengah dada.",
+"Setelah 2–3 menit hentikan sepenuhnya gerak mikro kepala dari luar, sisakan hanya gerak ruang batin perhatian: tarikan dari tepi — embusan tepat ke pusat di belakang tulang dada.",
+"Jika pikiran terbawa rantai pikiran atau mulai mempercepat napas, sadari dengan tenang dan pada tarikan berikutnya masuk lagi ke hitungan dua ketukan yang rata, tanpa kesal.",
+"Jaga pita suara, bibir, dan lidah tetap rileks: kata hanya terdengar di pendengaran batin, tanpa berubah menjadi artikulasi yang tegang."
+]
+},
+{
+"title": "Fase 4 — hening setelah ritme dan keluar (3 mnt)",
+"steps": [
+"Lepaskan frasa dan garis ruangnya, biarkan napas menjadi benar-benar bebas dan senyap.",
+"Dengarkan sisa efek di tengah dada — rasa kepadatan yang terkumpul, hangat yang rata, dan badan vertikal yang mantap.",
+"Rasakan berat kaki dan telapak tangan, buka mata dengan lembut dan duduk tenang setengah menit sebelum bangun."
+]
+}
+]
 },
 "shag-navstrechu-strahu": {
 "title": "Selangkah menuju rasa takut: melonggarkan pertahanan",
-"summary": "Saat cemas, malu, atau takut muncul, tubuh membangun pertahanan dalam sekejap. Di sini kamu melunakkannya dengan lembut dan tetap hadir."
+"summary": "Saat cemas, malu, atau takut muncul, tubuh membangun pertahanan dalam sekejap. Di sini kamu melunakkannya dengan lembut dan tetap hadir.",
+"phases": [
+{
+"title": "Fase 1 — bertumpu pada berat tubuh dan memilih sinyal yang sedang (4 mnt)",
+"steps": [
+"Rasakan berat kokoh panggul di dudukan dan telapak kaki di lantai, ambil beberapa embusan alami yang tenang, sadari betapa stabilnya ruangan di sekitarmu.",
+"Dengan lembut, lewat satu adegan jelas atau frasa pendek, ingat situasi yang dihindari yang kamu pilih — tanpa menceritakan ulang seluruh kisah dan tanpa berdebat dengannya di kepala.",
+"Begitu tusukan pertama yang sungguhan berupa cemas, waspada, atau enggan muncul di tubuh, lepaskan cerita verbalnya: kamu tak memerlukannya lagi; dari sini kamu hanya bekerja dengan jejak tubuh yang hidup."
+]
+},
+{
+"title": "Fase 2 — peta tepat dari jepitan pelindung (5 mnt)",
+"steps": [
+"Arahkan berkas perhatian yang tenang dan menyelidik ke tempat tubuh seketika membangun perisai di sekitar sinyal yang tidak enak: periksa ulu hati, perut bawah, rusuk, tenggorokan, bahu, dan rahang.",
+"Bedakan dua lapisan: sensasi rentan yang mentah itu sendiri (dingin, kosong di ulu hati, denyut cepat, panas) dan cangkang otot sekunder di sekitarnya — bagaimana tubuh mengeras, menahan embusan, dan menjepit agar \"tidak membiarkan\" perasaan masuk.",
+"Sadari dorongan mikro untuk menghindar yang menyertainya: keinginan mundur, membungkukkan dada, menelan, atau langsung mulai membenarkan diri di kepala.",
+"Tinggal dengan peta ini secara jujur dan tepat, tanpa mengubah apa pun dulu: inilah sinyalnya, dan inilah seberapa banyak tenaga yang terpakai setiap menit untuk menahan perisai di sekitarnya."
+]
+},
+{
+"title": "Fase 3 — berbalik menghadapinya dan sukarela melepas cangkang (6 mnt)",
+"steps": [
+"Lakukan putaran batin seratus delapan puluh derajat: alih-alih mendorong sensasi atau melindungi diri darinya, katakan padanya dalam hati \"di sini ada ruang\" dan berhenti menjaga pusat yang terjepit.",
+"Setiap embusan tenang, longgarkan dengan sadar garis luar perisai — lepaskan perut, turunkan bahu, lunakkan pangkal lidah dan tulang dada tepat di sekitar pusat kecemasan, seperti membuka kepalan dengan telapak ke atas.",
+"Biarkan rasa rentan yang mentah meluas bebas ke ruang terbuka seluruh badan dan ruangan, tanpa satu pun upaya memperbaiki, mengurangi, atau menjelaskannya.",
+"Jika cangkang tertutup lagi karena kebiasaan, sadari refleks pelindung ini dengan tenang dan sekali lagi lepaskan lembut otot di sekitar pusat, amati bagaimana, tanpa ada yang mendorong balik, gumpalan padat mulai kehilangan tepi kerasnya dan berubah menjadi gelombang hangat atau getaran yang sederhana dan mengalir."
+]
+},
+{
+"title": "Fase 4 — beristirahat dalam keterbukaan dan membumi di ruangan (5 mnt)",
+"steps": [
+"Saat pergulatan tajam antara perasaan dan pertahanan sudah mereda, lepaskan pencarian terarah di dada dan perut dan duduk tiga menit dalam perhatian luas yang rata ke seluruh tubuh.",
+"Sadari perubahan teksturnya: kerentanan tak lagi dialami sebagai musuh yang harus dihindari, dan napas lewat bebas dari atas ke bawah tanpa anak tangga jepitan.",
+"Di dua menit terakhir kembali dengan mantap ke batas fisik: tekan kaki ke lantai, usapkan telapak di paha dan lengan bawah, rasakan berat dan hangat tubuhmu yang hidup.",
+"Buka mata sepenuhnya, lihat dengan tenang sudut-sudut ruangan, jendela, dan benda di depanmu, tarik napas dalam dan akhiri latihan dengan jernih dan terkumpul."
+]
+}
+]
 },
 "stoyanie-stolbom": {
 "title": "Berdiri seperti pohon",
-"summary": "Berdiri diam seperti pohon dan tidak melakukan apa-apa, tetapi sepenuhnya, dengan tubuh dan perhatian. Kaki seperti akar, ubun-ubun menjulang ke atas."
+"summary": "Berdiri diam seperti pohon dan tidak melakukan apa-apa, tetapi sepenuhnya, dengan tubuh dan perhatian. Kaki seperti akar, ubun-ubun menjulang ke atas.",
+"phases": [
+{
+"title": "Tahap 1 — Masuk (0–3 mnt)",
+"steps": [
+"Kaki kira-kira selebar panggul, sejajar, berat merata di kedua kaki, sedikit lebih ke bagian depan telapak. Lutut lembut, sedikit ditekuk, tapi tidak menekuk ke dalam. Panggul diselipkan secukupnya agar punggung bawah tidak melengkung atau membulat. Ubun-ubun menjulur ke atas, dagu sedikit ditarik, seolah kamu ditarik lembut oleh benang ke langit-langit. Lengan membulat di depanmu seolah memeluk bola besar: telapak menghadap tubuh, siku menggantung bebas, bahu turun, tidak terangkat. Mata setengah tertutup atau memandang lembut ke depan. Bernapaslah lewat hidung, rata, tanpa usaha. Lidah bersandar longgar di belakang gigi atas. Lepaskan semua yang bisa dilepas di tubuh — rahang, dahi, bahu, perut."
+]
+},
+{
+"title": "Tahap 2 — Berdiri (3–18 mnt)",
+"steps": [
+"Jangan membetulkan hal-hal kecil, jangan menggaruk kecuali perlu, jangan berpindah dari kaki ke kaki. Jika bagian tubuh ingin bergerak, cukup sadari dulu; jangan bergerak. Biarkan postur bernapas, biarkan tubuh sedikit bergoyang, seperti pohon tertiup angin. Selama itu kamu cukup berdiri dan mengamati apa yang terjadi: berat di telapak kaki, napas di hidung, suara di sekitar. Saat perhatian melayang, kembalikan lembut ke salah satu jangkar."
+]
+},
+{
+"title": "Tahap 3 — Keluar (18–20 mnt)",
+"steps": [
+"Jangan melompat keluar dari postur. Turunkan lengan perlahan, luruskan lutut bertahap, pindahkan berat dari kaki ke kaki, kibaskan lengan dan kaki. Ambil beberapa napas tenang, buka mata, lihat sekeliling. Biarkan tubuh kembali sebelum berjalan."
+]
+}
+]
 },
 "svyaznoe-dyhanie-otpuskanie": {
 "title": "Napas bersambung dan melepas ketegangan",
-"summary": "Berbaring telentang, kamu membangun lingkaran napas yang lembut dan tak terputus lewat hidung dan membiarkan ketegangan mencair."
+"summary": "Berbaring telentang, kamu membangun lingkaran napas yang lembut dan tak terputus lewat hidung dan membiarkan ketegangan mencair.",
+"phases": [
+{
+"title": "Fase 1 — berbaring dan memeriksa hidung lega (3 mnt)",
+"steps": [
+"Rasakan berat belakang kepala, tulang belikat, panggul, dan tumit di tumpuan; periksa bahwa gigi renggang dan lidah bersandar lembut di mulut.",
+"Ambil lima atau enam napas tenang biasa lewat hidung, sadari di bawah telapak jangkauan alami gerak rusuk dan tulang dada.",
+"Sadari jeda mikro kebiasaan yang biasanya dibuat tubuh di ujung embusan atau puncak tarikan, masih tanpa mengubah apa pun."
+]
+},
+{
+"title": "Fase 2 — menutup lingkaran hidung yang lembut (4 mnt)",
+"steps": [
+"Satukan tarikan dan embusan lewat hidung menjadi putaran tanpa henti: tarikan pengisian yang lembut naik mulus dari rusuk bawah ke dada atas di bawah telapak atas.",
+"Tepat di puncak tarikan jangan tahan udara sepersekian detik pun — cukup matikan usaha tarikan sekaligus, biarkan dada jatuh sendiri, seperti pegas yang dilepas.",
+"Tepat di dasar jatuh alami itu jangan peras sisa udara dengan otot perut dan jangan menunggu jeda — tangkap lembut tarikan hidung berikutnya saat itu juga."
+]
+},
+{
+"title": "Fase 3 — menemukan dan melepas rem pada embusan (9 mnt)",
+"steps": [
+"Jaga ritme hidung yang senyap dan terukur (tanpa mendengus atau menarik cuping hidung tajam) dan arahkan seluruh perhatian ke kualitas embusan pasif.",
+"Pindai titik-titik khas pengereman tersembunyi: apakah pita suara menahan aliran di tenggorokan, apakah rusuk atas membeku \"bertangga\", apakah ulu hati atau rahang menegang?",
+"Setiap kali menemukan embusan bertangga atau tertahan, di siklus berikutnya biarkan berat tulang dada di bawah telapak pergi lebih penuh lagi — seperti desah lega yang pelan, tapi benar-benar lewat hidung.",
+"Jika muncul kesemutan ringan di jari atau gelombang hangat di dada, terima sebagai latar yang tenang; jika kesemutan bertambah, buat tarikan sedikit lebih halus dan lambat tanpa memutus lingkaran yang tersambung."
+]
+},
+{
+"title": "Fase 4 — beralih ke napas senyap alami dan keluar (4 mnt)",
+"steps": [
+"Turunkan kedua lengan di samping tubuh, telapak ke atas, dan perlahan lepaskan penutupan lingkaran yang disengaja, kembalikan jeda alami napas sendiri.",
+"Amati betapa bebas, lembut, dan nyaris tanpa bobot napas biasa setelah cengkeraman dada dan tenggorokan hilang.",
+"Rasakan kontak kokoh seluruh bagian belakang tubuh dengan lantai, gerakkan jari dengan lembut, buka mata dan perlahan duduk dengan berguling ke sisi kanan atau kiri."
+]
+}
+]
 },
 "vzglyad-sverhu": {
 "title": "Pandangan dari atas",
-"summary": "Saat hal kecil mencengkeram lehermu, ia membesar hingga memenuhi segalanya. Kamu naik dalam bayangan sampai ia kembali ke ukuran sebenarnya."
+"summary": "Saat hal kecil mencengkeram lehermu, ia membesar hingga memenuhi segalanya. Kamu naik dalam bayangan sampai ia kembali ke ukuran sebenarnya.",
+"phases": [
+{
+"title": "Fase 1. Namai hal yang kecil (2 mnt)",
+"steps": [
+"Dalam satu frasa namai apa yang memenuhimu: \"pertengkaran ini\", \"ketakutan ini\". Rasakan bagaimana ia mencengkeram tubuhmu — sesak, gumpalan, panas. Jangan melawannya, cukup sadari ukurannya: saat ini ia adalah segalanya."
+]
+},
+{
+"title": "Fase 2. Melebar bertahap (6 mnt)",
+"steps": [
+"Jangan langsung melompat ke seluruh bumi. Mula-mula biarkan pandangan naik dari hal ini ke ruangan. Lalu ke jendela, langit, kota di luar. Di setiap langkah rasakan dirimu sebagai satu titik di ruang yang lebih besar ini. Hal itu tidak hilang — ia hanya menjadi proporsional: lebih kecil dibanding bingkai tempat kamu kini melihatnya."
+]
+},
+{
+"title": "Fase 3. Bingkai yang lebar (5 mnt)",
+"steps": [
+"Tinggal di pandangan yang melebar selama beberapa napas. Semua urusan manusia ini — termasuk milikmu — singkat, kecil, dan banyak. Ini bukan vonis \"tak ada yang penting\", hanya fakta skala. Biarkan tubuh mencatatnya: sering napas sendiri menjadi satu napas lebih dalam, bahu turun, rahang melepas. Jangan kejar gambarannya — jika sebuah gambar datang sendiri, biarkan, tapi jangan melekat. Pergeserannya bukan gambar, melainkan longgarnya cengkeraman."
+]
+},
+{
+"title": "Fase 4. Kembali (4 mnt)",
+"steps": [
+"Ini bagian utama, bukan mundur. Kembali ke sudut kecilmu: tubuh ini, saat ini, satu hal ini yang sungguh dalam kuasamu. Di sinilah nilainya mengendap: kamu melihat hal itu dalam ukuran sebenarnya dan melihat satu langkah konkret yang milikmu. Ucapkan: \"inilah yang benar-benar bisa kulakukan\"."
+]
+},
+{
+"title": "Fase 5. Lakukan atau bawa (3 mnt)",
+"steps": [
+"Entah lakukan satu hal kecil ini sekarang, atau bawa ketenangan yang sudah jernih ke jam berikutnya. Latihan berakhir bukan dengan pemandangan tapi dengan kembali ke tindakan."
+]
+}
+]
 },
 "yasnost-na-poroge-sna": {
 "title": "Kejernihan di ambang tidur",
-"summary": "Di tempat tidur, lampu padam, kamu melepas seluruh berat otot dan dengan kejernihan lembut menyaksikan terjaga berubah menjadi tidur."
+"summary": "Di tempat tidur, lampu padam, kamu melepas seluruh berat otot dan dengan kejernihan lembut menyaksikan terjaga berubah menjadi tidur.",
+"phases": [
+{
+"title": "Fase 1 — membiarkan kasur menerima berat tubuh (5 mnt)",
+"steps": [
+"Tutup mata, ambil dua tarikan dangkal yang lembut lewat hidung dengan embusan panjang yang bebas, dan biarkan kasur menerima sepenuhnya berat kepala, tulang belikat, panggul, dan kaki.",
+"Lewatkan perhatian dari atas ke bawah tanpa usaha: renggangkan akar gigi dan lidah, haluskan kulit di sekitar mata dan di antara alis, turunkan bahu, lepaskan dinding depan perut.",
+"Biarkan napas sepenuhnya otonom — jangan diperpanjang atau dihitung; tubuh mulai bernapas sesenyap dan serata orang yang sudah tidur."
+]
+},
+{
+"title": "Fase 2 — jangkar halus kehadiran senyap (5 mnt)",
+"steps": [
+"Letakkan rasa kehadiran yang sangat ringan, nyaris tak terasa, di kehangatan lembut tengah dada atau di gerak udara yang tenang di pangkal tenggorokan — usahanya tidak lebih dari sepuluh persen latihan perhatian siang hari.",
+"Sadari bagaimana pikiran siang terus datang karena inersia sebagai kalimat dan rencana yang tersambung; jangan berdebat atau menuntaskannya, cukup kembali ke kehangatan senyap di dada.",
+"Jika kamu mendapati mata di bawah kelopak tertutup tegang \"melihat\" ke depan, biarkan bola mata tenggelam lembut kembali ke rongganya, seolah pandangan jatuh mundur ke arah tengkuk."
+]
+},
+{
+"title": "Fase 3 — mengamati kata larut menjadi gambaran pra-tidur (7 mnt)",
+"steps": [
+"Tetap diam dan sadari belokan khas di tepi tidur: frasa verbal menjadi terpotong-potong dan tak logis, dan di latar gelap kelopak mata yang tertutup muncul sendiri bercak warna, garis, wajah sekilas, pemandangan, atau potongan suara singkat.",
+"Lihat gambaran pra-tidur ini dengan ketidakpedulian yang lembut, seperti pantulan di air: jangan amati detailnya dan jangan berkata dalam hati \"ada gambar!\", kalau tidak komentar verbal seketika membawamu kembali ke terjaga penuh.",
+"Jika otot kaki berkedut atau muncul rasa jatuh atau bergoyang sekilas, terima sebagai tanda fisiologis normal sistem saraf yang masuk ke tidur dan tetap tenang."
+]
+},
+{
+"title": "Fase 4 — meluncur bebas ke tidur alami (3 mnt)",
+"steps": [
+"Lepaskan bahkan jangkar tubuh yang halus di dada atau tenggorokan, sisakan hanya persetujuan terbuka dan senyap dengan tidur.",
+"Biarkan gambaran pra-tidur menebal atau berganti dengan keheningan gelap yang penuh, tanpa upaya sedikit pun untuk mempertahankan kendali.",
+"Tertidurlah dengan bebas ke tidur malam biasa yang dalam sampai pagi."
+]
+}
+]
 },
 "pamyat-o-smerti": {
 "title": "Pagi dengan mengingat kefanaan",
-"summary": "Latihan pagi singkat: sebelum hari membawamu, kamu berhenti sejenak dan membiarkan diri merasakan dengan tubuh bahwa waktu terbatas."
+"summary": "Latihan pagi singkat: sebelum hari membawamu, kamu berhenti sejenak dan membiarkan diri merasakan dengan tubuh bahwa waktu terbatas.",
+"phases": [
+{
+"title": "Fase 1. Masuk ke tubuh (2–3 menit)",
+"steps": [
+"Duduklah. Rasakan bagaimana kursi atau kasur menahan beratmu, bagaimana kaki menekan lantai. Dua atau tiga napas lambat, tanpa mengubah apa pun. Sadari: kamu sudah terjaga, kamu di sini sekarang."
+]
+},
+{
+"title": "Fase 2. Jangkar \"aku hidup sekarang\" (3–4 menit)",
+"steps": [
+"Letakkan telapak di dada, di tempat kamu bisa merasakan jantung. Jangan menekan — cukup biarkan di sana. Rasakan detak di bawah telapak. Hitung sepuluh detak, lalu sepuluh lagi, tanpa tergesa. Setiap detak catat dalam hati: \"hidup\". Rasakan dada naik dan turun bersama tarikan dan embusan. Inilah jangkarmu — bukan pikiran, tapi fakta itu sendiri: saat ini kamu hidup, dan itu bisa dirasakan."
+]
+},
+{
+"title": "Fase 3. Kematian sebagai fakta (6–8 menit)",
+"steps": [
+"Sambil tetap meletakkan telapak atau menurunkannya, sesukamu, biarkan masuk satu hal sederhana: detak ini suatu hari akan berakhir. Napas ini punya nomornya, dan akan ada yang terakhir. Jangan panggil rasa takut dan jangan usir. Lihat tanganmu — kulit, garis, hangat. Tubuh ini sementara. Biarkan fakta itu mengendap di tubuh: \"suatu hari aku tidak akan ada di sini — sepasti aku ada di sini sekarang\". Jika muncul sesak di dada, gumpalan di tenggorokan, hangat, atau air mata, tinggal bersamanya; semuanya akan berlalu. Jika muncul takut, itu bukan tujuan dan bukan kesalahan; cukup sadari dan kembali ke napas. Jangan mengarang gambar pemakaman atau tenggelam dalam cerita suram: yang kamu perlukan adalah faktanya, bukan film tentangnya."
+]
+},
+{
+"title": "Fase 4. Kembali dan memilih (5–6 menit)",
+"steps": [
+"Kembalilah perlahan. Buka mata jika tadi tertutup. Lihat sekeliling ruangan, temukan tiga benda konkret. Tanyakan pelan pada dirimu: \"jika hari ini hari biasa yang terakhir, apa yang tak ingin kutunda? Apa yang kulakukan hanya karena kebiasaan? Kepada siapa atau apa aku ingin memberi perhatianku?\" Jangan buat daftar — biarkan satu atau dua hal muncul. Pilih satu hal kecil yang akan kamu lakukan hari ini dan ucapkan pada dirimu sebagai janji. Satu napas lambat — dan melangkah ke hari ini."
+]
+}
+]
 },
 "kto-sejchas-smotrit": {
 "title": "Siapa yang sedang melihat: memeriksa sang pengamat",
-"summary": "Rasanya jelas bahwa ada “pemilik” kecil yang terpisah duduk di balik mata. Di sini kamu mencarinya dengan saksama."
+"summary": "Rasanya jelas bahwa ada “pemilik” kecil yang terpisah duduk di balik mata. Di sini kamu mencarinya dengan saksama.",
+"phases": [
+{
+"title": "Fase 1 — menenangkan diri dan jangkar yang hidup (3 mnt)",
+"steps": [
+"Ambil tiga embusan panjang yang tenang, rasakan berat panggul di tumpuan dan kaki menapak kokoh di lantai.",
+"Rasakan suhu hidup tubuhmu: telapak hangat di paha, gerak rusuk, udara di lubang hidung.",
+"Sadari rasa latar yang sederhana: \"saat ini aku duduk di ruangan ini dan dengan jelas menyadari apa yang terjadi\"."
+]
+},
+{
+"title": "Fase 2 — memeriksa tubuh dan nada sensasi (4 mnt)",
+"steps": [
+"Arahkan perhatian ke tangan, lalu ke dada, wajah, dan napas, dengan pertanyaan pemeriksa yang senyap: \"Apakah bagian tubuh ini yang sedang melihat, atau ia yang sedang dilihat perhatian sekarang?\"",
+"Sadari fakta yang jelas: tangan, bahu yang tegang, atau tarikan napas diamati persis sama seperti suara di luar jendela; saat sensasi berubah, menyadari itu sendiri tidak pergi ke mana-mana.",
+"Pindahkan perhatian ke nada latar \"menyenangkan / tidak menyenangkan / netral\" dan periksa dengan cara yang sama: itu pewarnaan momen yang datang dan pergi, bukan pemilik terpisah di dalam."
+]
+},
+{
+"title": "Fase 3 — memeriksa pikiran, penilaian, dan dorongan kehendak (4 mnt)",
+"steps": [
+"Tunggu pikiran, komentar batin, atau gambaran berikutnya dan lihat ia seperti teks di layar.",
+"Periksa sekarang juga: apakah pikiran mengenal dirinya sendiri, atau ia muncul di bidang perhatian, berbunyi beberapa detik, lalu larut tanpa jejak?",
+"Sadari dorongan halus untuk mengendalikan (\"sekarang aku akan mencoba mengerti\", \"aku harus berkonsentrasi\") — lihat bahwa dorongan ini juga muncul sendiri dan sama terlihatnya dari luar."
+]
+},
+{
+"title": "Fase 4 — membalik perhatian ke pengamat itu sendiri (6 mnt)",
+"steps": [
+"Sekarang berhenti menelusuri lapisan dan balik berkas perhatian 180 derajat — kembali ke tempat dari mana tatapan tadi datang: \"Siapa yang melihat semua ini sekarang? Di mana yang memandang?\"",
+"Jangan jawab dengan kata dan jangan bangun gambar kepala dari dalam; cukup lihat ke titik kehadiran itu sendiri, seperti mata mencoba melihat dirinya tanpa cermin.",
+"Saat pikiran membeku sedetik, tak menemukan benda padat atau batas di sana, jangan cemas dan jangan isi apa pun — tinggal dengan tenang dalam keterbukaan bening yang jernih ini, tempat suara ruangan terus berbunyi dan napas terus mengalir.",
+"Jika pikiran \"oh, aku paham!\" muncul lagi, sadari dengan lembut kepada siapa pikiran itu datang, dan sekali lagi lepaskan sandaran pada label."
+]
+},
+{
+"title": "Fase 5 — kembali ke kehangatan hidup dan kontak dengan tubuh (5 mnt)",
+"steps": [
+"Pindahkan pandangan ke benda nyata di ruangan: sadari warna dinding, cahaya, tepi tajam meja atau jendela.",
+"Kepal dan buka jari dengan ringan, tekan kaki ke lantai, rasakan denyut dan hangat hidup di telapak dan dada.",
+"Satukan kedua kutub tanpa memisahkannya: tak ada \"pengendali kecil\" yang terkunci di tengkorak, namun inilah ia — tubuh yang sepenuhnya hidup, hangat, dan mantap, di sini dan sekarang."
+]
+}
+]
 },
 "pustota-veschej": {
 "title": "Mengurai benda sampai kosong",
-"summary": "Kamu mengambil satu benda biasa, cangkir, batu, koin, dan memeriksanya dengan tubuh dan perhatian sampai ia terurai menjadi bagian dan hubungan."
+"summary": "Kamu mengambil satu benda biasa, cangkir, batu, koin, dan memeriksanya dengan tubuh dan perhatian sampai ia terurai menjadi bagian dan hubungan.",
+"phases": [
+{
+"title": "Bertemu benda (2–3 menit)",
+"steps": [
+"Ambil sebuah benda dan cukup lihat. Jangan namai. Rasakan dengan tangan: berat, suhu, kasar atau halus. Sadari bagaimana pikiran seketika menggantungkan label padanya: \"ini cangkir\", \"ini milikku\". Cukup sadari betapa cepat benda itu menjadi padat, selesai, \"benda dalam dirinya sendiri\"."
+]
+},
+{
+"title": "Membongkar menjadi bagian (3 menit)",
+"steps": [
+"Cangkir adalah gagang, badan, glasir, tanah liat. Di mana \"cangkir\" di sini? Tak ada satu bagian pun yang dengan sendirinya adalah cangkir. Semua bersama tanpa nama — hanya kumpulan bagian. \"Cangkir\" muncul hanya saat pikiran mengumpulkan bagian-bagian dan memberinya label. Nama menyatukan benda itu."
+]
+},
+{
+"title": "Membongkar menjadi sebab (3–4 menit)",
+"steps": [
+"Dari mana benda ini datang? Tanah liat dari bumi, tangan perajin, api tungku, uang, toko, kerjamu untuk mendapatkan uang itu. Terus mundur dan mundur. Dalam cangkir ini ada bumi, api, tangan orang lain, pasar, jam-jam kerja pagimu. Tak ada satu momen pun di mana \"cangkir\" muncul sendiri, dari ketiadaan."
+]
+},
+{
+"title": "Membongkar dalam waktu (3 menit)",
+"steps": [
+"Cangkir sedang berubah saat ini: mendingin di tanganmu, menua, aus tanpa terlihat. Yang semenit lalu dan yang ini sudah tidak sama. Suatu hari ia akan retak dan kembali menjadi debu. Tak ada yang tetap di dalamnya yang bisa dipegang."
+]
+},
+{
+"title": "Membongkar batas dan \"milikku\" (5 menit)",
+"steps": [
+"Di mana cangkir berakhir? Udara menyentuhnya, cahaya jatuh padanya, hangat telapakmu mengalir ke dalamnya. Tak ada tepi bersih tempat \"cangkir\" berhenti dan \"dunia\" mulai. Ia teranyam ke dalam segalanya sekaligus. Lalu rasakan sedikit jepitan di dada atau jari — inilah \"cangkirku\". Temukan dengan tubuh. Lepaskan dengan lembut: benda itu tidak lebih milik \"kamu\" daripada milik dirinya sendiri."
+]
+},
+{
+"title": "Tinggal dalam keterbukaan dan turun ke tubuh (4–5 menit)",
+"steps": [
+"Lihat cangkir itu lagi. Ia tidak pergi ke mana-mana: ia di sini, kamu bisa minum darinya, ia utuh. Tapi kini ia terlihat sebagai jalinan sebab dan kondisi — bercahaya, tanpa inti padat yang tersembunyi. Sadari: ini bukan kekosongan seperti lubang. Justru inilah keterbukaan yang membuat cangkir bisa ada, diisi, pecah, berguna. Kekosongan adalah kepenuhan kemungkinan. Di akhir, rasakan bagaimana keterbukaan yang sama bernapas di tubuhmu: ia pun terbuat dari bagian, sebab, perubahan, tanpa tepi bersih antara dirimu dan udara. Jangan bongkar dirimu — cukup sadari bahwa kain yang sama yang menahan cangkir menahanmu juga."
+]
+}
+]
 },
 "nastavlenie-starshego": {
 "title": "Surat dari dirimu yang lebih tua",
-"summary": "Kamu menulis surat untuk dirimu dari sosok yang sedang kamu tuju, diri yang lebih tua yang sudah melewati apa yang ada di depan."
+"summary": "Kamu menulis surat untuk dirimu dari sosok yang sedang kamu tuju, diri yang lebih tua yang sudah melewati apa yang ada di depan.",
+"phases": [
+{
+"title": "Fase 1 — masuk dan membumi (2 mnt)",
+"steps": [
+"Selama satu menit cukup duduk. Rasakan kaki di lantai, tulang duduk di kursi, napas rendah di perut. Jangan ubah napas — cukup sadari. Lalu namai ambang itu dalam satu frasa, dalam hati atau berbisik: \"Aku berdiri di hadapan…\". Jangan menjelaskan, jangan membenarkan — cukup namai."
+]
+},
+{
+"title": "Fase 2 — posisi sang tetua (3 mnt)",
+"steps": [
+"Bayangkan dirimu sepuluh sampai dua puluh tahun dari sekarang — bukan ideal, tapi nyata: tubuh yang sama, cerita yang sama, ditambah tahun-tahun yang telah dijalani. Jangan paksakan gambar; cukup rasa samar bahwa orang ini ada di dekat — di depan, di samping, atau tepat di belakang matamu. Izinkan dirimu merasakan bahwa tetua ini memandangmu dengan peduli, bukan menghakimi."
+]
+},
+{
+"title": "Fase 3 — surat (15 mnt)",
+"steps": [
+"Mulailah dengan sapaan langsung — apa pun yang terasa tepat bagimu: \"sayangku\", \"anakku\", \"dengar\". Lalu biarkan sang tetua menulis: apa yang perlu dipegang, apa yang perlu dilepas, apa yang jangan dilupakan. Bimbing, jangan memarahi. Tulis dengan tangan sampai kamu merasa surat itu selesai, atau sampai waktu habis."
+]
+},
+{
+"title": "Fase 4 — membaca keras dan menyelesaikan (5 mnt)",
+"steps": [
+"Letakkan pena, tarik napas. Bacakan surat itu untuk dirimu perlahan, dengan suara yang lembut sekaligus kokoh. Biarkan setiap kalimat meresap: ke dada, tenggorokan, telapak. Duduk bersama apa yang datang dan sadari di mana di tubuh sebuah kalimat mendarat — apakah ada lega, gumpalan di tenggorokan, hangat, punggung yang menegak. Tutup: berterima kasihlah pada dirimu dengan satu kata atau anggukan, satu embusan. Simpan surat itu atau biarkan, sesukamu."
+]
+}
+]
 },
 "nepreryvnoe-svyaznoe-dyhanie": {
 "title": "Napas bersambung tanpa henti (siklus panjang)",
-"summary": "Berbaring telentang di matras yang rata, selama fase utama kamu menjaga gelombang napas bersambung yang tak terputus."
+"summary": "Berbaring telentang di matras yang rata, selama fase utama kamu menjaga gelombang napas bersambung yang tak terputus.",
+"phases": [
+{
+"title": "Fase 1 — berbaring bertumpu dan menyepakati ambang (3 mnt)",
+"steps": [
+"Rasakan seluruh area tempat belakang kepala, tulang belikat, sakrum, dan tumit menyentuh matras, biarkan berat tubuh mengendap sepenuhnya.",
+"Ambil empat atau lima napas tenang biasa dengan embusan lembut yang diperpanjang, periksa dan lepaskan rahang, bahu, dan perut.",
+"Catat tingkat awal ketegangan otot dan kebisingan pikiranmu, tanpa menilai."
+]
+},
+{
+"title": "Fase 2 — masuk ke gelombang tanpa putus dan tanpa jeda (5 mnt)",
+"steps": [
+"Mulai bernapas secara tersambung, tanpa jeda di atas dan bawah: tarikan pengisian langsung membulat menjadi embusan bebas, dan akhir embusan mengalir tanpa menunggu ke tarikan baru.",
+"Bernapaslah lewat hidung atau mulut yang sedikit terbuka (jika aliran hidung tak cukup untuk gelombang yang rata), buat tarikan sedikit lebih penuh dari biasa — dari perut ke rusuk bawah dan tengah.",
+"Biarkan embusan pergi sepenuhnya lewat kelenturan alami dada: jangan dorong udara keluar dengan otot perut dan jangan kencangkan tenggorokan."
+]
+},
+{
+"title": "Fase 3 — siklus panjang yang rata dalam rentang sedang (11 mnt)",
+"steps": [
+"Jaga ritme tanpa putus yang kamu temukan seperti putaran roda yang rata: tanpa sentakan, tanpa menahan, dan tanpa percepatan buatan.",
+"Amati dengan tenang sensasi tubuh yang muncul — gelombang hangat, getaran ringan atau kesemutan di sekitar bibir dan tangan, keinginan spontan untuk mendesah lebih dalam atau membuka bahu.",
+"Atur intensitas menurut umpan balik tubuh: jika tangan atau wajah mulai kram dengan jelas atau kepala terlalu ringan, segera kurangi kedalaman tarikan sepertiga dan perlambat tempo, sambil menjaga lingkarannya tetap tanpa sambungan.",
+"Jika muncul emosi, gemetar, atau lelah, jangan tekan atau gembungkan dengan cerita pikiran — cukup terus lepaskan setiap embusan secara rata ke berat punggung di lantai."
+]
+},
+{
+"title": "Fase 4 — melambat mulus dan meratakan pertukaran gas (3 mnt)",
+"steps": [
+"Bertahap, selama 8–10 siklus, kurangi kedalaman dan kecepatan tarikan, bawa napas sepenuhnya kembali ke aliran hidung yang senyap.",
+"Biarkan jeda alami setelah embusan kembali sendiri — beberapa detik tubuh mungkin bernapas sangat dangkal dan jarang, memulihkan keseimbangan karbon dioksida yang biasa.",
+"Selimuti dirimu jika rasa dingin menjalar di tubuh, dan lepaskan kendali napas sepenuhnya."
+]
+},
+{
+"title": "Fase 5 — istirahat diam dan integrasi tubuh (3 mnt)",
+"steps": [
+"Berbaring tenang dengan mata tertutup, dengarkan keheningan di tubuh, kelembutan di dada, dan berat anggota badan yang sudah mengendap.",
+"Gerakkan jari tangan dan kaki perlahan, menggeliat lembut, buka mata dan berguling ke samping.",
+"Berbaring miring beberapa napas lagi dan baru kemudian duduk perlahan, tanpa melompat berdiri."
+]
+}
+]
 },
 "peshij-vyhod-bez-svyazi": {
 "title": "Berjalan keluar dengan detoks digital",
-"summary": "Di siang hari kamu menempuh rute alam yang jelas sepanjang 10–15 km, tanpa notifikasi ponsel."
+"summary": "Di siang hari kamu menempuh rute alam yang jelas sepanjang 10–15 km, tanpa notifikasi ponsel.",
+"phases": [
+{
+"title": "Fase 1 — awal rute: memeriksa perlengkapan dan menetapkan niat jarak (5 mnt)",
+"steps": [
+"Berdiri di awal jalur, periksa air dan petamu, kirim pesan singkat ke orang dekat bahwa kamu berangkat, dan segera setelah itu alihkan ponsel ke mode pesawat dan simpan di saku dalam ransel.",
+"Berdiri diam dalam hening selama dua menit: rasakan berat ransel di bahu, telapak kaki di tanah, suhu angin di wajah, dan luasnya ruang yang terlihat di depan.",
+"Tetapkan satu aturan sederhana dan jelas untuk seluruh 10–15 kilometer: tanpa foto, tanpa rekaman, tanpa debat khayalan di kepala, dan setiap kali melayang ke pikiran, kembalilah lembut ke ritme langkah, napas, dan pemandangan luas jalur; akhiri fase awal pengatur waktu dan berangkatlah dengan langkah tenang yang rata."
+]
+},
+{
+"title": "Fase 2 — istirahat senyap di tengah jalan (15 mnt)",
+"steps": [
+"Setelah berjalan separuh jarak yang direncanakan (setelah sekitar satu setengah sampai dua jam berjalan mantap), pilih tempat kering dan aman dengan pemandangan terbuka — batang kayu, bangku, batu, atau gundukan jauh dari orang lewat —, lepaskan ransel, minum air, makan camilan dengan tenang tanpa membaca atau memeriksa notifikasi, dan mulai fase kedua pengatur waktu.",
+"Duduk dengan nyaman, bersandar atau bebas, dan selama lima belas menit cukup pandangi lanskap yang hidup dengan pandangan panoramik yang lebar: sadari gerak daun, awan, air, kicau burung, dan hening di antara suara.",
+"Sadari kontras khas setelah beberapa kilometer berjalan: kakimu berdengung nyaman dengan hangat yang hidup, dan ketergesaan kota yang biasa di dada dan kepala sudah jelas mereda; jangan tulis kesimpulan pintar — cukup jadi bagian dari tempat terbuka itu sebentar, lalu biarkan ponsel tetap dalam mode pesawat dan lanjutkan separuh kedua rute."
+]
+},
+{
+"title": "Fase 3 — mengunci keadaanmu di akhir rute (5 mnt)",
+"steps": [
+"Saat mencapai titik akhir, jangan nyalakan koneksi seluler di detik pertama selagi masih bergerak: berhenti di tempat tenang, minum air, dan mulai fase akhir lima menit pengatur waktu.",
+"Lewatkan perhatian dengan tenang ke seluruh tubuh, dari kaki dan paha yang hangat sampai bahu, wajah, dan mata, hafalkan jejak tubuh dari hening yang panjang, lebarnya pandangan, dan kecepatan bicara batin sebelum pesan-pesan membanjirinya lagi.",
+"Ambil tiga napas dalam yang rata, tulis dua atau tiga baris pengamatan singkat di catatanmu, lalu matikan mode pesawat dan kirim pesan ke orang dekat bahwa rute berakhir dengan baik."
+]
+}
+]
 },
 "slovo-na-dyhanii": {
 "title": "Satu kata di atas napas",
-"summary": "Satu kata dua suku dan napas: satu suku saat tarikan, suku lainnya saat embusan, tidak ada yang lain."
+"summary": "Satu kata dua suku dan napas: satu suku saat tarikan, suku lainnya saat embusan, tidak ada yang lain.",
+"phases": [
+{
+"title": "Kata dan napas terpisah (7 mnt)",
+"steps": [
+"Biarkan napas apa adanya. Jangan diperpanjang, diperdalam, atau diratakan. Cukup sadari: udara masuk, udara keluar, dada atau perut sedikit naik dan turun.",
+"Saat tarikan ucapkan dalam hati \"bud\". Saat embusan — \"dho\". Kata menumpang di napas: tidak mendahului dan tidak tertinggal. Tarikan — \"bud\". Embusan — \"dho\".",
+"Katanya pelan, seperti bisikan di dalam. Tak perlu diucapkan dengan bibir atau tenggorokan. Hanya bunyi batin lembut yang menyertai napas.",
+"Di fase ini pikiran paling sering melayang. Saat sadar ia sudah pergi — ke kenangan, rencana, penilaian — itu bukan kegagalan. Itulah kerja latihan itu sendiri. Kembalilah: \"bud\" — tarikan, \"dho\" — embusan. Tanpa celaan, cukup kembali."
+]
+},
+{
+"title": "Kata dan napas menyatu (10 mnt)",
+"steps": [
+"Terus jaga kata di atas napas. Perlahan kata dan napas mulai bergerak bersama, seperti gelombang: kata adalah buih di atas gelombang napas.",
+"Kata menjadi lebih pelan sendiri, dan napas lebih jernih, lebih hidup. Kamu tidak membuat kata diam — ia mereda sendiri.",
+"Pikiran masih melayang, tapi kamu menyadarinya lebih cepat, dan kembali terasa lebih lembut.",
+"Tubuh mengendap, napas merata tanpa kendalimu."
+]
+},
+{
+"title": "Melepas kata (8 mnt)",
+"steps": [
+"Kadang kata jatuh sendiri — yang tersisa hanya bernapas, hanya duduk, hanya mengetahui. Ini wajar: tinggal bersama napas.",
+"Di bawah semua ini ada pengetahuan — yang tahu \"aku bernapas\", tahu \"tubuh sedang duduk\", tahu \"sebuah pikiran baru lewat\". Kamu tidak menciptakan pengetahuan ini: ia sudah ada di sini. Sadarilah.",
+"Jika pikiran melayang lagi, ambil lagi \"bud-dho\". Kata selalu bisa dibawa kembali, dan itu bukan langkah mundur.",
+"Saat pengatur waktu berbunyi, hentikan kata, ambil beberapa napas penuh, buka mata perlahan, gerakkan jari tangan dan kaki."
+]
+}
+]
 },
 "sozercanie-tela-i-brennosti": {
 "title": "Tubuh apa adanya: merenungkan ketidakkekalan",
-"summary": "Kamu melihat tubuh secara langsung, apa adanya, bukan seperti yang biasa kamu bayangkan, dan melihat perubahannya yang terus-menerus."
+"summary": "Kamu melihat tubuh secara langsung, apa adanya, bukan seperti yang biasa kamu bayangkan, dan melihat perubahannya yang terus-menerus.",
+"phases": [
+{
+"title": "Fase 1 — Jangkar (3 mnt)",
+"steps": [
+"Beberapa menit bernapas. Rasakan seluruh tubuh sekaligus: berat, hangat, kontak dengan tumpuan."
+]
+},
+{
+"title": "Fase 2 — Empat sifat tubuh (6 mnt)",
+"steps": [
+"Lalui empat sifat, rasakan masing-masing di tubuh yang hidup, bukan di khayalan. Padat: tekan lidah ke gigi — rasakan kepadatannya; rasakan tulang di tangan, tengkorak, tulang duduk di kursi. Cair: air liur di mulut, kelembapan mata, keringat, hangat cair darah. Hangat: hangat di dada, di telapak, hangat pencernaan di perut. Bergerak: napas, denyut, gerak samar di dalam. Lihat ini secara netral, sebagai bagian, bukan \"aku\". Jika muncul gambaran tukang daging memotong bangkai menjadi bagian, gunakanlah: netralitas yang sama, tanpa jijik."
+]
+},
+{
+"title": "Fase 3 — Fakta ketidakkekalan (3 mnt)",
+"steps": [
+"Tahan di depanmu satu pikiran sederhana: tubuh ini terbuat dari bahan yang sama dengan semua yang tumbuh dan membusuk. Ia akan menua, rusak, mati, dan terurai. Jangan menakuti diri — cukup biarkan fakta itu terlihat."
+]
+},
+{
+"title": "Fase 4 — Gambaran pembusukan (5 mnt)",
+"steps": [
+"Panggil gambaran konkret jasad pada tahap awal pembusukan — mulai dari yang paling ringan (jasad yang baru meninggal, masih utuh tapi tak bergerak). Bandingkan dengan dirimu: \"tubuh ini bersifat sama, ia akan menjadi begitu, ia belum melampaui itu\". Lalui tahapnya hanya sejauh yang tertahankan hari ini. Urutannya, makin berat: (1) baru meninggal, utuh; (2) membengkak; (3) berubah warna; (4) membusuk; (5) sebagian dimakan / tercerai-berai; (6) kerangka dengan sisa daging; (7) tulang telanjang; (8) tulang berserakan; (9) debu. Mulai dengan satu atau dua tahap; jangan ke yang berat sampai tahap awal menjadi mantap selama banyak sesi."
+]
+},
+{
+"title": "Fase 5 — Refrein (4 mnt)",
+"steps": [
+"Di setiap tahap, pelan di dalam: \"tubuh ini bersifat begini, ia akan menjadi begini, ia belum melampaui ini\". Lalu rasakan tubuhmu yang hidup di samping gambaran itu — napas, denyut, hangat. Tahan keduanya: tubuh yang hidup dan nasibnya, tanpa memihak."
+]
+},
+{
+"title": "Fase 6 — Kembali (4 mnt)",
+"steps": [
+"Singkirkan gambarannya. Kembali ke tubuh yang hidup, napas, kontak dengan lantai atau kursi. Biarkan hangat dan kehidupan mengisi perhatianmu. Sadari fakta sederhananya: kamu hidup, di sini, sekarang. Beristirahatlah di sini satu atau dua menit."
+]
+}
+]
 },
 "svecha-i-vnutrennij-otpechatok": {
 "title": "Nyala lilin dan jejak cahaya di dalam",
-"summary": "Di ruangan redup dan hening kamu menaruh lilin menyala setinggi mata, menatapnya, lalu menahan jejaknya di dalam dengan mata tertutup."
+"summary": "Di ruangan redup dan hening kamu menaruh lilin menyala setinggi mata, menatapnya, lalu menahan jejaknya di dalam dengan mata tertutup.",
+"phases": [
+{
+"title": "Fase 1 — mengatur postur dan pandangan di ruangan redup tanpa angin (3 mnt)",
+"steps": [
+"Nyalakan lilin, duduk dengan punggung tegak dan bahu turun, periksa leher tidak miring ke atas atau ke bawah, dan tutup mata satu menit, lepaskan ketergesaan hari.",
+"Buat beberapa gerakan lembut dengan mata tertutup ke kiri, kanan, dan melingkar, lalu berkedip bebas, membasahi permukaan mata.",
+"Turunkan pandangan lembut tak fokus ke dasar tempat lilin, periksa nyala api diam dan mengendap ke napas hidung yang tenang."
+]
+},
+{
+"title": "Fase 2 — siklus pertama: pandangan tenang ke api dan bayangan susulan pertama (6 mnt)",
+"steps": [
+"Selama sekitar dua setengah menit pandangi dengan tenang bagian tengah api yang paling rata dan terang tepat di atas ujung sumbu: jangan melotot, jangan mengernyit, dan biarkan kelopak sesekali menutup lembut jika mata kering, tapi jangan alihkan pandangan ke samping.",
+"Sadari bagaimana tepi ruangan sedikit menggelap dan tenang, sementara garis pandang datang beristirahat di lidah api yang hangat.",
+"Turunkan kelopak dengan mulus tanpa memicingkan selama sisa tiga setengah menit siklus: temukan jejak terang api di kegelapan depan mata dan cukup tahan di pusat perhatian.",
+"Jika jejak mulai melayang ke atas, bawah, atau samping, jangan kejar dengan menegangkan otot mata — kembalikan perhatian dengan lembut ke tengah, amati bagaimana bercak emas berubah warna menjadi ungu, biru, atau kehijauan dan perlahan meleleh."
+]
+},
+{
+"title": "Fase 3 — siklus kedua: jantung api dan jejak yang lebih stabil (6 mnt)",
+"steps": [
+"Buka kelopak dengan lembut, biarkan mata berkedip bebas beberapa kali dan lagi istirahatkan pandangan tenang tanpa usaha di ujung sumbu yang menyala di dalam api selama dua atau tiga menit.",
+"Pastikan rahang bawah, lidah, dan tengkuk tetap sepenuhnya rileks: kamu memandang bukan dengan usaha otot dahi tapi seolah cukup menerima cahaya ke mata.",
+"Lagi tutup kelopak dengan mulus selama tiga atau empat menit dan amati bayangan susulan kedua: biasanya bentuknya lebih jelas, bertahan lebih lama di tengah, dan dikelilingi tepi tipis yang kontras.",
+"Saat terang bercak mulai memudar, jaga perhatian di titik ruang persis tempat ia tadi bersinar, menjaga bicara batin tetap hening."
+]
+},
+{
+"title": "Fase 4 — siklus ketiga: menahan halus titik cahaya dalam gelap kelopak (6 mnt)",
+"steps": [
+"Buka mata untuk pandangan luar terakhir selama dua menit (atau sedikit kurang jika mata meminta istirahat lebih cepat): pandangan rata dan senyap, napas nyaris tak terasa.",
+"Turunkan kelopak selama empat menit dan temani jejak batin ketiga dari kilatan terang pertama sampai jejak tersisa yang paling halus.",
+"Saat jejak berwarna sudah sepenuhnya larut ke latar beludru gelap, jangan cari lagi — tinggal dalam keheningan batin yang terkumpul dan jernih ini sampai sinyal untuk beralih ke penyelesaian."
+]
+},
+{
+"title": "Fase 5 — meletakkan telapak hangat di kelopak dan keluar dengan lembut (4 mnt)",
+"steps": [
+"Tanpa mendadak membuka mata ke cahaya terang, buka hanya sedetik sambil melihat ke bawah, dan padamkan lilin dengan tenang memakai pemadam atau tiupan (jangan biarkan sumbu berasap di dekat wajah).",
+"Gosok telapak yang kering dengan cepat sampai panas dan tangkupkan lembut di atas mata yang tertutup sehingga pangkal tangan bertumpu di tulang pipi, jari bersilang di dahi, dan sama sekali tak ada tekanan pada bola mata.",
+"Selama dua atau tiga menit bernapas tenang, biarkan hangat telapak dan gelap total merilekskan sepenuhnya otot mata dan saraf penglihatan.",
+"Turunkan tangan, berkedip lembut beberapa kali dalam remang, pindahkan pandangan ke garis-garis jauh ruangan, dan baru kemudian nyalakan cahaya lembut biasa."
+]
+}
+]
 },
 "nochnoe-bdenie": {
 "title": "Berjaga malam dalam hening",
-"summary": "Di malam hari, saat rumah dan kota menjadi sunyi, kamu bangun dan tetap berdiri dalam gelap dan hening selama 20–40 menit."
+"summary": "Di malam hari, saat rumah dan kota menjadi sunyi, kamu bangun dan tetap berdiri dalam gelap dan hening selama 20–40 menit.",
+"phases": [
+{
+"title": "Fase 1 — bangun dan berdiri (2–3 menit)",
+"steps": [
+"Kamu terbangun oleh alarm. Jangan cek ponsel, jangan nyalakan lampu. Duduk di tepi kasur dan rasakan: inilah tubuh yang baru saja tidur — berat, hangat, tak ingin bangun. Sadari \"tak ingin\" ini sebagai sensasi, bukan perintah. Lalu berdirilah sepenuhnya, di atas kedua kaki. Pakai kaus kaki, jubah jika dingin. Berdiri, atau duduk di kursi dengan punggung tegak — tapi jangan berbaring dan jangan bersandar ke sandaran. Kamu berdiri: itulah jaga malam."
+]
+},
+{
+"title": "Fase 2 — tetap terjaga (setidaknya 20 menit)",
+"steps": [
+"Jangan lakukan apa pun yang istimewa — cukup tetap terjaga. Tubuh akan ingin kembali ke kasur: rasakan ini sebagai tarikan di dada dan berat di kelopak mata. Pikiran akan mulai membisikkan: \"buat apa\", \"berbaringlah\", \"ingat kemarin\". Semua ini bukan gangguan; inilah pokok latihannya.",
+"Amati rantainya. Empat tahap yang membuat dorongan menjadi tindakan:",
+"Muncul pikiran atau dorongan (berbaring, berhenti, tertidur sambil berdiri).",
+"Kehendak condong kepadanya — sesuatu di dalam setuju: \"yah, mungkin\".",
+"Kehendak hampir siap bertindak — tubuh sedikit condong ke kasur, tangan terulur.",
+"Tindakan selesai — kamu kembali di kasur.",
+"Tugasmu adalah menyadari dorongan di tahap pertama atau kedua, selagi ia masih pikiran dan kecondongan, bukan gerakan. Bukan menekannya dengan paksa, tapi melihat: \"barusan aku ingin berbaring — dan beginilah rasanya di tubuhku\". Melihat sudah cukup; tak perlu berbuat lebih dengannya."
+]
+},
+{
+"title": "Fase 3 — menyelesaikan dan kembali tidur (2–3 menit)",
+"steps": [
+"Saat waktunya habis, kembalilah tenang ke kasur dan berbaring. Jangan putar ulang di kepala apakah \"berhasil atau tidak\". Tidurlah sampai pagi seperti biasa."
+]
+}
+]
 },
 "den-tishiny-i-posta": {
 "title": "Sehari hening dan puasa ringan",
-"summary": "Satu hari, dari bangun sampai tidur, kamu lewati dalam hening dan dengan makanan ringan: tanpa bicara, berkirim pesan, atau menggulir layar."
+"summary": "Satu hari, dari bangun sampai tidur, kamu lewati dalam hening dan dengan makanan ringan: tanpa bicara, berkirim pesan, atau menggulir layar.",
+"phases": [
+{
+"title": "Pagi — dari bangun sampai tengah hari (masuk, 3 mnt)",
+"steps": [
+"Kamu bangun — jangan ucapkan sepatah kata pun; bahkan jangan berkomentar pada diri sendiri (\"oke, bangun\" sudah termasuk bicara). Minum gelas air pertama perlahan, rasakan dinginnya di lidah dan bagaimana ia turun. Sadari tarikan untuk meraih ponsel — dan jangan ambil. Jalani pagi seperti biasa, hanya dalam hening: mandi, teh, pekerjaan tanpa tergesa. Setiap dorongan untuk bicara atau menulis — jeda, dan perhatikan di mana dorongan itu tinggal di tubuh (mengencang di tenggorokan, tangan yang sudah terulur)."
+]
+},
+{
+"title": "Siang — dari tengah hari sampai sore (inti hening, 20 mnt)",
+"steps": [
+"Di tengah hari, satu kali makan. Makan tanpa ponsel, tanpa buku, tanpa suara — hanya kamu dan makanannya. Kunyah setiap suapan, sadari rasanya: saat puasa ringan bubur sederhana terasa luar biasa hidup. Setelah makan — tak ada apa pun sampai sore, tanpa ngemil otomatis.",
+"Dua puluh menit formal (inti hari). Duduk dua puluh menit: punggung tegak, mata tertutup atau setengah terbuka, perhatian di napas. Pikiran dan dorongan untuk bicara akan datang — sadari dan kembali ke napas. Ini keterampilan yang sama yang sudah kamu latih berbulan-bulan, hanya hari ini sekitarmu lebih sunyi.",
+"Berjalan. Berjalan perlahan, tanpa headphone. Dengarkan apa yang sungguh berbunyi: langkah, angin, burung, napas. Dorongan untuk bicara, menulis, atau cek ponsel — jeda; lihat ia seperti gelombang, biarkan lewat."
+]
+},
+{
+"title": "Malam — dari sore sampai tidur (menulis dan keluar, 5 mnt)",
+"steps": [
+"Makan ringan — buah, roti, teh. Sebelum tidur tulis beberapa baris tentang hari ini (menulis bukan \"bicara\"; ini boleh): apa yang mengejutkanmu, kapan paling berat, suara apa yang kamu ingat. Tidurlah seperti biasa — hari ini bukan tentang mengurangi tidur.",
+"Sepanjang hari ingat yang utama: jika merasa tidak enak badan — makan, minum, bicara. Itu bukan kegagalan, itu wajar."
+]
+}
+]
 },
 "predelnoe-zatihanie-vospriyatiya": {
 "title": "Peredaan persepsi terdalam (pegangan halus)",
-"summary": "Saat perhatian sudah bisa lama beristirahat dalam keterkumpulan yang tenang, kamu beralih ke pegangan yang makin halus."
+"summary": "Saat perhatian sudah bisa lama beristirahat dalam keterkumpulan yang tenang, kamu beralih ke pegangan yang makin halus.",
+"phases": [
+{
+"title": "Fase 1 — kerataan yang mantap dan niat untuk waktu keluar (4 mnt)",
+"steps": [
+"Tutup mata, biarkan berat tubuh pergi ke tumpuan dan kumpulkan perhatian di napas yang tenang, tanpa mengendalikan kedalamannya.",
+"Biarkan percakapan batin mengendap menjadi ketenangan yang senyap dan rata, di mana tarikan dan embusan berjalan nyaris tanpa bobot dan tubuh terasa sebagai satu garis bentuk yang mantap.",
+"Sekali lagi teguhkan niat dalam hati dengan pelan: pada sinyal suara, keluarnya akan mulus, hati-hati, dan jernih."
+]
+},
+{
+"title": "Fase 2 — jangkar halus pertama: ruang terbuka tanpa batas (6 mnt)",
+"steps": [
+"Sadari bahwa merasakan garis kulit dan dinding ruangan butuh usaha halus untuk memisahkan \"dalam dan luar\".",
+"Lepaskan dengan lembut perhatian pada batas tubuh dan pindahkan ke volume ruang terbuka itu sendiri — tenang, bening, dan tidak bertemu tepi ke arah mana pun.",
+"Jika muncul gambaran visual angkasa luar atau aula gelap, lepaskan juga gambaran itu — tinggal bersama keluasan sederhana tanpa batas."
+]
+},
+{
+"title": "Fase 3 — jangkar halus kedua: bidang mengetahui itu sendiri (6 mnt)",
+"steps": [
+"Sadari fakta sederhananya: ruang tanpa batas sedang diketahui saat ini dan hadir di bidang perhatian.",
+"Lepaskan minat pada \"lebarnya\" ruang dan pindahkan jangkar ke mengetahui yang bening itu sendiri — ke kejernihan senyap tempat ruang ini terbuka.",
+"Jangan pikirkan kesadaran dengan kata-kata; cukup beristirahat dalam kehadiran mengetahui yang rata dan tak berwarna."
+]
+},
+{
+"title": "Fase 4 — jangkar halus ketiga: ketiadaan objek yang jelas (6 mnt)",
+"steps": [
+"Sadari bahwa bahkan bersandar pada \"bidang mengetahui yang luas\" masih membawa sedikit kepenuhan dan ketegangan halus untuk menahan.",
+"Pindahkan perhatian ke ketiadaan yang tenang dari benda, bentuk, dan peristiwa yang terpisah — di bidang ini tak ada yang menonjol, tak ada yang perlu digenggam.",
+"Biarkan pikiran beristirahat dalam keheningan tanpa bobot dari ketidaksibukan ini, di mana tak perlu berpegang pada apa pun."
+]
+},
+{
+"title": "Fase 5 — ambang keempat: meredanya pembedaan yang paling halus (4 mnt)",
+"steps": [
+"Lepaskan bahkan label \"ketiadaan objek\": jangan sebut keadaan ini hening, kosong, atau latihan.",
+"Tinggalkan perhatian di ambang paling senyap, tempat penamaan aktif sudah diam tapi juga tak ada kekosongan mengantuk — ketenangan yang sangat halus, nyaris tak terbedakan, tanpa dorongan kehendak sedikit pun.",
+"Jika muncul jeda alami diam yang senyap penuh, jangan periksa dengan pikiran \"di mana aku sekarang\" — biarkan berlangsung persis selama ia berlangsung sendiri, sampai sinyal."
+]
+},
+{
+"title": "Fase 6 — kembali mulus ke napas, berat, dan ruangan (4 mnt)",
+"steps": [
+"Pada sinyal lembut pertama jangan buka mata mendadak atau melompat: mula-mula sadari kembalinya rasa paling sederhana, \"aku di sini, tubuh bernapas\".",
+"Rasakan berat panggul di bantal atau kursi, kokohnya lantai di bawah kaki, hangat di bawah selimut, dan gerak rusuk saat tarikan.",
+"Gerakkan jari tangan dan kaki perlahan, gosok telapak tangan, buka mata ke arah lantai, biarkan pandangan terbiasa dengan cahaya dan lihat sekeliling ruangan dengan tenang."
+]
+}
+]
 },
 "pyat-sloev-vnimaniya-lyozha": {
 "title": "Melepas identifikasi sambil berbaring: lima lapis pengalaman",
-"summary": "Berbaring dalam diam sepenuhnya, kamu membawa perhatian melewati lima lapis pengalaman berturut-turut."
+"summary": "Berbaring dalam diam sepenuhnya, kamu membawa perhatian melewati lima lapis pengalaman berturut-turut.",
+"phases": [
+{
+"title": "Fase 1 — berbaring diam dan lapisan pertama: peta tubuh (7 mnt)",
+"steps": [
+"Tutup mata, ambil tiga embusan penuh yang tenang, biarkan belakang kepala, tulang belikat, panggul, dan tumit menyerahkan seluruh beratnya ke lantai, dan tetapkan niat tenang untuk tetap menjadi pengamat yang terjaga sampai sinyal keluar.",
+"Mulai putaran berurutan sisi kanan tubuh tanpa satu pun gerak otot: ibu jari tangan kanan, jari kedua, ketiga, keempat, kelingking, telapak, pergelangan, lengan bawah, siku, bahu, sisi kanan, paha, lutut, betis, kaki, dan kelima jari kaki.",
+"Dengan cara yang sama, gerakkan berkas perhatian dengan mulus sepanjang lengan kiri, sisi kiri, dan kaki kiri, lalu sepanjang punggung dari tumit ke tengkuk, dan sepanjang depan dari wajah ke perut.",
+"Tangkap seluruh tubuh fisik sebagai satu bidang sensasi yang diam di atas tumpuan, dan sadari: peta tubuh terasa jelas, maka yang menyadarinya lebih luas dari otot-otot satu per satu."
+]
+},
+{
+"title": "Fase 2 — lapisan kedua: gelombang napas yang hidup (5 mnt)",
+"steps": [
+"Pindahkan perhatian dari berat tubuh yang statis ke gerak alami napas, tanpa memperpanjang atau meratakan apa pun.",
+"Ikuti gelombang udara yang tanpa putus dari sejuk di lubang hidung sampai naik-turun lembut bagian depan perut dan dada.",
+"Hitung siklus napas mundur dari dua puluh tujuh ke satu: tarik dan embus — dua puluh tujuh, tarik dan embus — dua puluh enam; jika hitungan hilang, mulai lagi dengan tenang dari dua puluh tujuh.",
+"Sadari lapisan kedua ini sebagai ritme spontan kehidupan dalam tubuh yang diam: napas mengalir sendiri, dan kehadiran menyertainya secara rata."
+]
+},
+{
+"title": "Fase 3 — lapisan ketiga: pasangan sensasi yang berlawanan (6 mnt)",
+"steps": [
+"Kumpulkan perhatian pada sifat berat penuh: rasakan seluruh tubuh terisi kepadatan seperti timah dan menekan dalam ke matras, tinggal di rasa ini sekitar satu menit, lalu lepaskan sepenuhnya.",
+"Panggil sifat berlawanan, tanpa bobot dan ringan — seolah badan, lengan, dan kakimu menjadi lapang dan nyaris tak menyentuh kain selimut; jalani dan lepaskan lagi ke netral.",
+"Beralih ke pasangan kedua: ingat secara ragawi sejuk pagi yang hidup di kulit dan napas, tahan satu menit, lepaskan, lalu rasakan hangat lembut yang menyebar di ulu hati, telapak tangan, dan kaki, lalu lepaskan juga hangatnya.",
+"Sadari pergeseran utama lapisan ketiga: keadaan berlawanan berubah di tubuh atas undanganmu, sementara bidang perhatian itu sendiri tidak membeku atau memberat dan tetap rata."
+]
+},
+{
+"title": "Fase 4 — lapisan keempat: layar gambaran spontan (6 mnt)",
+"steps": [
+"Arahkan pandangan batin yang tenang ke ruang gelap di depan mata yang tertutup — seolah memandang layar malam yang lebar tanpa mengharapkan gambar apa pun.",
+"Amati semua yang muncul sendiri di tepi istirahat: bercak cahaya, pola geometris, potongan kenangan siang, wajah atau pemandangan acak.",
+"Jangan bangun cerita dan jangan usir gambaran yang tak menyenangkan atau aneh — biarkan setiap bingkai muncul dari gelap dan larut sendiri, seperti awan di jendela kereta.",
+"Sadari tidak-melekatnya dirimu pada lapisan keempat: gambaran dan pikiran adalah film di layar batin, bukan penontonnya."
+]
+},
+{
+"title": "Fase 5 — lapisan kelima: saksi yang terjaga dan kembali dengan mulus (6 mnt)",
+"steps": [
+"Lepaskan minat bahkan pada layar di balik kelopak dan arahkan perhatian ke kejernihan senyap itu sendiri, yang selama ini terjaga melalui tubuh, napas, sensasi, dan gambaran.",
+"Tinggal tiga menit dalam kehadiran sederhana tanpa kata ini, tanpa tugas sama sekali: tak ada yang perlu dipanggil, ditahan, atau diperiksa.",
+"Mulai kembali lapis demi lapis dalam urutan terbalik: dengar lagi suara ruangan, rasakan gerak napas di perut, rasakan berat nyata tumit, panggul, dan kepala di lantai yang kokoh.",
+"Ambil dua napas lebih dalam, gerakkan jari tangan dan kaki dengan lembut, regangkan seluruh tubuh, berguling ke samping dan baru setelah setengah menit buka mata dengan tenang."
+]
+}
+]
 },
 "zhar-i-ochischenie": {
 "title": "Panas dan pembersihan: sesi panas",
-"summary": "Kamu sengaja membiarkan tubuh menghangat sepenuhnya, di bak air panas, sauna, atau ruang uap yang sudah kamu kenal."
+"summary": "Kamu sengaja membiarkan tubuh menghangat sepenuhnya, di bak air panas, sauna, atau ruang uap yang sudah kamu kenal.",
+"phases": [
+{
+"title": "Fase 1. Masuk dan menghangat (10 mnt)",
+"steps": [
+"Masuklah ke panas dan duduk dengan nyaman. Bernapas lewat hidung, biarkan napas melambat dan mendalam sendiri — panas memperdalam napas dengan sendirinya; jangan dipaksa.",
+"Biarkan kehangatan meresap selama 5–10 menit. Sadari di mana ia pertama mendarat: bahu, tengkuk, punggung bawah, belakang paha. Mula-mula kulit, lalu kehangatan yang lebih dalam yang menyebar ke dalam."
+]
+},
+{
+"title": "Fase 2. Gerak dan peregangan lembut (10 mnt)",
+"steps": [
+"Saat sudah terasa hangat menyeluruh — kulit panas, keringat muncul, otot melunak — mulai bergerak dan meregang perlahan dan lembut di tempat yang biasa menyimpan tegang: putaran dan tekukan kepala, putaran bahu, membungkuk pelan ke arah jari kaki, puntiran lembut, putaran pergelangan kaki. Tujuannya bukan regangan dalam, tapi membiarkan jaringan yang hangat memanjang dengan mudah. Bergeraklah tanpa tergesa, dengan embusan panjang di setiap regangan.",
+"Tinggal dengan satu tempat dalam satu waktu. Jika suatu titik terasa sangat kaku, jaga perhatian hangat yang lembut di sana, bernapas, biarkan ia melunak."
+]
+},
+{
+"title": "Fase 3. Mendinginkan diri (8 mnt)",
+"steps": [
+"Saat merasa cukup — atau waktunya habis, atau muncul tanda apa pun untuk berhenti — keluarlah perlahan. Dinginkan diri bertahap: duduk berbalut handuk atau pindah ke ruangan yang lebih sejuk. Jangan siramkan dingin mendadak ke tubuh yang panas jika belum terbiasa."
+]
+},
+{
+"title": "Fase 4. Pijat sendiri dan menyelesaikan (7 mnt)",
+"steps": [
+"Sambil berbaring atau duduk, olesi minyak atau pijat lengan dan kaki perlahan dengan usapan panjang ke arah jantung. Inilah pijat setelah mandi dari sumbernya — kini sekadar sentuhan lembut untuk dirimu.",
+"Minum air hangat dengan tegukan kecil. Berbaring atau duduk beberapa menit sebelum bangun."
+]
+}
+]
 },
 "chas-polnoj-temnoty": {
 "title": "Satu jam gelap total dan hening",
-"summary": "Kamu melewati tepat enam puluh menit terjaga dengan mata terbuka di ruangan yang benar-benar gelap dan sunyi."
+"summary": "Kamu melewati tepat enam puluh menit terjaga dengan mata terbuka di ruangan yang benar-benar gelap dan sunyi.",
+"phases": [
+{
+"title": "Fase 1 — masuk ke kegelapan dan adaptasi indra (10 mnt)",
+"steps": [
+"Duduk dengan mantap, tegakkan tulang belakang, letakkan telapak di paha, padamkan sumber cahaya terakhir dan biarkan mata terbuka dengan tenang, kelopak berkedip alami dan jarang.",
+"Di menit-menit pertama cukup dengarkan inersia hari yang mengendap: sadari kontak kaki atau panggul dengan tumpuan, sejuk udara di lubang hidung, dan pudarnya bertahap bercak cahaya sisa dari lampu yang baru kamu matikan.",
+"Jangan mencoba melihat sesuatu dalam gelap: lepaskan ketegangan fokus lensa mata, seolah memandang langit malam tanpa dasar pada jarak tengah yang tak terhingga."
+]
+},
+{
+"title": "Fase 2 — mengamati derau visual retina dan gambaran pikiran (30 mnt)",
+"steps": [
+"Jaga mata terbuka dan rileks; sadari bahwa bidang di depanmu tidak sepenuhnya hitam tapi terisi latar gelap yang hidup (\"cahaya abu-abu sendiri\" retina) — riak halus, gelombang berkabut, atau percikan kecil.",
+"Sadari bagaimana korteks penglihatan karena kebiasaan mencoba menebak di riak ini garis dinding, tanganmu sendiri, bayangan bergerak, atau gambar sekilas dari ingatan.",
+"Setiap kali ada gambaran terbentuk dari gelap yang berbintik, kenali dengan tenang mekanisme pengisian itu sendiri: jangan tekan gambarnya dan jangan ikuti dengan mata — pandang menembusnya, dan dalam beberapa detik ia larut sendiri kembali ke latar gelap yang rata.",
+"Jika mata tertutup tanpa sengaja atau kepala mulai terangguk-angguk mengantuk, angkat ubun-ubun dengan lembut saat tarikan dan buka lagi kelopak tanpa usaha di dahi."
+]
+},
+{
+"title": "Fase 3 — istirahat terbuka tanpa bersandar pada garis bentuk (15 mnt)",
+"steps": [
+"Berhenti mengikuti bahkan riak halus bidang penglihatan dan perluas perhatian ke seluruh volume gelap dan hening sekaligus — di depan, di samping, dan di belakangmu.",
+"Sadari sensasi tubuh yang tak biasa: tanpa dinding yang terlihat, batas antara \"di dalam tubuh\" dan \"di luar, di ruangan\" menjadi lembut, dan komentator verbal batin kehabisan bahan bakar dan jelas mereda.",
+"Beristirahatlah dalam kehadiran sederhana yang terjaga ini, bersandar, kapan pun terasa tidak jelas, pada kehangatan hidup telapak tangan dan gerak napas yang senyap di perut."
+]
+},
+{
+"title": "Fase 4 — keluar dengan mulus ke cahaya lembut (5 mnt)",
+"steps": [
+"Saat mendengar sinyal akhir bagian utama (atau lima menit sebelum jam berakhir), mula-mula tutup kelopak dengan lembut, tarik napas dalam, dan gosok telapak sampai jelas hangat.",
+"Letakkan tangkupan telapak yang hangat di atas mata yang tertutup tanpa menekan bola mata, gerakkan jari kaki, longgarkan bahu dan leher dengan mulus, kembalikan rasa tubuh yang kokoh.",
+"Sambil menjaga telapak di sana atau mata tertutup, nyalakan cahaya hangat paling redup, jauh dari wajah; baru setelah satu menit buka kelopak perlahan ke dalam remang, biarkan pupil menyempit dengan tenang, dan baru kemudian kembali ke pencahayaan biasa."
+]
+}
+]
 }
 },
 "programs": {
