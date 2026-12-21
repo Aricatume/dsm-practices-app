@@ -130,6 +130,7 @@
       src: qs.get("src") || qs.get("utm_source") || "manual_menu",
       abOverride: qs.get("ab") ? String(qs.get("ab")).toUpperCase() : null,
       unlockAll: qs.get("unlock") === "all",
+      moment: qs.get("m") || null,
     };
 
     const startParam =
@@ -145,6 +146,7 @@
         else if (tok.startsWith("tab_") && !out.tab) out.tab = tok.slice(4);
         else if (tok.startsWith("src_")) out.src = tok.slice(4);
         else if (tok === "unlock_all") out.unlockAll = true;
+        else if (tok.startsWith("m_") && !out.moment) out.moment = tok.slice(2);
       }
     }
     return out;
