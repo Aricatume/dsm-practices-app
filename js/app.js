@@ -1599,8 +1599,9 @@
         <div class="bt-onward">${esc(t("prog.onward"))}</div>
         <h1 class="h-air">${esc(stepTitle(pr, step, i))}</h1>
         <p class="p-air bt-lead">${esc(mins)} ${esc(t("min"))}${lead && lead.length < 96 ? ` · ${esc(lead)}` : ""}</p>
+        <div class="bt-walk meta-air"></div>
       </div>
-      <div class="run-foot layer bt-foot"><div class="bt-walk meta-air"></div><button type="button" class="bt-stop meta-air">${esc(t("prog.stop"))}</button></div>`);
+      <div class="run-foot layer bt-foot"><button type="button" class="bt-stop meta-air">${esc(t("prog.stop"))}</button></div>`);
     let gone = false;
     const onward = () => {
       if (gone || !scr.isConnected || scr.classList.contains("leaving")) return;
@@ -1935,11 +1936,13 @@
       liveStone(el, null, { delay: 0.08 * i, bob: 0.4 });
     });
     const trend = hud.recent_trend || [];
-    if (trend.length) {
+    if (trend.length > 1) {
       const box = document.createElement("div");
       box.className = "wave-box glass layer";
+      // the legend speaks the person's language: its two words are the two halves of "before → after"
+      const [wBefore, wAfter] = String(t("rh.wave")).split("→").map((x) => x.trim());
       box.innerHTML = `<div class="sec-title" style="margin:0 4px 6px">${esc(t("rh.wave"))}</div><canvas></canvas>
-        <div class="legend"><span><i style="background:rgba(255,200,160,.9)"></i>before</span><span><i style="background:rgba(170,230,255,.95)"></i>after</span></div>`;
+        <div class="legend"><span><i style="background:rgba(255,200,160,.9)"></i>${esc(wBefore || "")}</span><span><i style="background:rgba(170,230,255,.95)"></i>${esc(wAfter || "")}</span></div>`;
       scr.appendChild(box);
       requestAnimationFrame(() => drawWave(box.querySelector("canvas"), trend));
     }
@@ -1949,14 +1952,18 @@
         const p = b.kind === "practice" ? findPractice(b.entity_id) : null;
         const pr = b.kind === "program" ? findProgram(String(b.entity_id || "").replace(/^program:/, "")) : null;
         const title = p ? pTitle(p) : pr ? prTitle(pr) : b.title;
-        return `<div class="li"><span class="l">${esc(b.emoji || "")} ${esc(title)}</span><span class="r">${b.avg_delta > 0 ? "−" : ""}${Math.abs(b.avg_delta)} · ×${b.count}</span></div>`;
+        return `<div class="li"><span class="l">${esc(title)}</span><span class="r">${b.avg_delta > 0 ? "−" : ""}${Math.abs(b.avg_delta)} · ×${b.count}</span></div>`;
       }).join("")}</div>`);
     }
     const hist = (hud.recent_trend || []).slice().reverse().slice(0, 14);
     scr.insertAdjacentHTML("beforeend", `<div class="sec-title layer">${esc(t("rh.history"))}</div><div class="list glass layer">${hist.length ? hist.map((h) => {
+      // titles and dates in the person's language now, not the one the entry was written in
       const p = h.kind === "practice" ? findPractice(h.entity_id) : null;
-      const title = p ? pTitle(p) : h.title;
-      return `<div class="li"><span class="l">${esc(h.emoji || "")} ${esc(title)}</span><span class="r">${h.before} → ${h.after} · ${esc(String(h.ts || "").slice(5, 10))}</span></div>`;
+      const pr = h.kind === "program" ? findProgram(String(h.entity_id || "").replace(/^program:/, "")) : null;
+      const title = p ? pTitle(p) : pr ? prTitle(pr) : h.title;
+      const when = h.ts ? new Date(h.ts) : null;
+      const day = when && !isNaN(when) ? when.toLocaleDateString(I.lang, { day: "numeric", month: "short" }) : String(h.ts || "").slice(5, 10);
+      return `<div class="li"><span class="l">${esc(title)}</span><span class="r">${h.before} → ${h.after} · ${esc(day)}</span></div>`;
     }).join("") : `<div class="li"><span class="l" style="white-space:normal">${esc(t("rh.empty"))}</span></div>`}</div>`);
     supportBlock(scr, "rhythm_card");
   };
@@ -2009,16 +2016,16 @@
     opts.style.marginTop = "14px";
     const onoff = (v) => (v ? t("on") : t("off"));
     opts.innerHTML = `
-      <button class="opt" data-a="snd">${esc(t("set.sound"))}<span class="v">${esc(onoff(lsGet("dsm_snd", "1") === "1"))}</span></button>
-      <button class="opt" data-a="amb">${esc(t("set.ambience"))}<span class="v">${esc(onoff(lsGet("dsm_amb", "1") === "1"))}</span></button>
+      <button class="opt" data-a="snd"><span class="l">${esc(t("set.sound"))}</span><span class="v">${esc(onoff(lsGet("dsm_snd", "1") === "1"))}</span></button>
+      <button class="opt" data-a="amb"><span class="l">${esc(t("set.ambience"))}</span><span class="v">${esc(onoff(lsGet("dsm_amb", "1") === "1"))}</span></button>
       <div class="opt" style="display:block">${esc(t("set.weather"))}
         <div class="wxs">${["auto", "clear", "partly", "fog", "rain", "storm", "snow"].map((k) => `<button data-wx="${k}" class="${wxMode === k ? "on" : ""}">${esc(k === "auto" ? t("set.wx.auto") : t(`wx.${k}`))}</button>`).join("")}</div></div>
-      <button class="opt" data-a="intro">${esc(t("set.intro"))}<span class="v">🌍</span></button>
-      <button class="opt" data-a="locate">${esc(t("set.locate"))}<span class="v">↻</span></button>
-      <button class="opt" data-a="export">${esc(t("set.export"))}<span class="v">JSON</span></button>
-      <button class="opt" data-a="voice">${esc(t("whm.voice"))}<span class="v">${esc(onoff(window.DSMVoice ? window.DSMVoice.enabled() : false))}</span></button>
-      <button class="opt" data-a="reset">${esc(t("set.reset"))}<span class="v">↺</span></button>
-      <button class="opt" data-a="legacy">${esc(t("set.legacy"))}<span class="v">↗</span></button>`;
+      <button class="opt" data-a="intro"><span class="l">${esc(t("set.intro"))}</span><span class="v">🌍</span></button>
+      <button class="opt" data-a="locate"><span class="l">${esc(t("set.locate"))}</span><span class="v">↻</span></button>
+      <button class="opt" data-a="export"><span class="l">${esc(t("set.export"))}</span><span class="v">JSON</span></button>
+      <button class="opt" data-a="voice"><span class="l">${esc(t("whm.voice"))}</span><span class="v">${esc(onoff(window.DSMVoice ? window.DSMVoice.enabled() : false))}</span></button>
+      <button class="opt" data-a="reset"><span class="l">${esc(t("set.reset"))}</span><span class="v">↺</span></button>
+      <button class="opt" data-a="legacy"><span class="l">${esc(t("set.legacy"))}</span><span class="v">↗</span></button>`;
     scr.appendChild(opts);
     scr.insertAdjacentHTML("beforeend", `<div class="note layer">${esc(t("set.privacy"))}<br>${esc(t("set.storage", { s: state.client ? state.client.storageLabel : "—" }))}</div>`);
     opts.addEventListener("click", async (e) => {
