@@ -943,6 +943,1169 @@
 "kesemutan",
 "panas"
 ]
+},
+"drop-anchor": {
+"open": [
+"Berhenti di tempatmu.",
+"Kaki selebar pinggul, berat di kedua kaki.",
+"Tarik napas pelan… dan embuskan.",
+"Katakan pada dirimu: «Aku melempar jangkar»."
+],
+"openShort": [
+"Kaki di lantai. Satu embusan pelan. «Melempar jangkar»."
+],
+"begin": "Mulai",
+"next": "Lanjut",
+"done": "Selesai",
+"ack": "Akui badainya",
+"ackSub": "namai apa yang ada di dalam, dengan kata-katamu sendiri",
+"ackLines": [
+"«ini cemas», «ini pikiran bahwa aku tak sanggup»",
+"satu sentuhan di air untuk tiap hal yang dinamai",
+"jangan berdebat atau mendorongnya pergi: hujan ya hujan"
+],
+"ackMore": "ombaknya belum tenang: hanya terlihat",
+"body": "Kembali ke tubuh",
+"bodySub": "letakkan jari di air dan tahan di sana: itulah jangkarnya",
+"chain": "jangkar turun",
+"held": "jangkar menahan",
+"bodyLines": [
+"Tekan telapak kaki ke lantai: telapak, tumpuan.",
+"Ubun-ubun ke atas, bahu ke bawah.",
+"Lepaskan rahang. Biarkan perut lepas.",
+"Temukan napas: di lubang hidung, di dada, atau di perut.",
+"Tiga kali tarik dan embus. Cukup ikuti."
+],
+"lifted": "tekan kaki lebih kuat, dan jari kembali ke air",
+"world": "Terlibat dengan dunia",
+"see": "tiga hal yang kamu lihat",
+"hear": "dua suara di sekitarmu",
+"touchEach": "satu sentuhan untuk tiap hal",
+"doing": "Apa yang sedang kamu lakukan? Berdiri, duduk, memegang ponsel.",
+"act": "Pilih satu tindakan kecil",
+"actSub": "seteguk air, satu pesan, satu langkah",
+"actTap": "dipilih: sentuh air",
+"here": "Badai ada di sini, dan aku juga.",
+"breathe": "satu embusan tenang",
+"sum": "dinamai: {0} · jangkar bertahan {1} dtk",
+"last": "terakhir kali dinamai: {0}",
+"doIt": "sekarang lakukan yang kamu pilih"
+},
+"blizhnij-dalnij": {
+"title": "Dekat dan jauh",
+"dec": ",",
+"open": [
+"Dua menit. Dekat, setetes air di layar; jauh, jarak yang nyata.",
+"Mata menemukan fokusnya sendiri. Tugasmu menunggu.",
+"Tanpa usaha: jangan menarik gambarnya, biarkan ia datang."
+],
+"openShort": [
+"Tetes air di dekat, jarak di luar. Tunggu tajam, lalu sentuh."
+],
+"safety": "Nyeri tajam di mata, pusing, atau mual: berhenti.",
+"begin": "Lihat",
+"done": "Selesai",
+"setup": "Dua jarak",
+"setupSub": [
+"ponsel di 25–30 cm adalah titik dekat",
+"di kejauhan, cari satu benda yang berdetail: ranting, antena, jendela",
+"titik jauh harus nyata: layar selalu dekat"
+],
+"found": "ketemu: sentuh air",
+"near": "Dekat",
+"nearSub": "tetes air di helai rumput, sampai uratnya",
+"far": "Jauh",
+"farSub": "melewati ponsel, ke benda jauhmu, sampai detailnya",
+"setupD": "titik dekat: jari 25–30 cm dari mata, di samping tetes air",
+"nearSubD": "jari di samping tetes air, sampai garis kulitnya",
+"farSubD": "melewati layar, ke benda jauhmu, sampai detailnya",
+"tapHint": "saat sudah tajam, sentuh di mana saja, tanpa melihat",
+"sharp": "tajam",
+"stay": "tetap di ketajaman",
+"slow": "terlalu cepat? tidak apa. Beri mata satu detik lagi",
+"lastFar": "Tetap jauh",
+"lastFarSub": "sedikit lagi: mata beristirahat di kejauhan",
+"out": "Lepaskan",
+"blink": "berkedip",
+"breath": "tarik napas… dan embuskan panjang",
+"resSub": "perpindahan dekat ↔ jauh",
+"resTimes": "sampai tajam: dekat {0} dtk · jauh {1} dtk",
+"resEasier": "perpindahan pertama {0} dtk → terakhir {1} dtk",
+"resNone": "mata berjalan dengan temponya sendiri",
+"last": "terakhir kali: {0} dtk"
+},
+"dvuruchnoe-risovanie": {
+"openTouch": [
+"Letakkan ponsel di meja di depanmu.",
+"Jalur cahaya membelah air menjadi dua bagian.",
+"Satu telunjuk di tiap sisinya.",
+"Ikuti cahayanya. Lihat air, bukan tanganmu."
+],
+"openAir": [
+"Dua jari di udara, atau dua spidol dan selembar kertas.",
+"Cahaya di air menggambar bentuknya: ikuti dengan tangan.",
+"Lihat air, bukan tanganmu."
+],
+"openShort": [
+"Satu jari di tiap sisi jalur cahaya. Ikuti cahayanya."
+],
+"begin": "Mulai",
+"done": "Selesai",
+"entry": [
+"Kaki di lantai, punggung tegak.",
+"Satu embusan pelan, bahu turun."
+],
+"mirror": "bercermin",
+"same": "searah",
+"slowK": "pelan dan besar",
+"fig": {
+"circle": "lingkaran",
+"square": "persegi",
+"triangle": "segitiga",
+"eight": "angka delapan"
+},
+"sub": {
+"circle": "kanan searah jarum jam, kiri berlawanan",
+"square": "dari atas, saling menjauh",
+"triangle": "ujung-ujungnya ke luar",
+"eight": "angka delapan bercermin",
+"circleS": "kedua lingkaran searah jarum jam",
+"squareS": "kedua persegi searah",
+"eightS": "kedua angka delapan searah",
+"slow": "tangan mana yang memimpin, mana yang menyusul?"
+},
+"harder": "ini lebih sulit: tangan tidak lagi bercermin",
+"cross": "satu tangan masuk ke bagian lain: bawa kembali",
+"slower": "lebih pelan: biarkan tangan menyusul cahaya",
+"one": "jari kedua: di sisi lain jalur",
+"exit": [
+"Angkat jarimu. Kibaskan tangan.",
+"Lihat air secara utuh."
+],
+"lead": {
+"L": "tangan kiri memimpin, kanan menyusul",
+"R": "tangan kanan memimpin, kiri menyusul",
+"even": "kedua tangan bergerak bersama"
+},
+"cmp": {
+"harder": "searah, tangan lebih banyak berpisah",
+"even": "searah, hampir sama rata"
+},
+"air": "bentuk selesai",
+"last": "terakhir kali: {0}"
+},
+"5-4-3-2-1": {
+"open": [
+"Saat kamu terseret ke dalam, indra membawamu kembali.",
+"Lima, empat, tiga, dua, satu: dari mata sampai lidah.",
+"Ketemu? Sebut dalam hati dengan satu detail dan sentuh air. Tak perlu melihat."
+],
+"openShort": [
+"Ketemu? Sebut dengan satu detail dan sentuh air."
+],
+"begin": "Mulai",
+"next": "Lanjut",
+"done": "Selesai",
+"feet": "Kaki di lantai.",
+"feetSub": "Tekanan dan hangatnya lantai di bawah telapak.",
+"breath": "Satu tarikan biasa… dan embuskan.",
+"s": {
+"see": {
+"w": "Aku melihat",
+"sub": "lima hal di sekitarmu, dari dekat ke jauh",
+"hint": "bentuk, warna, cahaya dan bayangan",
+"ex": [
+"bukan «lampu» tetapi «lampu putih dengan cahaya hangat»",
+"lengan baju, tepi meja, jendela, pohon, langit"
+]
+},
+"touch": {
+"w": "Aku merasakan",
+"sub": "empat sensasi di kulit",
+"hint": "hangat atau sejuk, tekanan, berat",
+"ex": [
+"kain di lutut, udara di wajah",
+"gosok telapak tangan: sadari hangatnya"
+]
+},
+"hear": {
+"w": "Aku mendengar",
+"sub": "tiga suara: dekat, sedang, jauh",
+"hint": "alam diam: dengarkan sekelilingmu",
+"ex": [
+"napasmu, dengung, mobil di luar",
+"jangan cari yang penting: catat yang sudah terdengar"
+]
+},
+"smell": {
+"w": "Aku mencium",
+"sub": "dua bau",
+"hint": "tarik napas lewat hidung, pelan",
+"ex": [
+"udara ruangan, kopi, sabun",
+"dekatkan pergelangan ke hidung dan hirup di kulit"
+]
+},
+"taste": {
+"w": "Aku mengecap",
+"sub": "satu sensasi di mulut",
+"hint": "sentuh air: setetes akan jatuh",
+"ex": [
+"sisa rasa kopi, kering, sejuknya tarikan",
+"sapukan lidah ke langit-langit mulut"
+]
+}
+},
+"enough": "yang ditemukan sudah cukup",
+"empty": "saluran yang kosong juga sebuah hasil",
+"out1": "Aku melihat, aku merasakan, aku mendengar.",
+"out2": "Semua ini ada di sini dan sekarang.",
+"outBreath": "tarik pelan lewat hidung… embus panjang lewat mulut",
+"here": "di sini",
+"took": "kembali dalam {0} dtk"
+},
+"holod": {
+"title": "Dingin",
+"open": [
+"Dua menit. Air sejuk, dan tubuh melambat dengan sendirinya.",
+"Buka keran dingin: sejuk, bukan sedingin es. Handuk di dekatmu.",
+"Taruh ponsel di dekat wastafel. Tanganmu akan basah: sentuh dengan apa saja."
+],
+"openShort": [
+"Air sejuk di wastafel. Ponsel di dekatmu."
+],
+"safety": "Nyeri dada atau pusing berat: jangan mulai. Dengan gangguan jantung, tanyakan dulu ke dokter.",
+"way": "dingin di",
+"face": "wajah",
+"wrists": "pergelangan",
+"begin": "Ke air",
+"skip": "lewati denyut",
+"done": "Selesai",
+"pulse": "Denyut",
+"pulseSub": "dua jari di leher atau pergelangan",
+"pulseHint": "sentuh air seirama, tanpa melihat",
+"pulseNone": "tak ketemu? tidak apa",
+"uneven": "tidak rata: itu juga normal",
+"bpm": "≈ {0} per menit",
+"cold": "Dingin",
+"steps": {
+"face": [
+"Tampung air di telapak, ke wajah",
+"Biarkan air di kulit. Bernapas seperti biasa",
+"Sekali lagi: dahi, mata, pipi"
+],
+"wrists": [
+"Pergelangan di bawah aliran air, bagian dalam menghadap atas",
+"Bernapas seperti biasa, jangan tegang",
+"Kulit mengencang: cukup sadari"
+]
+},
+"enough": "cukup dinginnya: letakkan jari di air",
+"stopCold": "Cukup. Matikan airnya",
+"after": "Sesudahnya",
+"look": {
+"face": [
+"Jangan seka wajahmu: biarkan kering sendiri",
+"Duduklah. Kamu boleh memejamkan mata",
+"Temukan denyutmu dan sentuh air seirama",
+"Napas: lebih dalam, lebih tenang, atau sama?",
+"Pipi, pergelangan, telapak: di mana dingin bertahan paling lama?",
+"Pikiran: lebih tenang, lebih riuh, atau sama?"
+],
+"wrists": [
+"Jangan seka tanganmu: biarkan kering sendiri",
+"Duduklah. Kamu boleh memejamkan mata",
+"Temukan denyutmu dan sentuh air seirama",
+"Napas: lebih dalam, lebih tenang, atau sama?",
+"Pergelangan, telapak, pipi: di mana dingin bertahan paling lama?",
+"Pikiran: lebih tenang, lebih riuh, atau sama?"
+]
+},
+"open2": "Buka matamu",
+"breathe": "tarik napas… dan embuskan pelan",
+"res": "denyut sebelum dan sesudah",
+"resAfter": "denyut sesudah dingin",
+"calm": "Airnya sudah kering",
+"calmSub": "Tubuh menjawab sebagaimana ia menjawab: itulah hasilnya.",
+"last": "{0?terakhir kali {0} → {1}|}",
+"note": "Setelah dingin, denyut bisa juga naik: dingin membangunkan. Itu juga sebuah jawaban."
+},
+"kategorii": {
+"open": [
+"Selama tiga menit, lihat sekelilingmu, bukan ponsel.",
+"Aku akan menyebut apa yang dicari. Temukan lima benda seperti itu di dekatmu.",
+"Ketemu? Sebut dalam hati dengan satu detail dan sentuh air, tanpa melihat.",
+"Setiap temuan adalah batu di tumpukan."
+],
+"openShort": [
+"Lihat sekeliling. Ketemu: sentuh air, tanpa melihat."
+],
+"begin": "Mulai",
+"next": "Lanjut",
+"done": "Selesai",
+"cats": {
+"red": "merah",
+"wood": "dari kayu",
+"round": "bulat",
+"sound": "bersuara",
+"soft": "lembut"
+},
+"sub": {
+"red": "lima benda merah di sekitarmu",
+"wood": "lima benda dari kayu",
+"round": "lima benda bulat",
+"sound": "lima suara di dekatmu",
+"soft": "lima benda lembut"
+},
+"ex": {
+"red": [
+"punggung sebuah buku",
+"kancing, tutup, kabel"
+],
+"wood": [
+"tepi meja yang tergores",
+"gagang pintu, bingkai"
+],
+"round": [
+"muka jam, cangkir dilihat dari atas",
+"kancing, lampu"
+],
+"sound": [
+"dengung kulkas",
+"langkah, angin, napasmu"
+],
+"soft": [
+"kerah sweter",
+"bantal, karpet di bawah kaki"
+]
+},
+"touch": "sentuh air untuk setiap temuan",
+"hush": "alam diam: dengarkan ruangan",
+"sixth": "satu lagi, dengan satu detail?",
+"enough": "yang ditemukan sudah cukup",
+"stop": "Berhenti.",
+"notice": "Mana di antaranya yang belum pernah kamu lihat sebelumnya?",
+"breathe": "tarik napas… dan embuskan",
+"total": "{0} benda di sekitarmu",
+"last": "terakhir kali: {0}"
+},
+"krest-ruk": {
+"open": [
+"Berdirikan ponsel di depanmu, di tempat kamu bisa melihatnya.",
+"Kaki selebar pinggul, lutut lentur."
+],
+"openShort": [
+"Ponsel di depanmu. Kaki selebar pinggul."
+],
+"settle": [
+"Mata pada cahaya di antara roda, bukan pada tangan.",
+"Lengan lurus ke depan, setinggi bahu.",
+"Satu embusan pelan. Bahu turun."
+],
+"begin": "Mulai",
+"done": "Selesai",
+"left": "kiri",
+"right": "kanan",
+"fwd": "ke depan",
+"back": "ke belakang",
+"oppA": "Kanan ke depan, kiri ke belakang",
+"oppB": "Tukar: kanan ke belakang, kiri ke depan",
+"bothF": "Keduanya ke depan",
+"bothB": "Keduanya ke belakang",
+"march": "Tambahkan jalan di tempat",
+"marchSwap": "Tukar lengan, langkah tetap jalan",
+"tangle": "di mana ia kusut: di situlah latihannya",
+"marchLost": "kusut? pertahankan langkahnya saja, lalu tambahkan lengan",
+"slow": "lebih pelan. bawa lengan kembali ke ritme",
+"lostHint": "lepas? sentuh layar: tempo melambat",
+"down": "Turunkan lengan. Kibaskan.",
+"still": "Berdiri diam.",
+"breathe": "tarik napas… dan embuskan",
+"ask": "Bagaimana bunyi kepalamu?",
+"feel": {
+"clear": "lebih jernih",
+"quiet": "lebih tenang",
+"same": "sama"
+},
+"last": "terakhir kali: {0}",
+"slowed": "{0?tempo diperingan, tidak apa|ritmenya terjaga}"
+},
+"kvadratnoe-dyhanie": {
+"kicker": "napas · kepala yang jernih",
+"title": "Box breathing",
+"sub": "empat batu di air dangkal",
+"scroll": "gulir ke bawah",
+"v1": "Duduk tegak, kaki di lantai. Pandangan lembut, atau mata tertutup.",
+"v2": "Tarik empat hitungan. Tahan penuh empat. Embus empat. Kosong empat. Itulah perseginya.",
+"v3": "Cahaya kecil berjalan mengitari empat batu: tiap sisi satu bagian napas. Di tiap sudut sebuah batu berketuk.",
+"v4": "Kamu bisa menuntun cahayanya dengan jari. Kalau jeda terasa menekan, sentuh air dan sisi itu memendek.",
+"safe": "Kalau pusing atau dada sesak, bernapaslah biasa.",
+"tap": "Sentuh kata yang menyala untuk mengubahnya.",
+"countLead": "hitungan",
+"count": "sampai {n}",
+"eyesLead": "mata",
+"eyes_open": "terbuka",
+"eyes_closed": "tertutup",
+"last": "terakhir kali: {when} · {n}",
+"noise": "Seberapa gelisah air di dalam sekarang?",
+"ready": "Saat kamu siap, sentuh batunya.",
+"start": "Mulai",
+"enter1": "duduk tegak, kaki di lantai",
+"enter2": "dua napas biasa: bagaimana napasmu sekarang?",
+"enter3": "empat batu, empat sisi",
+"inhale": "tarik",
+"holdIn": "tahan",
+"exhale": "embus",
+"holdOut": "kosong",
+"g_in": "lewat hidung, {n} hitungan",
+"g_hold": "udara hanya tinggal",
+"g_out": "aliran yang rata",
+"g_empty": "jangan menghirup apa pun",
+"hint": "kamu bisa mengikuti cahaya dengan jari",
+"which": "sisi mana yang paling sulit?",
+"back": "melayang? kembali ke «satu» di sisi ini",
+"short": "jeda menekan? sentuh air: sisinya memendek",
+"palms": "telapak tangan: lebih hangat? lebih berat?",
+"longer": "lebih panjang · {n}",
+"easier": "lebih ringan · {n}",
+"resume": "kita lanjut dari tarikan",
+"free1": "lepaskan perseginya",
+"free2": "satu napas bebas… masuk dan keluar",
+"free3": "apa bedanya napas ini dengan persegi?",
+"clear": "air jernih sampai ke dasar",
+"done": "selesai",
+"today": "hari ini, {t}",
+"yesterday": "kemarin, {t}"
+},
+"lokalizaciya-zvuka": {
+"open": [
+"Telinga tahu dari mana suara datang.",
+"Pejamkan mata dan dengarkan apa yang berbunyi di sekitarmu.",
+null,
+"Kalau mata tertutup terasa tidak nyaman, biarkan terbuka."
+],
+"how": "{0?Mendengar satu? Arahkan ponsel ke sana dan sentuh air. Sebuah cahaya akan menyala di sana.|Mendengar satu? Sentuh air di sisi asal suaranya. Sebuah cahaya akan menyala di sana.}",
+"begin": "Mulai",
+"done": "Selesai",
+"scan": {
+"w": "Apa yang berbunyi di sekitar",
+"sub": "tiga atau empat suara, tanpa menilai",
+"hint": "{0?arahkan ponsel ke sebuah suara dan sentuh|sentuh dari mana suara datang}"
+},
+"src": [
+{
+"w": "Yang paling pelan",
+"sub": "suara yang nyaris tak terdengar: pilih itu"
+},
+{
+"w": "Suara lain",
+"sub": "lepaskan yang terakhir, pilih yang baru"
+},
+{
+"w": "Suara ketiga",
+"sub": "lepaskan dan pilih satu lagi"
+}
+],
+"pick": "{0?arahkan ponsel ke sana dan sentuh|sentuh di sisinya}",
+"hold": "keras pelannya, ritme, jeda",
+"back": "melayang? sadari, sentuh, kembali",
+"field": {
+"w": "Seluruh medan",
+"sub": "lepaskan titiknya: dengar semuanya sekaligus",
+"hint": "tarik napas… embus panjang… buka mata"
+},
+"here": "di sini",
+"sum": "{0} suara · {1} kali kembali",
+"none": "kamu sudah mendengarkan: itu cukup",
+"stay": "menolehlah: cahaya tetap di tempat suara tadi",
+"ghosts": "cahaya pucat: tempat suara terakhir kali"
+},
+"otslezhivanie": {
+"title": "Mengikuti",
+"who": {
+"fly": [
+"kunang-kunang",
+"kunang-kunang",
+"kunang-kunang"
+],
+"seed": [
+"biji",
+"biji",
+"biji"
+]
+},
+"open": [
+"Dua menit. Mata menuntun cahaya, kepala tetap diam.",
+"Sandarkan siku. Hanya mata yang bergerak: mulus, tanpa anak tangga.",
+"Pandangan tergelincir? Sentuh layar dan {n} akan melambat."
+],
+"openShort": [
+"Mata mengikuti {i}. Kepala tetap diam."
+],
+"safety": "Perih, nyeri di mata, pusing: berhenti dan berkedip.",
+"begin": "Ikuti",
+"done": "Selesai",
+"lead": "Ikuti",
+"leadSub": [
+"mata mengikuti {i}, kepala diam",
+"mulus, tanpa anak tangga",
+"jangan mendahului: tetap di dekatnya",
+"rahang dan dahi lembut",
+"tergelincir? tangkap lagi saja"
+],
+"tapHint": "pandangan tergelincir: sentuh layar",
+"slower": "lebih pelan",
+"livelier": "sedikit lebih hidup",
+"you": "Tuntun sendiri",
+"arcA": [
+"rentangkan lengan kanan dengan ponsel",
+"gerakkan ponsel pelan melengkung, ke kanan dan ke kiri",
+"mata mengikuti {i}, kepala diam",
+"satu sapuan: sekitar lima detik"
+],
+"arcB": [
+"sekarang lengan kiri: rentangkan",
+"lengkung yang sama, sama pelannya",
+"arah mana yang lebih mulus bagi mata?"
+],
+"swap": "ganti tangan",
+"dragA": [
+"tuntun {a} dengan jari di layar, pelan",
+"mata mengikuti {i}, kepala diam",
+"melengkung, ke kanan dan ke kiri"
+],
+"dragB": [
+"sekarang dengan tangan lain",
+"lengkung yang sama, sama pelannya",
+"arah mana yang lebih mulus bagi mata?"
+],
+"mouseA": [
+"tuntun {a} dengan mouse, pelan",
+"mata mengikuti {i}, kepala diam",
+"melengkung, ke kanan dan ke kiri"
+],
+"mouseB": [
+"sekali lagi, lebih pelan lagi",
+"mata tidak mendahului",
+"arah mana yang lebih mulus bagi mata?"
+],
+"fast": "terlalu cepat: cahaya tertinggal, mata juga",
+"jerk": "tersentak: lebih lembut",
+"out": "Sekarang sendiri",
+"outSub": "bawa pandangan menyusuri cakrawala, pelan, tanpa sasaran",
+"steps": "bertangga? memang begitu: mata hanya bergerak mulus di belakang sasaran",
+"blink": "berkedip",
+"far": "lihat ke kejauhan",
+"breath": "tarik napas… dan embuskan lembut",
+"what": "bagaimana rasanya mata sekarang?",
+"resSub": "mata menuntun cahaya",
+"resSlips": "tergelincir {0} kali: tempo menyesuaikan",
+"resNone": "tak sekali pun tergelincir",
+"dir": {
+"r": "tangan lebih mulus ke kanan",
+"l": "tangan lebih mulus ke kiri",
+"e": "kanan dan kiri, sama mulusnya"
+},
+"last": "terakhir kali tergelincir: {0}"
+},
+"palcevaya-gimnastika": {
+"openGlass": [
+"Letakkan ponsel datar di meja di depanmu.",
+"Lima ujung jari satu tangan di atas air; tangan lain di sampingnya, di meja.",
+"Angkat jari satu per satu. Menurunkan satu jari adalah sentuhan ringan di air."
+],
+"openKeys": [
+"Tangan di keyboard: kiri di A S D F, kanan di J K L ;",
+"Ibu jari di tombol spasi. Bahu turun, satu embusan pelan.",
+"Angkat dan turunkan jari satu per satu: tiap sentuhan berbunyi di air."
+],
+"openShort": [
+"Ujung jari di air. Satu jari setiap kali, masing-masing sendiri."
+],
+"begin": "Mulai",
+"done": "Selesai",
+"place": "Letakkan lima ujung jari di air",
+"placeN": "{0} dari 5",
+"placeHint": "ponsel datar, tangan lemas, jari sedikit melengkung",
+"tapMode": "kelimanya tak muat: sentuh cahayanya satu per satu",
+"keysHint": "A S D F · spasi · J K L ;",
+"p1": "Bersama",
+"p1s": "kedua tangan: 1-2-3-4-5 dan kembali",
+"p1h": "tiap jari sendiri, yang lain tetap di bawah",
+"p2": "Saling mendekat",
+"p2s": "satu tangan dari ibu jari, satunya dari kelingking",
+"p2h": "gelombangnya bertemu di tengah",
+"p3": "Lebih cepat",
+"p3s": "tapi tiap jari tetap terangkat sendiri",
+"p3h": "",
+"other": "tangan lain melakukan hal sama di meja",
+"otherAsync": "tangan lain bergerak berlawanan, di meja",
+"slow": "lepas? pelankan dan kumpulkan dengan tenang",
+"back": "letakkan tangan kembali di air",
+"shake": "Kibaskan tanganmu.",
+"fists": "Kepalkan dan buka tangan beberapa kali.",
+"breathe": "tarik napas… dan embuskan",
+"acc": "ketepatan {0}%",
+"steps": "{0} langkah",
+"errs": "meleset: {0} di awal, {1} di akhir",
+"together": "tangan bersamaan: {0} dari {1}",
+"last": "terakhir kali: {0}%"
+},
+"panorama": {
+"title": "Panorama",
+"open": [
+"Tiga menit. Pandangan tetap, perhatian terbuka.",
+"Sandarkan siku: ponsel perlu diam.",
+"Mata tidak berkeliaran. Dunia masuk dari tepi."
+],
+"openShort": [
+"Pandangan di satu titik. Tepinya terbuka sendiri."
+],
+"safety": "Mata perih atau sakit kepala: berhenti dan berkedip.",
+"begin": "Lihat",
+"done": "Selesai",
+"point": "Titik",
+"pointSub": "pandangan lembut pada cahaya di cakrawala",
+"pointHint": "warnanya, ketajamannya, seberapa jauh",
+"wider": "Lebih lebar",
+"expand": [
+"cahaya tetap di tengah",
+"di sekitarnya: air dan langit",
+"tepi kiri dan kanan sekaligus",
+"atas dan bawah juga"
+],
+"steady": "tahan ponsel tetap diam: begitulah medan terbuka",
+"pano": "Panorama",
+"hold": [
+"tengah tajam, tepi tetap menyala",
+"sesuatu bergerak di tepi: jangan lihat, sentuh air",
+"tepi layar bukan tepinya: ruangan berlanjut, tanganmu, lantai",
+"rahang lembut, kelopak lembut",
+"seluruh medan sekaligus: cahaya dan tepinya"
+],
+"narrow": "menyempit: embuskan, buka lagi",
+"noticed": "disadari",
+"out": "Lepaskan",
+"outSub": "berkedip… tarik napas… dan embusan panjang",
+"space": "bagaimana rasanya ruang sekarang?",
+"res": "gerakan di sudut mata",
+"resNone": "Tepinya dekat",
+"resNoneSub": "Tak ada yang perlu ditangkap: medannya terbuka.",
+"resSub": "pandangan tetap, dunia datang sendiri",
+"last": "terakhir kali: {0}"
+},
+"perekryostnye-shagi": {
+"open": [
+"Berdirilah di tempat kamu bisa melangkah dan mengayunkan lengan.",
+"Ponsel di saku celana. Ia akan merasakan lututmu naik.",
+"Tak ada saku? Taruh ponsel di dekatmu: air yang memberi tempo.",
+"Siku kanan ke lutut kiri, siku kiri ke lutut kanan. Pelan.",
+"Dua ketukan batu: tumit ke telapak tangan di belakang. Tiga: berhenti."
+],
+"openShort": [
+"Ponsel di saku. Siku ke lutut yang berlawanan, pelan.",
+"Dua ketukan: tumit ke telapak di belakang. Tiga: berhenti."
+],
+"safe": "Pusing atau nyeri lutut: berhenti dan berpegangan ke dinding.",
+"begin": "Ayo",
+"done": "Selesai",
+"stand": "Berdiri",
+"standSub": "Kaki selebar bahu, lutut lentur",
+"standHint": "ponsel di saku, dan satu embusan pelan",
+"heard": "ponsel di saku: aku merasakan kakimu",
+"flat": "ponsel diam: air yang memberi tempo",
+"p1": "Siku ke lutut",
+"p1h": [
+"siku kanan ke lutut kiri",
+"sekarang kiri ke kanan",
+"hitung pasangannya: satu, dua, tiga…",
+"apakah sisi kanan dan kiri terasa sama?",
+"punggung tegak, tempo pelan dan rata",
+"sentuhannya terjadi atau tidak: amati"
+],
+"p2": "Tumit ke telapak",
+"p2h": [
+"di belakang: tumit kanan ke telapak kiri",
+"tumit kiri ke telapak kanan",
+"jangan terburu-buru, langkah demi langkah",
+"keseimbangan goyah? berdirilah menyamping ke dinding"
+],
+"slow": "lebih pelan: ketepatan sebelum kecepatan",
+"lost": "lepas? pelankan dan mulai dengan tenang: siku kanan ke lutut kiri",
+"stop": "Berhenti",
+"stopSub": "Kaki selebar bahu, lengan turun",
+"stopHint": "tarik lewat hidung… embus lewat mulut",
+"ask": "Bagaimana napasmu sekarang? Apa yang kamu sadari di tubuh?",
+"pairs": "pasang langkah",
+"count": "pasangan: {0}",
+"rhythm": "{0<0.12?ritme yang rata|<0.24?ritme yang hampir rata|ritmenya bergeser, tidak apa}",
+"tempo": "{0} pasang per menit",
+"knee": "lutut di sisi ponsel: sekitar {0}°",
+"crossings": "{0} kali menyeberangi arungan",
+"led": "kamu mengikuti air: ponsel tidak menghitung langkah",
+"last": "terakhir kali: {0}",
+"after": "Sedikit kewaspadaan dan fokus: itulah hasilnya."
+},
+"pole-zvuka": {
+"title": "Medan suara",
+"open": [
+"Lima menit. Jangan pilih apa pun: dengar semuanya sekaligus.",
+"Alam di sini akan diam. Yang tersisa suara tempatmu sendiri.",
+"Danau akan mendengarkan bersamamu: tiap suara adalah lingkaran di air."
+],
+"openShort": [
+"Dengar semuanya sekaligus. Danau mendengarkan bersamamu."
+],
+"mic": "Mikrofon hanya mendengar di sini dan sekarang. Tak ada yang direkam atau dikirim.",
+"safety": "Mengantuk, atau suara terasa mengkhawatirkan: jangan memaksa, rasakan berat tubuhmu; kamu boleh berhenti.",
+"begin": "Dengarkan",
+"done": "Selesai",
+"enter": "Sekaligus",
+"enterSub": [
+"kamu boleh memejamkan mata",
+"dekat dan jauh, keras dan pelan",
+"jangan pilih sumber: medannya berbunyi sebagai satu",
+"berat tubuh di atas tumpuan: jangkarmu"
+],
+"observe": "Medan",
+"obs": [
+"apa yang berbunyi dekat, apa yang jauh",
+"terpaku pada satu suara? sadari dan lepaskan",
+"apa yang di permukaan, apa yang di kedalaman",
+"hening di antara suara juga bagian medan",
+"pikiran juga suara di kepala. Biarkan berbunyi",
+"rahang lembut, lidah lepas"
+],
+"silence": "hening. Hening punya tekstur: dengarkan",
+"tapHint": "terpaku pada satu suara? sentuh air dan lepaskan",
+"caught": "seluruh medan lagi",
+"noMic": "Tak ada mikrofon: kamu yang menggambar lingkarannya. Dengar suara, sentuh air di tempatnya.",
+"noMicHint": "suara dekat lebih rendah, suara jauh di cakrawala",
+"out": "Kumpulkan perhatian",
+"outSub": "satu tarikan dalam… embusan pelan",
+"body": "sadari tubuh, tumpuan, napas",
+"eyes": "buka matamu. Apa yang kamu dengar sekarang?",
+"resSub": "suara di {1} tempat di sekitarmu",
+"resNear": "{0} dekat · {1} jauh",
+"resSil": "hening terpanjang: {0}",
+"resNone": "tadi hening: kamu mendengarkan hening itu sendiri",
+"last": "terakhir kali: {0}"
+},
+"rasfokus": {
+"title": "Pandangan lembut",
+"open": [
+"Lima menit. Melihat, tanpa berpegang pada apa pun.",
+"Sandarkan siku: makin diam ponsel, makin lembut pandangan.",
+"Kilau di air akan mengabur. Itulah pandangan lembut."
+],
+"openShort": [
+"Pandangan lembut menembus air. Jangan berpegang pada apa pun."
+],
+"openDown": "Atau tanpa layar: telungkupkan ponsel dan lihat dinding atau langit. Aku akan memanggilmu dengan getaran.",
+"safety": "Mata perih, sakit kepala, atau gambaran yang tak mau pergi: berhenti dan berkedip.",
+"begin": "Lihat",
+"done": "Selesai",
+"enter": "Menembus",
+"enterSub": [
+"jangan lihat airnya, lihat menembusnya",
+"kilau mengabur sendiri",
+"tengah dan tepi, sama",
+"tak ada titik yang utama"
+],
+"jolt": "bergerak: ketajaman kembali. Lepaskan lagi",
+"observe": "Medan",
+"obs": [
+"apa pun yang muncul: cahaya, bercak, gerakan samar",
+"sadari, jangan kejar",
+"pikiran datang: pandangan tetap pada seluruh medan",
+"bercak di tepi menghilang? itu mata, bukan layar",
+"jangan cari gambar yang lebih terang: lihat saja",
+"embusan sedikit lebih panjang dari tarikan"
+],
+"tapHint": "pandangan menempel pada sesuatu: sentuh air dan lepaskan",
+"caught": "lepaskan",
+"down": "Ponsel telungkup. Lihat latarmu sendiri: aku akan memanggil.",
+"out": "Kumpulkan pandangan",
+"outSub": "tarik napas… dan embuskan pelan",
+"gather": "satu titik di tengah, sampai tajam",
+"blink": "berkedip",
+"look": "lihat satu benda di dekatmu sampai tajam",
+"what": "apa yang berubah: mata, ruang, batas tubuh?",
+"resSub": "di medan yang lembut",
+"resDown": "{0} di antaranya tanpa layar",
+"resCaught": "{0} kali kamu menyadari pandangan menempel, lalu melepasnya",
+"resNone": "pandangan tetap lembut",
+"last": "terakhir kali: {0}"
+},
+"serijnye-semyorki": {
+"open": [
+"Istirahatkan mata pada cahaya hangat yang rendah di atas cakrawala.",
+"Satu embusan pelan. Putuskan: bersuara atau dalam hati.",
+"Hitung mundur dari 100 dikurangi tujuh: 100, 93, 86…",
+"Satu sentuhan di air untuk tiap angka, tanpa melihat."
+],
+"openShort": [
+"Mata pada cahaya. Dari 100 dikurangi tujuh, satu sentuhan tiap angka."
+],
+"begin": "Mulai",
+"done": "Selesai",
+"next": "Lanjut",
+"from": "dari {0} dikurangi {1}",
+"slow": "lebih pelan: ucapkan tiap angka utuh",
+"even": "rata",
+"lost": "lepas? tahan jari di air: angkanya akan muncul",
+"againSeven": "satu putaran lagi: dari 100 dikurangi tujuh",
+"harder": "tadi mudah: sekarang yang lebih sulit",
+"stop": "Berhenti di angka mana saja.",
+"ask": "Bisakah kamu memikirkan hal lain sementara itu?",
+"breathe": "tarik napas… dan embuskan",
+"total": "angka berturut-turut",
+"rhythm": "{0<0.18?ritme yang rata|<0.35?ritme yang hampir rata|ritmenya bergeser, tidak apa}",
+"last": "terakhir kali: {0}"
+},
+"__tishina": {
+"rvQ": [
+"Apa yang baik minggu ini?",
+"Apa yang sulit?",
+"Apa yang kamu pelajari?",
+"Apa yang kamu bawa ke minggu depan?"
+],
+"rvPh": "tulis di sini: beberapa kata sudah cukup",
+"rvNext": "lanjut",
+"rvSaved": "Minggu ini sudah tertulis.",
+"rvKeep": "Jawabanmu hanya tersimpan di perangkat ini.",
+"kicker": "Hening",
+"open1": "Tak ada yang perlu dilakukan.",
+"open2": "Hanya air dan napasmu.",
+"drift": "Terbawa pikiran? Sentuh air dan kembali.",
+"eyes": "Kamu boleh memejamkan mata. Lonceng akan memanggilmu.",
+"silent": "hening",
+"intentQ": "Kamu ingin menjadi seperti apa hari ini?",
+"intentPick": "Sentuh kata yang menjawab.",
+"intentKeep": "Bawa ia bersamamu sepanjang hari.",
+"intentWords": [
+"tenang",
+"jernih",
+"lembut",
+"penuh perhatian",
+"hangat",
+"mantap",
+"ringan",
+"berani"
+],
+"letQ": "Apa yang kamu lepaskan dari hari ini?",
+"letHow": "Namai dalam hati dan letakkan di air dengan jari. Arus membawanya.",
+"letGone": "Dilepaskan.",
+"letEnd": "Hari sudah ditutup.",
+"letAgain": "Ada lagi? Letakkan di air.",
+"done": "Selesai",
+"over": "Waktunya habis: tinggallah selama kamu mau."
+},
+"trataka": {
+"title": "Lilin",
+"open": [
+"Lilin di atas air. Pemanasan mata, tiga putaran dengan nyala, pandangan lembut.",
+"Taruh ponsel setinggi mata, sejauh lengan. Redupkan lampu ruangan.",
+"Layar adalah lilinnya: jejak nyala di balik mata tertutup akan nyata."
+],
+"openShort": [
+"Lilin di atas air. Nyala, dan jejaknya di balik mata tertutup."
+],
+"safety": "Lilin boleh, matahari jangan pernah. Perih, nyeri, atau tekanan di mata: berhenti. Bukan untuk epilepsi fotosensitif.",
+"light": "Nyalakan",
+"done": "Selesai",
+"warm": "Pemanasan",
+"warmHint": "hanya mata yang bergerak, kepala tetap diam",
+"seg": {
+"lr": "kiri, kanan",
+"ud": "atas, bawah",
+"d1": "diagonal",
+"d2": "diagonal lainnya",
+"cw": "lingkaran searah jarum jam",
+"ccw": "lingkaran berlawanan jarum jam"
+},
+"cycle": "putaran {0} dari {1}",
+"still": "ponsel dan kepala diam: hanya mata yang mengikuti",
+"fix": "Nyala",
+"fixSub": [
+"lihat nyalanya: bentuk, warna, kerlip",
+"sumbu, dasar biru, inti yang terang",
+"berkedip hanya kalau perih",
+"air mata itu normal",
+"hanyut dalam pikiran? cari satu sifat: warna atau bentuk"
+],
+"round": "putaran {0} dari 3",
+"tapFix": "pandangan meninggalkan nyala: sentuh dan kembali",
+"returned": "kembali",
+"close": "Pejamkan mata",
+"closeSub": "tahan gambaran nyala di antara alis",
+"closeHint": "saat ia larut, sentuh layar dengan mata tertutup",
+"held": "gambaran bertahan {0}",
+"openEyes": "Buka matamu",
+"soft": "Menembus nyala",
+"softSub": [
+"nyala, bayangan, air: semuanya sekaligus",
+"jangan berpegang pada apa pun",
+"apa yang tersisa: gambaran, hangat, pikiran?"
+],
+"out": "Tarik napas… dan embuskan pelan",
+"snuff": "Padamkan lilin: sentuh nyalanya",
+"resSub": "berapa lama gambaran bertahan dengan mata tertutup",
+"resNone": "gambaran pucat yang cepat meleleh: itulah latihannya",
+"last": "terakhir kali: {0}"
+},
+"tri-kruga-zvuka": {
+"title": "Tiga lingkaran suara",
+"open": [
+"Enam menit. Pendengaran melebar dalam tiga lingkaran: dekat, sekitar, jauh.",
+"Duduklah nyaman, mata boleh terpejam. Batu berketuk saat lingkaran berganti: sekali, dua kali, tiga kali.",
+"Mendengar suara: sentuh air. Di kiri, sentuh sisi kiri; di kanan, sisi kanan."
+],
+"openShort": [
+"Tiga lingkaran pendengaran. Mendengar sesuatu: sentuh air di sisi itu."
+],
+"mic": "Kalau kamu mengizinkan mikrofon, cahaya akan bernapas bersama suara ruanganmu. Tak ada yang direkam.",
+"safety": "Kalau suara menakutkan atau cemas naik, kembali ke napas, buka mata.",
+"begin": "Dengarkan",
+"done": "Selesai",
+"settle": "Tenang",
+"settleSub": "suara danau memudar: tempatmu sendiri yang tinggal",
+"word": [
+"Dekat",
+"Rumah dan jalan",
+"Jauh",
+"Semuanya sekaligus"
+],
+"subs": [
+[
+"napas di lubang hidung, masuk dan keluar",
+"denyut, di mana kamu benar-benar mendengarnya",
+"tubuh: menelan, gemerisik pakaian",
+"ruangan: jam, dengung, derit"
+],
+[
+"rumah: langkah, air di pipa, suara di balik dinding",
+"di luar: mobil di dekat, pintu, tetangga",
+"di mana lingkaran ini berakhir dan yang jauh dimulai?"
+],
+[
+"kota: jalan yang jauh, dengung, sirene, apa pun yang benar-benar ada",
+"alam: angin, burung, hujan, apa pun yang benar-benar ada",
+"hal terjauh yang bisa kamu dengar"
+],
+[
+"jangan pilih lingkaran",
+"dekat, sekitar, dan jauh berbunyi bersama",
+"tiga lingkaran, satu medan"
+]
+],
+"tapHint": "mendengar sesuatu: sentuh air di sisi itu",
+"lost": "lingkarannya bercampur: kembali ke napas dan lebarkan lagi",
+"real": "jangan menambahkan apa pun: hanya yang berbunyi",
+"silent": "hening juga bagian dari medan",
+"out": "Tarik napas…",
+"outSub": "dan embusan pelan",
+"eyes": "buka matamu",
+"look": "lihat satu titik di depanmu",
+"back": "suara danau kembali",
+"resWord": "Terdengar",
+"rings": [
+"dekat",
+"sekitar",
+"jauh"
+],
+"res": "dekat {0} · sekitar {1} · jauh {2}",
+"resNone": "kamu mendengarkan tanpa menandai: itu juga berhasil",
+"hard": "Lingkaran mana yang paling sulit?",
+"saved": "dicatat",
+"last": "terakhir kali yang paling sulit: {0}"
+},
+"lenivye-vosmyorki": {
+"title": "Angka delapan malas",
+"open": [
+"Tiga menit. Cahaya adalah ibu jarimu.",
+"Tangan menggambar angka delapan rebah, mata ikut cahaya. Kepala tetap diam.",
+"Pelan. Tanpa tenaga, tanpa kecepatan."
+],
+"openShort": [
+"Tangan menggambar ∞, mata mengikuti cahaya. Kepala diam."
+],
+"safety": "Pusing, mual, mata perih: turunkan lengan dan lihat titik yang diam.",
+"begin": "Gambar",
+"done": "Selesai",
+"hands": [
+"Tangan kanan",
+"Tangan kiri"
+],
+"arcA": [
+"rentangkan lengan kanan dengan ponsel, setinggi mata",
+"gambar angka delapan rebah dengan ponsel: naik ke kiri, turun lewat tengah, naik ke kanan",
+"mata pada cahaya: hanya mata yang bergerak",
+"pelan, napas bebas",
+"di mana pandangan tergelincir: di persilangan atau di tepi?"
+],
+"arcB": [
+"sekarang lengan kiri: rentangkan",
+"angka delapan yang sama, sama pelannya",
+"sisi mana yang lebih mulus?",
+"bahu dan rahang lembut"
+],
+"dragA": [
+"tuntun cahaya dengan jari: angka delapan rebah",
+"mata pada cahaya, kepala diam",
+"pelan, lewat tengah",
+"di mana pandangan tergelincir: di persilangan atau di tepi?"
+],
+"dragB": [
+"sekarang dengan tangan kiri",
+"angka delapan yang sama, sama pelannya",
+"sisi mana yang lebih mulus?"
+],
+"mouseA": [
+"tuntun cahaya dengan mouse: angka delapan rebah",
+"mata pada cahaya, kepala diam",
+"pelan, lewat tengah",
+"di mana pandangan tergelincir: di persilangan atau di tepi?"
+],
+"mouseB": [
+"sekarang dengan tangan kiri, kalau bisa",
+"angka delapan yang sama, sama pelannya",
+"sisi mana yang lebih mulus?"
+],
+"swap": "ganti tangan",
+"show": "lihat: begini",
+"flat": "lingkaran, bukan busur: naik dan turun",
+"fast": "terlalu cepat: cahaya tertinggal, mata juga",
+"jerk": "tersentak: lebih lembut",
+"eyes": "Mata saja",
+"eyesSub": [
+"turunkan lengan",
+"gambar angka delapan hanya dengan pandangan, di depanmu, 3–4 kali",
+"saat melewati persilangan, sentuh layar",
+"seberapa mulus tanpa cahaya?"
+],
+"steps": "bertangga? tanpa sasaran mata bergerak melompat: memang begitu ia dibuat",
+"close": "pejamkan mata beberapa detik",
+"blink": "berkedip",
+"far": "lihat ke kejauhan",
+"breath": "tarik napas… dan embuskan lembut",
+"resSub": "angka delapan: kanan {0} · kiri {1}",
+"resNone": "cahaya menuntun pandangan",
+"smooth": {
+"r": "tangan kanan lebih mulus",
+"l": "tangan kiri lebih mulus",
+"e": "kedua tangan, sama mulusnya"
+},
+"where": {
+"c": "sentakan: paling banyak di persilangan",
+"e": "sentakan: paling banyak di tepi lengkung",
+"n": "tak satu pun sentakan"
+},
+"eyesN": "dengan mata: {0} kali lewat tengah",
+"last": "terakhir kali: kanan {0}, kiri {1}"
+},
+"vydoh-dlinnee": {
+"kicker": "napas · melambat",
+"title": "Embusan lebih panjang dari tarikan",
+"sub": "ombak di kakimu",
+"scroll": "gulir ke bawah",
+"v1": "Duduk, berdiri, atau berbaring. Jangan ada yang menekan perut atau dada.",
+"v2": "Tarik: ombak berlari ke arahmu. Embus: air meluncur kembali di atas pasir, pelan, lebih lama dari datangnya. Tanpa jeda.",
+"v3": "Tahan jari di air selama menarik napas: ombak datang dengan tarikanmu. Angkat dan embuskan: air butuh satu setengah sampai dua kali lebih lama untuk surut.",
+"v4": "Tanpa jari juga boleh: ombak akan datang sendiri. Dengarkan ekor embusan: gelembung buih terakhir di pasir.",
+"safe": "Jangan meniup: udara keluar sendiri. Kalau pusing, bernapaslah biasa.",
+"tap": "Sentuh kata yang menyala untuk mengubahnya.",
+"outLead": "embus sampai",
+"out": "{n} hitungan",
+"eyesLead": "mata",
+"eyes_open": "terbuka",
+"eyes_closed": "tertutup",
+"last": "terakhir kali: {when} · {n} · embusan ×{r}",
+"noise": "Seberapa gelisah air di dalam sekarang?",
+"ready": "Saat kamu siap, sentuh batunya.",
+"start": "Mulai",
+"enter1": "duduk nyaman, tak ada yang menekan",
+"enter2": "satu napas biasa masuk dan keluar: bagaimana napasmu sekarang?",
+"enter3": "air datang ke kakimu",
+"inhale": "tarik",
+"exhale": "embus",
+"g_in": "lewat hidung: ombak datang padamu",
+"g_out": "pelan: air meluncur kembali di atas pasir",
+"touch": "tahan jari di air selama menarik napas: ombak akan mengikutimu",
+"lead": "ombak datang sendiri lagi",
+"nopause": "tanpa jeda: ombak berikutnya langsung",
+"tail": "dengarkan ekor embusan: tempat buih menjadi sunyi",
+"attn": "perhatian pada akhir embusan, bukan pada tarikan",
+"nose": "hidung atau mulut: embusan mana yang lebih mulus?",
+"back": "melayang? kembali dengan ombak berikutnya",
+"palms": "denyut dan telapak: lebih hangat? lebih berat?",
+"early": "tak perlu buru-buru: biarkan air surut sampai habis",
+"longer": "embusan lebih panjang · {n}",
+"shorter": "embusan lebih pendek · {n}",
+"resume": "kita mulai dengan ombak baru",
+"free1": "lepaskan hitungan: bernapaslah sesukamu",
+"free2": "satu napas biasa… embusan pelan",
+"free3": "apa yang ada di tubuh sekarang?",
+"ebb": "air surut · pasir menyimpan jejak embusanmu",
+"sum": "tarik ≈ {a} dtk · embus ≈ {b} dtk · ×{r}",
+"done": "selesai",
+"today": "hari ini, {t}",
+"yesterday": "kemarin, {t}",
+"ratio": "4 : {n}"
+},
+"kogerentnoe-dyhanie": {
+"kicker": "napas · ritme yang rata",
+"title": "Napas koheren",
+"sub": "cahaya di atas alun",
+"scroll": "gulir ke bawah",
+"v1": "Duduk tegak, bahu lembut. Bernapas lewat hidung.",
+"v2": "Ada cahaya di atas air. Ia naik: tarik napas. Ia turun dan menyentuh air: embuskan. Tarik dan embus sama panjang, masing-masing 5–6 detik, tanpa jeda.",
+"v3": "Tahan jari di air selama menarik napas, angkat untuk mengembus: kunang-kunangmu sendiri muncul di sampingnya. Saat kalian berbagi satu ritme, dua cahaya menjadi satu.",
+"v4": "Atau letakkan ponsel di dada, layar menghadap atas, dan bersandar: ia akan merasakan dadamu naik dengan sendirinya.",
+"safe": "Bernapaslah ringan, jangan menahan apa pun. Pusing: percepat ritmenya; kurang udara: bernapas lebih dalam, jangan memaksa. Dengan gangguan jantung, tanyakan dokter.",
+"tap": "Sentuh kata yang menyala untuk mengubahnya.",
+"rateLead": "ritme",
+"rate": "{n} per menit",
+"phoneLead": "ponsel",
+"phone_hand": "di tangan",
+"phone_chest": "di dada",
+"eyesLead": "mata",
+"eyes_open": "terbuka",
+"eyes_closed": "tertutup",
+"last": "terakhir kali: {when} · {n} · {r} per menit",
+"noise": "Seberapa gelisah air di dalam sekarang?",
+"ready": "Saat kamu siap, sentuh batunya.",
+"start": "Mulai",
+"enter1": "duduk tegak, bahu lembut",
+"enter2": "embuskan sekali, sampai habis",
+"enter3": "cahaya terbangun di atas air",
+"chest1": "letakkan ponsel di dada, layar menghadap atas, dan bersandar",
+"chestOk": "ponsel merasakan napasmu",
+"chestNo": "sensornya diam: tuntun dengan jari di air",
+"inhale": "tarik",
+"exhale": "embus",
+"g_in": "cahaya naik: tarik lewat hidung",
+"g_out": "ia turun ke air: embuskan",
+"touch": "tahan jari di air selama menarik napas: kunang-kunangmu akan mengikutimu",
+"stream": "aliran yang rata, tanpa jeda",
+"shallow": "ringan: udara lebih sedikit dari biasanya",
+"turn": "embusan dimulai begitu tarikan selesai",
+"back": "kehilangan ritme? kembali saja ke cahaya, itu bukan kesalahan",
+"palms": "telapak: hangat? berat? denyut?",
+"quiet": "apakah pikiran sudah tenang?",
+"lad": "dua cahaya dalam satu ritme",
+"faster": "sedikit lebih cepat · {n} per menit",
+"resume": "kembali ke cahaya dengan napas baru",
+"free1": "lepaskan ritmenya: bernapaslah seperti biasa",
+"free2": "apa bedanya napas biasa dengan yang rata?",
+"free3": "buka matamu",
+"after1": "cahaya tinggal di dekat air",
+"sum": "{n} · {r} per menit",
+"sumLad": "seirama ≈ {p}% waktu",
+"sumYou": "ritmemu ≈ {r} per menit",
+"done": "selesai",
+"today": "hari ini, {t}",
+"yesterday": "kemarin, {t}"
 }
 }
 }
