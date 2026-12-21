@@ -122,307 +122,3080 @@
 },
 "kasina-prostranstva": {
 "title": "Açık alan (sınırsız arka plan)",
-"summary": "Dikkatin nesnesi şeylerin kendisi değil, aralarındaki boşluğun hacmidir. Algıyı nesneye dar odaktan sakin ve geniş bir varoluşa taşır."
+"summary": "Dikkatin nesnesi şeylerin kendisi değil, aralarındaki boşluğun hacmidir. Algıyı nesneye dar odaktan sakin ve geniş bir varoluşa taşır.",
+"phases": [
+{
+"title": "Aşama 1 — giriş (2 dk)",
+"steps": [
+"Otur, çeneni ve omuzlarını bırak, \"sarkmalarına\" izin ver. Ayaklarını yerde ya da minderde, ağırlıklarıyla hisset.",
+"Üç yavaş nefes al ver, nefes verme alıştan uzun olsun; nefes alırken havanın burun deliklerini serinlettiğini, verirken ısıttığını fark et.",
+"Odaya her zamanki gibi bak ve dürüstçe fark et: şu an alanı değil, eşyaları görüyorsun. Bu başlangıç noktası, başarısızlık değil."
+]
+},
+{
+"title": "Aşama 2 — hacim olarak oda (5 dk)",
+"steps": [
+"Dikkatini duvarlardan ve eşyalardan aralarındaki havaya kaydır: zemin, tavan ve duvarlar sınırlar, hava ise içerik.",
+"Yüksekliği fark et — zeminden tavana mesafeyi tek bir bütün olarak. Başının üstünde sadece \"tavan\" değil, hacim olduğunu hisset.",
+"Derinliği fark et — senden uzak duvara kadar tek bir bütün olarak. Havayı hem yüzünün önünde hem sırtının arkasında fark et.",
+"Tüm hacmi tut: \"odadaki eşyalar\" değil, \"içinde eşyalar olan bir oda\". Bakış yumuşak, odaksız, nişan almıyor.",
+"Hacim bir eşyaya ya da düşünceye çöktüğünde onu yeniden topla: sınırlar → içerik → bütün."
+]
+},
+{
+"title": "Aşama 3 — genişleme (8 dk)",
+"steps": [
+"Sınırları dışarı it: oda → tüm daire ya da bina; duvarların ötesindeki hacmi hayal et.",
+"Bina → mahalle: sokaklar, avlular, çatılar tek bir hacim olarak.",
+"Mahalle → ufka kadar şehir ya da manzara.",
+"Her sıçramada alanın arka plan olmaktan çıkıp algıladığın şeye dönüştüğü anı fark et — o \"dönüşü\". Bir saniyenin kesri kadar sürebilir; bir parlama ya da dram bekleme.",
+"Genişleme koparsa bir basamak geri dön (oda) ve daha yavaş yeniden dene."
+]
+},
+{
+"title": "Aşama 4 — en büyüğü tutmak (4 dk)",
+"steps": [
+"Tutabildiğin en büyük hacmi hiçbir şey eklemeden tut.",
+"Bu hacmin içinde bedeninin sınırlarını fark et: \"ben\" nerede, alan nerede. Çoğu zaman sınır bulanıklaşır — sadece fark et.",
+"Düşünceleri fark et: büyük hacimde geliyorlar mı, yoksa susuyorlar mı? Kovalama, sadece fark et.",
+"Yorulursan birden küçülme: odanın hacmine yumuşakça dön."
+]
+},
+{
+"title": "Aşama 5 — çıkış (1 dk)",
+"steps": [
+"Dikkatini nefese geri getir: üç yavaş nefes al ver.",
+"Ayaklarını yerde, bedeninin ağırlığını destekte, ellerini dizlerinde hisset.",
+"Bakışının normale dönmesine izin ver; 30 saniye otur ve odanın \"sonra\" nasıl hissettirdiğini fark et."
+]
+}
+]
 },
 "tishina-bez-obekta": {
 "title": "Nesnesiz sessizlik",
-"summary": "Dayanaksız dikkat: farkında olmanın kendisinde dinlenmek. Dayanaklar katman katman kaldırılır: nefes → beden → alan."
+"summary": "Dayanaksız dikkat: farkında olmanın kendisinde dinlenmek. Dayanaklar katman katman kaldırılır: nefes → beden → alan.",
+"phases": [
+{
+"title": "Aşama 1 — çapa: nefes (5 dk)",
+"steps": [
+"Otur, 20 dakikalık zamanlayıcı kur, gözler kapalı ya da yarı kapalı.",
+"Dikkat burun deliklerinde: nefes alırken biraz daha serin, verirken daha sıcak.",
+"Nefes verişleri 10'a kadar say, sonra yeniden 1'den başla; sayıyı kaçırırsan sinirlenmeden 1'den başla.",
+"Aşamanın son dakikası: nefes alışı ve verişi tek bir bütün olarak izle, artık sayı yok."
+]
+},
+{
+"title": "Aşama 2 — çapa: beden (5 dk)",
+"steps": [
+"Dikkatini burun deliklerinden tüm bedene birden, tek bir alan olarak taşı.",
+"Destek noktalarını fark et: oturma kemikleri, ayaklar, dizler; her birindeki ağırlık.",
+"Nefesi artık bedenin bir parçası olarak fark et: göğüs ve karın onunla birlikte hareket ediyor.",
+"Bedeni tek bir bütün olarak tut; dikkat tek bir bölgeye düşerse nazikçe bütüne dön."
+]
+},
+{
+"title": "Aşama 3 — çapa: alan (5 dk)",
+"steps": [
+"Dikkatini bedenden dışarı genişlet: etrafındaki yer, içinde oturduğun bir hacim olarak.",
+"Sesler bu alanın parçası, yakın ve uzak; kaynaklarına tutunma.",
+"\"Beden — alan\" sınırını ve üzerine bastırmadığında ona ne olduğunu fark et."
+]
+},
+{
+"title": "Aşama 4 — çapasız (5 dk)",
+"steps": [
+"Alanı da bırak; hiçbir çapa kalmadı.",
+"Geriye basit bir gerçek kalıyor: \"farkındayım\". Aramadan ve \"oldu mu\" diye kontrol etmeden fark et.",
+"Bir düşünce geldi — gör, tutunma; gitti — bir sonrakini arama.",
+"Düşünceler arasındaki boşlukları fark et: uzuyorlar mı?",
+"Zamanlayıcı çalınca fırlama: gözler kapalı 30 sn otur, sonra gözlerini yavaşça aç."
+]
+}
+]
 },
 "kasina-sveta": {
 "title": "Işık lekesi (bir imgeyi tutmak)",
-"summary": "Görsel bir imgeyle adım adım çalışma: sıcak bir ışık kaynağına yumuşak bakış → gözler kapalıyken ard görüntüyü sakince izleme."
+"summary": "Görsel bir imgeyle adım adım çalışma: sıcak bir ışık kaynağına yumuşak bakış → gözler kapalıyken ard görüntüyü sakince izleme.",
+"phases": [
+{
+"title": "Aşama 1 — giriş (2 dk)",
+"steps": [
+"Sırtın dik otur, ışık göz hizasında.",
+"Yarım dakika gözlerini kapat: alıştan uzun üç nefes ver.",
+"Şu an, pratikten \"önce\" iç ekranında ne olduğunu fark et — sonra karşılaştıracak bir şeyin olacak."
+]
+},
+{
+"title": "Aşama 2 — sabitleme ve ardıl görüntü (8 dk)",
+"steps": [
+"Gözlerini aç ve bakışını aleve (ya da lambaya) dinlendir; seyrek kırp, sadece gözlerin rahatsız olursa.",
+"Aleve dikkat et: şekli, çekirdeğinin rengi, halesi, titreşimi; bakış yumuşak, delip geçmiyor.",
+"Bir iki dakika sonra gözlerini kapat: iç ekranda bir ardıl görüntü asılı kalır — bu ön işarettir.",
+"İşaret sönünce gözlerini aç, bakışını aleve geri getir ve tekrarla. Böyle iki üç tur yap.",
+"Fark et: işaret ne renk, nerede \"asılı\", nasıl sönüyor."
+]
+},
+{
+"title": "Aşama 3 — işareti sabitlemek (8 dk)",
+"steps": [
+"Gözler kapalı; ardıl görüntünün nasıl değiştiğini izle: renk, kenarlar, parıltı.",
+"Ayrıntısız berrak bir ışık lekesi kaldığında, bu kalıcı işarettir.",
+"Onu bilerek bekleme: ayrıntılar gitmiyorsa sadece orada olanı izle.",
+"İşaretin zıplamadan ya da dağılmadan kaç saniye durduğunu fark et."
+]
+},
+{
+"title": "Aşama 4 — işareti genişletmek (5 dk)",
+"steps": [
+"İşareti zihninde yumuşakça genişletmeye başla: bir tekerlek boyuna.",
+"Sonra oda boyuna.",
+"Sonra ev boyuna.",
+"Sonra şehir, gökyüzü. Her adım zorlamadan, sanki işaret alanı kendisi kaplıyormuş gibi.",
+"İşaretin hangi ölçekte çöktüğünü fark et: bugünkü sınırın bu."
+]
+},
+{
+"title": "Aşama 5 — tutmak (2 dk)",
+"steps": [
+"Başarabildiğin en büyük işareti tut.",
+"Çökerse küçük bir boydan yeniden topla ve bir kez daha genişlet.",
+"Düşünceleri fark et: genişlemiş işaretle onlara ne oluyor."
+]
+},
+{
+"title": "Aşama 6 — çıkış (5 dk)",
+"steps": [
+"İşareti bırak; gözler kapalı, beş dakika sessizlik.",
+"Hiçbir şey tutma, hiçbir şey arama — sadece olan.",
+"Gözlerini yavaşça aç, karanlık odaya bak; ışığın \"sonra\" nasıl hissettirdiğini fark et."
+]
+}
+]
 },
 "sozercanie-neba": {
 "title": "Gökyüzünü seyretmek",
-"summary": "Hareketsiz gözler açık gökyüzünde dinlenir: düzgün aydınlık alan görme sistemini rahatlatır ve düşünceler kendiliğinden durulur."
+"summary": "Hareketsiz gözler açık gökyüzünde dinlenir: düzgün aydınlık alan görme sistemini rahatlatır ve düşünceler kendiliğinden durulur.",
+"phases": [
+{
+"title": "Aşama 1 — giriş (3 dk)",
+"steps": [
+"Uzan ya da başını destekleyerek otur; gökyüzü görüş alanını doldursun.",
+"Gözlerinle kontrol et: güneş alanın dışında; bakış zorlamasız.",
+"Alıştan uzun üç yavaş nefes ver; yüzünü bırak: alın, göz kapakları, çene."
+]
+},
+{
+"title": "Aşama 2 — durgun alan (10 dk)",
+"steps": [
+"Gökyüzünün açık bir parçasına bak; gözler gevşek ve durgun, taramıyor.",
+"Tüm alanı birden al: renk, bulutlar, uzaklık, kenarlar.",
+"Gökyüzünün parlaklığının ve derinliğinin kendiliğinden nasıl değiştiğini fark et.",
+"Gözlerin yana kaçarsa başlangıç noktasına dön ve bakışı yumuşat.",
+"Düşünceler gelir — alanın önünden geçip gitmelerine izin ver, kovalama."
+]
+},
+{
+"title": "Aşama 3 — görüngüler (10 dk)",
+"steps": [
+"Aramadan, alanda fark et: ışık noktaları, zincirler, lekeler, \"parazit\".",
+"Gördüğünü yargılamadan kendine adlandır: \"nokta\", \"zincir\", \"parlak çizgi\".",
+"Tepkini — ilgi, korku, sıkıntı — bir emir olarak değil, bir olay olarak fark et.",
+"Görüngüler hareket eder — bırak etsinler; gözlerinle kovalama."
+]
+},
+{
+"title": "Aşama 4 — yumuşak izleme (2 dk)",
+"steps": [
+"Bir görüngüyü izlemek istersen yavaşça, gözlerini sıçratmadan izle.",
+"Görüngü kaybolunca bakışını alanın başlangıç noktasına döndür.",
+"Durgun bakışa geri dön: kovalamasız alan."
+]
+},
+{
+"title": "Aşama 5 — çıkış (5 dk)",
+"steps": [
+"Gözlerini 2–3 dk kapat: iç ekranda ne kaldığını fark et.",
+"\"Bakan ben değilim, gökyüzü\" hissi oldu mu, fark et.",
+"Gözlerini yavaşça aç, bakışını indir; kalkmadan önce 30 sn otur."
+]
+}
+]
 },
 "zevok": {
 "title": "Esneme",
-"summary": "Esneme, gerinme ve bırakmayla gelen refleks bir derin nefestir. Uygulama: bir esnemeyi davet et ve bedene ne yaptığını fark et."
+"summary": "Esneme, gerinme ve bırakmayla gelen refleks bir derin nefestir. Uygulama: bir esnemeyi davet et ve bedene ne yaptığını fark et.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Otur ya da ayakta dur; boynunda sıkan bir şey olmasın.",
+"İki sıradan nefes al ver, sakince."
+]
+},
+{
+"title": "Aşama 1 — çağırmak (30 sn)",
+"steps": [
+"Ağzını her zamankinden geniş aç ve esniyormuş gibi nefes çek.",
+"Bir gerinme ekle: omuzlar kalkar, sırt hafifçe kavislenir — gerçek bir esnemedeki gibi.",
+"2–3 kez tekrarla. \"Sahte\"nin gerçeğe dönüştüğü anı fark et: nefes kendiliğinden, istediğinden daha derin geldi."
+]
+},
+{
+"title": "Aşama 2 — esneme dalgası (1 dk)",
+"steps": [
+"Esnemenin sonuna kadar geçmesine izin ver: nefes al → gerin → nefes ver, yarıda kesme.",
+"Bedende ne olduğunu fark et: omuzlar, boyun, yüz, göz kapakları. Gözyaşı gelirse bu normal.",
+"Esnemeler art arda, istedikleri kadar gelsin. Çeneni sıkma, tutma."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"İki üç sıradan nefes al ver.",
+"Hâlini fark et: yüz, omuzlar, kafandaki berraklık."
+]
+}
+]
 },
 "myagkoe-dyhanie": {
 "title": "Yumuşak nefes",
-"summary": "Uyuyan biri gibi nefes almak: sessiz, hafif, alışılmıştan daha az hava alarak ve çabasız. İşe yarayan hacim değil, hafifliktir."
+"summary": "Uyuyan biri gibi nefes almak: sessiz, hafif, alışılmıştan daha az hava alarak ve çabasız. İşe yarayan hacim değil, hafifliktir.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Yerleş, gözlerini kapat.",
+"İki sıradan nefes al ver. Şu an ne kadar hava aldığını fark et — bu senin \"olağan\" ölçün."
+]
+},
+{
+"title": "Aşama 1 — çabayı bul (1 dk)",
+"steps": [
+"Nefes alırken kimin nefes aldığını fark et: göğüs, omuzlar, boyun.",
+"Nefes alışa gereksizce \"yardım eden\" kasları bul.",
+"Nefes verirken düşmelerine izin ver: omuzlar aşağı, boyun daha uzun."
+]
+},
+{
+"title": "Aşama 2 — daha az nefes al (1 dk)",
+"steps": [
+"İstediğinden üçte bir daha az hava al; nefes verirken sadece bırak, üfleme.",
+"Nefesin daha sessiz olmasına izin ver: sessiz bir alış ve veriş hedefle.",
+"Hafif bir hava açlığını fark et. Artmamalı; artarsa biraz daha derin nefes al."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Sıradan nefese dön.",
+"Bir sakin nefes al ver. Gözlerini aç. \"Sonra\" nasıl nefes aldığını fark et."
+]
+}
+]
 },
 "dyhanie-volna": {
 "title": "Dalga nefesi",
-"summary": "Nefes bedende bir dalga gibi ilerler: alış aşağıdan yukarı, veriş yukarıdan aşağı. Dikkat nefesle birlikte yolculuk eder."
+"summary": "Nefes bedende bir dalga gibi ilerler: alış aşağıdan yukarı, veriş yukarıdan aşağı. Dikkat nefesle birlikte yolculuk eder.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Otur ya da uzan; gözlerini kapat.",
+"İki sıradan nefes al ver; nefesi şu an nerede hissettiğini fark et."
+]
+},
+{
+"title": "Aşama 1 — önde dalga (2 dk)",
+"steps": [
+"Nefes alırken dikkatini perineden yukarı taşı: karın → göğüs → boğaz.",
+"Nefes verirken geri aşağı: boğaz → göğüs → karın → perine.",
+"Bir dalga = bir nefes alıp verme; acele etme.",
+"Dalga koparsa en alttan yeniden başla; bu bir hata değil.",
+"Dalganın nerede kolay geçtiğini, nerede \"tökezlediğini\" fark et."
+]
+},
+{
+"title": "Aşama 2 — omurga boyunca dalga (2 dk)",
+"steps": [
+"Nefes alırken dikkatini kuyruk sokumundan sırt boyunca başının tepesine taşı.",
+"Nefes verirken tepeden sırt boyunca kuyruk sokumuna.",
+"Önle karşılaştır: hangi dalga daha kolay?",
+"Gergin bölgeleri fark et — zorla geçme, sadece daha yavaş geç."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Dalgayı bırak; tüm bedeni tek bir alan olarak hisset.",
+"Bir derin nefes al, yavaşça ver; gözlerini aç."
+]
+}
+]
 },
 "kogerentnoe-dyhanie": {
 "title": "Uyumlu nefes",
-"summary": "Sayarak düzenli ve yavaş nefes: alış ve veriş eşit uzunlukta, her biri yaklaşık 5–6 saniye, dakikada aşağı yukarı beş nefes."
+"summary": "Sayarak düzenli ve yavaş nefes: alış ve veriş eşit uzunlukta, her biri yaklaşık 5–6 saniye, dakikada aşağı yukarı beş nefes.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Dik otur; gözler kapalı ya da yarı kapalı.",
+"Bir kez tamamen nefes ver.",
+"Saniye sayışını kontrol et: rahat bir hızda \"bir-iki-üç-dört-beş\" say — bu senin metronomun."
+]
+},
+{
+"title": "Aşama 1 — ritmi kurmak (2 dk)",
+"steps": [
+"Burundan 5–6 sayıda, düzgün bir akışla nefes al.",
+"Burundan aynı 5–6 sayıda, düzgün bir akışla nefes ver.",
+"Alış ve veriş arasında duraklama yok: alış biter bitmez veriş başlar.",
+"Eşit tut: veriş alıştan kısaysa sayıyı bir azalt.",
+"Nefes sığ: sıradan bir nefesten daha az hava."
+]
+},
+{
+"title": "Aşama 2 — düzgün akış (2 dk)",
+"steps": [
+"Ritmi kesintisiz sürdür: sayı bir metronom gibi.",
+"Kayarsan eşit sayılara dön ve devam et; bu bir hata değil.",
+"Avuçlarını fark et: sıcaklık, ağırlık, nabız.",
+"Düşünceler sayıya yer açar — iç konuşmanın kendiliğinden sustuğunu fark et."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Sayıyı bırak; 30 saniye her zamanki ritminde nefes al.",
+"Ritimle sıradan nefes arasındaki farkı fark et; gözlerini aç."
+]
+}
+]
 },
 "nablyudenie-dyhaniya": {
 "title": "Nefesi izlemek",
-"summary": "Alışı ve verişi hiçbir şeyi değiştirmeden fark etmek. Nefes kontrolü değil, dikkat çalışmasıdır."
+"summary": "Alışı ve verişi hiçbir şeyi değiştirmeden fark etmek. Nefes kontrolü değil, dikkat çalışmasıdır.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Otur ya da uzan; gözlerini kapat.",
+"Bir sıradan nefes al ver.",
+"Kendine sor: \"şu an nasıl nefes alıyorum?\" — ve kelimelerle cevap verme, sadece onunla kal."
+]
+},
+{
+"title": "Aşama 1 — gözlemlemek (2 dk)",
+"steps": [
+"Alışı bul: onu ilk nerede hissediyorsun — burun deliklerinde, göğüste, karında.",
+"Verişi bul: onu en son nerede hissediyorsun.",
+"Farkı fark et: hava alışta daha serin, verişte daha sıcak.",
+"Döngüleri içinden 10'a kadar say ve yeniden — sayı sadece görünür kılar, hiçbir şeyi değiştirmez.",
+"Bir düşünce seni alıp götürdüyse bir sonraki alışa dön. Bu bir hata değil, antrenmanın kendisi."
+]
+},
+{
+"title": "Aşama 2 — yumuşamak (2 dk)",
+"steps": [
+"Bedende nefesin nerede çaba aldığını fark et: omuzlar, boyun, karın.",
+"Her verişte omuzlarının yarım santim yerleşmesine izin ver.",
+"Sessizce, sesizce nefes al — sanki biri haberin olmadan seni izliyormuş gibi.",
+"Verişin sayısız ve komutsuz, kendiliğinden uzamasına izin ver.",
+"Fark et: nefes 1. aşamaya göre değişti mi — ve onu sen mi değiştirdin?"
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Dikkatinin nefesten ayrılmasına izin ver.",
+"Bir derin nefes al, yavaşça ver; gözlerini aç."
+]
+}
+]
 },
 "nadi-shodhana": {
 "title": "Burun delikleriyle dönüşümlü nefes (sol ↔ sağ)",
-"summary": "Sol ve sağ burun deliğinden dönüşümlü, yavaş ve eşit ritimde nefes (alış = veriş). Yumuşak bir geçiş ve dengeleme."
+"summary": "Sol ve sağ burun deliğinden dönüşümlü, yavaş ve eşit ritimde nefes (alış = veriş). Yumuşak bir geçiş ve dengeleme.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Otur; gözler kapalı ya da yarı kapalı.",
+"İki burun deliğinden nefes ver.",
+"Şu an hangi burun deliğinin daha serbest nefes aldığını kontrol et."
+]
+},
+{
+"title": "Aşama 1 — döngüyü kurmak (2 dk)",
+"steps": [
+"Sağ burun deliğini başparmağınla kapat; soldan 4 sayıda nefes al.",
+"Solu yüzük parmağınla kapat; sağdan 4 sayıda nefes ver.",
+"Sağdan 4 sayıda nefes al.",
+"Sağı kapat; soldan 4 sayıda nefes ver. Bu bir döngü.",
+"Yavaşça 4–5 döngü yap; parmaklarının burna bastırmadığından, sadece kapattığından emin ol."
+]
+},
+{
+"title": "Aşama 2 — akış (2 dk)",
+"steps": [
+"Döngülere düzgün bir ritimle devam et, alış = veriş.",
+"Her burun deliğindeki havanın sesini dinle: nerede daha sessiz, nerede daha dolgun.",
+"Bir düşünce seni alıp götürdüyse sayıya dön; bu bir hata değil.",
+"Avuçlarını ve alnını fark et: sıcaklık, berraklık var mı?"
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Elini indir; iki burun deliğinden nefes al ver.",
+"30 saniye her zamanki ritminde nefes al; gözlerini aç."
+]
+}
+]
 },
 "pauza-posle-vydoha": {
 "title": "Verişten sonraki duraklama",
-"summary": "Sadece nefes verdikten sonra kendiliğinden gelen kısa sessizliği fark edersin: hava çıkmış, sonraki alış henüz başlamamışken."
+"summary": "Sadece nefes verdikten sonra kendiliğinden gelen kısa sessizliği fark edersin: hava çıkmış, sonraki alış henüz başlamamışken.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Otur; gözlerini kapat.",
+"Alıştan uzun üç yavaş nefes ver.",
+"Kontrolü bırak: nefes kendi kendine gitsin."
+]
+},
+{
+"title": "Aşama 1 — duraklamayı bul (2 dk)",
+"steps": [
+"Sakince nefes ver, havayı sıkıp çıkarmadan.",
+"Verişin tam sonunda bir durgunluk var: hiçbir şeyin kıpırdamadığı kısa bir boşluk.",
+"Bu durgunluğu 5–10 kez bul, her seferinde bir döngü.",
+"Duraklamanın uzunluğunu fark et — tutma, sadece fark et."
+]
+},
+{
+"title": "Aşama 2 — nefesin gelmesine izin ver (2 dk)",
+"steps": [
+"Alışı kendin başlatma: gelmesine izin ver.",
+"Duraklamayı döngünün \"zemini\" olarak izle — alış ondan yükselir.",
+"Fark et: duraklamalar kendiliğinden uzadı mı, uzamadı mı?",
+"Düşünceler her zamanki gibi: fark ettin, duraklamaya döndün."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Bir derin nefes al, yavaşça ver.",
+"Gözlerini aç; \"sonra\" nasıl nefes aldığını fark et."
+]
+}
+]
 },
 "svyaznoe-dyhanie": {
 "title": "Bağlantılı nefes",
-"summary": "Duraklamasız sürekli nefes: alış hemen verişe, veriş alışa dönüşür, bir daire gibi."
+"summary": "Duraklamasız sürekli nefes: alış hemen verişe, veriş alışa dönüşür, bir daire gibi.",
+"phases": [
+{
+"title": "Giriş (1 dk)",
+"steps": [
+"Sırtüstü uzan; dizlerini bükebilirsin; bir elin karnında.",
+"Yere inmek için alıştan uzun iki üç yavaş nefes ver."
+]
+},
+{
+"title": "Aşama 1 — bağlı çember (4 dk)",
+"steps": [
+"Burundan ya da ağızdan nefes al — aktif, ama zorlamadan.",
+"Hemen nefes ver — bırak, itme.",
+"Al-ver-al duraklamasız, bir tekerlek gibi: veriş boşluksuz alışa akar.",
+"Tempo her zamankinden biraz hızlı, ritim düzgün; boğazını sıkma.",
+"Dikkat ek yerinde: verişin boşluksuz alışa dönüştüğü yerde."
+]
+},
+{
+"title": "Aşama 2 — çemberdeki beden (3 dk)",
+"steps": [
+"Çemberi sürdür; gelenleri fark et: sıcaklık, karıncalanma, titreme.",
+"Ellerin kasılırsa onunla savaşma; ellerin ve yüzün oldukları gibi kalsın.",
+"Kasılma artarsa çemberi üçte bir yavaşlat.",
+"Veriş yumuşak; havayı ıslıkla çıkarma."
+]
+},
+{
+"title": "Aşama 3 — yumuşak iniş (1 dk)",
+"steps": [
+"Çemberi 3–4 döngü boyunca yavaş yavaş yavaşlat.",
+"Sıradan nefese geç.",
+"Yavaş nefes al: veriş alıştan uzun, 5–6 kez."
+]
+},
+{
+"title": "Çıkış (1 dk)",
+"steps": [
+"1 dakika gözlerin kapalı uzan; hâlini fark et.",
+"Yan dönerek yavaşça kalk."
+]
+}
+]
 },
 "sakkady": {
 "title": "Sakkadlar",
-"summary": "Gözlerin iki nokta arasında hızlı ve isabetli sıçramaları. Görsel taramanın temeli olan sakkadik sistemi çalıştırır."
+"summary": "Gözlerin iki nokta arasında hızlı ve isabetli sıçramaları. Görsel taramanın temeli olan sakkadik sistemi çalıştırır.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Otur; yatay bir çizgi üzerinde iki nokta bul.",
+"Başını sabit tut — sadece bakış çalışıyor.",
+"Kontrol et: iki nokta da başını çevirmeden görünüyor."
+]
+},
+{
+"title": "Aşama 1 — yatay (60 sn)",
+"steps": [
+"Bakışını sol noktadan sağa tek ve kesin bir sıçrayışla taşı.",
+"Noktada anında netlik — ve hemen geri sıçrayış.",
+"Bir sıçrayış ≈ 1 sn; 30–40 sıçrayış yap.",
+"\"Iskalarsan\" ya da \"kayarsan\" üçte bir yavaşla; isabet hızdan önemli."
+]
+},
+{
+"title": "Aşama 2 — dikey ve çapraz (45 sn)",
+"steps": [
+"Aynısını üst ve alt nokta arasında: 15–20 sıçrayış.",
+"Sonra karşı köşeler arasında: 15–20 sıçrayış.",
+"Hangi yönde inişinin daha isabetli olduğunu fark et."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Birkaç kez nazikçe göz kırp.",
+"10 sn uzağa bak; gözlerinin nasıl hissettiğini fark et."
+]
+}
+]
 },
 "vizualnaya-fiksaciya": {
 "title": "Görsel sabitleme",
-"summary": "Bakışı küçük bir noktada seriler halinde tutmak: dikkatin dar «ışınını», panoramanın öbür yüzünü çalıştırmak."
+"summary": "Bakışı küçük bir noktada seriler halinde tutmak: dikkatin dar «ışınını», panoramanın öbür yüzünü çalıştırmak.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Noktaya dönük otur.",
+"Üç sakin nefes ver; dikkatinin şu an nerede olduğunu fark et."
+]
+},
+{
+"title": "Aşama 1 — sabitleme setleri (2 dk)",
+"steps": [
+"Noktaya bak; ayrıntılarını fark et: kenarlar, renk, arka planla zıtlık.",
+"Dikkatini 40 sn noktada tut: kayarsa sinirlenmeden geri getir.",
+"10 sn ara: uzağa bak, birkaç kez göz kırp.",
+"Seti 2 kez daha tekrarla (toplam 3 set).",
+"Fark et: tutuş hangi sette daha uzundu."
+]
+},
+{
+"title": "Aşama 2 — daraltma ve genişletme (45 sn)",
+"steps": [
+"15 sn: noktaya dar odak.",
+"15 sn: tüm alanın panoraması, nokta sadece arka planın parçası.",
+"15 sn: yeniden nokta.",
+"Modların nasıl değiştiğini ve düşüncelerine ne olduğunu fark et."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Noktayı bırak; uzağa bak.",
+"Bir yavaş nefes ver; hâlini fark et."
+]
+}
+]
 },
 "utrennij-svet": {
 "title": "Sabah ışığı",
-"summary": "Uyandıktan sonraki ilk saatlerde 10 dakika dış ışık. Gözlerin açık, aydınlık bir yerde durursun, o kadar."
+"summary": "Uyandıktan sonraki ilk saatlerde 10 dakika dış ışık. Gözlerin açık, aydınlık bir yerde durursun, o kadar.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Aydınlık bir yere çık ve yüzün gökyüzüne dönük dur.",
+"Gözlerinle kontrol et: güneş doğrudan bakış hattında değil — güneşin diskine değil, gökyüzüne ve yanındaki uzak nesnelere bak.",
+"Bir yavaş nefes ver, omuzlarını indir, gözler açık."
+]
+},
+{
+"title": "Aşama 1 — ışık ve uzaklık (8 dk)",
+"steps": [
+"2 dk: sadece dur, bakış uzak nesnelerin üzerinde yumuşakça gezinsin — bir ev, bir ağaç, bir bulut, gökyüzü. Hiçbir şeyi \"tutma\"; göz kırpabilirsin.",
+"2 dk: panorama — göz hizasında bir nokta seç, sonra dikkatini tüm görüş alanına genişlet ve geniş tut (Panorama pratiğine bak).",
+"2 dk: yerinde ya da evin etrafında hafif yürüyüş; bakış serbest, yüz hâlâ ışığa dönük.",
+"2 dk: ışıkta kal + alıştan uzun üç yavaş nefes ver."
+]
+},
+{
+"title": "Çıkış (90 sn)",
+"steps": [
+"Uyanıklığını ve berraklığını 0–10 ölçeğinde değerlendir (\"Gözlem\"e yaz).",
+"Bir dakika daha sadece dur ya da otur: gözlerinde ışık, hiçbir şey yapma.",
+"Gününe dön. Işıktan en az 15 dakika sonra ekranlar, yakın parlak ışık etkiyi bastırmasın diye."
+]
+}
+]
 },
 "uderzhanie-zvuka": {
 "title": "Bir sesi tutmak",
-"summary": "Dikkati bir ses kaynağında, bakışı bir noktada tutar gibi tutarsın. Ses bir çapadır, çözümlenecek bir nesne değil."
+"summary": "Dikkati bir ses kaynağında, bakışı bir noktada tutar gibi tutarsın. Ses bir çapadır, çözümlenecek bir nesne değil.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Otur, gözlerini kapat.",
+"Ses kaynağını kulaklarınla bul; bir yavaş nefes ver."
+]
+},
+{
+"title": "Aşama 1 — tutma setleri (2 dk)",
+"steps": [
+"Dikkatini 30 sn seste tut.",
+"Tutarken niteliklerini keşfet: yükseklik, perde, ritim, olaylar arasındaki duraklamalar.",
+"10 sn ara: sesi bırak, dikkat sessizliğe.",
+"Seti 2 kez daha tekrarla (toplam 3).",
+"Tutuşun hangi sette daha uzun olduğunu fark et — ilk kaymaya kadar."
+]
+},
+{
+"title": "Aşama 2 — alandaki ses (30 sn)",
+"steps": [
+"Kaynağı odakta tut — ve aynı anda etrafındaki tüm ses alanını.",
+"Kaynak merkez, diğer sesler arka plan; ikisini birden duymaya çalış.",
+"Fark et: odak alanı mı \"yiyor\", yoksa alan odağı mı?"
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Odağı bırak; 10 sn sadece tüm alanı dinle.",
+"Gözlerini aç; odanın \"sonra\" nasıl ses verdiğini fark et."
+]
+}
+]
 },
 "medlennoe-dvizhenie": {
 "title": "Yavaş hareket",
-"summary": "Sıradan bir eylem, el kaldırmak, sandalyeden kalkmak, bir dakikaya yayılır. Dikkat hareketin tam içinde yaşar."
+"summary": "Sıradan bir eylem, el kaldırmak, sandalyeden kalkmak, bir dakikaya yayılır. Dikkat hareketin tam içinde yaşar.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Bir sandalyeye otur, ellerin dizlerinde.",
+"Üç sakin nefes ver.",
+"Hareket etmeden önce nasıl nefes aldığını fark et."
+]
+},
+{
+"title": "Aşama 1 — kol (2 dk)",
+"steps": [
+"Sağ kolunu 40 sn boyunca öne kaldır; yol boyunca kolun ağırlığını, çekme çabasını, mikro duraklamaları fark et.",
+"Yukarıda 5 sn kol sadece asılı dursun.",
+"Aynı yavaşlıkla, 35 sn'de indir.",
+"Sol kol: 20 sn'de yukarı, 20 sn'de aşağı, aynı düzgünlükte.",
+"Karşılaştır: hangi kol daha akıcı hareket etti, nerede sarsmak istedin."
+]
+},
+{
+"title": "Aşama 2 — ayağa kalkmak (2 dk)",
+"steps": [
+"60 sn boyunca sandalyeden kalk: leğeni kaldırmak, ağırlığı ayaklara aktarmak, doğrulmak — hepsi kesintisiz.",
+"Ağırlığın ayaklarından nasıl aktığını fark et.",
+"60 sn'de, aynı yavaşlıkla geri otur.",
+"Zaman kalırsa döngüyü bir kez daha tekrarla."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Sıradan hareket: normal şekilde kalk ve otur.",
+"Hızdaki zıtlığı ve bedeninin nasıl hissettiğini fark et."
+]
+}
+]
 },
 "glubokij-otdyh": {
 "title": "Derin dinlenme (NSDR)",
-"summary": "Uyumadan derin dinlenme: uzanarak dikkati bedende sakince gezdirip her bölgeyi gevşetmek, sonra serbest dinlenme."
+"summary": "Uyumadan derin dinlenme: uzanarak dikkati bedende sakince gezdirip her bölgeyi gevşetmek, sonra serbest dinlenme.",
+"phases": [
+{
+"title": "Giriş (1 dk)",
+"steps": [
+"Sırtüstü uzan; kollar bedenin yanında, avuçlar yukarı.",
+"Alıştan uzun üç yavaş nefes ver.",
+"Çeneni, omuzlarını, karnını bırak."
+]
+},
+{
+"title": "Aşama 1 — bedenden geçmek (10 dk)",
+"steps": [
+"Sağ ayak: parmakları, kemeri, topuğu bırak.",
+"Sağ baldır, sağ diz, sağ uyluk.",
+"Sol ayak, sol baldır, sol diz, sol uyluk.",
+"Leğen, bel, karın, göğüs.",
+"Sağ kol: parmaklar, el, ön kol, omuz.",
+"Sol kol: parmaklar, el, ön kol, omuz.",
+"Boyun, ense, yüz: çene, yanaklar, göz kapakları, alın.",
+"Tüm beden birden: ağır, sıcak, sakin bir alan."
+]
+},
+{
+"title": "Aşama 2 — nefes ve ağırlık (5 dk)",
+"steps": [
+"Nefes kendi kendine gidiyor; yönlendirme.",
+"Her verişte beden desteğe bir milimetre gömülür.",
+"Sıcaklığı ve ağırlığı fark et; bir düşünce gelirse geçip gitsin.",
+"Verişleri tembelce 10'a kadar say ve yeniden."
+]
+},
+{
+"title": "Aşama 3 — niyet (2 dk)",
+"steps": [
+"Günün geri kalanı için kısa bir cümle kur: \"beden hafif, kafa berrak\".",
+"Onu kendine çabasızca 3 kez tekrarla.",
+"Cümleyi de bırak; sessizlikte uzan."
+]
+},
+{
+"title": "Çıkış (2 dk)",
+"steps": [
+"El ve ayak parmaklarını oynat.",
+"Uykudan sonraki gibi gerin.",
+"Yan dön, 30 sn öyle uzan; yavaşça kalk."
+]
+}
+]
 },
 "dvojnaya-zadacha": {
 "title": "Çift görev",
-"summary": "Aynı anda iki görev: yürümek + saymak, dinlemek + parmaklar. Amaç ikisini kusursuz yapmak değil, dikkatin nasıl bölündüğünü fark etmek."
+"summary": "Aynı anda iki görev: yürümek + saymak, dinlemek + parmaklar. Amaç ikisini kusursuz yapmak değil, dikkatin nasıl bölündüğünü fark etmek.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Ayağa kalk, ayaklar kalça genişliğinde. Burundan üç sakin nefes ver.",
+"Kafandaki gürültüyü 0–10 ölçeğinde değerlendir: 0 sessiz, 10 uğulduyor."
+]
+},
+{
+"title": "Aşama 1 — yürüme + sayma (90 sn)",
+"steps": [
+"Yavaşça, sıradan bir tempoda yürü.",
+"Aynı anda 100'den 7 çıkar: 100, 93, 86…",
+"Sayıyı kaçırırsan saymaya yeniden başla. Adımın bozulursa düzgün adımı geri getir.",
+"Önce neyin aksadığını fark et: adım mı, sayı mı.",
+"90 sn sonra dur."
+]
+},
+{
+"title": "Aşama 2 — işitme + parmaklar (60 sn)",
+"steps": [
+"Otur. Uzak bir ses bul: dışarıdaki sokak, bir vantilatör, bir uğultu.",
+"Sesi odakta tut ve aynı anda iki elin parmaklarını uyumsuz hareket ettir: sağ el başparmaktan serçe parmağa, sol el serçe parmaktan başparmağa.",
+"Önce neyin \"düştüğünü\" fark et: ses mi, parmaklar mı."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Her şeyi durdur, ellerini dizlerine koy.",
+"Bir yavaş nefes ver. Sonraki gürültüyü değerlendir (0–10) ve neyin değiştiğini fark et."
+]
+}
+]
 },
 "dekoncentraciya-vnimaniya": {
 "title": "Dikkati dağıtmak",
-"summary": "Dikkate tek bir noktaya yapışmamayı, eşit biçimde yayılmayı öğretirsin: önce gözlerin önündeki düzlemde, sonra alanda."
+"summary": "Dikkate tek bir noktaya yapışmamayı, eşit biçimde yayılmayı öğretirsin: önce gözlerin önündeki düzlemde, sonra alanda.",
+"phases": [
+{
+"title": "Giriş (1 dk)",
+"steps": [
+"Rahatça otur; gözler açık.",
+"Odaya sıradan bir bakış; dikkatinin şu an nesneden nesneye nasıl sıçradığını fark et.",
+"Üç sakin nefes ver; omuzlar ve yüz gerginliği bırakır."
+]
+},
+{
+"title": "Aşama 1 — düzlemde dekonsantrasyon (3 dk)",
+"steps": [
+"Bakış önündeki orta bir noktada durgunca dinleniyor; göz kırpmak serbest.",
+"Dikkatini önündeki tüm düzleme birden yay: üst, alt, sol kenar, sağ kenar — eşit şekilde.",
+"Dikkatin noktaya geri \"toplanırsa\" yeniden yay. Bu tekrar, hata değil.",
+"Düzlemin çabasız, kendi kendine durduğu anı fark et."
+]
+},
+{
+"title": "Aşama 2 — hacimde dekonsantrasyon (3 dk)",
+"steps": [
+"Aynı eşitlik, ama derinlikte: odanın tüm hacmi birden.",
+"Yakını ve uzağı, zemini ve tavanı, sırtının arkasındaki alanı dahil et.",
+"Duvarlar ve hava tek bir arka plan; hacmi \"merkezli bir panoramaya\" çevirme."
+]
+},
+{
+"title": "Aşama 3 — diğer kanallar (2 dk)",
+"steps": [
+"Hacimden çıkmadan işitmeyi ekle: tüm ses alanı birden, bir kaynak seçmeden.",
+"Bedeni ekle: derinin tüm yüzeyindeki duyumlar birden.",
+"Üç kanalı aynı anda, eşit şekilde tut: görme + işitme + beden."
+]
+},
+{
+"title": "Çıkış (1 dk)",
+"steps": [
+"Dikkatini sıradan bir noktada topla — önündeki avucunda.",
+"Nokta moduna dön; \"nokta ↔ yayılma\" zıtlığını bedeninde hisset."
+]
+}
+]
 },
 "kolca": {
 "title": "Halkalar",
-"summary": "Başparmak sırayla her parmağın ucuna dokunur: ileri, geri, iki elle birlikte ve kaydırmalı."
+"summary": "Başparmak sırayla her parmağın ucuna dokunur: ileri, geri, iki elle birlikte ve kaydırmalı.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Otur; avuçlarını gevşekçe bırak, parmaklar hafif aralık.",
+"Bir halka yap: başparmak işaret parmağına değsin; bırak, başa dön.",
+"Aynısını diğer elle yap. Hangi elin hemen itaat ettiğini, hangisinin geride kaldığını ya da fazladan parmak sürüklediğini fark et."
+]
+},
+{
+"title": "Aşama 1 — uyumlu (45 sn)",
+"steps": [
+"İki el aynı anda: başparmak → işaret → orta → yüzük → serçe parmak.",
+"Bir dokunuş ≈ 1 sn; her dokunuşu parmak uçlarının değmesine kadar götür.",
+"Ters sıra: serçe → yüzük → orta → işaret.",
+"Yavaşça 5 kez ileri geri git. İki elin eşit hareket ettiğinden, hiçbirinin öne geçmediğinden emin ol."
+]
+},
+{
+"title": "Aşama 2 — uyumsuz (45 sn)",
+"steps": [
+"Sağ el ileri gider (işaret → serçe), sol el aynı anda geri (serçe → işaret).",
+"Bir adım ≈ 1 sn; iki eli birden görüş alanında tut, bakışını aralarında sıçratma.",
+"Kayarsan dur, iki eli başa döndür ve aynı yerden devam et. Hızlanarak \"yetişmeye\" çalışma.",
+"Yönleri değiştir: sol ileri, sağ geri. Aynı şekilde geç."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Ellerini silkele, parmaklarını birkaç kez açıp kapat.",
+"Parmaklarının \"sonra\" nasıl hissettiğini fark et: daha sıcak, daha serbest, daha ağır — ya da değişiklik yok."
+]
+}
+]
 },
 "kulak-rebro-ladon": {
 "title": "Yumruk – kenar – avuç",
-"summary": "Elin konumunu sırayla değiştirirsin: yumruk → kenar → avuç → yumruk, düzenli tempoda. Önce bir el, sonra ikisi."
+"summary": "Elin konumunu sırayla değiştirirsin: yumruk → kenar → avuç → yumruk, düzenli tempoda. Önce bir el, sonra ikisi.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Sağ el masada.",
+"Üç pozisyonu teker teker yavaşça geç: yumruk, kenar, avuç. Eline bak ve her pozisyonun net olduğunu kontrol et.",
+"Yumruğa dön."
+]
+},
+{
+"title": "Aşama 1 — baskın el (40 sn)",
+"steps": [
+"Yumruk → kenar → avuç → yumruk serisini, saniyede bir pozisyonla yap.",
+"Her üçlü için içinden \"bir-iki-üç\" sayarak 10 seri yap.",
+"Kayarsan dur, yumruk yap ve seriye yeniden başla."
+]
+},
+{
+"title": "Aşama 2 — baskın olmayan el (40 sn)",
+"steps": [
+"Aynısını sol elle (solaksan 1. aşamadaki elleri değiştir).",
+"İlk kez hangi seride kaydığını kendine not et."
+]
+},
+{
+"title": "Aşama 3 — iki el uyumlu (30 sn)",
+"steps": [
+"İki el seriyi aynı anda, tek bir el gibi yapar.",
+"Biraz daha yavaş tempo: pozisyon başına yaklaşık 1,5 saniye."
+]
+},
+{
+"title": "Aşama 4 — kaydırmalı (30 sn)",
+"steps": [
+"Eller farklı pozisyonlarda: sağ yumrukken sol kenar (bir pozisyon kaydırmalı).",
+"Kaydırmayı koruyarak ikisini aynı anda hareket ettir: sağ yumruk → kenar → avuç giderken sol aynı anda kenar → avuç → yumruk.",
+"En zor kısım bu; burada hata yapmak normal. Kayarsan ikisini başlangıç kaydırmasına döndür ve devam et."
+]
+},
+{
+"title": "Çıkış (10 sn)",
+"steps": [
+"İki elini silkele, parmaklarını birkaç kez açıp kapat.",
+"Dört aşamadan hangisinin en kolay geldiğini fark et."
+]
+}
+]
 },
 "ritm-tepping": {
 "title": "Ritim vurma",
-"summary": "Kalıbı değiştirerek bir ritim vurmak. Motor zamanlamayı çalıştırır: bedenin vuruşu yakalama ve geçiş yapma yeteneği."
+"summary": "Kalıbı değiştirerek bir ritim vurmak. Motor zamanlamayı çalıştırır: bedenin vuruşu yakalama ve geçiş yapma yeteneği.",
+"phases": [
+{
+"title": "Giriş (15 sn)",
+"steps": [
+"Otur, avuçlar masada.",
+"Sağ avucunla düzgün bir nabız vur: saniyede yaklaşık bir vuruş. Vuruşun sesini ve avucundaki geri sekmeyi dinle."
+]
+},
+{
+"title": "Aşama 1 — düzgün nabız (1 dk)",
+"steps": [
+"Sağ: 30 saniye düzgün nabız, 1 vuruş/sn.",
+"Sol: 30 saniye aynısı.",
+"Hangi elin \"kaydığını\" ve hangi saniyede kaydığını fark et."
+]
+},
+{
+"title": "Aşama 2 — kalıplar (90 sn)",
+"steps": [
+"Vals: \"BİR-iki-üç, BİR-iki-üç\" — ilk vuruş daha güçlü. 30 sn.",
+"Marş: \"bir-iki, bir-iki\" — düzgün, vurgusuz. 30 sn.",
+"Dönüşümlü: 4 ölçü vals → 4 ölçü marş, durmadan. 30 sn.",
+"Geçiş yaparken kalıbın nerede bozulduğunu fark et."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Dur; 10 saniye sessizlik.",
+"Bedeninin içeride \"vurmaya\" devam edip etmediğini fark et."
+]
+}
+]
 },
 "sustavnaya-tochnost": {
 "title": "Eklem hassasiyeti",
-"summary": "Bir eklemin nerede olduğunu bakmadan hissetmeyi öğrenirsin: bir konumu ezberle, çık, gözler kapalı geri dön."
+"summary": "Bir eklemin nerede olduğunu bakmadan hissetmeyi öğrenirsin: bir konumu ezberle, çık, gözler kapalı geri dön.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Bir sandalyeye otur, ayaklar yerde, sırt dik.",
+"Sağ kolunu omuz hizasında öne uzat; ona bak.",
+"Pozisyonu değiştirmeden üç sakin nefes ver."
+]
+},
+{
+"title": "Aşama 1 — kollar (2 dk)",
+"steps": [
+"Sağ dirsek: kolu dik açıya (90°) bük, pozisyonu gözlerinle ezberle.",
+"Gözlerini kapat; kolu düzelt ve dirseği hissederek \"tam o 90°\"ye geri getir.",
+"Gözlerini aç, karşılaştır ve hatayı santimetre olarak not et (el ya da ön kol ne kadar sapmış).",
+"3 kez tekrarla; sonra sol dirsek, 3 kez.",
+"Omuz: kolu yana 45°ye kaldır — aynısı, her kolla 3 kez.",
+"Bilek: avuç yukarı, eli 45° bük — her biriyle 3 kez."
+]
+},
+{
+"title": "Aşama 2 — bacaklar (1 dk)",
+"steps": [
+"Oturarak sağ dizini, baldır yere paralel olacak şekilde kaldır; ezberle.",
+"Gözlerini kapat; açıyı yeniden oluştur; aç ve karşılaştır.",
+"Sağla 3 kez, solla 3 kez.",
+"Ayak bileği: parmak uçlarını 30° ileri uzat — her ayakla 2 kez."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Kalk, kollarını ve bacaklarını silkele.",
+"Eklemlerini \"önce\"ye göre \"sonra\" daha net hissedip hissetmediğini fark et."
+]
+}
+]
 },
 "nevedushchaya-ruka": {
 "title": "Baskın olmayan el",
-"summary": "Gündelik işleri baskın olmayan elle yapmak: çizmek, çay karıştırmak, diş fırçalamak, fermuar çekmek."
+"summary": "Gündelik işleri baskın olmayan elle yapmak: çizmek, çay karıştırmak, diş fırçalamak, fermuar çekmek.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Bir masaya otur, kalemi baskın olmayan eline al.",
+"Kalemin nasıl \"yanlış\" durduğunu fark et: parmaklar destek arıyor, kavrayış emin değil.",
+"Bir yavaş nefes ver."
+]
+},
+{
+"title": "Aşama 1 — çizgiler ve şekiller (2 dk)",
+"steps": [
+"Baskın olmayan elinle bir daire çiz — büyük ve yavaş.",
+"Sonra bir kare, bir sekiz, bir spiral.",
+"Adını yaz.",
+"Fark et: çizginin titremesi, sarsıntılar, omuz ve boyundaki fazla gerginlik."
+]
+},
+{
+"title": "Aşama 2 — gündelik işler (2 dk)",
+"steps": [
+"Baskın olmayan elle üç alışkın iş, her biri 30–40 saniye: çay karıştır, saçını tara, bir fermuar kapat.",
+"Yavaş git, tüm dikkat parmaklarında.",
+"Hangi işin en kolay geldiğini fark et."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Nesneleri baskın eline geri al; duyumları karşılaştır — ne değişti.",
+"İki elini silkele."
+]
+}
+]
 },
 "motornaya-posledovatelnost": {
 "title": "Hareket dizisi",
-"summary": "Beş hareketlik bir zinciri öğren ve ileri, geri ve daha hızlı yap. Beynin hareketi nasıl planladığını çalıştırır."
+"summary": "Beş hareketlik bir zinciri öğren ve ileri, geri ve daha hızlı yap. Beynin hareketi nasıl planladığını çalıştırır.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Kendi beş hareketlik zincirini uydur.",
+"Yüksek sesle söyleyerek iki kez yavaşça geç: \"alkış, omuz, diz, şıklatma, burun\"."
+]
+},
+{
+"title": "Aşama 1 — öğren (1 dk)",
+"steps": [
+"Zinciri ileri doğru tekrarla, bir öğe ≈ 1 sn.",
+"Hatasız 4–6 tur yap.",
+"Hata yaparsan her şeye baştan başlama, bir öğe geri git.",
+"Zincirin hangi öğede koptuğunu fark et."
+]
+},
+{
+"title": "Aşama 2 — geriye (1 dk)",
+"steps": [
+"Zinciri ters sırayla geç: burun, şıklatma, diz, omuz, alkış.",
+"Yavaşça, \"listenin\" hafızasından değil, bedenin hafızasından: elin bir sonraki dokunacağı yeri kendi hatırlasın.",
+"3–5 tur yap; ters sıranın nerede dağıldığını fark et."
+]
+},
+{
+"title": "Aşama 3 — hız (1 dk)",
+"steps": [
+"İleri, yavaş yavaş hızlanarak: önce saniyede 2 öğe, sonra daha hızlı.",
+"Hataların başladığı eşiği bul.",
+"20 saniye eşiğin hemen altında kal."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Dur; bir yavaş nefes ver.",
+"Fark et: durduktan sonra zincir \"bedende\" kalıyor mu — ellerin devam etmek istiyor mu?"
+]
+}
+]
 },
 "balans": {
 "title": "Denge",
-"summary": "Giderek zorlaşan bir dayanakla tek ayak üstünde durmak: önce gözler açık, sonra kapalı."
+"summary": "Giderek zorlaşan bir dayanakla tek ayak üstünde durmak: önce gözler açık, sonra kapalı.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Bir desteğin yanında dur; ayaklar leğen genişliğinde.",
+"Göz hizasında, 2–3 metre ötede bakacak bir nokta bul.",
+"Ağırlığının şu an ayaklarında nereye bastığını fark et — topuk, parmak tabanı, dış kenar."
+]
+},
+{
+"title": "Aşama 1 — tek ayak, gözler açık (yaklaşık 2 dk)",
+"steps": [
+"Ağırlığını sağ bacağa aktar; solu yerden 5 cm kaldır.",
+"Bakışını noktada tut; ayağın nasıl mikro düzeltmeler yaptığını fark et.",
+"30 sn dur, iki ayağa dön, 10 sn ara.",
+"Aynısı solda — 30 sn.",
+"Turu bir kez daha tekrarla: sağ 30 sn, sol 30 sn.",
+"Tarafları karşılaştır: hangisi daha sağlam."
+]
+},
+{
+"title": "Aşama 2 — tek ayak, gözler kapalı (yaklaşık 2 dk)",
+"steps": [
+"Yine sağ: tek ayakta dur, bakış noktada.",
+"Gözlerini kapat; 20 sn ya da dayanabildiğin kadar tut.",
+"Aç, iki ayağa dön; 10 sn ara.",
+"Sol — aynısı.",
+"Turu tekrarla; gözler açıkken olanla karşılaştır."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"İki ayak üzerinde dur; bacaklarını silkele.",
+"Dengenin \"sonra\" nasıl hissettirdiğini fark et."
+]
+}
+]
 },
 "stabilizaciya-vzglyada": {
 "title": "Bakışı sabitleme",
-"summary": "Başını ve bedenini hareket ettirirken sabit bir noktaya bakarsın. Tek görev: nokta her an net kalmalı."
+"summary": "Başını ve bedenini hareket ettirirken sabit bir noktaya bakarsın. Tek görev: nokta her an net kalmalı.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"1–2 m ötedeki bir noktaya dönük dur; ayaklar omuz genişliğinde, dizler yumuşak.",
+"Noktaya bak: gözlerin net görene kadar odaklansın.",
+"Noktanın kendisini fark et: renk, kenarlar — bu, tüm pratik boyunca çapan."
+]
+},
+{
+"title": "Aşama 1 — baş (90 sn)",
+"steps": [
+"Bakışını noktadan ayırmadan başını sola ve sağa çevir: bir dönüş ≈ 2 sn.",
+"Nokta hep net kalıyor; bulanıklaşırsa daha yavaş git.",
+"20 dönüş yap; sonra yukarı aşağı, 10 kez."
+]
+},
+{
+"title": "Aşama 2 — beden (90 sn)",
+"steps": [
+"Bakış noktada; yerinde yürü ya da ağırlığını bir ayaktan diğerine aktar.",
+"Gövdeyle yana eğilmeler ekle; nokta net kalıyor.",
+"Kolları ekle: bir şeyi bir yerden bir yere taşıyormuş gibi sakin hareketler.",
+"Hangi hareketin noktayı en çok \"kaydırdığını\" fark et."
+]
+},
+{
+"title": "Aşama 3 — çevre (60 sn)",
+"steps": [
+"Bakış noktada; beden hareket etmeye devam ediyor.",
+"Dikkatini görüş alanının kenarlarına genişlet: orada ne hareket ediyor.",
+"İkisini birden tut: merkezde net bir nokta + canlı bir çevre."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Dur; birkaç kez göz kırp.",
+"Bakışının berraklığını ve dengeni fark et."
+]
+}
+]
 },
 "zhonglirovanie": {
 "title": "Jonglörlük",
-"summary": "İki yumuşak top göz hizasının üstünde yay çizerek uçarken bakış ileride kalır: toplar çevresel görüşle izlenir."
+"summary": "İki yumuşak top göz hizasının üstünde yay çizerek uçarken bakış ileride kalır: toplar çevresel görüşle izlenir.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Ayağa kalk; her elde bir top.",
+"Sağ elden sola, göz hizasının üstünde bir yay çizerek bir atış; yakala.",
+"Sana uyan yay yüksekliğini fark et."
+]
+},
+{
+"title": "Aşama 1 — tek top (90 sn)",
+"steps": [
+"Sağla at → solla yakala, solla at → sağla yakala.",
+"Yay göz hizasının üstünde; bakış ileride.",
+"Düşürmeden 30 atışa kadar çık.",
+"Fark et: hangi el daha isabetli atıyor, hangisi daha yumuşak yakalıyor."
+]
+},
+{
+"title": "Aşama 2 — iki top, kaskad (150 sn)",
+"steps": [
+"Her elde bir top; sağdakini at — ve tepedeyken soldakini onun altından at.",
+"Önce art arda iki atışla başla, sonra üç, dört.",
+"Biri düşerse al ve iki atışa geri dön.",
+"Seans hedefi: düşürmeden 10–20 atışlık bir seri."
+]
+},
+{
+"title": "Çıkış (30 sn)",
+"steps": [
+"Topları bırak; kollarını silkele, omuzlarını indir.",
+"Bir yavaş nefes ver; sonda dikkatinin nereye yönelmiş olduğunu fark et."
+]
+}
+]
 },
 "vzglyad-za-celyu": {
 "title": "Hedefi izlemek",
-"summary": "Bir hedefi elinle (bir parmak ya da kalem) yönlendirirsin, baş ve bakış birlikte onu izler."
+"summary": "Bir hedefi elinle (bir parmak ya da kalem) yönlendirirsin, baş ve bakış birlikte onu izler.",
+"phases": [
+{
+"title": "Giriş (30 sn)",
+"steps": [
+"Otur; uzanmış kolunun ucunda gözlerinin önünde bir parmak.",
+"Bakışını parmağa net olana kadar getir.",
+"Kontrol et: omuzlar aşağıda, boyun serbest."
+]
+},
+{
+"title": "Aşama 1 — başla izleme (90 sn)",
+"steps": [
+"Parmağı yavaşça sola götür; başın onun ardından döner, bakış parmakta.",
+"Rahat bir sınıra kadar — ve aynı akıcılıkla sağa.",
+"Bir döngü ≈ 4 sn; 10–15 döngü yap.",
+"Hedef bulanıklaşırsa yavaşla; netlik genişlikten önemli."
+]
+},
+{
+"title": "Aşama 2 — artı (45 sn)",
+"steps": [
+"Parmağı yukarı ve aşağı götür, baş ardından gelir; 5 döngü.",
+"Sonra çapraz: sol üst ↔ sağ alt; 5 döngü.",
+"Hedefin hangi eksende daha kötü tutunduğunu fark et."
+]
+},
+{
+"title": "Çıkış (15 sn)",
+"steps": [
+"Kolunu indir; birkaç kez nazikçe göz kırp.",
+"Fark et: baş dönmesi, berraklık, boynunun nasıl hissettiği."
+]
+}
+]
 },
 "dyhanie-mehami": {
 "title": "Aktif diyafram nefesi («körük»)",
-"summary": "Sağlam bir zeminde dik oturarak, 20–25 ritmik ve eşit derecede aktif nefesten oluşan üç kısa seri yaparsın."
+"summary": "Sağlam bir zeminde dik oturarak, 20–25 ritmik ve eşit derecede aktif nefesten oluşan üç kısa seri yaparsın.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve diyaframın hareketini serbest bırakmak (2 dk)",
+"steps": [
+"Gözlerini kapat ve bir dakika burundan sakin ve sessizce nefes al; omuzlarının aşağıda olduğunu, nefes alırken karnın ve alt kaburgaların yanlara serbestçe genişlediğini kontrol et.",
+"Yarım güçle 3–4 deneme esnek döngü yap: alt kaburgaları ve karnı açan, burundan belirgin bir alış ve karnı içeri çeken, burundan aynı uzunlukta esnek bir veriş.",
+"Birkaç saniye sıradan nefese dön; gövdenin ileri geri sallanmadığından ve yüzün gevşek kaldığından emin ol."
+]
+},
+{
+"title": "Aşama 2 — \"körük\"ün ilk turu ve sakin bir dinlenme arası (2 dk)",
+"steps": [
+"Burundan 20 ritmik döngülük ilk turu yap (saniyede yaklaşık 1 döngü): aktif alış karnı ve alt kaburgaları açar, aktif veriş onları simetrik olarak geri toplar.",
+"Hızlı alışta burun kanatlarının içe çökmediğinden ve havanın alıştaki ve verişteki sesinin aynı uzunlukta ve yoğunlukta olduğundan emin ol.",
+"Yirminci verişten sonra bir düzgün, sakin, dolu alış ve tutmadan uzun, yumuşak bir veriş yap; sonra aşamanın geri kalanında nefesi tamamen bırak ve bedenindeki sıcak durgunluğu izle."
+]
+},
+{
+"title": "Aşama 3 — \"körük\"ün ikinci turu ve ritmi eşitlemek (2 dk)",
+"steps": [
+"Kafan tamamen berraksa ve baş dönmesi yoksa, aynı düzgün metronomla burundan 20–25 aktif alış ve verişlik ikinci tura başla.",
+"Göğüs kemiğini ve omuzları sabit tut: sadece diyafram kubbesi, alt kaburgalar arası kaslar ve karın duvarı çalışıyor.",
+"Turu bir yumuşak derin alış ve burundan düzgün, uzun bir verişle bitir; sonra nefesi doğal öz düzenlemesine geri ver: birkaç saniye kendiliğinden neredeyse fark edilmez olursa karışma ve boğazını sıkma."
+]
+},
+{
+"title": "Aşama 4 — \"körük\"ün üçüncü turu ve doğal sakinleşme (2 dk)",
+"steps": [
+"Hâlini kontrol et: tamamen dengedeysen 20–25 döngülük üçüncü turu yap (ikinci turda parmaklarda hafif karıncalanma ya da şakaklarda ağırlık belirdiyse aktif turu atla ve sakince nefes al).",
+"Turun ilk döngüsünden sonuncusuna kadar aynı genliği koru — sona doğru hızlanma ve alışı kısaltma.",
+"Son verişten sonra bir yavaş toparlayıcı alış ve uzun, ipeksi bir veriş yap; karnını ve uyluklarındaki avuçlarını tamamen gevşet."
+]
+},
+{
+"title": "Aşama 5 — durgun çıkış ve normal gaz alışverişine dönüş (2 dk)",
+"steps": [
+"Tam iki dakika gözlerin kapalı, tamamen hareketsiz otur; solunum merkezinin alışın olağan ritmini ve derinliğini kendi kendine geri getirmesine izin ver.",
+"Dikkatini gövdenin merkezindeki sıcaklığa, leğeninin destekteki ağırlığına ve ayaklarının zeminle ya da matla sağlam temasına yönelt.",
+"Gözlerini nazikçe aç ve kalkmadan önce sakin bir bakışla birkaç an daha otur."
+]
+}
+]
 },
 "rezkij-vydoh-zhivotom": {
 "title": "Karından ritmik kesik nefes verme",
-"summary": "Göğüs hareketsiz ve sakince açıkken, karnın ittiği 30–50 kısa ve kesik nefes vermeden oluşan üç seri yaparsın."
+"summary": "Göğüs hareketsiz ve sakince açıkken, karnın ittiği 30–50 kısa ve kesik nefes vermeden oluşan üç seri yaparsın.",
+"phases": [
+{
+"title": "Aşama 1 — sabit bir göğüs ve serbest bir karın kurmak (2 dk)",
+"steps": [
+"Gözlerini kapat, sırtını dikleştir, göğsünü aç ve nazikçe sabitle; karnını, alt çeneni ve yüz kaslarını tamamen gevşet.",
+"Bir avucunu alt karnına (göbeğin hemen altına), diğerini göğsün ortasına koy ve burundan 5–6 deneme kısa veriş yap; karnı omurgaya doğru it ve bilinçli bir alış yapmadan anında öne bırak.",
+"Göğüsteki üst avucun sabit kaldığından, omuzların seğirmediğinden ve verişler arasında karnın gerçekten yumuşadığından emin ol — sonra iki avucu dizlerine geri koy."
+]
+},
+{
+"title": "Aşama 2 — ilk tur: 30–40 veriş ve serbest durgunluk (2 dk)",
+"steps": [
+"Karna sakin, kısmi bir nefes al ve burundan saniyede yaklaşık bir nabız düzgün ritmiyle 30–40 net, kısa veriş yap; her seferinde karın duvarını tamamen bırak ki hava pasif olarak geri dönsün.",
+"Burnunu buruşturma, boğazını germe: havanın kısa sesi, burun yolunda bir sıkışmadan değil, aşağıdaki diyaframın hareketinden, burun deliklerinin ucunda doğar.",
+"Son verişten sonra bir sakin, düzgün alış ve yumuşak, dolu bir veriş yap; sonra bir dakikalık dinlenme için tüm kontrolü bırak ve doğan sakinlik arasını ve sessiz nefesi sadece izle."
+]
+},
+{
+"title": "Aşama 3 — ikinci tur: 35–50 veriş ve arayı izlemek (2 dk)",
+"steps": [
+"Doğal nefes tamamen düzeldiğinde 35–50 ritmik karın verişlik ikinci turu yap; omurganın eksenini ve omuzları tamamen hareketsiz tut.",
+"Asıl inceliği izle: otuzuncu döngüde \"hava yetmiyor\" gibi geliyorsa, itişler arasında karnı tamamen gevşetmeyi unutuyorsun — bırakışı biraz daha belirgin yap, alış alt akciğerleri kendi kendine doldurur.",
+"Turu sakin bir verişle bitir ve nefesi bir dakika bırak: bedenin henüz nefes almak istemediği doğal durgunluk saniyelerini fark et, ama bu durgunluğu irade gücüyle uzatma."
+]
+},
+{
+"title": "Aşama 4 — üçüncü tur: omuzsuz kesin ritim (2 dk)",
+"steps": [
+"Baş dönmesi ya da şakaklarda ağırlık olmadığını kontrol et; hâlin dengeli ve berraksa, metronom gibi sabit, temiz bir ritimle 35–50 kısa verişlik son turu yap.",
+"Yüzünü, göz kapaklarını ve boynunu tamamen sakin tut — tüm iş sadece ön karın duvarının esnek hareketinde.",
+"Son nabızdan sonra yumuşakça nefes al, rahat bir sona kadar düzgünce ver ve karnın tüm aktif çalışmasını durdur."
+]
+},
+{
+"title": "Aşama 5 — sakin toparlanma ve berrak bir çıkış (2 dk)",
+"steps": [
+"İki dakika gözlerin kapalı hareketsiz oturmaya devam et; nefesin doğal derinliğini ve ritmini kendi kendine geri getirmesine izin ver.",
+"Burun yollarındaki serin berraklık hissini, alnın çevresindeki hafifliği ve karnın ortasındaki sakin sıcaklığı fark et.",
+"Leğeninin ve ayaklarının ağırlığını hisset, gözlerini nazikçe aç ve kalkmak için acele etme."
+]
+}
+]
 },
 "levostoronnee-dyhanie": {
 "title": "Sol taraftan serinleten nefes",
-"summary": "Akşamın sessiz sükûnetinde nefesi, yavaşlamaya yardım eden sabit, tek taraflı bir yolda yönlendirirsin."
+"summary": "Akşamın sessiz sükûnetinde nefesi, yavaşlamaya yardım eden sabit, tek taraflı bir yolda yönlendirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — akşam yerleşmesi ve günün tonunu bırakmak (2 dk)",
+"steps": [
+"Gözlerini kapat, iki avucunu uyluklarına koy ve iki burun deliğinden 6–8 acelesiz doğal alış ve yumuşak, uzatılmış veriş yap.",
+"Her verişte gözlerinin çevresindeki kasları bilinçli olarak bırak, dişlerini ayır, omuzlarının ağırlığını düşür ve karnının yumuşamasına izin ver.",
+"Sol burun deliğinde havanın serbestçe aktığını kontrol et ve sağ elini dirseğin altında hazırlanmış bir desteğe kaldır."
+]
+},
+{
+"title": "Aşama 2 — durmadan tek yönlü yol: soldan al, sağdan ver (2 dk)",
+"steps": [
+"Sağ burun deliğini başparmağınla nazikçe kapat ve omuzlarını kaldırmadan sol burun deliğinden 4 sayıda sessiz, serin bir nefes al.",
+"Sol burun deliğini yüzük parmağınla kapat, sağı bırak ve havayı itmeden, düzgünce sağ burun deliğinden 6–8 sayıda dışarı bırak.",
+"Hemen sağ burun deliğini yeniden kapat ve soldan 4 sayıda nefes al; parmaklarını yumuşak ve tutumlu tutarak, durmadan 5–6 böyle sakin döngü tekrarla."
+]
+},
+{
+"title": "Aşama 3 — verişten sonra yumuşak bir dinlenme arasıyla çalışma döngüleri (4 dk)",
+"steps": [
+"Sağ burun deliğini kapat ve soldan 4 sayıda sakince nefes al.",
+"Parmakları değiştir, sağ burun deliğini aç ve ondan 6 ya da 8 sayıda yavaş ve kesintisiz nefes ver; kaburgalarının ve karnının merkeze doğru tamamen, ama sıkmadan yerleşmesine izin ver.",
+"Verişin sonunda iki burun deliğini 2–3 sayı nazikçe kapat (ya da boğazını sıkmadan sadece akışı durdur): diyafram tamamen gevşekken tam durgunluğun bu alt noktasında dinlen.",
+"Sol burun deliğini aç ve bir sonraki 4 sayılık alışın düzgün ve sessizce girmesine izin ver — aradan sonraki ilk alış ani ve açgözlüyse ara ya da veriş fazla uzundu; arayı 2 saniyeye kısalt."
+]
+},
+{
+"title": "Aşama 4 — verişi ve arayı çabasızca, sessizce yavaşlatmak (3 dk)",
+"steps": [
+"4–8–2 döngüsü tamamen serbest ve ipeksi hissettiriyorsa, alt dinlenme arasının nazikçe 3–4 sayıya genişlemesine izin ver (4–8–4 oranı), bir saniye bile hava açlığına girmeden.",
+"Her alışta sol burun yolundaki serinliği ve her alt arada bedenin ağırlığının leğene ve ayaklara derinden çöktüğü hissini dinle.",
+"Boğazı açık, karnı yumuşak tut: buradaki veriş sonrası ara, boşluğu iradeyle tutmak değil, döngüler arasında kısa bir durgunluk beşiği."
+]
+},
+{
+"title": "Aşama 5 — serbest burun nefesi ve akşam durgunluğu (1 dk)",
+"steps": [
+"Son döngüyü sağdan sakin bir veriş ve kısa bir alt arayla bitir, sonra sağ elini yumuşakça uyluğuna indir.",
+"Saymayı bırak ve nefesin bir dakika iki burun deliğinden akmasına izin ver; gözlerini nazikçe açmadan önce sessiz, serin, yavaşlamış bir hâlde dinlen."
+]
+}
+]
 },
 "pauza-na-pustom-vydohe": {
 "title": "Boş verişte duraklama",
-"summary": "Burundan sakin, zorlamasız bir alış, yumuşak ve tam bir veriş, ve boş akciğerlerle durgun bir duraklamada kalırsın."
+"summary": "Burundan sakin, zorlamasız bir alış, yumuşak ve tam bir veriş, ve boş akciğerlerle durgun bir duraklamada kalırsın.",
+"phases": [
+{
+"title": "Aşama 1 — kuru bir desteğe yerleşmek ve yumuşak bir veriş (2 dk)",
+"steps": [
+"Gözlerini kapat ve bir buçuk iki dakika burundan tamamen doğal nefes al, alışı derinleştirmeden ya da hızlandırmadan.",
+"Her sıradan verişin en dibinde, beden yeni bir alış istemeden önce kendiliğinden beliren doğal bir saniyelik durgunluğu fark et.",
+"Karnının, boynunun ve ses tellerinin yumuşak, nabzının düzgün ve sakin kaldığını kontrol et."
+]
+},
+{
+"title": "Aşama 2 — verişten sonra kısa aralar, ilk tur (3 dk)",
+"steps": [
+"Burundan sıradan sakin bir nefes al (yedek için fazladan hava yutmadan) ve akciğerlerinden son damlayı sıkmadan, düzgünce burundan sakin, dolu bir veriş bırak.",
+"Verişin dibinde tam bedensel durgunlukta dur: boğazını sıkma, karnını sertçe içeri çekme, yüzünü germe — sadece nefes almadan durgunlukta dinlen.",
+"İlk net ama hâlâ yumuşak nefes alma dürtüsünü bekle (diyaframın hafif bir hareketi ya da bedenin sakin bir isteği — başlangıç düzeyine göre genellikle 6–8 ile 15–20 saniye arası) ve hemen, mücadele etmeden burundan düzgün, sessiz bir alışı içeri al.",
+"Ritim tamamen düzelene kadar mutlaka 3–4 tamamen serbest toparlanma nefesi al ve ancak sonra bir sonraki araya geç (üç dakika yaklaşık 4–5 sakin döngü verir)."
+]
+},
+{
+"title": "Aşama 3 — serbest nefesle ara dinlenme (2 dk)",
+"steps": [
+"İki dakika tutmaları tamamen bırak ve bedenin seçtiği gibi nefes almasına izin ver.",
+"Sırtının ya da leğeninin destekteki ağırlığını, ellerindeki sıcaklığı ve iç konuşmanın değişen yoğunluğunu gözlemle.",
+"Nasıl hissettiğini kontrol et: başta zonklayan bir ağırlık, kulaklarda çınlama ya da hızlı kalp atışı olmamalı."
+]
+},
+{
+"title": "Aşama 4 — diyaframın ilk dürtüsüne kadar aralar, ikinci tur (3 dk)",
+"steps": [
+"Sakin döngülere devam et: burundan sıradan bir alış — düzgün, dolu bir veriş — kesinlikle diyaframın ilk belirgin dürtüsüne kadar nefessiz sessiz bir ara.",
+"Ara sırasında dikkatini bedenin merkezinde (güneş sinir ağı ve yumuşak karın) tut, kalbin çevredeki durgunlukta ne kadar sakin attığını izle.",
+"Her arayı burundan, nefes kesilmeden yumuşak, kadifemsi bir alışla bitir ve turlar arasında 3–4 sıradan nefes dinlen; süreyi turdan tura uzatmaya çalışma."
+]
+},
+{
+"title": "Aşama 5 — ritmi geri getirmek ve durgunluğu izlemek (2 dk)",
+"steps": [
+"Nefesin tüm kontrolünü bırak ve iki dakika gözlerin kapalı hareketsiz kal.",
+"Dikkatin sakin berraklığını ve bedendeki düzgün, sıcak arka planı fark et, sonra parmaklarını nazikçe oynat, gözlerini aç ve kalkmak için acele etme."
+]
+}
+]
 },
 "pravostoronnee-dyhanie": {
 "title": "Sağ taraftan ısıtan nefes",
-"summary": "Nefes, döngüden döngüye yol değiştirmeden, kesinlikle tek ve sabit bir yönde akar."
+"summary": "Nefes, döngüden döngüye yol değiştirmeden, kesinlikle tek ve sabit bir yönde akar.",
+"phases": [
+{
+"title": "Aşama 1 — sabah yerleşmesi ve sağ tarafın açık olduğunu kontrol etmek (2 dk)",
+"steps": [
+"Gözlerini kapat, ellerini uyluklarında bırak ve iki burun deliğinden 6–8 sakin nefes al ver; omurganı uzat, çeneni ve karnını bırak.",
+"Havanın burnun sağ ve sol tarafından nasıl geçtiğini nazikçe kontrol et ve içinde düzgün bir saniye sayımı kur.",
+"Sağ elini dirseğin altında destekle kaldır, omzunu yukarı çekmeden ya da başını parmaklara doğru eğmeden."
+]
+},
+{
+"title": "Aşama 2 — durmadan tek yönlü yol: sağdan al, soldan ver (2 dk)",
+"steps": [
+"Sol burun deliğini yüzük parmağınla nazikçe kapat ve sağ burun deliğinden 4 sayıda düzgün, sessiz bir nefes al; karnı ve alt kaburgaları aç.",
+"Hemen sağ burun deliğini başparmağınla kapat, solu bırak ve sol burun deliğinden 6–8 sayıda tek düzgün akışla sakince nefes ver.",
+"Sol burun deliğini yeniden kapat ve sağdan 4 sayıda nefes al; parmakların tek yönlü alışkanlığını oturtarak durmadan 5–6 böyle giriş döngüsü yap."
+]
+},
+{
+"title": "Aşama 3 — alıştan sonra yumuşak bir arayla çalışma döngüleri (4 dk)",
+"steps": [
+"Sol burun deliğini kapat ve sağdan 4 sayıda düzgünce nefes al (rahat hacmin yaklaşık dörtte üçüne kadar, akciğerlerin üst kısmını aşırı doldurmadan).",
+"İki burun deliğini 4 sayı nazikçe kapat: çeneni boynuna doğru bir santim çek, ses tellerini ve yüzünü gevşek tut; göğsün ve güneş sinir ağının merkezinde sakin bir sıcaklık hisset.",
+"Sol burun deliğini aç ve ondan 8 sayıda yavaş ve tamamen düzgün nefes ver; kaburgaları yavaş yavaş bırak ve verişin sonuna doğru karnı içeri çek.",
+"Dipte durmadan sol burun deliğini yeniden kapat, sağı aç ve sağdan bir sonraki alışa başla; bu ölçülü 4–4–8 çemberine devam et."
+]
+},
+{
+"title": "Aşama 4 — uzatılmış sol verişle sabit ritim (3 dk)",
+"steps": [
+"4–4–8 döngüsü kolayca akıyorsa ve verişin ilk saniyesi tamamen sessiz kalıyorsa, sayımı düzgünce 5–5–10'a genişlet (sağdan alış 5 saniye, yumuşak ara 5 saniye, soldan veriş 10 saniye) ya da sakince 4–4–8'de kal.",
+"Dikkatini taraflar arasındaki zıtlıkta tut: sağdan taze, toplanmış bir akış girer, gövdenin içindeki durgun arada yumuşakça ısınır ve soldan uzun ve sakin çıkar.",
+"Şakaklarında en ufak bir gerginlik ya da verişte acele fark edersen hemen 4–4–8'e dön ya da arayı 2 saniyeye kısalt."
+]
+},
+{
+"title": "Aşama 5 — eli bırakmak ve toplanmış uyanıklığı kontrol etmek (1 dk)",
+"steps": [
+"Son döngüyü sol burun deliğinden dolu, düzgün bir verişle bitir ve sağ elini yumuşakça uyluğuna indir.",
+"40–60 saniye iki burun deliğinden serbestçe nefes al; bedenindeki düzgün sıcaklığı, berrak bir kafayı ve harekete hazır olmayı fark et, sonra gözlerini aç."
+]
+}
+]
 },
 "zvukovoj-rezonans-v-tishine": {
 "title": "Kapalı duyularla ses rezonansı",
-"summary": "Dik oturarak kulak kanallarını başparmaklarınla hafifçe kapatır ve mırıldanırsın, içteki yankıyı dinleyerek."
+"summary": "Dik oturarak kulak kanallarını başparmaklarınla hafifçe kapatır ve mırıldanırsın, içteki yankıyı dinleyerek.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve serbest ellerle deneme sesi (2 dk)",
+"steps": [
+"Gözlerini kapat, ellerini uyluklarında dinlendir ve burundan dört beş sakin, doğal nefes al ver; omuzlarını ve enseni bırak.",
+"Ellerini kaldırmadan iki deneme mırıltılı veriş yap (her biri 6–8 saniye); burun kökünün, damağın ve sinüslerin boğazı gıdıklamadan yumuşakça titreştiği rahat bir orta ya da orta-pes perde bul."
+]
+},
+{
+"title": "Aşama 2 — kulakları ve göz kapaklarını nazikçe örtmek: ilk döngü turu (4 dk)",
+"steps": [
+"Dirsekler gevşekçe yanlarda (ya da göğsünün önünde yüksek bir yastıkta dinlenerek) ellerini kaldır ve başparmaklarının uçlarıyla kulakların küçük kapakçıklarına bastırarak kulak kanallarını nazikçe kapat.",
+"İşaret ve orta parmaklarını bir tüy gibi ağırlıksızca kaşlarına ve kapalı üst göz kapaklarına koy, kesinlikle göz kürelerine bastırmadan; yüzük ve serçe parmaklarının burun deliklerini daraltmadan sadece burnun yanında elmacık kemiklerinde dinlenmesine izin ver.",
+"5–6 acelesiz döngü yap: burundan sakin, sessiz bir alış — havanın kalanını sıkmadan doğal rahat sonuna kadar düzgün, eşit, mırıltılı bir veriş — ve ardından gelen sesi duymak için mırıltılar arasında tam sessizlikte bir sıradan sessiz nefes."
+]
+},
+{
+"title": "Aşama 3 — elleri indirmek ve omuzları dinlendirmek (2 dk)",
+"steps": [
+"Parmaklarını kulaklarından ve yüzünden düzgünce çek, gözlerini açmadan ellerini dizlerine ya da uyluklarına indir.",
+"Omuzlarının, kürek kemiklerinin ve boynunun ağırlığını bırak; çevredeki akustik alanın birden genişlediği hissini ve yüzünün ve başının içindeki ince sıcaklığı gözlemle."
+]
+},
+{
+"title": "Aşama 4 — dinleme aralı ikinci mırıltı turu (2 dk)",
+"steps": [
+"Kulak kapakçıklarını yine başparmaklarınla nazikçe kapat ve parmaklarını gözlere bastırmadan kaşlarına ve göz kapaklarına ağırlıksızca koy (omuzların yorulduysa sadece başparmaklarınla ya da işaret parmaklarınla kulak kapakçıklarını kapat, dirsekler aşağıda).",
+"Orta şiddette 3–5 eşit, kadifemsi mırıltılı veriş daha yap; son döngüye doğru sesi biraz daha sessiz ve ince yap ve başının merkezindeki kemik rezonansını dikkatle dinle."
+]
+},
+{
+"title": "Aşama 5 — ardıl sesin sessizliği, mırıltısız (2 dk)",
+"steps": [
+"Son döngüden sonra ellerini yumuşakça uyluklarına indir, gözlerini kapalı ve bedenini tamamen hareketsiz tut.",
+"İki dakika doğal ve sessizce nefes al; dikkatini titreşimin söndüğü yerde kalan temiz iç sessizlikte tut, sonra yavaşça göz kırp ve gözlerini aç."
+]
+}
+]
 },
 "dyhanie-s-zaderzhkami": {
 "title": "Duraklamalı nefes",
-"summary": "Hareketsiz oturur ve sayarak nefes alırsın: alış, duraklama, veriş. Uygulamanın tamamı duraklamadadır."
+"summary": "Hareketsiz oturur ve sayarak nefes alırsın: alış, duraklama, veriş. Uygulamanın tamamı duraklamadadır.",
+"phases": [
+{
+"title": "Aşama 1. Yerleş (3 dk)",
+"steps": [
+"Gözlerini kapat. İki üç dakika saymadan, her zamanki gibi nefes al. Oturma kemiklerini destekte hisset, başının tepesinden yukarı uzan, omuzlarını ve yüzünü bırak. Burnunun açık olduğundan ve üşümediğinden emin ol. Sayımı kendine söyle: dört — sekiz — sekiz."
+]
+},
+{
+"title": "Aşama 2. Alış — düzgün bir alışı ayarlamak (2 dk)",
+"steps": [
+"Burundan 4 sayıda yavaşça hava çek. Önce karın yumuşakça dolar, sonra göğüs kalkar. Sarsıntısız, bir testiye su doldurur gibi."
+]
+},
+{
+"title": "Aşama 3. Tutma — 4–8–8 döngülerinin ilk turu (3 dk)",
+"steps": [
+"Nefesi nazikçe durdur ve 8 sayı tut. Boğazını sıkma, omuzlarını ya da yüzünü germe — bu bir ara, mücadele değil. Tüm dikkatini omurganın tabanına indir. Orada sadece dinle: sıcaklık, ağırlık, hafif bir nabız ya da sessizlik. Hiçbir şey uydurma — kendiliğinden belireni bekle. Bu aşamanın ana kuralı: 8 saniyede güçlü bir hava açlığı olmamalı ve sondaki veriş düzgün kalmalı. Aceleyle nefes vermek istiyorsan tutma fazla uzundu; 6'ya ya da 4'e kısalt."
+]
+},
+{
+"title": "Aşama 4. Veriş — düzgün bir akışla ikinci tur (3 dk)",
+"steps": [
+"Sağ burun deliğini sağ başparmağınla kapat ve soldan 8 sayıda nefes ver. Boğazı yarı kapalı tut — buzlu bir cama nefes veriyormuş gibi alçak, düzgün bir ses çıkar. Karın, sonda birden değil, verişin en başından itibaren yavaş yavaş içeri çekilir. Veriş tek, kesintisiz, düzgün bir akış. Burnundaki parmaklar dikkatini dağıtıyorsa ilk seanslarda sadece burundan ver ve duruş oturunca sol burun deliğini ekle."
+]
+},
+{
+"title": "Aşama 5. Tekrar ve çıkış (2 dk)",
+"steps": [
+"Döngüyü tekrarla. Dört altı tekrardan sonra bir dakika sıradan nefese dön ve gözlerin kapalı otur. Nefesinde ve kafanda neyin değiştiğini fark et.",
+"4:8:8 kolaylaştığında gelenek daha dolu bir biçim bilir: 4:16:8 (alış 4, tutma 16, veriş 8). Ona \"iradeyle\" değil, 8 sayılık tutma kolaylaşıp veriş ipeksi kaldığında geçersin. Bu metinlerdeki deneyimli uygulayıcılar bilinçli bir alış ya da veriş olmadan kendiliğinden, \"saf\" bir tutmayı da anlatır — ama bu bir hedef ya da görev değil; geleneğe göre uzun pratikten sonra kendiliğinden gelir."
+]
+}
+]
 },
 "stupenchatoe-dyhanie": {
 "title": "Basamaklı nefes",
-"summary": "Tek bir sürekli alış ya da veriş yerine, nefesi minik duraklamalarla üç dört eşit basamağa bölersin."
+"summary": "Tek bir sürekli alış ya da veriş yerine, nefesi minik duraklamalarla üç dört eşit basamağa bölersin.",
+"phases": [
+{
+"title": "Aşama 1 — duruşu ve temel ritmi hizalamak (2 dk)",
+"steps": [
+"Gözlerini kapat ve bir dakika burundan doğal nefesini hiçbir şeyi düzeltmeden izle.",
+"Nefes hacminin üç katını hisset: alt yan kaburgaların yumuşakça açılması, göğsün ortasının genişlemesi ve köprücük kemiklerinin altında üst göğüs kemiğinin hafifçe kalkması.",
+"Alıştan verişe sıradan dönüşte boğazını kontrol et: tıkırtısız, kilitsiz, açık ve sessiz ses tellerinin hissini hatırla."
+]
+},
+{
+"title": "Aşama 2 — düzgün bir verişle parça parça alış (4 dk)",
+"steps": [
+"Sakin bir verişten sonra alışın ilk üçte birini burundan alt kaburgalara al (yaklaşık 2 saniye) ve hareketi 2 saniye nazikçe durdur; boğazını sıkmadan kaburgaları açık tut.",
+"Alışın ikinci üçte birini göğsün ortasına ekle (2 saniye) ve yine 2 saniye sakin, berrak bir arada dur.",
+"Alışın son üçte birini omuzlarını kaldırmadan üst kaburgalara ve köprücük kemiklerinin altına getir (2 saniye), sınıra kadar doldurmadan tepede iki saniyelik yumuşak bir durakta kal.",
+"Havayı yukarıdan aşağıya 6–8 saniyede tek, birleşik, düzgün ve sessiz bir burun verişiyle bırak; bir döngüden sonra en ufak bir yorgunluk hissedersen, bir sonraki basamaklı döngüden önce bir sıradan serbest nefes al ver."
+]
+},
+{
+"title": "Aşama 3 — düzgün bir alış ve parça parça veriş (4 dk)",
+"steps": [
+"Burundan aşağıdan yukarıya 5–6 saniyede bütün, düzgün ve sessiz bir alış yap; göğsü sarsıntısız, eşit şekilde aç.",
+"Hacmin ilk üçte birini üst göğüsten ver (2 saniye) ve akışı 2 saniye nazikçe durdur; yüzünü, çeneni ve ses tellerini gevşek tut.",
+"İkinci üçte birini göğsün ortasından ver (2 saniye), omurganı çökertmeden yine sessiz, iki saniyelik bir mikro arada dur.",
+"Havanın kalan üçte birini alt karın yumuşak ve doğal şekilde inene kadar sakince bırak, bir saniye dinlen ve yine bütün, düzgün bir alış yap; gerektiğinde çalışma döngülerini sıradan bir nefesle dönüşümlü yap."
+]
+},
+{
+"title": "Aşama 4 — iki yönlü basamaklı döngü (3 dk)",
+"steps": [
+"İki tarafı tek ölçülü bir kalıpta birleştir: aşağıdan yukarıya iki saniyelik duraklarla üç yumuşak alış basamağı ve yukarıdan aşağıya aynı yumuşaklıkta üç veriş basamağı.",
+"Her bir sonraki parçanın itiş ya da nefes kesilmesi olmadan başladığından emin ol — burun deliklerindeki havanın sesi zar zor duyulur ve kadifemsi kalır.",
+"Boynunda ya da şakaklarında gerginlik fark edersen alışın genel derinliğini azalt: mikro araların kesinliği ve kolaylığı alışın büyüklüğünden önemli."
+]
+},
+{
+"title": "Aşama 5 — sayımı bırakmak ve sessiz nefes (1 dk)",
+"steps": [
+"Nefesi basamaklara bölmeyi bırak ve iç sayımı tamamen bırak.",
+"Bir dakika gözlerin kapalı hareketsiz otur; sıradan alış ve verişin kendiliğinden ne kadar düzgün, uzun ve serbest olduğunu izle, sonra gözlerini nazikçe aç."
+]
+}
+]
 },
 "ciklicheskoe-dyhanie-s-pauzoj": {
 "title": "Veriş duraklamalı döngüsel derin nefes",
-"summary": "Kuru bir mat ya da yatakta düz uzanarak, verişteki bir duraklamayla biten üç net derin nefes turundan geçersin."
+"summary": "Kuru bir mat ya da yatakta düz uzanarak, verişteki bir duraklamayla biten üç net derin nefes turundan geçersin.",
+"phases": [
+{
+"title": "Aşama 1 — kuru bir yüzeye uzanmak (2 dk)",
+"steps": [
+"Ensenin, kürek kemiklerinin, belinin ve bacaklarının ağırlığını mata ya da yatağa yay; çevrende tam dinlenmeyi bozacak hiçbir şey olmadığını kontrol et.",
+"İki aşamalı dolma dalgasını hissetmek için bir avucunu karnına, diğerini göğsün ortasına koy.",
+"Üç turun ana kuralında kendinle anlaş: ara, iradeyle zorlamadan, sadece ilk net nefes alma dürtüsüne kadar tutulur."
+]
+},
+{
+"title": "Aşama 2 — ilk tur: bir dizi nefes, verişten sonra ara ve toparlanma nefesi (4 dk)",
+"steps": [
+"Bir dalgada birleşen 25–30 derin nefes al (burundan ya da hafif açık ağızdan): alış önce karnı, sonra göğsü rahat bir doluluğa kadar düzgünce doldurur, veriş ise zorlamadan ve havayı sonuna kadar sıkmadan kendiliğinden bırakır (küçük, doğal bir hacim kalır).",
+"25.–30. nefeste sakince serbest bir veriş bırak, ağzını kapat, karnını, omuzlarını ve boğazını tamamen gevşet ve nefes almadan sessiz bir arada kal — diyaframın ilk belirgin seğirmesine ya da nefes alma isteğine kadar sadece bedenindeki nabzı ve durgunluğu dinle.",
+"İlk dürtüde bir dolu, düzgün alış yap, boynunu ve şakaklarını zorlamadan havayı 15 saniye nazikçe içeride tut (ses telleri sıkılı değil, yüz gevşek) ve sakince ver."
+]
+},
+{
+"title": "Aşama 3 — ikinci tur: düzgün bir dalga ve aranın sakin durgunluğu (4 dk)",
+"steps": [
+"İki sıradan nefes al ve verişi yumuşak, pasif bırakarak, ılımlı, kesintisiz bir tempoyu koruyarak 25–30 derin, dalga gibi nefeslik ikinci seriye gir.",
+"Son serbest verişten sonra yine tam kas durgunluğunda dur: parmaklarında, avuçlarında ya da yüzünde karıncalanma ya da hafif çınlayan bir sessizlik hissedersen, onları gaz alışverişindeki değişime normal bir tepki olarak sakince not et.",
+"Diyaframın ilk yumuşak kasılmasında ya da bir yutkunmada sakince dolu bir toparlanma alışı yap, omuzlar gevşek 15 saniye tut ve verişi düzgünce bırak."
+]
+},
+{
+"title": "Aşama 4 — üçüncü tur: saniyelerin peşinden koşmadan (3 dk)",
+"steps": [
+"25–30 derin alış ve serbest verişlik üçüncü seriyi yap; karıncalanma ya da kafadaki hafiflik zaten güçlüyse seriyi burundan 20 sakin nefese kısalt.",
+"Son serbest verişte son sessiz araya gir, uzunluğunu önceki turlarla karşılaştırmadan, ve tam bedenin ilk sakin isteğinde çık.",
+"Turu dolu, düzgün bir alış, başta baskı olmadan yumuşak on beş saniyelik bir tutma ve uzun, gevşek bir verişle bitir."
+]
+},
+{
+"title": "Aşama 5 — nefesi eşitlemek ve bedenin desteğine dönmek (2 dk)",
+"steps": [
+"Nefesin tüm kontrolünü bırak ve sırtüstü hareketsiz uzan; doğal burun ritminin ve gaz dengesinin sakince kendini toparlamasına izin ver.",
+"Kürek kemiklerinin ve leğeninin altındaki sağlam desteği hisset, el ve ayak parmaklarını oynat, gözlerini aç ve odaya bak.",
+"Yan dön, birkaç saniye öyle uzan ve ancak tamamen dengede olduğunda yavaşça otur."
+]
+}
+]
 },
 "poperechnoe-dyhanie-s-pauzoj": {
 "title": "Duraklamalı dönüşümlü nefes (1:2:2)",
-"summary": "Dik oturarak sağ elin parmaklarıyla burun deliklerini hafifçe kapatır, solu ve sağı dönüşümlü kullanarak nefes alırsın."
+"summary": "Dik oturarak sağ elin parmaklarıyla burun deliklerini hafifçe kapatır, solu ve sağı dönüşümlü kullanarak nefes alırsın.",
+"phases": [
+{
+"title": "Aşama 1 — duruşu hizalamak ve burun yollarını kontrol etmek (2 dk)",
+"steps": [
+"Gözlerini kapat, iki elini uyluklarında bırak ve iki burun deliğinden 6–8 sakin, doğal nefes al ver; alt çeneni, dilini ve karın kaslarını bırak.",
+"Doğal asimetriyi fark et: şu an alışta hangi burun deliği daha geniş, daha serin bir akış geçiriyor, hangisi biraz daha dar ve sıcak nefes alıyor.",
+"Omurganı oturma kemiklerinden başının tepesine nazikçe hizala ve sayı başına yaklaşık bir saniyelik sessiz bir iç metronom kur."
+]
+},
+{
+"title": "Aşama 2 — taraflar arasında durmadan eşit geçiş (2 dk)",
+"steps": [
+"Sağ elini dirseğin altında destekle kaldır, sağ burun deliğini başparmağınla nazikçe kapat ve soldan 4 sayıda sakin bir nefes al.",
+"Sol burun deliğini yüzük parmağınla kapat, sağı bırak ve tepede tutmadan sağdan 6–8 sayıda düzgünce nefes ver.",
+"Aynı sağ burun deliğinden 4 sayıda nefes al ve soldan 6–8 sayıda ver; parmakların sessiz çalışmasını oturtarak böyle 3 yumuşak giriş turu yap."
+]
+},
+{
+"title": "Aşama 3 — 4–8–8 aralı çalışma turları (5 dk)",
+"steps": [
+"Ana döngüye başla: sol burun deliğinden 4 sayıda nefes al; köprücük kemiklerini kaldırmadan önce alt karnı, sonra alt kaburgaları doldur.",
+"İki burun deliğini 8 sayı nazikçe kapat: içeride ses telleri açık ve gevşek kalır; hava sadece kaburgaların sakin tonusu ve burnun yanlarındaki parmaklarla tutulur.",
+"Sağ burun deliğini aç ve havayı 8 sayıda tek, kesintisiz, sessiz bir akışla bırak; hava ilk saniyede bir itişle fırlarsa arayı 6 sayıya kısalt.",
+"Hemen sağ burun deliğinden 4 sayıda nefes al, 8 sayı yumuşak bir ara tut ve soldan 8 sayıda düzgünce ver — bu bir tam tur; turlara acelesizce devam et."
+]
+},
+{
+"title": "Aşama 4 — ritmi 5–10–10'a derinleştirmek ya da 4–8–8'i istikrarla korumak (4 dk)",
+"steps": [
+"Verişin kalitesini değerlendir: sekiz saniyelik aradan sonra veriş tamamen sessiz ve en ufak nefes darlığı olmadan akıyorsa, düzgünce 5–10–10 sayımına geç (alış 5, ara 10, veriş 10).",
+"5–10–10'da alnında, boynunda ya da karnında en ufak gerginlik belirirse hemen 4–8–8 oranına dön — akışın temizliği ve düzgünlüğü sayıların uzunluğundan önemli.",
+"Her ara sırasında dikkatini göğsün durgun merkezinde tut ve yüzünün derisini bırak; alış ve veriş arasındaki durgunluğun sağlam bir dayanağa dönüşmesine izin ver."
+]
+},
+{
+"title": "Aşama 5 — eli bırakmak ve simetriyi sessizce gözlemlemek (2 dk)",
+"steps": [
+"Mevcut turu sol burun deliğinden dolu, sakin bir verişle bitir ve sağ elini düzgünce dizine ya da uyluğuna indir.",
+"Saymayı bırak ve nefesin her türlü kontrolünü bırak: hava iki burun deliğinden birden girip çıksın.",
+"Gözlerini nazikçe açmadan önce burun yollarındaki dolu, simetrik akış hissini ve dikkatin durgun berraklığını fark et."
+]
+}
+]
 },
 "shipyaschee-dyhanie": {
 "title": "Daraltılmış boğazla hışırtılı nefes",
-"summary": "Dudaklar kapalı, sadece burundan nefes alır, ses yarığını hafifçe daraltarak deniz gibi yumuşak bir ses çıkarırsın."
+"summary": "Dudaklar kapalı, sadece burundan nefes alır, ses yarığını hafifçe daraltarak deniz gibi yumuşak bir ses çıkarırsın.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve verişte yumuşak bir daralma bulmak (3 dk)",
+"steps": [
+"Gözlerini kapat ve bir dakika normal nefes al; omuzlarını, karnını ve dilinin kökünü bırak.",
+"Gırtlağın doğru konumunu bulmak için 2–3 veriş boyunca dudaklarını hafifçe arala ve soğuk bir aynaya nazikçe nefes veriyormuş gibi sessiz, sıcak bir fısıltı sesiyle \"haaa\" diye ver; boğazının derininde hafif bir daralmayı fark et.",
+"Şimdi dudaklarını kapat ve havayı burundan bırakırken gırtlağın tam olarak aynı yumuşak konumunu koru: verişte düzgün, kadifemsi bir hışırtı sesi boğazın içinde kalır, alış ise şimdilik sıradan ve sessiz kalır."
+]
+},
+{
+"title": "Aşama 2 — sessiz hışırtıyı hem alışa hem verişe taşımak (3 dk)",
+"steps": [
+"Ses tellerinin aynı narin daralmasını koruyarak burundan alışa da yumuşak bir hışırtı ekle (alış doğal olarak biraz daha ince, veriş biraz daha kalın ve sıcak çıkar).",
+"Sesin nerede doğduğunu kontrol et: burun deliklerinde burun çekme ve burun kanatlarının içe çekilmesi olmamalı — burun yolları tamamen gevşek ve geniş, yumuşak valf sadece boynun tabanında, boğazın derininde çalışıyor.",
+"Akışları düzelt: basamaklardan, alışın başındaki sarsıntılardan ve verişin başındaki ani hava boşalmasından kurtul."
+]
+},
+{
+"title": "Aşama 3 — eşit uzunlukta kesintisiz bir ses ipliği (5 dk)",
+"steps": [
+"Katı sayım olmadan sakin, acelesiz bir ritim kur (alış için kabaca 5–6 saniye, veriş için 6–8 saniye) ve her döngünün ilk anından son anına kadar kesintisiz ses dokusunu dinle.",
+"Alışta ince akışın alt ve yan kaburgaları düzgünce dışarı ve yukarı genişlettiğini hisset; verişte kaburgaların ve karnın bastırmadan merkeze doğru yumuşakça yerleşmesine izin ver.",
+"Düşünceler dikkatini götürürse kendini azarlama — işitmeni sadece hışırtı sesinin ortasına geri getir ve yüksekliğinin düzgün bir kurdele gibi eşit kalıp kalmadığını kontrol et."
+]
+},
+{
+"title": "Aşama 4 — sesi inceltmek ve doğal olarak sessizleşmesini izlemek (3 dk)",
+"steps": [
+"Hışırtı sesini yarı yarıya daha sessiz ve ince yap; gırtlaktaki kas çabasını zar zor algılanan ipeksi bir dokunuşa indir.",
+"Beden sakinleştikçe nefesin hacminin kendiliğinden nasıl küçüldüğünü ve alışın tepesinde ve özellikle verişten sonra dipte doğal, zorlanmamış tam sessizlik saniyelerinin nasıl belirdiğini fark et.",
+"Bu araları asla bilerek tutma ya da boğazını kilitleme: dikkatini bu kendiliğinden sessizlik pencerelerinde, beden bir sonraki alışa henüz başlamak istemediği süre kadar dinlendir."
+]
+},
+{
+"title": "Aşama 5 — boğazı bırakmak ve sakin bir çıkış (1 dk)",
+"steps": [
+"Ses tellerini tamamen aç ve gevşet, gerekirse yumuşakça yutkun ve nefesin tamamen sessiz, doğal bir moda geçmesine izin ver.",
+"Yarım dakika durgun bir iç sessizlikte otur; az önceki sesle şimdiki sessiz sakinlik arasındaki zıtlığı fark et, sonra gözlerini nazikçe aç."
+]
+}
+]
 },
 "umenshennoe-tihoe-dyhanie": {
 "title": "Azaltılmış sessiz nefes ve kontrol duraklaması",
-"summary": "Dik oturur ve en sessiz, en tutumlu biçimde, kesinlikle burundan nefes alırsın."
+"summary": "Dik oturur ve en sessiz, en tutumlu biçimde, kesinlikle burundan nefes alırsın.",
+"phases": [
+{
+"title": "Aşama 1 — sakin yerleşme ve ilk kontrol arası ölçümü (3 dk)",
+"steps": [
+"Ağzın kapalı bir buçuk dakika tamamen sakin otur; nefes olağan arka plan düzeyine gelene kadar çeneni, omuzlarını ve karnının ön duvarını bırak.",
+"Sıradan, sığ bir verişten sonra (bilerek sonuna kadar vermeden) burnunun kanatlarını iki parmakla nazikçe sıkıştır ve saniyelere bak.",
+"Bu arayı sadece bedenden gelen ilk hafif sinyale kadar tut — avucunun altında diyaframın zar zor fark edilen bir seğirmesi ya da ilk yutkunma isteği — ve burnunu hemen bırak: ölçümün doğru olduğunun kontrolü, aradan sonraki ilk alışın aradan önceki kadar sessiz ve küçük kalmasıdır."
+]
+},
+{
+"title": "Aşama 2 — gevşeyerek azaltılmış nefesin ilk dalgası (5 dk)",
+"steps": [
+"Her alışın hacmini nazikçe yaklaşık yüzde 15–20 azaltmaya başla: burun deliklerinin altında, ne alışta ne verişte kıpırdamaması gereken ince bir tüy olduğunu hayal et.",
+"Küçük hacme göğsü sıkarak değil, karnı, omuzları ve kaburgalar arası kasları tamamen yumuşatarak ulaş — veriş kendiliğinden sessizce kayıp gider ve bir sonraki alış alışkanlığın istediğinden biraz daha az hava alır.",
+"Düzgün, yumuşak bir \"hafif hava açlığı\" hissini koru (10 üzerinden yaklaşık 3: biraz daha derin nefes almak isterdin, ama bu hâlde dakikalarca kaygısızca, sakince oturabilirsin).",
+"Solunum merkezi \"kırılırsa\" ve hava yutmak istersen alışı çok azaltmışsın; sakince burundan biraz daha serbest bir alış yap ve çok hafif, zar zor fark edilen bir azaltmaya dön."
+]
+},
+{
+"title": "Aşama 3 — doğal burun nefesiyle dinlenme (2 dk)",
+"steps": [
+"Bilinçli azaltmayı bırak ve bedenin şu an istediği gibi burundan nefes almasına izin ver, derinliğe ya da ritme karışmadan.",
+"Değişen beden işaretlerini fark et: daha sıcak parmaklar, ağızda yumuşak bir nem, burunda daha serbest bir hava akışı."
+]
+},
+{
+"title": "Aşama 4 — hafif hava açlığının ikinci dalgası (3 dk)",
+"steps": [
+"Yine diyaframın tonusunu nazikçe bırak ve nefesi, dışarıdan neredeyse görünmez sessiz bir burun sızıntısına çevir; biraz daha dolu nefes alma isteğinin aynı rahat hissiyle.",
+"Yüzünü, boynunu ve belini kontrol et: gövdenin kasları ne kadar yumuşaksa beden o kadar az oksijen kullanır ve sessiz nefes o kadar sakin karşılanır."
+]
+},
+{
+"title": "Aşama 5 — kontrol arasını yeniden ölçmek ve çıkış (2 dk)",
+"steps": [
+"Nefesin 40–50 saniye kontrolsüz, sakince eşitlenmesine izin ver, sonra sıradan yumuşak bir verişten sonra rahat kontrol arasını diyaframın ilk hafif sinyaline kadar yeniden ölç.",
+"Burnunu bırak ki ilk alış yine sessizce ve sarsıntısız geçsin, sabahki ya da başlangıçtaki ölçümle farkı yargılamadan not et ve ağzını yumuşakça kapalı tutarak sakince gününe dön."
+]
+}
+]
 },
 "dvizhenie-na-fazah-dyhaniya": {
 "title": "Nefesle eşzamanlı hareket",
-"summary": "Oturarak kol ve göğüsle üç basit simetrik dizi yaparsın; her yolu nefesin bir evresine denk getirirsin."
+"summary": "Oturarak kol ve göğüsle üç basit simetrik dizi yaparsın; her yolu nefesin bir evresine denk getirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — ekseni kurmak ve serbest dört vuruşlu nefes (3 dk)",
+"steps": [
+"Avuçların dizlerinde, hareketsiz oturarak bir dakika burundan sıradan alışı ve verişi izle; omuzlarındaki ve çenendeki sıkılığı bırak.",
+"İki dakika ellerini oynatmadan nefes vuruşunu nazikçe eşitle: karından orta kaburgalara 4 sayıda düzgün bir alış — boğazı sıkmadan yumuşak, açık iki saniyelik bir ara — 6 sayıda uzun, düzgün bir veriş (havanın boğazın derininde hafifçe hışırdamasına izin verebilirsin) — yeni alıştan önce bir saniyelik dinlenme noktası."
+]
+},
+{
+"title": "Aşama 2 — ilk dizi: göğsü açmak ve merkeze toplamak (5 dk)",
+"steps": [
+"Ellerini alt göğsünün önüne kaldır, avuçlar birbirine dönük, küçük bir balon tutar gibi; dirsekler yumuşakça aşağıda, omuzlar yukarı çekilmeden.",
+"Tam alışın (4 sayı) ilk saniye kesriyle kollarını göğüs ortası hizasında simetrik olarak düzgünce yanlara aç; avuçları dışa ve yukarı çevir, göğüs kemiğini ve yan kaburgaları nazikçe ayır: kol hareketi tam alışın son saniye kesrinde bitmeli.",
+"Yumuşak iki saniyelik arada belini kavislendirmeden ve ses tellerini sıkmadan canlı, açık biçimde kal; avuçlarının arasındaki ve göğsün merkezindeki genişliği hisset.",
+"Tam verişin (6 sayı) ilk saniye kesriyle kollarını bir yay çizerek düzgünce göğsün merkezine geri getirmeye başla; kürek kemiklerini nazikçe yuvarla ve kaburgaları topla, öyle ki avuçların tam veriş bittiği anda birbirine dönük dursun; bir saniye sessizlikte dinlen ve döngüyü acelesizce tekrarla (aşama başına yaklaşık 16–18 ölçülü döngü)."
+]
+},
+{
+"title": "Aşama 3 — ikinci dizi: kolları dikey kaldırmak ve düzgünce indirmek (5 dk)",
+"steps": [
+"Ellerini uyluklarının yanına indir, parmak uçları aşağıda. Tam alış başlarken (4 sayı) düz ama dirsekleri yumuşak kollarını geniş bir yayla yanlardan başının üstüne kaldır, avuçlar birbirine dönük; karnı, yan kaburgaları ve üst göğsü sırayla havayla doldur (omuzlar boynu sıkıştırmıyor).",
+"Alışın tepesinde parmak uçlarını birleştir ya da avuçlarını başının tepesinin üstünde paralel tut ve açık bir arada 2 saniye dur; oturma kemiklerinden parmak uçlarına kadar tüm dikey çizginin gerildiğini hisset.",
+"Tam uzun veriş başlarken (6 sayı) avuçlarını aşağı çevir ve yavaşça, yüzünün, göğsünün ve karnının önünde yoğun suyu düzlüyormuş gibi, ellerini orta hat boyunca dizlerine ya da uyluklarına indir; öyle ki tam verişin son damlasıyla desteğe değsinler; bir saniye dinlen ve yeni döngüye başla (omuzların yorulursa her 4 döngüden sonra ellerin dizlerinde iki serbest nefes dinlen)."
+]
+},
+{
+"title": "Aşama 4 — üçüncü dizi: dinlenme aralı yumuşak bir çapraz germe (3 dk)",
+"steps": [
+"Eller göğsün merkezindeyken, alışta (4 sayı) kollarını düzgünce öne ve yaklaşık kırk beş derece dışa-yukarı aç, avuçlar yukarı; başını geriye atmadan göğüs kemiğini nazikçe kaldır.",
+"İki saniyelik arada tamamen yumuşak bir boğazla leğenden açık kaburgalar boyunca açık avuçlara uzanan çapraz desteği sakince hisset.",
+"Uzun, altı saniyelik verişte dirseklerini düzgünce bük ve avuçlarını bedenin merkezinden tam alt karına indir (bir avuç diğerinin üstünde, göbeğin altında); tüm ağırlığını ve dikkatini tam verişin sonunda alt merkezde topla ve bir sonraki turdan önce boş, yumuşak verişte 2 saniye sakin sessizlikte dinlen."
+]
+},
+{
+"title": "Aşama 5 — hareketsiz oturmak ve kalan ritmi dinlemek (2 dk)",
+"steps": [
+"Avuçlarının dizlerinde ya da alt karnında sakince dinlenmesine izin ver, gözlerini kapat ve nefesi saymayı ve kontrol etmeyi tamamen bırak.",
+"İki dakika tam durgunlukta otur; avuçlarındaki ve omuzlarındaki ince sıcaklık uğultusunu dinle ve nefesin kendiliğinden yavaş, sessiz ve bütün aktığını izle, sonra gözlerini nazikçe aç."
+]
+}
+]
 },
 "pauza-mezhdu-vdohom-i-vydohom": {
 "title": "Alış ile veriş arasındaki dönüm noktası",
-"summary": "Her doğal nefes serbest bir sarkaç gibidir: bir hareket ötekine dönmeden önce bir anlık durgunluk vardır."
+"summary": "Her doğal nefes serbest bir sarkaç gibidir: bir hareket ötekine dönmeden önce bir anlık durgunluk vardır.",
+"phases": [
+{
+"title": "Aşama 1 — nefesi kontrol etmeyi bırakmak (3 dk)",
+"steps": [
+"İlk dakikalarda döngünün kenarlarında hiçbir şey arama — sadece bedenin dinlenirken kendiliğinden nasıl nefes alıyorsa öyle almasına izin ver; nefesler şu an kısa, uzun ya da biraz düzensiz olsa da.",
+"Sürece \"yardım etme\" alışkanlığını fark et ve nazikçe bırak: alışı biraz uzattığını ya da verişi karın kaslarınla ittiğini fark eder etmez o fazla çabayı kaldır.",
+"Nefes dalgasının iki fiziksel bölgesini hisset: göğsün ve karnın derininde yumuşak bir genişleme ve sıcak verilen akışın burnunun ucunun birkaç santim önünde havada sessizce erimesi."
+]
+},
+{
+"title": "Aşama 2 — üst ve alt dönüş noktaları (6 dk)",
+"steps": [
+"Doğal alışı dikkatinle tam sonuna kadar izle ve tepenin minik anını ince bir şekilde fark et: alış kendiliğinden bitti, veriş henüz başlamadı.",
+"Bu tepeyi boğazınla ya da kaburgalarınla tutma — verişin burun deliklerinin önündeki alanda doğal sonuna kadar serbestçe akmasına izin ver ve aynı nezaketle alt dinlenme noktasına tanık ol: veriş tamamen söndü, yeni bir alışın dürtüsü ise derinde henüz olgunlaşıyor.",
+"Arayı daha iyi görmek için istemeden \"tuttuğunu\" fark edersen hemen boğazını gevşet: mikro ara yarım saniye ya da iki saniye sürsün — tam bedenin kendisinin karar verdiği kadar.",
+"Her üst ve alt dönüşü hafif, kavramayan bir merakla karşılamaya devam et; nefesin kendisinin böyle dikkatli dinlemeden giderek nasıl daha ince ve sessiz olduğunu fark et."
+]
+},
+{
+"title": "Aşama 3 — iki düşünce arasındaki sessizlik boşluğu (6 dk)",
+"steps": [
+"Nefesin yumuşak dönüş noktalarını dikkatinin kenarında tutarak, aynı anlarda iç yorumların ve imgelerin akışına ne olduğunu fark et.",
+"Fark et: alışın tam tepesinde ve özellikle bitmiş verişin sakin dibinde iç yorumcu bir an susar — bir düşünce bitti ve gitti, bir sonraki henüz oluşmadı.",
+"Beliren düşüncelerle savaşma ya da onları kovma: ilgini sadece cümlelerin içeriğinden aralarındaki berrak, sessiz boşluğa taşı; bu boşluk nefes sarkacının dinlenme noktasıyla çakışır.",
+"Nefesin kendisi zar zor fark edilir hâle gelip sessiz pencereler eşitlendiğinde, hareketler arasındaki bu berrak, uyanık durgunlukta sadece dinlen."
+]
+},
+{
+"title": "Aşama 4 — geniş varlık ve çıkış (3 dk)",
+"steps": [
+"Dönüş noktalarına ince nişan almayı bırak ve dikkatini oturan tüm bedene ve etrafındaki odanın ses hacmine genişlet.",
+"Mikro boşlukta bulunan sakin sessizliğin şimdi, nefesin ve seslerin birbirini bozmadan olduğu ortak, düzgün bir arka plan gibi hissettirdiğini fark et.",
+"Bedenin bir iki biraz daha dolu doğal nefes almasına izin ver, parmaklarını nazikçe oynat, gözlerini sakince aç ve ilk yarım dakika kalkmak için acele etme."
+]
+}
+]
 },
 "teplo-v-centre-zhivota": {
 "title": "Karnın ortasında sıcaklığı tutmak",
-"summary": "Sakin, bırakan bir verişten sonra alt karına yumuşak ve dolu bir nefes alır, dikkati orada bir sıcaklık olarak dinlendirirsin."
+"summary": "Sakin, bırakan bir verişten sonra alt karına yumuşak ve dolu bir nefes alır, dikkati orada bir sıcaklık olarak dinlendirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — dikeyi hizalamak ve verişi serbest bırakmak (3 dk)",
+"steps": [
+"Gözlerini kapat ve bir dakika bedenin eksenini oturma kemiklerinden başının tepesine kadar kontrol et: omuzlarını, çeneni ve alnının derisini bırak, ağırlık hissini aşağıya — leğene ve karnın tabanına — taşı.",
+"Burundan üç sakin arındırıcı döngü yap: düzgün, doğal bir alış ve karın yumuşakça boşalana kadar uzun, acelesiz bir veriş; bayat sıcak havayı ve günün fazla gerginliğini bırakır gibi.",
+"Dikkatini göbeğin üç dört parmak altındaki merkeze indir (karnın ön duvarından biraz daha derine, leğenin orta eksenine daha yakın) ve yarım dakika serbest nefesle sadece orada kal."
+]
+},
+{
+"title": "Aşama 2 — alt karında bir kabın yumuşak biçimini öğrenmek (4 dk)",
+"steps": [
+"Burundan düzgün, sessiz bir alışa başla (4–5 saniyede), genişlemeyi köprücük kemiklerine doğru yukarı değil, aşağı yönlendir: diyafram kubbesi nazikçe iner, alt karın ve belin yanları göğsü aşırı doldurmadan hacmin yaklaşık %70–75'ine kadar yuvarlanır.",
+"Alışın sonunda aşağıdan pelvik tabanın hafif bir karşı tonusunu nazikçe ekle (%15–20 çaba), öyle ki yukarıdan nefesin basıncı ve aşağıdan yumuşak destek göbeğin altında yuvarlak, esnek bir \"kapta\" buluşsun.",
+"Bu sakin arayı tamamen açık, sıkılmamış bir boğaz ve yumuşak bir yüzle sadece 4–6 saniye tut, sonra önce pelvik tabanı düzgünce bırak ve burundan uzun, düzgün bir veriş bırak.",
+"Deneme döngüleri arasında iki sıradan serbest nefes dinlen; şakaklarında ya da boynunda en ufak bir zorlanma olmadığını kontrol et."
+]
+},
+{
+"title": "Aşama 3 — ılımlı kap aralarının ana serisi (6 dk)",
+"steps": [
+"Zorunlu dinlenmeyle (her kap döngüsü arasında bir iki serbest nefes) ölçülü bir çalışma döngüsü serisi yap: alt karına düzgün bir alış — \"kabın\" yukarıdan ve aşağıdan yumuşakça toplanması — hava için mücadele etmeden 6–10 saniyelik sakin bir ara.",
+"Her ara sırasında tüm dikkatini göbeğin altındaki sıcak, yuvarlak merkezin içinde tut: duyumu başa doğru yukarı itme, sıcaklığın ve yoğun, canlı bir dengenin tam karnın alt çanağında toplanmasına izin ver.",
+"Burundan çok düzgün ve eşit nefes ver (6–8 saniyede), toplanan sıcaklığı zihninde karnın merkezinde bırakarak; sanki hava gidiyor, aşağıdaki sıcak kor ise sakince parlamaya devam ediyor."
+]
+},
+{
+"title": "Aşama 4 — kas tonusunu bırakmak ve sıcaklığı yaymak (3 dk)",
+"steps": [
+"Tutmaları ve pelvik tabanın kas kaldırışını tamamen durdur; burundan tamamen serbest, doğal nefese geç.",
+"Alt karında toplanan sıcaklığın, irade gücüyle hiçbir şeyi itmeden, bel, leğen, uyluklar, göğüs ve parmak uçları boyunca kendiliğinden ve yumuşakça yayılmasına izin ver."
+]
+},
+{
+"title": "Aşama 5 — sakin bir çıkış ve desteği sağlamlaştırmak (2 dk)",
+"steps": [
+"Leğeninin minderdeki ya da sandalyedeki sağlam ağırlığını, burun deliklerinde sıradan bir alışın serinliğini ve kafandaki düzgün, ayık sessizliği hisset.",
+"Avuçlarını uyluklarının ve dizlerinin üzerinde nazikçe gezdir, gözlerini yavaşça aç ve kalkmadan önce yarım dakika daha sakince otur."
+]
+}
+]
 },
 "vertikal-vnimaniya-k-makushke": {
 "title": "Dikey eksende başın tepesine dikkat",
-"summary": "Oturarak bedenin net bir iç dikeyini kurarsın: alt karındaki sıcak merkezden başın tepesine kadar."
+"summary": "Oturarak bedenin net bir iç dikeyini kurarsın: alt karındaki sıcak merkezden başın tepesine kadar.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve merkezi dikeyi hizalamak (4 dk)",
+"steps": [
+"Gözlerini kapat, oturma kemiklerinin destekteki simetrik ağırlığını hisset ve dikkatini alt karındaki sakin merkeze indir; göbeğin yaklaşık üç parmak altına ve gövdenin ortasına daha yakın.",
+"Birkaç döngü boyunca bu alt noktaya yumuşak ve doğal nefes al; karnın hafifçe ısındığını ve bir iç sütunun tabanına dönüştüğünü hisset.",
+"Zihninde gövdenin içinde düz, içi boş, serbest bir dikey çizgi çiz — sırt kemikleri boyunca değil, tam olarak bedenin geometrik ortasından, alt karından göğsün merkezi, boğazın ortası ve başın derinliği boyunca başının en tepesine kadar."
+]
+},
+{
+"title": "Aşama 2 — yükselen çizgiyi başın tepesine kadar çekmek (5 dk)",
+"steps": [
+"Nefesi düzgün tutarak, ani sarsıntılar olmadan ve havayı tutmak için zorlanmadan, sakin bir alışta dikkatinin berraklığını karnın alt noktasında topla.",
+"Uzun, serbest bir verişte dikkat ışınını merkezi dikey boyunca göğüs ve boyundan başının en tepesindeki bir noktaya düzgünce yukarı yönlendir; sanki hafif, sıcak bir hava kabarcığı dikey bir borudan serbestçe yüzeye çıkıyormuş gibi.",
+"Sadece dikkatin yükseldiğinden, omuzlarının, kaşlarının ya da göğsünün yükselmediğinden emin ol: yüz, çene ve ses telleri tamamen yumuşak kalır.",
+"Böyle on on iki sakin yukarı geçiş tekrarla; her seferinde dikey ekseni daha düz, daha berrak ve iç bölmelerden daha serbest hisset."
+]
+},
+{
+"title": "Aşama 3 — başın üstündeki açık alana bırakmak (5 dk)",
+"steps": [
+"Dikey yol belirgin ve kolay olduğunda, bir sonraki yumuşak verişte dikkatini alt karından başın tepesine yönlendir ve başın derisinde durdurma, sakince daha yukarıya bırak — başının yirmi otuz santim üstündeki ve daha geniş açık alana, berrak bir gökyüzünün yüksek kubbesine doğru gibi.",
+"Böyle üç dört yumuşak bırakan verişten sonra ışını yukarı taşımayı bırak ve dikkatini başının tepesinin üstündeki bu geniş, aydınlık, sınırsız hacimde sadece dinlendir.",
+"Bakış açısının sessiz değişimini fark et: şakaklardaki ve göğüsteki alışılmış sıkışma yayılır, düşünceler sert duvarlar bulamaz ve geniş, açık alanda sessizleşir.",
+"Sakince ayık kal: boynunu yukarı germiyorsun ve bu genişliğin altında oturan bedenin farkındalığını kaybetmiyorsun."
+]
+},
+{
+"title": "Aşama 4 — ağırlığın karına ve ayaklara zorunlu, sağlam dönüşü (4 dk)",
+"steps": [
+"Üst aşamayı bilinçli olarak bitir: sakin bir alış ve uzun, yumuşak bir verişle başının üstüne yayılmış dikkati topla, onu başın tepesinden merkezi eksen boyunca düzgünce geri indir ve göbeğin altında, karnın en dibine sağlamca yerleştir.",
+"Zihninde başın tepesindeki noktayı \"kapat\" — başının üstünün sakin, sıcak ve iyi korunmuş hâle geldiğini ve bedenin tüm ağırlık merkezinin leğene derinden yerleştiğini hayal et.",
+"İki avucunu alt karnına taşı, ellerinin canlı sıcaklığını giysinin üzerinden hisset ve ılımlı bir çabayla iki ayağını yere bastır; tabanlarının altındaki sağlam desteği hisset.",
+"Gözlerini aç, yere, masaya ve kendi ellerine bak, parmaklarını sıkıp aç ve kalkmadan önce bu yoğun, ağır bedensel varlıkta yarım dakika daha otur."
+]
+}
+]
 },
 "chetyre-stupeni-sobrannosti": {
 "title": "Toplanmanın dört basamağı",
-"summary": "Zihnin kendiliğinden toplanmasına izin verdiğin oturarak yapılan bir uygulama: sıradan dağınıklıktan durgunluğa, adım adım."
+"summary": "Zihnin kendiliğinden toplanmasına izin verdiğin oturarak yapılan bir uygulama: sıradan dağınıklıktan durgunluğa, adım adım.",
+"phases": [
+{
+"title": "Aşama 1 — Giriş (2 dk)",
+"steps": [
+"Otur, gözlerini kapat, birkaç yavaş nefes al ver. Omuzlarını indir, bedeninin oturağa ve yere değdiği yerleri hisset. Dikkatini çapada dinlendir. Şu an nerede olduğunu fark et: iç sesin nasıl duyuluyor, bedenin nasıl hissediyor."
+]
+},
+{
+"title": "Aşama 2 — Birinci basamak: canlı toplanma (6 dk)",
+"steps": [
+"Dikkatini tekrar tekrar çapaya yönelt: nefese uzandı, kaydı, geri getirdin. Zihin aktif — nefese uzanıyor ve onu tutuyor. İç ses hâlâ \"yönetiyor\". Yine de bir canlılık var: göğüste hafif bir sıcaklık, belki zar zor fark edilen bir gülümseme, \"bu ilginç\" hissi. Bu basamak \"istiyorum — istemiyorum\" itiş kakışından geri çekilmekten doğar."
+]
+},
+{
+"title": "Aşama 3 — İkinci ve üçüncü basamak: yerleşmek ve yumuşamak (7 dk)",
+"steps": [
+"Bir noktada \"yönetme\" çabası kendiliğinden düşer: dikkat nefeste dinlenir, artık itilmesi gerekmez. İç konuşma seyrelir, düzgün, tek noktaya toplanmış bir sakinlik, göğüste ya da yüzde sessiz bir doluluk belirir. Sonra sevincin heyecanlı tonu sakinleşir — geriye düzgün bir hoşnutluk kalır: bedende yumuşak bir sıcaklık ya da doluluk, coşku değil. Farkındalık berrak ve gerilimsiz, \"her şey yolunda, hiçbir şeyi düzeltmeye gerek yok\" hissi."
+]
+},
+{
+"title": "Aşama 4 — Dördüncü basamak: denge (3 dk)",
+"steps": [
+"Hoş hissin kendisi bile bırakılır. Geriye engin bir denge kalır — ne hoş ne nahoş. Sessizlik, berraklık, tam denge. Beden çok hafif hissedebilir, sanki sınırları yumuşamış gibi. Bu en derin basamak; birçok seans ona ulaşmaz ve bu normal."
+]
+},
+{
+"title": "Aşama 5 — Çıkış (2 dk)",
+"steps": [
+"Çapayı nazikçe bırak. Tüm bedeni hisset: oturaktaki ağırlık, ayaklar, eller. Gözlerini yavaşça aç, bir noktaya bak. Kalkmadan önce bir dakika böyle kal. Bedeninin şimdi nasıl hissettiğini fark et.",
+"Aydınlık bir imge. Bazen zihin yerleştikçe aydınlık, renksiz bir iç imge belirir — bulutların arkasından çıkan ay gibi, cilalı bir deniz kabuğu ya da bir ayna gibi. Rengi ya da biçimi yoktur ve gözlerin gördüğü her şeyden daha berraktır. Belirirse onunla hafifçe kal, yakalama ya da parçalara ayırma. Belirmezse sorun değil; pratik bu yüzden daha az gerçek olmaz."
+]
+}
+]
 },
 "dyhanie-po-osi-pozvonochnika": {
 "title": "Omurga boyunca nefes",
-"summary": "Sağlam ve serbestçe hizalanmış bir omurgayla oturarak, sakin ve uzatılmış nefesi omurga boyunca ilerleyen dikkatle birleştirirsin."
+"summary": "Sağlam ve serbestçe hizalanmış bir omurgayla oturarak, sakin ve uzatılmış nefesi omurga boyunca ilerleyen dikkatle birleştirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — sağrıdan enseye dikeyi hizalamak (3 dk)",
+"steps": [
+"Gözlerini kapat ve duruşun temelini hisset: iki oturma kemiğinin destekteki eşit basıncı ve bacaklarının sakin ağırlığı.",
+"Zihninde ekseni kuyruk sokumunun ucundan ve sağrıdan gövdenin ve boynun merkezi boyunca kafatasının tabanına kadar dümdüz yukarı çiz; sanki omurlar kas sıkışması olmadan yumuşakça birbirinin üstüne süzülüyormuş gibi.",
+"Nefesin burundan serbestçe ve düzgünce akmasına izin ver; karnını, kaburgalar arası kasları ve yüzünün derisini bırak."
+]
+},
+{
+"title": "Aşama 2 — sıradan nefeste omurga ekseninin bölümlerini tanımak (3 dk)",
+"steps": [
+"Nefesin doğal ritmini değiştirmeden, omurga boyunca beş destek bölgesini sırayla bedensel dikkatle aydınlat (her biri 30–35 saniye): sağrı ve kuyruk sokumu, göbeğin karşısında belin ortası, kürek kemikleri arasında sırtın ortası, boynun tabanı, sonra kaşlar arasındaki nokta hizasında kafatasının tabanı.",
+"Karmaşık görsel şekiller ya da renkler çizme — eksenin her bölümünün içinde dokuların derinliğine, sıcaklığa, nabza ya da sessiz bir yoğunluğa dair gerçek fiziksel bir his ara."
+]
+},
+{
+"title": "Aşama 3 — dikkati alışta yukarı, verişte aşağı taşımak (9 dk)",
+"steps": [
+"Burundan ölçülü, düzgün ve neredeyse sessiz bir nefese geç (alış için yaklaşık 5–7 saniye, veriş için 5–7 saniye, kesinlikle kendi rahat ölçünde, hava açlığı olmadan).",
+"Alışın ilk saniyesiyle dikkat ışınını omurga ekseninin içinde düzgünce yukarı yönlendirmeye başla: sağrıdan — bel boyunca — sırtın ortası boyunca — boyun boyunca — kafatasının tabanına ve kaşların derin arkasındaki bir noktaya, tam alış biterken.",
+"Tepedeki doğal bir saniyelik dönüş noktasında boğazını kilitleme; verişin ilk saniyesiyle dikkatini aynı iç dikey boyunca aynı kesintisizlik ve yumuşaklıkla aşağı yönlendir: enseden ve boyundan — kürek kemikleri arasından — bel boyunca — sağrıya geri, tam veriş biterken.",
+"Gövdenin içinde içi boş, pürüzsüz bir boru ya da ince bir tel hissini koru: burundaki nefes ve dikkatin eksen boyunca hareketi bire bir eşzamanlı, sarsıntısız ve sırt kaslarıyla itmeden."
+]
+},
+{
+"title": "Aşama 4 — yönlendirmeden tüm eksen boyunca sessiz varlık (3 dk)",
+"steps": [
+"Dikkati bilinçli olarak yukarı aşağı taşımayı bırak ve nefesin, dokuz dakikalık ritimden sonra kendiliğinden olduğu kadar ince ve sessiz olmasına izin ver.",
+"Sağrıdan enseye tüm dikeyi birden, nefes alan bedenin merkezinde tek, durgun, şeffaf bir sakinlik çubuğu olarak hisset."
+]
+},
+{
+"title": "Aşama 5 — ağırlığı leğene indirmek ve yumuşak bir çıkış (2 dk)",
+"steps": [
+"Dikkatin merkezini düzgünce aşağıya kaydır — sağrıya, leğene, uyluklara ve ayaklara; zeminle güvenilir teması ve bedenin alt yarısının canlı ağırlığını hisset.",
+"İki biraz daha derin doğal nefes al ver, parmaklarını oynat, avuçlarını nazikçe ov ve gözlerini yavaşça aç."
+]
+}
+]
 },
 "holodnaya-voda": {
 "title": "Soğuk su ve berraklık",
-"summary": "Soğuk su dayanmakla ilgili değil; bedenin kendini tek bir anda bütünüyle toplaması gerektiğinde olanla ilgilidir."
+"summary": "Soğuk su dayanmakla ilgili değil; bedenin kendini tek bir anda bütünüyle toplaması gerektiğinde olanla ilgilidir.",
+"phases": [
+{
+"title": "Aşama 1 — hazırlanmak ve soyunmak (0–3 dk)",
+"steps": [
+"Soyun. Burundan, alıştan uzun 5–8 yavaş veriş yap. \"Dayanmak\" için kendini hazırlama — sadece bedeni fark et: nerede sıcak, nerede zaten serin. Havlunun, sıcak giysilerin ve paspasın elinin altında olduğunu, yakında birinin olduğunu ya da evdekilere haber verdiğini kontrol et."
+]
+},
+{
+"title": "Aşama 2 — yavaş yavaş girmek (3–6 dk)",
+"steps": [
+"Yavaş yavaş gir. Önce ayaklar ve baldırlar, sonra leğen, karın, göğüs. Bedene her yeni bölge için 10–15 saniye ver. Başını suya sokma: yüzün ve başın kuru ve suyun üstünde kalır. Bu hem kaynağa göre hem de güvenlik için önemli. Sürekli nefes al: burundan yavaş bir alış, ağızdan ya da burundan dolu, sakin bir veriş. Nefesini bir an bile tutma — soğuğun en sert \"vurduğu\" ve berraklığın kaybolduğu an tam da tutmadır. İlk saniyelerde beden havayı kapmak isteyecek — onunla tartışma, ama hemen yavaş bir verişe dön."
+]
+},
+{
+"title": "Aşama 3 — kalmak (6–9 dk)",
+"steps": [
+"Su göğsünü örttüğünde ve boynuna kadar içinde olduğunda dur. Ani hareket etme, kollarını sallama. Derinin soğuktan nasıl bağırdığını, içeride ise, o derinin altında, bedenin nasıl sıcaklık topladığını hisset. Sınırı fark et: dışarıda — soğuk, içeride — canlı sıcaklık. Bu sınırda kal. Burada bir iki dakikalık gerçek varlık, on dakikalık mücadeleden daha değerli. Beden şiddetle titremeye başlarsa ya da kafan bulanırsa hemen çıkışa yönel."
+]
+},
+{
+"title": "Aşama 4 — çıkmak ve ısınmak (9–20 dk)",
+"steps": [
+"Dayanılmaz olmasını beklemeden, kendi başına çık. Paspasa bas, hemen havluya sarın, sıcak giysiler ve çoraplar giy. Hareketle ısın: yavaş çömelmeler, kol sallamaları, yerinde yürüme — derinin artık buz gibi olmadığını hissedene kadar. Sonra sıcak bir içecek. Sıcaklığın içeriden geri döndüğü anı fark et — bu \"ısınmak\" değil, kendi bedeninin işi."
+]
+}
+]
 },
 "malyj-krug-vnimaniya": {
 "title": "Sırt ve göğüste küçük dikkat çemberi",
-"summary": "Deneyimli oturanlar için: dikkat nefesle birlikte yavaşça sırttan yukarı, bedenin önünden aşağı dolaşır."
+"summary": "Deneyimli oturanlar için: dikkat nefesle birlikte yavaşça sırttan yukarı, bedenin önünden aşağı dolaşır.",
+"phases": [
+{
+"title": "Aşama 1 — dikkati alt karında toplamak (4 dk)",
+"steps": [
+"Dikkatini alt karında, göbeğin iki üç parmak altında topla. Bastırma, orada hiçbir şey çizme — bu yeri sadece içeriden hisset: alışta nasıl genişliyor, verişte nasıl iniyor. Nasıl nefes alıyorsan öyle al, hiçbir şeyi zorla yavaşlatmadan. Nefes kendiliğinden sessizleşene ve karında hafif bir sıcaklık, doluluk ya da en azından bir \"canlılık\" hissi belirene kadar birkaç dakika burada kal. Hiçbir şey belirmezse devam et: bu da pratiğin bir parçası."
+]
+},
+{
+"title": "Aşama 2 — sırttan yukarı çıkmak (3 dk)",
+"steps": [
+"Karın \"açıldığında\" dikkatini sırttan yukarı yönlendirmeye başla: kuyruk sokumundan ve belin altından — omurga boyunca yukarı, omur omur, sırtın ortasından, kürek kemiklerinin arasından, boyna, enseye. Yavaş git, sanki içeriden bir avuç gezdiriyormuşsun gibi. Nefesini tutma, kaslarını germe."
+]
+},
+{
+"title": "Aşama 3 — başın tepesinden geçmek ve önden inmek (3 dk)",
+"steps": [
+"Enseden başın tepesine çık. Burada uzun oyalanma — başın üstünden nazikçe yuvarlan ve önden inmeye başla: alın, yüz, boğaz, göğüs, karın — başladığın yere geri."
+]
+},
+{
+"title": "Aşama 4 — kapalı çember (7 dk)",
+"steps": [
+"Bu bir çember. Sakince, kendi temponda birkaç kez daha dolaş. Çemberin canlı olması gerekmez: çoğu zaman sadece zar zor fark edilen bir dikkat izidir. Birkaç çemberden sonra onu \"sürmeyi\" bırak ve çemberin kendi kendine devam edip etmediğine bak. Bazen dikkat yol boyunca çabasız kaymaya başlar — hız kazanmış ve kendi kendine yuvarlanan bir tekerlek gibi. Öyleyse sadece izle. Değilse nazikçe yönlendirmeye devam et."
+]
+},
+{
+"title": "Aşama 5 — bitirmek (3 dk)",
+"steps": [
+"Bitimden iki üç dakika önce bitir: çemberi durdur, dikkatini alt karına geri getir, hareketsiz otur, sonra gözlerini yavaşça aç."
+]
+}
+]
 },
 "molitva-serdca-na-dyhanii": {
 "title": "Kalp ve nefes ritminde sessiz bir cümle",
-"summary": "Kısa bir cümleyi içinden tekrarlar ve bir ezgiyi ritme yerleştirir gibi nefesin üstüne yerleştirirsin."
+"summary": "Kısa bir cümleyi içinden tekrarlar ve bir ezgiyi ritme yerleştirir gibi nefesin üstüne yerleştirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — Giriş (yaklaşık 3 dakika)",
+"steps": [
+"Cümleyi önceden seç. Kısa bir tane — bir sakin veriş için, yaklaşık beş yedi hece. Kalbinin onayladığı, senin için \"bütünüm, evimdeyim, güvendeyim\" anlamına gelen bir cümle olmalı. Gelenekte bu, İsmin anılmasıydı; sana yakınsa onu al; değilse kendine ait, aynı kısa ve doğru bir şey al.",
+"Hazırlıkta anlatıldığı gibi otur ya da ayakta dur. Avucunu göğüs kemiğinin üstünde tut ya da ellerini uyluklarına koy. Gözlerini kapat ya da yarı kapalı bırak, bakış önündeki yerde odaksız.",
+"Üç dört sıradan nefes, veriş alıştan biraz uzun. Avucunun altında göğsün hareketini bul — dikkatin buraya yerleşecek."
+]
+},
+{
+"title": "Aşama 2 — Çekirdek (yaklaşık 14 dakika)",
+"steps": [
+"Cümleyi kendine söylemeye başla — yüksek sesle değil, sadece \"iç dudaklarla\". Nefesi zorlamadan, doğal temposunda akmasına izin ver.",
+"Cümleyi nazikçe nefesin üstüne yerleştir: ilk yarısı alışta, ikinci yarısı verişte; ya da bütün cümle verişte, alışta sessizlik. İki yolu da dene ve cümlenin ayar gerektirmeden kendi kendine \"nefes aldığı\" yolda kal. Nefesi zorla tutma ya da uzatma — o sadece cümleyi taşır, bir nehrin bir yaprağı taşıdığı gibi.",
+"Dikkatini alında değil, göğüste tut — cümlenin duyulduğu yerde. Bir düşünceye \"uçup gittiğini\" her fark ettiğinde nazikçe göğse ve cümleli bir sonraki alışa dön. Geri dönmek pratiğin kendisi, başarısızlık değil.",
+"Zaman zaman kalp atışını dinle — şakaklardaki nabzı değil, göğüsteki boğuk vuruşu. Cümleyi vuruşlara uydurman gerekmez; arada bir cümlenin ve kalbin tek bir bedende, yan yana attığını fark etmen yeterli.",
+"Göğsünde sıcaklık belirirse onu yakalama, sadece not et: \"sıcaklık\". Belirmezse bunu da not et ve devam et. Bunda durgun bir sütun gibi dur: düşüncelerin rüzgârı eser, sen düşmezsin."
+]
+},
+{
+"title": "Aşama 3 — Çıkış (yaklaşık 3 dakika)",
+"steps": [
+"Cümleyi tekrarlamayı bırak, sadece nefesi ve sıcaklığı (ya da yokluğunu) bırak. Hiçbir şey için çabalamadan böyle otur.",
+"Gözlerini yavaşça aç. Sıradan hayata geçiş ani olmasın diye kalkmadan önce birkaç saniye daha otur."
+]
+}
+]
 },
 "obraznaya-peresborka-na-dyhanii": {
 "title": "Bir alışkanlığı yeniden kurmak için nefesle imgeleme",
-"summary": "Sakin nefes ve canlı imgeler, otomatik bir alışkanlık yerine yeni bir tepkiyi prova etmeye yardım eder."
+"summary": "Sakin nefes ve canlı imgeler, otomatik bir alışkanlık yerine yeni bir tepkiyi prova etmeye yardım eder.",
+"phases": [
+{
+"title": "Aşama 1 — nefesle odağı daraltmak ve bir halka seçmek (4 dk)",
+"steps": [
+"Gözlerini kapat ve nefesi yumuşak, frenleyici bir ritme geçir: burundan 4 sayıda sakin bir alış, 6–7 sayıda düzgün, uzun bir veriş, zorlayıcı aralar olmadan.",
+"Her verişte kenarlardaki telaşı bırak: göz kapakları ağırlaşır, çene gevşer, omuzlar iner, dış sesler arka plana çekilir.",
+"Dikkatin merkezinde bugün için seçtiğin belirli durumu tut, geri kalan her şeyi bu yirmi dakikanın dışında bırak."
+]
+},
+{
+"title": "Aşama 2 — eski tepkinin bedensel habercisini bulmak (4 dk)",
+"steps": [
+"Eski alışkanlık devreye girmeden iki üç saniye önceki yakın tarihli gerçek bir anı hatırla: neredesin, önünde ne görüyorsun, günün hangi saati.",
+"Bu kareyi yavaşlat ve en ilk bedensel tetikleyiciyi bul: mide çukurunda hafif bir sıkışma, parmaklarda bir sabırsızlık kaşıntısı, tutulmuş bir alış ya da göğüste ağırlık.",
+"Kendini azarlama ya da dram kurma — sadece bu erken bedensel işareti net şekilde tanı: \"otomatik pilotun eskiden başladığı sinyal bu\"."
+]
+},
+{
+"title": "Aşama 3 — yeni eylemin üç bedensel-imgesel provası (8 dk)",
+"steps": [
+"Birinci geçiş: tanıdık ortamı ve aynı erken bedensel sinyali yeniden çağır, ama tam sinyal noktasında gerçek, sakin, uzun bir veriş yap ve birinci şahısta (dışarıdan kendini izleyerek değil, kendi gözlerin ve kaslarınla) yeni eylemi yaşa — ellerinin hareketini, gövdenin dönüşünü, ayaklarının desteğini ve seçimden sonraki sakin rahatlamayı hisset.",
+"Ara olarak iki düzgün nefes al, ekranı sil.",
+"İkinci geçiş: sahneyi biraz zorlaştır (biraz daha yorgunsun ya da etraf gürültülü), tetikleyiciyi yine bedeninde tanı, nefes ver ve aynı bedensellikle, adım adım, yeni tepkiyi başından sakin bir sona kadar uygula.",
+"Üçüncü geçiş: \"sinyal → uzun veriş → yeni eylem\" halkasının tamamını gerçek hayatın doğal temposunda oynat; yeni yolun basit, tanıdık ve gündelik hâle geldiğini hisset."
+]
+},
+{
+"title": "Aşama 4 — ayıklığı kontrol etmek ve sayarak uyanıklığa çıkmak (4 dk)",
+"steps": [
+"Tüm sahneleri bırak ve dikkatini altındaki gerçek sandalyeye ve burun deliklerindeki havaya geri getir.",
+"Zihninde birden beşe say ve her sayıyla olağan gündüz tonunu geri getir: \"bir\" — kaburgalara derin bir nefes; \"iki\" — el ve ayak parmaklarını oynat; \"üç\" — omuzlarını ve sırtını gerin; \"dört\" — göz kapaklarında serinlik; \"beş\" — gözler tamamen açık, bakış berrak ve keskin.",
+"Odaya bak, kalk, birkaç adım at ve bedende hiçbir artık uyuşukluk ya da \"sis\" kalmadığını kontrol et."
+]
+}
+]
 },
 "odnorodnoe-pole-vospriyatiya": {
 "title": "Işık ve sesin tekdüze alanı",
-"summary": "Yirmi dakika boyunca açık gözler ve kulaklar için tamamen tekdüze bir alan yaratırsın: kenarsız, gölgesiz, olaysız."
+"summary": "Yirmi dakika boyunca açık gözler ve kulaklar için tamamen tekdüze bir alan yaratırsın: kenarsız, gölgesiz, olaysız.",
+"phases": [
+{
+"title": "Aşama 1 — ortamı hazırlamak: dağınık ışık ve düzgün gürültü (3 dk)",
+"steps": [
+"Gövdeni ve başını bir desteğe yasla, yumuşak pembe gürültülü kulaklık tak, gözlerinin önüne buzlu bir difüzör koy ve dıştaki lambayı ayarla ki sola, sağa, yukarı ve aşağı bakınca parlaklık aynı ve sakin kalsın.",
+"Gözlerini buzlu ışık alanının içinde doğal olarak açık bırak; göz kapakların, gözlerin nem istedikçe seyrek ve yumuşakça kırpsın, gözleri iri açık tutmak için zorlanmadan.",
+"Çeneni, omuzlarını ve ellerini kontrol et: kas tonusunu bırak ve nefesin düzgün, sığ bir tempoya yerleşmesine izin ver."
+]
+},
+{
+"title": "Aşama 2 — görme ve işitme alanını eşitlemek (7 dk)",
+"steps": [
+"Düzgün ışığın içinden dümdüz ileri bak, difüzörün iç yüzeyine odaklanmaya çalışmadan — yüzeyin belirli bir uzaklığını kaybetmesine izin ver.",
+"Uyumun ilk düzenli aşamalarını sakince fark et: ışığın sıcak tonu yavaş yavaş nötr, beyazımsı ya da gümüşi-gri bir sise solar ve kulaklıktaki düzgün gürültü ayrı bir dış ses olarak fark edilmez olur.",
+"Birkaç saniye ışığın kaybolduğu ya da gözlerinin açık olup olmadığını artık bilmediğin gibi tuhaf bir izlenim edinirsen (düzgün bir alanın geçici sönmesi), telaşlanma ve gözlerini sertçe çevirme — sadece nefes almaya devam et; bir sonraki yumuşak kırpışta aydınlık alan yeniden belirecek ve yine sise karışacak."
+]
+},
+{
+"title": "Aşama 3 — algının boşlukları doldurmasını karışmadan izlemek (7 dk)",
+"steps": [
+"Bu sınırsız sisin içinde açık, panoramik bir bakış tut ve algının tutunacak bir şey aramaya nasıl başladığını izle: düzgün alanda yumuşak derinlik dalgaları, renkli girdaplar, geometrik ızgaralar ya da kısa görsel sahneler, tekdüze pembe gürültüde ise hayalet ritimler, yağmur hışırtısı ya da uzak tonlama kırıntıları belirebilir.",
+"Beliren her silueti ya da ses kalıbını beynin otomatik tamamlamasının işi olarak gör: gürültüden bir şeklin oluştuğunu fark ediyorsun, ona bir hikâye uydurmuyorsun ve aynı serbestlikle düzgün arka plana geri dağılmasına izin veriyorsun.",
+"Uykuya kaymamak ve sürecin ayık bir kâşifi olarak kalmak için sırtının ve başının sandalyedeki gerçek ağırlığıyla ince bir bedensel bağ koru."
+]
+},
+{
+"title": "Aşama 4 — perdeyi kaldırmak ve dokunarak bedenin hatlarına dönmek (3 dk)",
+"steps": [
+"Parça bittiğinde ya da zamanlayıcı yumuşak bir sinyal verdiğinde önce difüzörün altında göz kapaklarını kapat, pembe gürültüyü kıs ya da kapat ve kulaklığı çıkar; odanın gerçek, dolu sessizliğini dinle.",
+"Buzlu difüzörü gözlerin kapalı çıkar, parmaklarını sıkıca sıkıp aç, avuçlarını birbirine sür, onları yüzünde, ön kollarında ve dizlerinde gezdir; bedeninin net dokunsal sınırlarını geri getir.",
+"Gözlerini nazikçe aç, bakışını sandalyenin yakın kenarından odanın uzak köşesine sakince taşı ve bir dakika kal; keskin kenarların, gölgelerin ve nesnelerin üç boyutlu derinliğinin geri dönüşünü fark et."
+]
+}
+]
 },
 "osoznannoe-snovidenie-vhod": {
 "title": "Rüyayı fark etme niyetiyle uyanmak",
-"summary": "4,5–6 saatlik uykudan sonra uyanır, loş ışıkta 15–20 dakika sakince uyanık kalır, sonra bir niyetle yeniden uykuya dönersin."
+"summary": "4,5–6 saatlik uykudan sonra uyanır, loş ışıkta 15–20 dakika sakince uyanık kalır, sonra bir niyetle yeniden uykuya dönersin.",
+"phases": [
+{
+"title": "Aşama 1 — sakince kalkmak ve son rüyayı yazmak (5 dk)",
+"steps": [
+"Alarm çaldığında yarım dakika gözlerin kapalı hareketsiz yat ve az önce gördüğün son olay örgüsünü, imgeyi ya da konuşmayı hafızandan sakince çek.",
+"Otur ya da yataktan kalk, en hafif sıcak gece lambasını yak, istersen biraz su iç ve rüyanın ana ayrıntılarını defterine şimdiki zamanda yaz — edebi düzeltme yok, sadece çapa sahneler, yüzler, yerler ve duyumlar.",
+"Bedeni sıcak ve sakin tutarak kafanda tamamen uyan: hızlı yürüme, tavan ışığını yakma ve ev işi yapma, ki uyuşukluk tamamen kaybolmasın ama ilk uyanışın sisi dağılsın."
+]
+},
+{
+"title": "Aşama 2 — kişisel rüya işaretlerini gözden geçirmek (5 dk)",
+"steps": [
+"Taze kayda bak (ya da bugünkü rüya kaçtıysa defterdeki öncekine) ve bir iki net rüya işareti seç — uyanıklıkta imkânsız ya da alışılmadık bir ayrıntı: odanın anında değişmesi, tuhaf çalışan bir nesne, uzak geçmişten birinin varlığı.",
+"Rüyada zihnin bu tutarsızlığı nasıl doğal karşıladığını ve bir soru bile sormadığını sakince fark et.",
+"Bu rüyadan bir sonraki aşama için referans noktası olarak belirli bir sahne seç, gece lambasını kapat ve sıcak yatağına dön."
+]
+},
+{
+"title": "Aşama 3 — hafızayı ayarlamak ve uykuya yumuşak dönüş (10 dk)",
+"steps": [
+"Uykuya dalmak için rahat bir pozisyona yerleş, yüzünün, omuzlarının ve karnının kaslarını bırak, nefesin doğal ve yavaş olmasına izin ver.",
+"Gelecekteki bir eylem için kendine basit, sakin bir niyet cümlesi kur: \"Bir dahaki sefere rüya gördüğümde, rüya gördüğümü fark etmeyi hatırlayacağım.\" Onu tekerleme gibi mekanik tekrarlama — içine gerçek bir hafıza görevinin tam hissini koy.",
+"Zihninde az önce yazdığın rüya sahnesine dön, bulduğun tutarsızlığı bir kez daha gör ve bu sahnenin içinde sakin bir keşif anı yaşa: etrafa bakıyorsun, dokusunu hissediyorsun ve net şekilde anlıyorsun: \"bu bir rüya\".",
+"Düşünceler gündüz planlarına kayarsa nazikçe \"rüya sahnesi + tanıma + sessiz niyet\" halkasına dön ve doğal bir uykulu sıcaklık dalgası hissettiğinde tüm çabayı bırak ve kendini özgürce uykuya bırak."
+]
+}
+]
 },
 "otmechanie": {
 "title": "Not etmek: her şeyin doğup geçtiğini görmek",
-"summary": "Fark ettiğin her şey belirir ve kaybolur. Her deneyimi hafifçe not eder ve geçip gidişini izlersin."
+"summary": "Fark ettiğin her şey belirir ve kaybolur. Her deneyimi hafifçe not eder ve geçip gidişini izlersin.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve nefes (0–5 dk)",
+"steps": [
+"Gözlerini kapat ya da yumuşak, odaksız bir bakışı aşağıda tut, nefesin nasıl gidiyorsa öyle gitmesine izin ver. Dikkatini karında dinlendir ve kendine not et: \"yükseliyor… alçalıyor… yükseliyor… alçalıyor\" — kelime hareketin önünden değil, onunla birlikte gider. Zihin bir düşünceye kaçarsa \"düşünme\" diye not et ve dön. Bu beş dakika sadece yerleşmek için: beden çöker, dikkat çapaya alışır."
+]
+},
+{
+"title": "Aşama 2 — ne belirirse not etmek (5–15 dk)",
+"steps": [
+"Not etmeyi genişlet: ne belirirse — bir kaşıntı, bir düşünce, bir ses, sıkıntı, öfke, sıcaklık — onu akla gelen ilk kelimeyle kısaca adlandır, hüküm vermeden ve \"hoşuma gidiyor/gitmiyor\" diye ayırmadan. Adlandırdın — nazikçe bırak ve karna dön. Zihin uzun bir düşünceye kaçtıysa ve ancak \"hikâyenin sonunda\" döndüysen sadece \"düşünüyordum\" diye not et ve dön — asla geç değil."
+]
+},
+{
+"title": "Aşama 3 — belirmek ve geçmek, bitirmek (15–20 dk)",
+"steps": [
+"\"Belirdi — gitti\" çiftini izle: bir kaşıntı büyür ve söner, bir düşünce biter ve gider, bir ses çınlar ve erir. \"Geçmeyi\" bilerek bekleme — sadece çoktan olduğunu fark et. Son dakikada basit \"yükseliyor… alçalıyor\"a dön ve sinyalde gözlerini aç, birkaç saniye otur ve sakince kalk."
+]
+}
+]
 },
 "ritmicheskoe-dyhanie-so-slovom": {
 "title": "Çapa sözcükle ritmik nefes",
-"summary": "Üç basit öğeyi tek bir sarkaçta birleştirirsin: bağlantılı sakin nefes, sabit ritim ve bir çapa sözcük."
+"summary": "Üç basit öğeyi tek bir sarkaçta birleştirirsin: bağlantılı sakin nefes, sabit ritim ve bir çapa sözcük.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve iki parçalı bir cümle seçmek (3 dk)",
+"steps": [
+"Verişi nazikçe uzatılmış üç sakin nefes döngüsü yap; leğeninin destekteki ağırlığını ve ayaklarının zeminle temasını hisset.",
+"Seçtiğin iki parçalı cümleyi nefese bağlamadan iki üç kez kendine söyle; kelimelerin basit, nötr duyulduğunu ve bir iç tartışma uyandırmadığını kontrol et.",
+"Göğsün ortasında, göğüs kemiğinin arkasında bir dikkat noktası fark et — nefesin her salınımının bitiş noktası bu."
+]
+},
+{
+"title": "Aşama 2 — nefes sarkacını kurmak (4 dk)",
+"steps": [
+"Burundan düzgün, bağlı nefese geç: orta derinlikte sakin bir alış, düzgünce, duraksız ve sarsıntısız, aynı uzunlukta sakin bir verişe dönüşür (her aşama için yaklaşık 4–5 saniye).",
+"Göğsünü sınıra kadar şişirme — alışın hacmi sıradan ve rahat kalır; işi yapan sarkacın kesintisiz vuruşunun kendisi.",
+"Ritme zar zor fark edilen bedensel bir ipucu ekle: alışta başının ya da gövdenin kelimenin tam anlamıyla bir iki milimetre sağa eğilmesine izin ver, verişte ise yumuşakça tam merkezi dikeye, göğüs kemiğine doğru dön."
+]
+},
+{
+"title": "Aşama 3 — ritmi, kelimeyi ve göğsün merkezine çizgiyi birleştirmek (10 dk)",
+"steps": [
+"İki parçalı cümleyi nefes sarkacının üstüne koy: alışta ilk parça duyulur (\"fazlası gider\") — dikkat düşüncelerin yan gürültüsünü kenarlardan süpürür gibi; verişte ikinci parça duyulur (\"berraklık kalır\") — dikkat nazikçe yerleşir ve göğsün ortasında kök salar.",
+"2–3 dakika sonra başın dış mikro hareketini tamamen durdur, sadece dikkatin iç mekânsal hareketini koru: kenarlardan alış — tam göğüs kemiğinin arkasındaki merkeze veriş.",
+"Zihin bir düşünce zincirine kapılırsa ya da nefesi hızlandırmaya başlarsa bunu sakince fark et ve bir sonraki alışta sinirlenmeden düzgün iki vuruşlu sayıma yeniden gir.",
+"Ses tellerini, dudaklarını ve dilini gevşek tut: kelime sadece iç işitmende duyulur, gergin bir telaffuza dönüşmeden."
+]
+},
+{
+"title": "Aşama 4 — ritimden sonra sessizlik ve çıkış (3 dk)",
+"steps": [
+"Cümleyi ve mekânsal çizgiyi bırak, nefesin tamamen serbest ve sessiz olmasına izin ver.",
+"Göğsün ortasındaki ardıl etkiyi dinle — toplanmış bir yoğunluk, düzgün bir sıcaklık ve sabit, dik bir gövde hissi.",
+"Ayaklarının ve avuçlarının ağırlığını hisset, gözlerini nazikçe aç ve kalkmadan önce yarım dakika sakince otur."
+]
+}
+]
 },
 "shag-navstrechu-strahu": {
 "title": "Korkuya doğru bir adım: savunmayı gevşetmek",
-"summary": "Kaygı, utanç ya da korku belirdiğinde beden bir anda savunma kurar. Burada onu nazikçe yumuşatır ve orada kalırsın."
+"summary": "Kaygı, utanç ya da korku belirdiğinde beden bir anda savunma kurar. Burada onu nazikçe yumuşatır ve orada kalırsın.",
+"phases": [
+{
+"title": "Aşama 1 — bedenin ağırlığında destek ve ılımlı bir sinyal seçmek (4 dk)",
+"steps": [
+"Leğeninin oturaktaki ve tabanlarının yerdeki sağlam ağırlığını hisset, birkaç doğal sakin veriş yap; etrafındaki odanın ne kadar sabit olduğunu fark et.",
+"Seçtiğin kaçınılan durumu nazikçe, tek net bir sahneyle ya da kısa bir cümleyle hatırla — tüm hikâyeyi yeniden anlatmadan ve kafanda onunla tartışmadan.",
+"Bedeninde ilk gerçek kaygı, tedirginlik ya da isteksizlik sızısı belirir belirmez sözlü hikâyeyi bırak: artık ona ihtiyacın yok; buradan sonra sadece canlı bedensel izle çalışıyorsun."
+]
+},
+{
+"title": "Aşama 2 — koruyucu kasılmanın tam haritası (5 dk)",
+"steps": [
+"Sakin, keşfedici bir dikkat ışınını bedenin hoş olmayan sinyalin etrafında anında zırh kurduğu yere yönelt: güneş sinir ağını, alt karnı, kaburgaları, boğazı, omuzları ve çeneyi kontrol et.",
+"İki katmanı ayırt et: çiğ, savunmasız duyumun kendisi (bir ürperti, mide çukurunda boşluk, hızlı nabız, yanma) ve etrafındaki ikincil kas kabuğu — duyguyu \"içeri almamak\" için bedenin nasıl kaskatı kesildiği, verişi tuttuğu ve sıkıştığı.",
+"Eşlik eden kaçınma mikro dürtüsünü fark et: geri çekilme, göğsü büzme, yutkunma ya da hemen kafanda kendini haklı çıkarmaya başlama isteği.",
+"Şimdilik hiçbir şeyi değiştirmeden bu haritayla dürüstçe ve kesin şekilde kal: işte sinyal, işte etrafındaki kalkanı tutmaya her dakika ne kadar güç gidiyor."
+]
+},
+{
+"title": "Aşama 3 — ona dönmek ve kabuğu gönüllü olarak açmak (6 dk)",
+"steps": [
+"Yüz seksen derecelik bir iç dönüş yap: duyumu itmek ya da ondan korunmak yerine ona zihninde \"burada yer var\" de ve sıkışmış merkezi korumayı bırak.",
+"Her sakin verişte zırhın dış hattını bilinçli olarak gevşet — karnını bırak, omuzlarını indir, kaygının merkez üssünün hemen etrafında dilinin kökünü ve göğüs kemiğini yumuşat, sıkılmış bir yumruğu avuç yukarı açar gibi.",
+"Çiğ savunmasızlık hissinin tüm gövdenin ve odanın açık alanına serbestçe yayılmasına izin ver; onu düzeltmeye, azaltmaya ya da açıklamaya tek bir girişimde bulunmadan.",
+"Kabuk alışkanlıkla yeniden kapanırsa bu koruma refleksini sakince fark et ve merkezin etrafındaki kasları bir kez daha nazikçe aç; karşı itme olmadan yoğun düğümün sert kenarlarını kaybetmeye başladığını ve basit, akan bir sıcaklık ya da titreşim dalgasına dönüştüğünü izle."
+]
+},
+{
+"title": "Aşama 4 — açıklıkta dinlenmek ve odada topraklanmak (5 dk)",
+"steps": [
+"Duygu ile savunma arasındaki keskin mücadele sakinleştiğinde göğüste ve karında hedefli aramayı bırak ve üç dakika tüm bedene geniş, düzgün bir dikkatle otur.",
+"Dokudaki değişimi fark et: savunmasızlık artık saklanılacak bir düşman gibi yaşanmıyor ve nefes, bir sıkışma basamağı olmadan yukarıdan aşağı serbestçe geçiyor.",
+"Son iki dakikada fiziksel sınırlara sağlamca dön: ayaklarını yere bastır, avuçlarını uyluklarında ve ön kollarında gezdir, canlı bedeninin ağırlığını ve sıcaklığını hisset.",
+"Gözlerini tamamen aç, odanın köşelerine, pencereye ve önündeki nesnelere sakince bak, derin bir nefes al ve pratiği berrak ve toplanmış bitir."
+]
+}
+]
 },
 "stoyanie-stolbom": {
 "title": "Ağaç gibi durmak",
-"summary": "Bir ağaç gibi hareketsiz dur ve hiçbir şey yapma, ama bunu bütünüyle, beden ve dikkatle yap. Bacaklar kök gibi, başın tepesi yukarı uzanır."
+"summary": "Bir ağaç gibi hareketsiz dur ve hiçbir şey yapma, ama bunu bütünüyle, beden ve dikkatle yap. Bacaklar kök gibi, başın tepesi yukarı uzanır.",
+"phases": [
+{
+"title": "Basamak 1 — Giriş (0–3 dk)",
+"steps": [
+"Ayaklar yaklaşık leğen genişliğinde, paralel, ağırlık iki bacağa eşit, biraz daha ayakların önüne doğru. Dizler yumuşak, hafif bükük, ama içe dönük değil. Leğen, bel ne kavislenecek ne yuvarlanacak kadar içeri alınmış. Başın tepesi yukarı uzanıyor, çene hafifçe içeride, sanki bir iple nazikçe tavana çekiliyormuşsun gibi. Kollar önünde, büyük bir topa sarılır gibi yuvarlak: avuçlar bedene dönük, dirsekler serbestçe sarkıyor, omuzlar aşağıda, kalkık değil. Gözler yarı kapalı ya da yumuşakça ileri bakıyor. Burundan, düzgün, çabasız nefes al. Dil üst dişlerin arkasında gevşekçe duruyor. Bedende bırakılabilecek her şeyi bırak — çene, alın, omuzlar, karın."
+]
+},
+{
+"title": "Basamak 2 — Durmak (3–18 dk)",
+"steps": [
+"Küçük şeyler için ayar yapma, gerekmedikçe kaşınma, ağırlığını bir ayaktan diğerine aktarma. Bedenin bir yeri kıpırdamak isterse önce sadece fark et; kıpırdama. Duruşun nefes almasına, bedenin rüzgârdaki bir ağaç gibi hafifçe sallanmasına izin ver. Bu süre boyunca sadece duruyorsun ve olanı gözlemliyorsun: ayaklarındaki ağırlık, burnundaki nefes, etrafındaki sesler. Dikkat kaydığında nazikçe çapalardan birine geri getir."
+]
+},
+{
+"title": "Basamak 3 — Çıkış (18–20 dk)",
+"steps": [
+"Duruştan fırlayarak çıkma. Kollarını yavaşça indir, dizlerini yavaş yavaş düzelt, ağırlığını bir ayaktan diğerine aktar, kollarını ve ayaklarını silkele. Birkaç sakin nefes al ver, gözlerini aç, etrafına bak. Yürümeden önce bedenin geri dönmesine izin ver."
+]
+}
+]
 },
 "svyaznoe-dyhanie-otpuskanie": {
 "title": "Bağlantılı nefes ve gerginliği bırakmak",
-"summary": "Sırtüstü uzanarak burundan sürekli ve yumuşak bir nefes çemberi kurar, gerginliğin erimesine izin verirsin."
+"summary": "Sırtüstü uzanarak burundan sürekli ve yumuşak bir nefes çemberi kurar, gerginliğin erimesine izin verirsin.",
+"phases": [
+{
+"title": "Aşama 1 — uzanmak ve burnun açık olduğunu kontrol etmek (3 dk)",
+"steps": [
+"Ensenin, kürek kemiklerinin, leğeninin ve topuklarının destekteki ağırlığını hisset; dişlerinin ayrık olduğunu ve dilinin ağzında yumuşakça durduğunu kontrol et.",
+"Burundan beş altı sıradan sakin nefes al; avuçlarının altında kaburgaların ve göğüs kemiğinin doğal hareket genliğini fark et.",
+"Bedenin genellikle verişin sonunda ya da alışın tepesinde yaptığı alışılmış mikro arayı fark et, hâlâ hiçbir şeyi değiştirmeden."
+]
+},
+{
+"title": "Aşama 2 — yumuşak bir burun çemberini kapatmak (4 dk)",
+"steps": [
+"Burundan alışı ve verişi duraksız, kesintisiz bir döngüde birleştir: yumuşak, dolduran bir alış alt kaburgalardan üst avucunun altındaki üst göğse düzgünce yükselir.",
+"Alışın tam tepesinde havayı bir saniyenin kesri kadar bile tutma — sadece alışın çabasını bir anda kapat, göğsün bırakılmış bir yay gibi kendiliğinden düşmesine izin ver.",
+"Doğal düşüşün tam dibinde havanın kalanını karın kaslarınla sıkma ve bir ara bekleme — bir sonraki burun alışını hemen yumuşakça yakala."
+]
+},
+{
+"title": "Aşama 3 — verişteki frenleri bulmak ve bırakmak (9 dk)",
+"steps": [
+"Sessiz, ölçülü bir burun ritmini koru (burun çekmeden ya da burun kanatlarını sertçe içe çekmeden) ve tüm dikkatini pasif verişin kalitesine yönelt.",
+"Gizli frenlemenin tipik noktalarını tara: ses telleri boğazda akışı tutuyor mu, üst kaburgalar \"basamak basamak\" donuyor mu, güneş sinir ağı ya da çene geriliyor mu?",
+"Her basamaklı ya da tutuk veriş bulduğunda, bir sonraki döngüde avucunun altındaki göğüs kemiğinin ağırlığının daha da tam gitmesine izin ver — sessiz bir rahatlama iç çekişi gibi, ama kesinlikle burundan.",
+"Parmaklarında hafif karıncalanma ya da göğsünde bir sıcaklık dalgası belirirse onları sakin bir arka plan olarak kabul et; karıncalanma artarsa bağlı çemberi bozmadan alışı biraz daha ince ve yavaş yap."
+]
+},
+{
+"title": "Aşama 4 — doğal sessiz nefese geçmek ve çıkış (4 dk)",
+"steps": [
+"İki kolunu bedeninin yanına indir, avuçlar yukarı, ve çemberi bilinçli olarak kapatmayı yavaş yavaş bırak; nefese kendi doğal aralarını geri ver.",
+"Göğsün ve boğazın kavrayışı gittikten sonra sıradan nefesin ne kadar serbest, yumuşak ve neredeyse ağırlıksız olduğunu izle.",
+"Bedeninin tüm arka yüzünün zeminle sağlam temasını hisset, parmaklarını nazikçe oynat, gözlerini aç ve sağ ya da sol yanına dönerek yavaşça otur."
+]
+}
+]
 },
 "vzglyad-sverhu": {
 "title": "Yukarıdan bakış",
-"summary": "Küçük bir şey boğazına yapıştığında her şeyi kaplayacak kadar büyür. Gerçek boyutuna dönene kadar hayalinde yükselirsin."
+"summary": "Küçük bir şey boğazına yapıştığında her şeyi kaplayacak kadar büyür. Gerçek boyutuna dönene kadar hayalinde yükselirsin.",
+"phases": [
+{
+"title": "Aşama 1. Küçük şeyi adlandır (2 dk)",
+"steps": [
+"Seni dolduranı tek bir cümleyle adlandır: \"bu kavga\", \"bu korku\". Bedenini nasıl tuttuğunu hisset — sıkışma, bir düğüm, sıcaklık. Onunla savaşma, sadece boyutunu fark et: şu an o her şey."
+]
+},
+{
+"title": "Aşama 2. Yavaş yavaş genişlet (6 dk)",
+"steps": [
+"Hemen tüm dünyaya koşma. Önce bakışının bu şeyden odaya yükselmesine izin ver. Sonra pencereye, gökyüzüne, dışarıdaki şehre. Her adımda kendini bu daha büyük alanda bir nokta olarak hisset. Şey kaybolmuyor — sadece orantılı oluyor: şimdi onu gördüğün çerçeveye göre daha küçük."
+]
+},
+{
+"title": "Aşama 3. Geniş çerçeve (5 dk)",
+"steps": [
+"Genişlemiş görüşte birkaç nefes kal. Tüm bu insan işleri — seninkiler de — kısa, küçük ve çok sayıda. Bu \"hiçbir şey önemli değil\" hükmü değil, sadece bir ölçek gerçeği. Bedeninin bunu kaydetmesine izin ver: çoğu zaman nefes kendiliğinden bir nefes daha derinleşir, omuzlar iner, çene gevşer. Resmin peşinden koşma — bir imge kendiliğinden gelirse bırak gelsin, ama ona tutunma. Değişim bir resim değil, kavrayışın gevşemesi."
+]
+},
+{
+"title": "Aşama 4. Dönüş (4 dk)",
+"steps": [
+"Bu ana kısım, geri çekilme değil. Küçük köşene dön: bu beden, bu an, gerçekten elinde olan bu tek şey. Değer burada yerleşir: şeyi gerçek boyutunda görüyorsun ve sana ait somut bir adım görüyorsun. Söyle: \"işte gerçekten yapabileceğim şey\"."
+]
+},
+{
+"title": "Aşama 5. Yap ya da taşı (3 dk)",
+"steps": [
+"Ya bu küçük tek şeyi şimdi yap, ya da berraklaşmış sakinliği bir sonraki saate taşı. Pratik bir manzarayla değil, eyleme dönüşle biter."
+]
+}
+]
 },
 "yasnost-na-poroge-sna": {
 "title": "Uykunun eşiğinde berraklık",
-"summary": "Yatakta, ışık kapalı, kasların tüm ağırlığını bırakır ve uyanıklığın uykuya dönüşünü yumuşak bir berraklıkla izlersin."
+"summary": "Yatakta, ışık kapalı, kasların tüm ağırlığını bırakır ve uyanıklığın uykuya dönüşünü yumuşak bir berraklıkla izlersin.",
+"phases": [
+{
+"title": "Aşama 1 — şiltenin bedenin ağırlığını almasına izin vermek (5 dk)",
+"steps": [
+"Gözlerini kapat, burundan iki yumuşak, sığ alış ve uzun, serbest bir veriş yap ve şiltenin başının, kürek kemiklerinin, leğeninin ve bacaklarının ağırlığını tamamen almasına izin ver.",
+"Dikkatini çabasızca yukarıdan aşağı geçir: dişlerinin kökünü ve dilini gevşet, gözlerinin çevresindeki ve kaşlarının arasındaki deriyi düzelt, omuzlarını indir, karnının ön duvarını bırak.",
+"Nefesi tamamen özerk bırak — uzatma ya da sayma; beden, çoktan uyumuş biri kadar sessiz ve düzgün nefes almaya başlar."
+]
+},
+{
+"title": "Aşama 2 — sessiz varlığın ince bir çapası (5 dk)",
+"steps": [
+"Göğsün merkezindeki yumuşak sıcaklığa ya da boğazın tabanındaki havanın sakin hareketine çok hafif, zar zor fark edilen bir varlık hissi yerleştir — çaba, gündüzki bir dikkat pratiğinin yüzde onunu geçmemeli.",
+"Gündüz düşüncelerinin ataletle bağlı cümleler ve planlar olarak gelmeye devam ettiğini fark et; onlarla tartışma ya da onları sonuna kadar düşünme, sadece göğsündeki sessiz sıcaklığa dön.",
+"Kapalı göz kapaklarının altında gözlerinin gergin şekilde ileri \"baktığını\" yakalarsan göz kürelerinin nazikçe yuvalarına geri çökmesine izin ver, sanki bakış enseye doğru geri düşmüş gibi."
+]
+},
+{
+"title": "Aşama 3 — kelimelerin uyku öncesi imgelere dağılmasını izlemek (7 dk)",
+"steps": [
+"Hareketsiz kal ve uykunun eşiğindeki karakteristik dönüşü fark et: sözlü cümleler parçalı ve mantıksız olur ve kapalı göz kapaklarının karanlık zemininde renk lekeleri, çizgiler, geçici yüzler, manzaralar ya da kısa ses parçaları kendiliğinden belirir.",
+"Bu uyku öncesi imgelere sudaki yansımalar gibi nazik bir kayıtsızlıkla bak: ayrıntılara dikkatle bakma ve zihninde \"bir imge var!\" deme, yoksa sözlü yorum seni anında tam uyanıklığa geri getirir.",
+"Bir bacak kası seğirirse ya da geçici bir düşme ya da sallanma hissi belirirse bunu sinir sisteminin uykuya geçişinin normal fizyolojik bir işareti olarak kabul et ve sakin kal."
+]
+},
+{
+"title": "Aşama 4 — doğal uykuya serbestçe kaymak (3 dk)",
+"steps": [
+"Göğüsteki ya da boğazdaki ince bedensel çapayı bile bırak; sadece uykuyla açık, sessiz bir anlaşma kalsın.",
+"Uyku öncesi resimlerin koyulaşmasına ya da yerini tam bir karanlık sessizliğe bırakmasına izin ver, kontrolü korumak için en ufak bir girişimde bulunmadan.",
+"Sabaha kadar sıradan derin gece uykusuna serbestçe dal."
+]
+}
+]
 },
 "pamyat-o-smerti": {
 "title": "Sonluluğu hatırlayan sabah",
-"summary": "Kısa bir sabah uygulaması: gün seni alıp götürmeden önce durur ve zamanın sınırlı olduğunu bedeninle hissetmene izin verirsin."
+"summary": "Kısa bir sabah uygulaması: gün seni alıp götürmeden önce durur ve zamanın sınırlı olduğunu bedeninle hissetmene izin verirsin.",
+"phases": [
+{
+"title": "Aşama 1. Bedene gel (2–3 dakika)",
+"steps": [
+"Otur. Sandalyenin ya da yatağın ağırlığını nasıl taşıdığını, ayaklarının yere nasıl bastığını hisset. İki üç yavaş nefes, hiçbir şeyi değiştirmeden. Fark et: zaten uyanıksın, şu an buradasın."
+]
+},
+{
+"title": "Aşama 2. \"Şu an yaşıyorum\" çapası (3–4 dakika)",
+"steps": [
+"Avucunu göğsüne, kalbini hissedebildiğin yere koy. Bastırma — sadece orada tut. Avucunun altındaki vuruşları hisset. On vuruş say, sonra on tane daha, acele etmeden. Her vuruşta kendine not et: \"canlı\". Göğsünün alış ve verişle nasıl kalkıp indiğini hisset. Bu senin çapan — bir düşünce değil, gerçeğin kendisi: şu an yaşıyorsun ve bu hissedilebiliyor."
+]
+},
+{
+"title": "Aşama 3. Bir gerçek olarak ölüm (6–8 dakika)",
+"steps": [
+"Avucunu orada tutarak ya da istersen indirerek basit bir şeyi içeri al: bu vuruşlar bir gün bitecek. Bu nefesin bir numarası var ve bir sonuncusu olacak. Korkuyu çağırma ve kovma. Ellerine bak — deri, çizgiler, sıcaklık. Bu beden geçici. Gerçeğin bedeninde yerleşmesine izin ver: \"bir gün burada olmayacağım — şu an burada olduğum kadar kesin\". Göğüste bir sıkışma, boğazda bir düğüm, sıcaklık ya da gözyaşları belirirse onlarla kal; geçecekler. Korku belirirse o ne amaç ne hata; sadece fark et ve nefese dön. Cenaze resimleri uydurma ya da kasvetli hikâyelere batma: sana gerçeğin kendisi gerekiyor, onunla ilgili bir film değil."
+]
+},
+{
+"title": "Aşama 4. Dönüş ve seçim (5–6 dakika)",
+"steps": [
+"Yavaşça geri dön. Kapalıysa gözlerini aç. Odaya bak, üç somut şey bul. Kendine sessizce sor: \"bugün son sıradan gün olsaydı, neyi ertelemek istemezdim? Neyi sadece alışkanlıktan yapıyorum? Dikkatimi kime ya da neye vermek istiyorum?\" Liste yapma — bir iki şeyin belirmesine izin ver. Bugün yapacağın küçük bir şey seç ve onu kendine bir söz olarak söyle. Bir yavaş nefes — ve güne adım at."
+]
+}
+]
 },
 "kto-sejchas-smotrit": {
 "title": "Şu an kim bakıyor: gözlemciyi incelemek",
-"summary": "Gözlerin arkasında ayrı küçük bir «sahip» oturuyormuş gibi görünür. Burada onu dikkatle ararsın."
+"summary": "Gözlerin arkasında ayrı küçük bir «sahip» oturuyormuş gibi görünür. Burada onu dikkatle ararsın.",
+"phases": [
+{
+"title": "Aşama 1 — yerleşmek ve canlı bir çapa (3 dk)",
+"steps": [
+"Üç sakin, uzun veriş yap; leğeninin destekteki ağırlığını ve ayaklarının yere sağlamca bastığını hisset.",
+"Bedeninin canlı sıcaklığını hisset: uyluklarında sıcak avuçlar, kaburgaların hareketi, burun deliklerindeki hava.",
+"Basit bir arka plan hissini fark et: \"şu an bu odada oturuyorum ve olanı net şekilde fark ediyorum\"."
+]
+},
+{
+"title": "Aşama 2 — bedeni ve duyumların tonunu kontrol etmek (4 dk)",
+"steps": [
+"Dikkatini eline, sonra göğsüne, yüzüne ve nefese yönelt ve sessiz bir kontrol sorusu sor: \"Bedenin bu parçası bakan mı, yoksa dikkatin şu an gördüğü şey mi?\"",
+"Apaçık gerçeği fark et: bir el, gergin bir omuz ya da bir alış, pencerenin dışındaki bir sesle tamamen aynı şekilde gözlemleniyor; bir duyum değiştiğinde fark etmenin kendisi hiçbir yere gitmiyor.",
+"Dikkatini \"hoş / nahoş / nötr\" arka plan tonuna taşı ve aynı şekilde kontrol et: bu, gelip giden bir an rengi, içeride ayrı bir sahip değil."
+]
+},
+{
+"title": "Aşama 3 — düşünceleri, yargıları ve irade dürtülerini kontrol etmek (4 dk)",
+"steps": [
+"Bir sonraki düşünceyi, iç yorumu ya da imgeyi bekle ve ona bir ekrandaki altyazı gibi bak.",
+"Şimdi kontrol et: düşünce kendini biliyor mu, yoksa dikkat alanında beliriyor, iki üç saniye duyuluyor ve iz bırakmadan dağılıyor mu?",
+"İnce kontrol dürtüsünü fark et (\"şimdi anlamaya çalışacağım\", \"konsantre olmam lazım\") — bu isteğin de kendiliğinden belirdiğini ve aynı şekilde dışarıdan görünür olduğunu gör."
+]
+},
+{
+"title": "Aşama 4 — dikkati gözlemcinin kendisine çevirmek (6 dk)",
+"steps": [
+"Şimdi katmanları geçmeyi bırak ve dikkat ışınını 180 derece çevir — bakışın az önce geldiği yere: \"Şu an bütün bunları kim görüyor? Bakan nerede?\"",
+"Kelimelerle cevap verme ve içeriden bir baş imgesi kurma; sadece varlığın noktasının kendisine bak, bir gözün kendini aynasız görmeye çalıştığı gibi.",
+"Zihin orada sağlam bir nesne ya da sınır bulamayıp bir saniye donduğunda telaşlanma ve hiçbir şeyi doldurma — odanın seslerinin duyulmaya ve nefesin akmaya devam ettiği bu berrak, açık şeffaflıkta sakince kal.",
+"\"Ah, anladım!\" düşüncesi yine belirirse bu düşüncenin kime geldiğini nazikçe fark et ve yine etikete yaslanmayı bırak."
+]
+},
+{
+"title": "Aşama 5 — canlı sıcaklığa ve bedenle temasa dönmek (5 dk)",
+"steps": [
+"Bakışını odadaki gerçek nesnelere taşı: duvarların rengini, ışığı, masanın ya da pencerenin keskin kenarlarını fark et.",
+"Parmaklarını hafifçe sıkıp aç, ayaklarını yere bastır, avuçlarındaki ve göğsündeki nabzı ve canlı sıcaklığı hisset.",
+"İki kutbu ayırmadan birleştir: kafatasına kilitlenmiş bir \"küçük kontrolör\" yok, ve yine de işte burada — tamamen canlı, sıcak, sabit bir beden, burada ve şimdi."
+]
+}
+]
 },
 "pustota-veschej": {
 "title": "Bir şeyi boşluğa kadar sökmek",
-"summary": "Sıradan bir nesne alırsın, bir fincan, bir taş, bir bozuk para, ve parçalara ve ilişkilere çözülene kadar onu beden ve dikkatle incelersin."
+"summary": "Sıradan bir nesne alırsın, bir fincan, bir taş, bir bozuk para, ve parçalara ve ilişkilere çözülene kadar onu beden ve dikkatle incelersin.",
+"phases": [
+{
+"title": "Nesneyle karşılaşma (2–3 dakika)",
+"steps": [
+"Bir nesne al ve sadece ona bak. Adlandırma. Onu elinle hisset: ağırlık, sıcaklık, pürüzlülük ya da pürüzsüzlük. Zihnin ona anında nasıl bir etiket astığını fark et: \"bu bir fincan\", \"bu benim\". Sadece şeyin ne kadar hızlı katı, bitmiş, \"kendi başına bir şey\" olduğunu fark et."
+]
+},
+{
+"title": "Parçalara ayırmak (3 dakika)",
+"steps": [
+"Bir fincan bir kulp, bir gövde, sır, kildir. Burada \"fincan\" nerede? Hiçbir parça tek başına fincan değil. Hepsi bir arada, adsız — sadece bir parçalar kümesi. \"Fincan\" ancak zihin parçaları toplayıp etiketlediğinde ortaya çıkar. Ad, şeyi bir arada tutar."
+]
+},
+{
+"title": "Nedenlere ayırmak (3–4 dakika)",
+"steps": [
+"Bu şey nereden geldi? Topraktan kil, çömlekçinin elleri, fırının ateşi, para, dükkân, o parayı kazanmak için senin emeğin. Geriye, geriye gitmeye devam et. Bu fincanda toprak, ateş, başkalarının elleri, pazar, senin sabah çalışma saatlerin var. \"Fincan\"ın kendi kendine, yoktan belirdiği tek bir an yok."
+]
+},
+{
+"title": "Zamanda ayırmak (3 dakika)",
+"steps": [
+"Fincan şu an değişiyor: elinde soğuyor, yaşlanıyor, görünmeden aşınıyor. Bir dakika önceki ile bu artık aynı değil. Bir gün çatlayacak ve toza dönecek. İçinde tutunulabilecek kalıcı hiçbir şey yok."
+]
+},
+{
+"title": "Sınırları ve \"benim\"i ayırmak (5 dakika)",
+"steps": [
+"Fincan nerede biter? Hava ona dokunuyor, ışık üzerine düşüyor, avucunun sıcaklığı içine akıyor. \"Fincanın\" durup \"dünyanın\" başladığı temiz bir kenar yok. O her şeye aynı anda dokunmuş. Sonra göğsünde ya da parmaklarında hafif bir sıkışma hisset — bu \"benim fincanım\". Onu bedeninle bul. Nazikçe bırak: şey \"sana\", kendine ait olduğundan daha fazla ait değil."
+]
+},
+{
+"title": "Açıklıkta kalmak ve bedene inmek (4–5 dakika)",
+"steps": [
+"Fincana yeniden bak. Hiçbir yere gitmedi: burada, ondan içebilirsin, bütün. Ama şimdi nedenlerin ve koşulların bir örgüsü olarak görülüyor — aydınlık, gizli katı bir çekirdek olmadan. Fark et: bu bir delik olarak boşluk değil. Tam da fincanın var olabilmesini, dolabilmesini, kırılabilmesini, hizmet edebilmesini sağlayan açıklık. Boşluk, olanakların doluluğudur. Sonunda aynı açıklığın bedeninde nasıl nefes aldığını hisset: o da parçalardan, nedenlerden, değişimlerden yapılmış, seninle hava arasında temiz bir kenar olmadan. Kendini parçalara ayırma — sadece fincanı tutan aynı dokunun seni de tuttuğunu fark et."
+]
+}
+]
 },
 "nastavlenie-starshego": {
 "title": "Daha yaşlı halinden bir mektup",
-"summary": "Dönüşmekte olduğun kişiden kendine bir mektup yazarsın: önündekileri çoktan yaşamış, daha yaşlı bir sen."
+"summary": "Dönüşmekte olduğun kişiden kendine bir mektup yazarsın: önündekileri çoktan yaşamış, daha yaşlı bir sen.",
+"phases": [
+{
+"title": "Aşama 1 — giriş ve topraklanma (2 dk)",
+"steps": [
+"Bir dakika sadece otur. Ayaklarını yerde, oturma kemiklerini sandalyede, nefesi karnının altında hisset. Nefesi değiştirme — sadece fark et. Sonra eşiği tek bir cümleyle, kendine ya da fısıltıyla adlandır: \"…önünde duruyorum\". Açıklama, haklı çıkarma — sadece adlandır."
+]
+},
+{
+"title": "Aşama 2 — büyüğün konumu (3 dk)",
+"steps": [
+"Kendini on yirmi yıl sonra hayal et — ideal değil, gerçek: aynı beden, aynı hikâye, artı yaşanmış yıllar. Bir resmi zorlama; bu kişinin yakında bir yerde olduğuna dair belirsiz bir his yeterli — önünde, yanında ya da tam gözlerinin arkasında. Bu büyüğün sana yargıyla değil, şefkatle baktığını hissetmene izin ver."
+]
+},
+{
+"title": "Aşama 3 — mektup (15 dk)",
+"steps": [
+"Doğrudan bir hitapla başla — sana ne doğru geliyorsa: \"canım\", \"çocuğum\", \"dinle\". Sonra büyüğün yazmasına izin ver: neye tutunmalı, neyi bırakmalı, neyi unutmamalı. Yol göster, azarlama. Mektubun bittiğini hissedene ya da süre dolana kadar elle yaz."
+]
+},
+{
+"title": "Aşama 4 — yüksek sesle okumak ve bitirmek (5 dk)",
+"steps": [
+"Kalemi bırak, nefes al. Mektubu kendine yavaşça, hem yumuşak hem sağlam bir sesle oku. Her cümlenin içine işlemesine izin ver: göğse, boğaza, avuçlara. Geleni dinle ve bir cümlenin bedeninde nereye konduğunu fark et — rahatlama, boğazda bir düğüm, sıcaklık, sırtın dikleşmesi oldu mu. Kapat: kendine bir kelimeyle ya da bir baş sallamasıyla teşekkür et, bir veriş. Mektubu kaldır ya da sakla, nasıl istersen."
+]
+}
+]
 },
 "nepreryvnoe-svyaznoe-dyhanie": {
 "title": "Kesintisiz bağlantılı nefes (uzun döngü)",
-"summary": "Düz bir matta sırtüstü uzanarak, ana evre boyunca bağlantılı nefesin kesintisiz bir dalgasını sürdürürsün."
+"summary": "Düz bir matta sırtüstü uzanarak, ana evre boyunca bağlantılı nefesin kesintisiz bir dalgasını sürdürürsün.",
+"phases": [
+{
+"title": "Aşama 1 — destekli uzanmak ve eşik üzerinde anlaşmak (3 dk)",
+"steps": [
+"Ensenin, kürek kemiklerinin, sağrının ve topukların mata değdiği tüm alanı hisset; bedenin ağırlığının tamamen yerleşmesine izin ver.",
+"Uzatılmış yumuşak bir verişle dört beş sıradan sakin nefes al; çeneni, omuzlarını ve karnını kontrol et ve bırak.",
+"Başlangıçtaki kas gerginliği ve zihinsel gürültü düzeyini yargılamadan not et."
+]
+},
+{
+"title": "Aşama 2 — arasız kesintisiz bir dalgaya girmek (5 dk)",
+"steps": [
+"Tepede ve dipte ara vermeden bağlı nefes almaya başla: dolduran alış doğrudan serbest bir verişe yuvarlanır ve verişin sonu beklemeden yeni bir alışa akar.",
+"Burundan ya da yumuşakça aralanmış ağızdan nefes al (düzgün bir dalga için burun akışı yetmezse); alışı her zamankinden biraz daha dolu yap — karından alt ve orta kaburgalara.",
+"Verişin tamamen göğsün doğal esnekliğiyle gitmesine izin ver: havayı karın kaslarınla dışarı itme ve boğazını sıkma."
+]
+},
+{
+"title": "Aşama 3 — ılımlı bir aralıkta düzgün, uzun bir döngü (11 dk)",
+"steps": [
+"Bulduğun kesintisiz ritmi bir tekerleğin düzgün dönüşü gibi koru: sarsıntı yok, tutma yok ve yapay hızlanma yok.",
+"Beliren bedensel duyumları sakince izle — bir sıcaklık dalgası, dudakların çevresinde ve ellerde hafif titreşim ya da karıncalanma, daha derin iç çekmek ya da omuzları açmak için kendiliğinden bir istek.",
+"Yoğunluğu bedenin geri bildirimine göre ayarla: ellerin ya da yüzün belirgin şekilde kasılmaya başlarsa ya da kafan fazla hafiflerse hemen alışın derinliğini üçte bir azalt ve tempoyu yavaşlat, çemberin kendisini kesintisiz tutarak.",
+"Duygu, titreme ya da yorgunluk belirirse onları bastırma ya da zihinsel hikâyelerle şişirme — sadece her verişi düzgünce sırtının yerdeki ağırlığına bırakmaya devam et."
+]
+},
+{
+"title": "Aşama 4 — düzgünce yavaşlamak ve gaz alışverişini eşitlemek (3 dk)",
+"steps": [
+"Yavaş yavaş, 8–10 döngü boyunca alışın derinliğini ve hızını azalt; nefesi tamamen sessiz bir burun akışına geri getir.",
+"Verişten sonraki doğal araların kendiliğinden geri dönmesine izin ver — birkaç saniye beden çok sığ ve seyrek nefes alabilir, olağan karbondioksit dengesini geri getirerek.",
+"Bedeninden bir ürperti geçerse bir battaniyeyle örtün ve nefesin kontrolünü tamamen bırak."
+]
+},
+{
+"title": "Aşama 5 — durgun dinlenme ve bedensel bütünleşme (3 dk)",
+"steps": [
+"Gözlerin kapalı sakince uzan; bedenindeki durgunluğu, göğsündeki yumuşaklığı ve uzuvlarının yerleşmiş ağırlığını dinle.",
+"El ve ayak parmaklarını yavaşça oynat, nazikçe gerin, gözlerini aç ve yan dön.",
+"Birkaç nefes daha yanında uzan ve ancak sonra yavaşça otur, fırlayarak ayağa kalkmadan."
+]
+}
+]
 },
 "peshij-vyhod-bez-svyazi": {
 "title": "Bağlantısız bir yürüyüş",
-"summary": "Gün ışığında, seçtiğin açık bir doğa rotasında 10–15 km yürürsün, telefon bildirimleri olmadan."
+"summary": "Gün ışığında, seçtiğin açık bir doğa rotasında 10–15 km yürürsün, telefon bildirimleri olmadan.",
+"phases": [
+{
+"title": "Aşama 1 — rotanın başı: ekipmanı kontrol etmek ve mesafe niyetini koymak (5 dk)",
+"steps": [
+"Patikanın başında dur, suyunu ve haritanı kontrol et, yakın birine yola çıktığına dair kısa bir mesaj gönder ve hemen ardından telefonunu uçak moduna al ve sırt çantasının iç cebine koy.",
+"İki dakika sessizce hareketsiz dur: sırt çantasının omuzlarındaki ağırlığını, tabanlarını yerde, yüzündeki rüzgârın sıcaklığını ve öndeki görünür alanın genişliğini hisset.",
+"Tüm 10–15 kilometre için basit, net bir kural koy: fotoğraf yok, kayıt yok, kafanda hayali tartışmalar yok ve her düşünceye kaydığında nazikçe adımlarının ritmine, nefesine ve patikanın geniş görüntüsüne dön; zamanlayıcının başlangıç aşamasını bitir ve sakin, düzgün bir tempoda yola çık."
+]
+},
+{
+"title": "Aşama 2 — yolun yarısında sessiz bir mola (15 dk)",
+"steps": [
+"Planlanan mesafenin yarısını yürüdükten sonra (yaklaşık bir buçuk iki saatlik düzenli yürüyüşten sonra) açık manzaralı, kuru, güvenli bir yer seç — bir kütük, bir bank, bir kaya ya da yoldan geçenlerden uzak bir tümsek —, sırt çantanı çıkar, su iç, okumadan ya da bildirimlere bakmadan sakince bir şeyler atıştır ve zamanlayıcının ikinci aşamasını başlat.",
+"Destekli ya da serbest rahatça otur ve on beş dakika canlı manzaraya geniş, panoramik bir bakışla sadece bak: yaprakların, bulutların, suyun hareketini, kuşların seslerini ve sesler arasındaki sessizliği fark et.",
+"Birkaç kilometrelik yürüyüşten sonraki karakteristik zıtlığı fark et: bacakların canlı bir sıcaklıkla hoşça uğulduyor ve göğsündeki ve kafandaki alışılmış şehir telaşı belirgin şekilde yatışmış; akıllıca sonuçlar yazma — sadece bir süre açık yerin bir parçası ol, sonra telefonu yine uçak modunda bırak ve rotanın ikinci yarısına çık."
+]
+},
+{
+"title": "Aşama 3 — rotanın sonunda hâlini sabitlemek (5 dk)",
+"steps": [
+"Bitiş noktasına vardığında hâlâ hareket hâlindeyken mobil bağlantıyı ilk saniyede açma: sakin bir yerde dur, su iç ve zamanlayıcının son beş dakikalık aşamasını başlat.",
+"Dikkatini ısınmış ayaklardan ve uyluklardan omuzlara, yüze ve gözlere kadar tüm bedenden sakince geçir; mesajlar yeniden içine akmadan önce uzun sessizliğin bedensel izini, bakışının genişliğini ve iç konuşmanın hızını ezberle.",
+"Üç düzgün, derin nefes al ver, notlarına iki üç kısa gözlem satırı yaz, sonra uçak modunu kapat ve yakın birine rotanın iyi bittiğini yaz."
+]
+}
+]
 },
 "slovo-na-dyhanii": {
 "title": "Nefeste tek sözcük",
-"summary": "İki heceli tek bir sözcük ve nefes: alışta bir hece, verişte öteki, başka hiçbir şey."
+"summary": "İki heceli tek bir sözcük ve nefes: alışta bir hece, verişte öteki, başka hiçbir şey.",
+"phases": [
+{
+"title": "Kelime ve nefes ayrı (7 dk)",
+"steps": [
+"Nefesi olduğu gibi bırak. Uzatma, derinleştirme ya da eşitleme. Sadece fark et: hava giriyor, hava çıkıyor, göğüs ya da karın hafifçe kalkıp iniyor.",
+"Alışta kendine \"bud\" de. Verişte — \"dho\". Kelime nefesin üstünde gider: ne önünde ne arkasında. Alış — \"bud\". Veriş — \"dho\".",
+"Kelime sessiz, içeride bir fısıltı gibi. Onu dudaklarınla ya da boğazınla söylemen gerekmez. Sadece nefese eşlik eden yumuşak bir iç ses.",
+"Bu aşamada zihin en sık kayar. Gittiğini fark ettiğinde — bir anıya, bir plana, bir yargıya — bu bir başarısızlık değil. Bu pratiğin tam kendisi. Geri dön: \"bud\" — alış, \"dho\" — veriş. Sitem etmeden, sadece geri dön."
+]
+},
+{
+"title": "Kelime ve nefes birleşiyor (10 dk)",
+"steps": [
+"Kelimeyi nefesin üstünde tutmaya devam et. Yavaş yavaş kelime ve nefes bir dalga gibi birlikte hareket etmeye başlar: kelime, nefes dalgasının üstündeki köpük.",
+"Kelime kendiliğinden sessizleşir, nefes ise daha berrak, daha canlı olur. Kelimeyi susturmuyorsun — kendiliğinden sessizleşiyor.",
+"Zihin hâlâ kayıyor, ama daha erken fark ediyorsun ve geri dönmek daha yumuşak oluyor.",
+"Beden yerleşiyor, nefes senin kontrolün olmadan düzeliyor."
+]
+},
+{
+"title": "Kelimeyi bırakmak (8 dk)",
+"steps": [
+"Bazen kelime kendiliğinden düşer — geriye sadece nefes almak, sadece oturmak, sadece bilmek kalır. Bu normal: nefesle kal.",
+"Bütün bunların altında bir bilme var — \"nefes alıyorum\"u bilen, \"beden oturuyor\"u bilen, \"bir düşünce az önce geçti\"yi bilen. Bu bilmeyi sen yaratmıyorsun: zaten burada. Onu fark et.",
+"Zihin yine kayarsa \"bud-dho\"yu yeniden al. Kelime her zaman geri getirilebilir ve bu geriye bir adım değil.",
+"Zamanlayıcı çaldığında kelimeyi durdur, birkaç dolu nefes al, gözlerini yavaşça aç, el ve ayak parmaklarını oynat."
+]
+}
+]
 },
 "sozercanie-tela-i-brennosti": {
 "title": "Olduğu gibi beden: geçiciliği seyretmek",
-"summary": "Bedene doğrudan bakarsın, hayal etmeye alıştığın gibi değil, olduğu gibi; ve sürekli değişimini görürsün."
+"summary": "Bedene doğrudan bakarsın, hayal etmeye alıştığın gibi değil, olduğu gibi; ve sürekli değişimini görürsün.",
+"phases": [
+{
+"title": "Aşama 1 — Çapa (3 dk)",
+"steps": [
+"Birkaç dakika nefes. Tüm bedeni birden hisset: ağırlık, sıcaklık, destekle temas."
+]
+},
+{
+"title": "Aşama 2 — Bedenin dört niteliği (6 dk)",
+"steps": [
+"Dört nitelikten geç, her birini hayal gücünde değil, canlı bedende hissederek. Katı: dilini dişlerine bastır — yoğunluklarını hisset; ellerindeki kemikleri, kafatasını, sandalyedeki oturma kemiklerini hisset. Sıvı: ağzındaki tükürük, gözlerinin nemi, ter, kanın sıvı sıcaklığı. Sıcak: göğüsteki, avuçlardaki sıcaklık, karındaki sindirimin sıcaklığı. Hareketli: nefes, nabız, içerideki zar zor fark edilen kıpırtılar. Buna \"ben\" olarak değil, parçalar olarak, nötr şekilde bak. Bir hayvanı parçalara ayıran bir kasap imgesi gelirse onu kullan: aynı nötrlük, tiksinti olmadan."
+]
+},
+{
+"title": "Aşama 3 — Geçiciliğin gerçeği (3 dk)",
+"steps": [
+"Önünde basit bir düşünce tut: bu beden, büyüyen ve çürüyen her şeyle aynı malzemeden yapılmış. Yaşlanacak, bozulacak, ölecek ve çürüyecek. Kendini korkutma — sadece gerçeğin görülmesine izin ver."
+]
+},
+{
+"title": "Aşama 4 — Çürüme imgesi (5 dk)",
+"steps": [
+"Çürümenin erken bir aşamasındaki ölü bir bedenin somut bir imgesini çağır — en hafifinden başlayarak (yakın zamanda ölmüş, hâlâ bütün ama hareketsiz bir beden). Onu kendinle karşılaştır: \"bu beden de aynı doğada, o hâle gelecek, bunun ötesine geçmedi\". Aşamalardan sadece bugün dayanılabilir olduğu kadar geç. Sıra, artan şekilde: (1) yeni ölmüş, bütün; (2) şişmiş; (3) rengi değişmiş; (4) çürüyen; (5) kısmen yenmiş / dağılmış; (6) et kalıntılı bir iskelet; (7) çıplak kemikler; (8) dağılmış kemikler; (9) toz. Bir iki aşamayla başla; erken olanlar birçok seans boyunca sağlamlaşmadan yoğun olanlara geçme."
+]
+},
+{
+"title": "Aşama 5 — Nakarat (4 dk)",
+"steps": [
+"Her aşamada, içinden sessizce: \"bu beden bu doğada, bu hâle gelecek, bunun ötesine geçmedi\". Sonra canlı bedenini imgenin yanında hisset — nefes, nabız, sıcaklık. İkisini birden tut: canlı beden ve onun kaderi, tercih yapmadan."
+]
+},
+{
+"title": "Aşama 6 — Dönüş (4 dk)",
+"steps": [
+"İmgeyi kaldır. Canlı bedene, nefese, zeminle ya da sandalyeyle temasa dön. Sıcaklığın ve canlılığın dikkatini doldurmasına izin ver. Basit gerçeği fark et: yaşıyorsun, burada, şimdi. Burada bir iki dakika dinlen."
+]
+}
+]
 },
 "svecha-i-vnutrennij-otpechatok": {
 "title": "Mum alevi ve içsel ışık izi",
-"summary": "Loş ve sakin bir odada yanan bir mumu göz hizasına koyar, ona bakar, sonra gözler kapalıyken içsel izini tutarsın."
+"summary": "Loş ve sakin bir odada yanan bir mumu göz hizasına koyar, ona bakar, sonra gözler kapalıyken içsel izini tutarsın.",
+"phases": [
+{
+"title": "Aşama 1 — loş, cereyansız bir odada duruşu ve bakışı ayarlamak (3 dk)",
+"steps": [
+"Mumu yak, sırtın dik ve omuzların aşağıda otur, boynunun ne yukarı ne aşağı eğildiğini kontrol et ve günün telaşını bırakarak bir dakika gözlerini kapat.",
+"Kapalı gözlerle sola, sağa ve daire şeklinde birkaç yumuşak hareket yap, sonra serbestçe göz kırp, gözlerin yüzeyini nemlendir.",
+"Yumuşak, odaksız bir bakışı şamdanın tabanına indir, alevin durgun olduğunu kontrol et ve sakin burun nefesine yerleş."
+]
+},
+{
+"title": "Aşama 2 — ilk döngü: aleve sakin bir bakış ve ilk ardıl görüntü (6 dk)",
+"steps": [
+"Yaklaşık iki buçuk dakika alevin fitil ucunun hemen üstündeki orta, en düzgün ve parlak kısmına sakince bak: gözlerini iri açma, kaşlarını çatma ve gözlerin kurursa göz kapaklarının arada bir yumuşakça kapanmasına izin ver, ama bakışını yana kaydırma.",
+"Odanın kenarlarının hafifçe karardığını ve sakinleştiğini, bakış hattının ise sıcak ateş dilinde dinlenmeye geldiğini fark et.",
+"Döngünün kalan üç buçuk dakikası için göz kapaklarını sıkmadan düzgünce indir: gözlerinin önündeki karanlıkta alevin parlak izini bul ve onu sadece dikkatinin merkezinde tut.",
+"İz yukarı, aşağı ya da yana kaymaya başlarsa göz kaslarını zorlayarak peşinden gitme — dikkatini nazikçe merkeze geri getir ve altın lekenin rengini mora, maviye ya da yeşilimsiye nasıl değiştirdiğini ve yavaş yavaş eridiğini izle."
+]
+},
+{
+"title": "Aşama 3 — ikinci döngü: alevin kalbi ve daha sabit bir iz (6 dk)",
+"steps": [
+"Göz kapaklarını nazikçe aç, gözlerinin bir iki kez serbestçe kırpmasına izin ver ve yine iki üç dakika sakin, çabasız bir bakışı alevin içindeki parlayan fitilin tam ucuna dinlendir.",
+"Alt çenenin, dilinin ve ensenin tamamen gevşek kaldığından emin ol: alnın kas çabasıyla değil, sanki ışığı sadece gözlerine alıyormuş gibi bakıyorsun.",
+"Yine üç dört dakika göz kapaklarını düzgünce kapat ve ikinci ardıl görüntüyü izle: genellikle biçimi daha net olur, merkezde daha uzun kalır ve ince, zıt bir kenarla çevrilidir.",
+"Lekenin parlaklığı sönmeye başladığında dikkatini az önce parladığı alanın tam noktasında tut, iç konuşmayı sessiz tutarak."
+]
+},
+{
+"title": "Aşama 4 — üçüncü döngü: göz kapaklarının karanlığında ışık noktasını incelikle tutmak (6 dk)",
+"steps": [
+"Son iki dakikalık dış bakış için gözlerini aç (ya da gözlerin daha erken dinlenme isterse biraz daha az): bakış düzgün ve sessiz, nefes neredeyse fark edilmez.",
+"Göz kapaklarını dört dakika indir ve üçüncü iç izi ilk parlak çakmadan en ince kalan ize kadar takip et.",
+"Renkli iz koyu kadife arka plana tamamen dağıldığında onu yeniden arama — bitirmeye geçme sinyaline kadar bu toplanmış, berrak iç sessizlikte kal."
+]
+},
+{
+"title": "Aşama 5 — sıcak avuçları göz kapaklarına koymak ve yumuşak bir çıkış (4 dk)",
+"steps": [
+"Gözlerini aniden parlak ışığa açmadan, sadece bir saniye aşağı bakarak aç ve mumu bir söndürücüyle ya da üfleyerek sakince söndür (yüzünün yakınında tüten bir fitil bırakma).",
+"Kuru avuçlarını ısınana kadar hızla birbirine sür ve kapalı gözlerinin üstüne yumuşakça kapanacak şekilde koy; avuç diplerin elmacık kemiklerinde dursun, parmakların alnında çaprazlansın ve göz kürelerine hiç baskı olmasın.",
+"İki üç dakika sakince nefes al ver; avuçlarının sıcaklığının ve tam karanlığın göz kaslarını ve görme sinirini tamamen gevşetmesine izin ver.",
+"Ellerini indir, loşlukta birkaç kez nazikçe göz kırp, bakışını odanın uzak hatlarına taşı ve ancak sonra sıradan yumuşak bir ışık yak."
+]
+}
+]
 },
 "nochnoe-bdenie": {
 "title": "Sessizlikte gece nöbeti",
-"summary": "Gece, ev ve şehir sessizleştiğinde kalkar, 20–40 dakika karanlıkta ve sessizlikte ayakta kalırsın."
+"summary": "Gece, ev ve şehir sessizleştiğinde kalkar, 20–40 dakika karanlıkta ve sessizlikte ayakta kalırsın.",
+"phases": [
+{
+"title": "Aşama 1 — uyanmak ve kalkmak (2–3 dakika)",
+"steps": [
+"Alarmla uyandın. Telefonuna bakma, ışığı yakma. Yatağın kenarına otur ve hisset: işte az önce uyuyan beden — ağır, sıcak, kalkmak istemiyor. Bu \"istemiyor\"u bir emir olarak değil, bir duyum olarak fark et. Sonra tamamen, iki ayağın üzerinde ayağa kalk. Soğuksa çorap, bir sabahlık giy. Ayakta dur ya da dik sırtla bir sandalyeye otur — ama uzanma ve arkalığa yaslanma. Ayaktasın: nöbet bu."
+]
+},
+{
+"title": "Aşama 2 — uyanık kalmak (en az 20 dakika)",
+"steps": [
+"Özel bir şey yapma — sadece uyanık kal. Beden yatağa dönmek isteyecek: bunu göğüste bir çekilme ve göz kapaklarında bir ağırlık olarak hisset. Zihin önermeye başlayacak: \"ne anlamı var\", \"uzan\", \"dünü hatırla\". Bunların hiçbiri engel değil; pratiğin tam konusu.",
+"Zinciri izle. Bir dürtünün eyleme dönüştüğü dört aşama:",
+"Bir düşünce ya da dürtü belirir (uzanmak, bırakmak, ayakta uyuyakalmak).",
+"İrade ona doğru eğilir — içeride bir şey razı olur: \"eh, belki\".",
+"İrade harekete geçmeye neredeyse hazır — beden hafifçe yatağa doğru eğilir, bir el uzanır.",
+"Eylem yapıldı — yatağa geri döndün.",
+"Görevin dürtüyü birinci ya da ikinci aşamada, hâlâ bir düşünce ve bir eğilimken, bir hareket değilken fark etmek. Onu zorla bastırmak değil, görmek: \"tam şimdi uzanmak istedim — ve bu bedenimde böyle hissettiriyor\". Görmek yeterli; onunla başka bir şey yapmaya gerek yok."
+]
+},
+{
+"title": "Aşama 3 — bitirmek ve uykuya dönmek (2–3 dakika)",
+"steps": [
+"Süre dolduğunda sakince yatağa dön ve uzan. \"Oldu mu olmadı mı\" diye kafanda tekrar oynatma. Her zamanki gibi sabaha kadar uyu."
+]
+}
+]
 },
 "den-tishiny-i-posta": {
 "title": "Sessizlik ve hafif oruç günü",
-"summary": "Bir günü, uyanıştan uykuya, sessizlik ve hafif yiyecekle geçirirsin: konuşma yok, mesaj yok, ekran kaydırma yok."
+"summary": "Bir günü, uyanıştan uykuya, sessizlik ve hafif yiyecekle geçirirsin: konuşma yok, mesaj yok, ekran kaydırma yok.",
+"phases": [
+{
+"title": "Sabah — uyanıştan öğlene (giriş, 3 dk)",
+"steps": [
+"Uyandın — tek kelime söyleme; kendine yorum bile yapma (\"tamam, kalkıyorum\" bile konuşmadır). İlk bardak suyu yavaşça iç, dilindeki soğukluğu ve nasıl aşağı indiğini hisset. Telefonunu kapma isteğini fark et — ve alma. Sabahı her zamanki gibi geçir, sadece sessizlikte: yıkanmak, çay, acelesiz işler. Her konuşma ya da yazma isteğinde — bir ara ve bu isteğin bedende nerede yaşadığına dikkat (boğazda bir sıkışma, çoktan uzanan bir el)."
+]
+},
+{
+"title": "Gündüz — öğleden akşama (sessizliğin çekirdeği, 20 dk)",
+"steps": [
+"Günün ortasında bir öğün. Telefonsuz, kitapsız, sessiz ye — sadece sen ve yemek. Her lokmayı çiğne, tadı fark et: hafif bir oructa basit bir lapa bile beklenmedik şekilde canlı gelir. Yemekten sonra — akşama kadar hiçbir şey, otomatik atıştırma yok.",
+"Resmî yirmi dakika (günün çekirdeği). Yirmi dakika otur: sırt dik, gözler kapalı ya da yarı açık, dikkat nefeste. Düşünceler ve konuşma istekleri gelecek — onları fark et ve nefese dön. Aylardır çalıştığın aynı beceri, sadece bugün etrafın daha sessiz.",
+"Bir yürüyüş. Kulaklıksız, yavaş yürü. Gerçekte ne duyulduğunu dinle: adımlar, rüzgâr, kuşlar, nefes. Konuşma, yazma ya da telefona bakma isteği — bir ara; ona bir dalga gibi bak, geçip gitsin."
+]
+},
+{
+"title": "Akşam — akşamdan uykuya (yazmak ve çıkış, 5 dk)",
+"steps": [
+"Hafif bir öğün — meyve, ekmek, çay. Uyumadan önce gün hakkında birkaç satır yaz (yazmak \"konuşma\" değil; serbest): seni ne şaşırttı, ne zaman en zordu, hangi sesi hatırlıyorsun. Her zamanki gibi uyu — bu gün uykusuz kalmakla ilgili değil.",
+"Gün boyu asıl şeyi hatırla: kendini kötü hissedersen — ye, iç, konuş. Bu bir çöküş değil, normal."
+]
+}
+]
 },
 "predelnoe-zatihanie-vospriyatiya": {
 "title": "Algının son derece dinginleşmesi (ince dayanaklar)",
-"summary": "Dikkat sessiz bir toplanmışlıkta uzun süre dinlenebildiğinde, giderek daha ince dayanaklara geçersin."
+"summary": "Dikkat sessiz bir toplanmışlıkta uzun süre dinlenebildiğinde, giderek daha ince dayanaklara geçersin.",
+"phases": [
+{
+"title": "Aşama 1 — sabit bir düzgünlük ve çıkış zamanı için niyet (4 dk)",
+"steps": [
+"Gözlerini kapat, bedenin ağırlığının desteğe gitmesine izin ver ve dikkatini derinliğini kontrol etmeden sakin nefeste topla.",
+"İç konuşmanın, alışın ve verişin neredeyse ağırlıksız gittiği ve bedenin tek, sabit bir hat gibi hissettiği sessiz, düzgün bir sükûnete yerleşmesine izin ver.",
+"Niyeti kendine bir kez daha sessizce onayla: ses sinyalinde çıkış düzgün, dikkatli ve berrak olacak."
+]
+},
+{
+"title": "Aşama 2 — birinci ince çapa: sınırsız açık alan (6 dk)",
+"steps": [
+"Derinin hatlarını ve odanın duvarlarını hissetmenin, \"içeri ve dışarıyı\" ayırmak için ince bir çaba gerektirdiğini fark et.",
+"Dikkati bedenin sınırlarından nazikçe çek ve alanın açık hacminin kendisine taşı — sakin, şeffaf ve hiçbir yönde hiçbir kenarla karşılaşmayan.",
+"Uzayın ya da karanlık bir salonun görsel bir resmi belirirse resmi de bırak — basit, sınırsız genişlikle kal."
+]
+},
+{
+"title": "Aşama 3 — ikinci ince çapa: bilmenin alanının kendisi (6 dk)",
+"steps": [
+"Basit gerçeği fark et: sınırsız alan şu an biliniyor ve dikkat alanında mevcut.",
+"Alanın \"genişliğine\" ilgiyi bırak ve çapayı şeffaf bilmenin kendisine taşı — bu alanın açık olduğu sessiz berraklığa.",
+"Bilinç hakkında kelimelerle düşünme; sadece bilmenin düzgün, renksiz varlığında dinlen."
+]
+},
+{
+"title": "Aşama 4 — üçüncü ince çapa: belirgin nesnelerin yokluğu (6 dk)",
+"steps": [
+"\"Geniş bilme alanına\" yaslanmanın bile hâlâ hafif bir doluluk ve ince bir tutma gerginliği taşıdığını fark et.",
+"Dikkatini ayrı şeylerin, biçimlerin ve olayların sakin yokluğuna taşı — bu alanda hiçbir şey öne çıkmıyor, hiçbir şeyin yakalanması gerekmiyor.",
+"Zihnin, hiçbir şeye tutunmaya gerek olmayan bu ağırlıksız meşguliyetsizlik sessizliğinde dinlenmesine izin ver."
+]
+},
+{
+"title": "Aşama 5 — dördüncü eşik: ayırt etmenin en ince sessizleşmesi (4 dk)",
+"steps": [
+"\"Nesnelerin yokluğu\" etiketini bile bırak: hâle sessizlik, boşluk ya da pratik deme.",
+"Dikkatini en sessiz eşikte bırak; aktif adlandırmanın sustuğu ama uykulu bir boşluğun da olmadığı yerde — iradenin en ufak itişi olmadan son derece ince, zar zor ayırt edilen bir sakinlik.",
+"Tam, sessiz bir hareketsizliğin doğal bir arası belirirse onu \"şu an neredeyim\" düşüncesiyle kontrol etme — sinyale kadar kendiliğinden sürdüğü kadar sürsün."
+]
+},
+{
+"title": "Aşama 6 — nefese, ağırlığa ve odaya düzgün bir dönüş (4 dk)",
+"steps": [
+"İlk yumuşak sinyalde gözlerini birden açma ya da fırlama: önce en basit hissin dönüşünü fark et, \"buradayım, beden nefes alıyor\".",
+"Leğeninin minderdeki ya da sandalyedeki ağırlığını, ayaklarının altındaki zeminin sağlamlığını, battaniyenin altındaki sıcaklığı ve alışta kaburgalarının hareketini hisset.",
+"El ve ayak parmaklarını yavaşça oynat, avuçlarını birbirine sür, gözlerini yere doğru aç, bakışının ışığa alışmasına izin ver ve odaya sakince bak."
+]
+}
+]
 },
 "pyat-sloev-vnimaniya-lyozha": {
 "title": "Uzanarak özdeşleşmeyi bırakmak: deneyimin beş katmanı",
-"summary": "Tam bir hareketsizlik içinde uzanarak dikkati deneyimin art arda gelen beş katmanından geçirirsin."
+"summary": "Tam bir hareketsizlik içinde uzanarak dikkati deneyimin art arda gelen beş katmanından geçirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — hareketsiz uzanmak ve birinci katman: beden haritası (7 dk)",
+"steps": [
+"Gözlerini kapat, üç sakin, dolu veriş yap; ensenin, kürek kemiklerinin, leğeninin ve topuklarının tüm ağırlıklarını zemine vermesine izin ver ve çıkış sinyaline kadar uyanık bir gözlemci olarak kalmak için sakin bir niyet koy.",
+"Tek bir kas hareketi olmadan bedenin sağ tarafında sıralı bir tur başlat: sağ elin başparmağı, ikinci parmak, üçüncü, dördüncü, serçe parmak, avuç, bilek, ön kol, dirsek, omuz, sağ yan, uyluk, diz, baldır, ayak ve beş ayak parmağı.",
+"Aynı şekilde dikkat ışınını düzgünce sol kol, sol yan ve sol bacak boyunca, sonra topuklardan enseye sırt boyunca ve yüzden karına ön taraf boyunca taşı.",
+"Tüm fiziksel bedeni destek üzerinde tek, durgun bir duyum alanı olarak kavra ve fark et: beden haritası net şekilde hissediliyor, öyleyse onu fark eden tek tek kaslardan daha geniş."
+]
+},
+{
+"title": "Aşama 2 — ikinci katman: nefesin canlı dalgası (5 dk)",
+"steps": [
+"Dikkatini bedenin statik ağırlığından nefesin doğal hareketine taşı, hiçbir şeyi uzatmadan ya da eşitlemeden.",
+"Havanın kesintisiz dalgasını burun deliklerindeki serinlikten karnın ve göğsün ön yüzünün yumuşak kalkışına ve inişine kadar izle.",
+"Nefes döngülerini yirmi yediden bire geriye say: al ve ver — yirmi yedi, al ve ver — yirmi altı; sayıyı kaçırırsan sakince yine yirmi yediden başla.",
+"Bu ikinci katmanı hareketsiz bir bedendeki yaşamın kendiliğinden ritmi olarak fark et: nefes kendi kendine akıyor ve varlık ona düzgünce eşlik ediyor."
+]
+},
+{
+"title": "Aşama 3 — üçüncü katman: zıt duyum çiftleri (6 dk)",
+"steps": [
+"Dikkatini tam ağırlık niteliğinde topla: tüm bedenin kurşun gibi bir yoğunlukla dolduğunu ve mata derinden bastığını hisset, bu hisde yaklaşık bir dakika kal, sonra tamamen bırak.",
+"Zıt niteliği, ağırlıksızlığı ve hafifliği çağır — sanki gövden, kolların ve bacakların havadar olmuş ve battaniyenin kumaşına zar zor değiyormuş gibi; bunu yaşa ve yine nötrlüğe bırak.",
+"İkinci çifte geç: derinde ve nefeste canlı bir sabah serinliğini bedensel olarak hatırla, bir dakika tut, bırak, sonra güneş sinir ağında, avuçlarda ve ayaklarda yumuşak, yayılan bir sıcaklık hisset ve ardından sıcaklığı da bırak.",
+"Üçüncü katmanın ana değişimini fark et: zıt hâller bedende senin davetinle değişiyor, dikkatin alanının kendisi ise donmuyor ya da ağırlaşmıyor ve düzgün kalıyor."
+]
+},
+{
+"title": "Aşama 4 — dördüncü katman: kendiliğinden imgelerin perdesi (6 dk)",
+"steps": [
+"Kapalı gözlerinin önündeki karanlık alana sakin bir iç bakış yönelt — sanki hiçbir resim beklemeden geniş bir gece perdesine bakıyormuşsun gibi.",
+"Dinlenmenin kenarında kendiliğinden beliren her şeyi izle: ışık lekeleri, geometrik desenler, gündüz anılarının kırıntıları, rastgele yüzler ya da manzaralar.",
+"Hikâye kurma ve hoş olmayan ya da tuhaf imgeleri kovma — her karenin karanlıktan belirmesine ve tren penceresindeki bir bulut gibi kendiliğinden dağılmasına izin ver.",
+"Dördüncü katmanla özdeşleşmemeyi fark et: imgeler ve düşünceler iç perdedeki bir film, izleyici değil."
+]
+},
+{
+"title": "Aşama 5 — beşinci katman: uyanık tanık ve düzgün bir dönüş (6 dk)",
+"steps": [
+"Göz kapaklarının arkasındaki perdeye ilgiyi bile bırak ve dikkatini, tüm bu süre boyunca beden, nefes, duyumlar ve imgeler boyunca uyanık olan sessiz berraklığın kendisine çevir.",
+"Üç dakika hiçbir görevi olmayan bu basit, sözsüz varlıkta kal: hiçbir şeyin çağrılması, tutulması ya da kontrol edilmesi gerekmiyor.",
+"Ters sırayla katman katman dönüşe başla: odanın seslerini yeniden duy, karnındaki nefesin hareketini algıla, topuklarının, leğeninin ve başının sert zemindeki gerçek ağırlığını hisset.",
+"İki daha derin nefes al, el ve ayak parmaklarını nazikçe oynat, tüm bedenini gerin, yan dön ve ancak yarım dakika sonra gözlerini sakince aç."
+]
+}
+]
 },
 "zhar-i-ochischenie": {
 "title": "Isı ve arınma: bir sıcaklık seansı",
-"summary": "Bedeninin iyice ısınmasına bilerek izin verirsin; zaten tanıdığın sıcak bir küvette, saunada ya da buhar odasında."
+"summary": "Bedeninin iyice ısınmasına bilerek izin verirsin; zaten tanıdığın sıcak bir küvette, saunada ya da buhar odasında.",
+"phases": [
+{
+"title": "Aşama 1. Giriş ve ısınma (10 dk)",
+"steps": [
+"Sıcağa gir ve rahatça yerleş. Burundan nefes al, nefesin kendiliğinden yavaşlamasına ve derinleşmesine izin ver — sıcaklık nefesi kendi kendine derinleştirir; zorlama.",
+"Sıcaklığın 5–10 dakika içine işlemesine izin ver. Önce nereye konduğunu fark et: omuzlar, ense, bel, uylukların arkası. Önce deri, sonra içeri yayılan daha derin bir sıcaklık."
+]
+},
+{
+"title": "Aşama 2. Hareket ve yumuşak germe (10 dk)",
+"steps": [
+"Baştan sona ısındığını hissettiğinde — deri sıcak, ter beliriyor, kaslarda yumuşaklık — genellikle gerginlik tutan yerlerde yavaş ve yumuşakça hareket etmeye ve gerinmeye başla: başı çevirmeler ve eğmeler, omuz çevirmeleri, ayak parmaklarına doğru yavaş bir öne eğilme, yumuşak burgular, ayak bileği çevirmeleri. Amaç derin bir germe değil, ısınmış dokunun kolayca uzamasına izin vermek. Acelesiz hareket et, her germede uzun bir verişle.",
+"Her seferinde bir yerle kal. Bir nokta özellikle gergin geliyorsa ona sıcak, yumuşak bir dikkat tut, nefes al, yumuşamasına izin ver."
+]
+},
+{
+"title": "Aşama 3. Soğuma (8 dk)",
+"steps": [
+"Yeterli olduğunu hissettiğinde — ya da süre dolduğunda ya da durmak için herhangi bir işaret belirdiğinde — yavaşça çık. Yavaş yavaş soğu: bir havluya sarınıp otur ya da daha serin bir odaya geç. Alışkın değilsen ısınmış bir bedene ani soğuk atma."
+]
+},
+{
+"title": "Aşama 4. Kendine masaj ve bitirmek (7 dk)",
+"steps": [
+"Uzanarak ya da oturarak kollarını ve bacaklarını kalbe doğru uzun hareketlerle yavaşça yağla ya da masaj yap. Bu, kaynaktaki banyo sonrası masajın ta kendisi — şimdi sadece kendine nazik bir dokunuş.",
+"Küçük yudumlarla ılık su iç. Kalkmadan önce birkaç dakika uzan ya da otur."
+]
+}
+]
 },
 "chas-polnoj-temnoty": {
 "title": "Tam karanlık ve sessizlikte bir saat",
-"summary": "Tamamen karartılmış, sessiz bir odada gözlerin açık, tam altmış dakika uyanık geçirirsin."
+"summary": "Tamamen karartılmış, sessiz bir odada gözlerin açık, tam altmış dakika uyanık geçirirsin.",
+"phases": [
+{
+"title": "Aşama 1 — karanlığa girmek ve duyusal uyum (10 dk)",
+"steps": [
+"Sağlam otur, omurganı dikleştir, avuçlarını uyluklarına koy, son ışık kaynağını söndür ve gözlerini sakince açık bırak; göz kapaklarının doğal ve seyrek kırpmasına izin ver.",
+"İlk dakikalarda sadece günün ataletinin yatıştığını dinle: ayaklarının ya da leğeninin destekle temasını, burun deliklerindeki havanın serinliğini ve az önce kapattığın lambadan kalan ışık lekelerinin yavaş yavaş sönmesini fark et.",
+"Karanlıkta bir şey seçmeye çalışma: göz merceğinin odaklanma gerginliğini bırak, sanki orta, sonsuz bir uzaklıkta dipsiz bir gece göğüne bakıyormuşsun gibi."
+]
+},
+{
+"title": "Aşama 2 — retinanın görsel gürültüsünü ve zihnin imgelerini izlemek (30 dk)",
+"steps": [
+"Gözlerini açık ve gevşek tut; önündeki alanın mutlak siyah değil, canlı karanlık bir arka planla (retinanın \"kendi gri ışığı\") dolu olduğunu fark et — ince bir dalgalanma, sisli dalgalar ya da minik kıvılcımlar.",
+"Görme korteksinin bu dalgalanmada alışkanlıkla duvarların, kendi ellerinin, hareket eden gölgelerin ya da hafızadan geçici resimlerin hatlarını tahmin etmeye nasıl çalıştığını fark et.",
+"Grenli karanlıktan her bir imge oluştuğunda tamamlama mekanizmasının kendisini sakince tanı: resmi bastırma ve onu gözlerinle izleme — onun içinden bak, birkaç saniye içinde kendiliğinden düzgün karanlık arka plana geri dağılacak.",
+"Gözlerin istemeden kapandıysa ya da başın uyuklamaya düşmeye başlarsa alışta başının tepesini nazikçe kaldır ve alnında çaba olmadan göz kapaklarını yeniden aç."
+]
+},
+{
+"title": "Aşama 3 — hatlara yaslanmadan açık dinlenme (15 dk)",
+"steps": [
+"Görme alanının ince dalgalanmasını bile izlemeyi bırak ve dikkatini karanlığın ve sessizliğin tüm hacmine birden genişlet — önde, yanlarda ve arkanda.",
+"Alışılmadık bir bedensel his fark et: görünür duvarlar olmadan \"bedenin içi\" ile \"dışarıda, odada\" arasındaki sınır yumuşar ve iç sözlü yorumcunun yakıtı biter ve belirgin şekilde sessizleşir.",
+"Bu basit, uyanık varlıkta dinlen; işler belirsiz geldiğinde avuçlarının canlı sıcaklığına ve karnındaki nefesin sessiz hareketine yaslan."
+]
+},
+{
+"title": "Aşama 4 — yumuşak ışığa düzgün bir çıkış (5 dk)",
+"steps": [
+"Ana bölümün bitiş sinyalini duyduğunda (ya da saatin bitmesine beş dakika kala) önce göz kapaklarını nazikçe kapat, derin bir nefes al ve avuçlarını belirgin şekilde ısınana kadar birbirine sür.",
+"Avuçlarının sıcak kaselerini göz kürelerine bastırmadan kapalı gözlerinin üstüne koy, ayak parmaklarını oynat, omuzlarını ve boynunu düzgünce gevşet, bedenin sağlam hissini geri getir.",
+"Avuçlarını orada ya da gözlerini kapalı tutarak, yüzünden uzakta en loş sıcak ışığı yak; ancak bir dakika sonra göz kapaklarını alacakaranlıkta yavaşça aç, göz bebeklerinin sakince daralmasına izin ver ve ancak sonra sıradan aydınlatmaya dön."
+]
+}
+]
 }
 },
 "programs": {
