@@ -199,41 +199,44 @@
       return mem[key] ?? null;
     }
 
-    function cloudRawGet(key) {
-      if (!hasCloud) return Promise.resolve(null);
+    // Telegram answers each CloudStorage call over the bridge (hundreds of ms on phones, sometimes never):
+    // no call may hold the app, so every one has a deadline, and writes go to the cloud behind the scenes.
+    const CLOUD_TIMEOUT_MS = 2500;
+    const CLOUD_LOST = { lost: true };
+    function withDeadline(start, fallback) {
       return new Promise((resolve) => {
-        try {
-          tg.CloudStorage.getItem(key, (err, val) => {
-            if (err) resolve(null);
-            else resolve(val || null);
-          });
-        } catch (_) {
-          resolve(null);
-        }
+        let done = false;
+        const fin = (v) => { if (!done) { done = true; clearTimeout(timer); resolve(v); } };
+        const timer = setTimeout(() => fin(fallback), CLOUD_TIMEOUT_MS);
+        try { start(fin); } catch (_) { fin(fallback); }
       });
     }
-
-    function rawSet(key, value) {
-      const str = String(value);
+    function cloudRawGet(key) {
+      if (!hasCloud) return Promise.resolve(null);
+      return withDeadline((fin) => tg.CloudStorage.getItem(key, (err, val) => fin(err ? CLOUD_LOST : val || null)), CLOUD_LOST);
+    }
+    function cloudRawSet(key, str) {
+      return withDeadline((fin) => tg.CloudStorage.setItem(key, str, () => fin(true)), false);
+    }
+    function cloudRawRemove(key) {
+      if (typeof tg.CloudStorage.removeItem !== "function") return Promise.resolve(true);
+      return withDeadline((fin) => tg.CloudStorage.removeItem(key, () => fin(true)), false);
+    }
+    // one write at a time, in order; a newer value of the same key replaces one still waiting
+    let cloudQ = Promise.resolve();
+    const cloudVer = Object.create(null);
+    function cloudWriteBehind(key, job) {
+      const v = (cloudVer[key] = (cloudVer[key] || 0) + 1);
+      cloudQ = cloudQ.then(() => (cloudVer[key] === v ? job() : null)).catch(() => {});
+      return cloudQ;
+    }
+    function localRawSet(key, str) {
       if (localStore) {
         try {
           localStore.setItem(key, str);
         } catch (_) {}
       }
       mem[key] = str;
-      if (hasCloud) {
-        if (utf8ByteLength(str) > 4096) {
-          return Promise.resolve(false);
-        }
-        return new Promise((resolve) => {
-          try {
-            tg.CloudStorage.setItem(key, str, () => resolve(true));
-          } catch (_) {
-            resolve(false);
-          }
-        });
-      }
-      return Promise.resolve(true);
     }
 
     function rawRemove(key) {
@@ -243,15 +246,7 @@
         } catch (_) {}
       }
       delete mem[key];
-      if (hasCloud && typeof tg.CloudStorage.removeItem === "function") {
-        return new Promise((resolve) => {
-          try {
-            tg.CloudStorage.removeItem(key, () => resolve(true));
-          } catch (_) {
-            resolve(false);
-          }
-        });
-      }
+      if (hasCloud) cloudWriteBehind(`rm:${key}`, () => cloudRawRemove(key));
       return Promise.resolve(true);
     }
 
@@ -280,31 +275,60 @@
       }
     }
 
-    async function getJson(key, fallback, mergeFn) {
-      const localVal = await readJsonFrom((k) => Promise.resolve(localRawGet(k)), key, null);
-      if (!hasCloud) {
-        return localVal !== null ? localVal : fallback;
-      }
-      const cloudVal = await readJsonFrom(cloudRawGet, key, null);
-      if (localVal === null && cloudVal === null) return fallback;
-      if (typeof mergeFn === "function") {
-        return mergeFn(localVal, cloudVal);
-      }
-      return localVal !== null ? localVal : cloudVal;
-    }
-
-    async function setJson(key, obj) {
-      const serialized = JSON.stringify(obj);
-      const chunks = splitUtf8Chunks(serialized, CHUNK_UTF8_LIMIT);
+    function writeLocalJson(key, chunks) {
       if (chunks.length === 1) {
-        await rawSet(`${key}__n`, "0");
-        await rawSet(key, chunks[0]);
+        localRawSet(`${key}__n`, "0");
+        localRawSet(key, chunks[0]);
         return;
       }
-      for (let i = 0; i < chunks.length; i += 1) {
-        await rawSet(`${key}__${i}`, chunks[i]);
+      chunks.forEach((c, i) => localRawSet(`${key}__${i}`, c));
+      localRawSet(`${key}__n`, String(chunks.length));
+    }
+
+    // the cloud copy is merged in once per launch; from then on the local copy is the live one
+    const synced = Object.create(null);
+    let cloudDownUntil = 0; // a cloud that stopped answering is left alone for a while
+    async function getJson(key, fallback, mergeFn) {
+      const localVal = await readJsonFrom((k) => Promise.resolve(localRawGet(k)), key, null);
+      if (!hasCloud || synced[key] || Date.now() < cloudDownUntil) {
+        return localVal !== null ? localVal : fallback;
       }
-      await rawSet(`${key}__n`, String(chunks.length));
+      let lost = false;
+      const cloudVal = await readJsonFrom(async (k) => {
+        if (lost) return null;
+        const v = await cloudRawGet(k);
+        if (v === CLOUD_LOST) { lost = true; return null; }
+        return v;
+      }, key, null);
+      // a cloud that did not answer is not "empty": it is asked again next time and never overwritten meanwhile
+      if (!lost) synced[key] = true;
+      else cloudDownUntil = Date.now() + 30000;
+      if (localVal === null && cloudVal === null) return fallback;
+      if (lost) return localVal !== null ? localVal : cloudVal !== null ? cloudVal : fallback;
+      const val = typeof mergeFn === "function" ? mergeFn(localVal, cloudVal) : localVal !== null ? localVal : cloudVal;
+      try {
+        writeLocalJson(key, splitUtf8Chunks(JSON.stringify(val), CHUNK_UTF8_LIMIT));
+      } catch (_) {}
+      return val;
+    }
+
+    // local storage now, the cloud behind the scenes (the caller never waits for Telegram)
+    async function setJson(key, obj) {
+      const chunks = splitUtf8Chunks(JSON.stringify(obj), CHUNK_UTF8_LIMIT);
+      writeLocalJson(key, chunks);
+      if (!hasCloud || !synced[key]) return;
+      if (chunks.some((c) => utf8ByteLength(c) > 4096)) return;
+      cloudWriteBehind(key, async () => {
+        if (chunks.length === 1) {
+          await cloudRawSet(`${key}__n`, "0");
+          await cloudRawSet(key, chunks[0]);
+          return;
+        }
+        for (let i = 0; i < chunks.length; i += 1) {
+          await cloudRawSet(`${key}__${i}`, chunks[i]);
+        }
+        await cloudRawSet(`${key}__n`, String(chunks.length));
+      });
     }
 
     async function removeJson(key) {
