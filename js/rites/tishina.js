@@ -13,6 +13,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const S = {
     ru: {
+      rvQ: ["Что на этой неделе было хорошим?", "Что далось трудно?", "Чему ты научился?", "Что берёшь с собой в следующую неделю?"], rvPh: "пиши здесь — можно пару слов", rvNext: "дальше", rvSaved: "Неделя записана.", rvKeep: "Ответы остались только на этом телефоне.",
       kicker: "Тишина", open1: "Ничего не нужно делать.", open2: "Просто вода и твоё дыхание.",
       drift: "Унесло мыслью — коснись воды и вернись.", eyes: "Можно закрыть глаза. Колокольчик позовёт.",
       silent: "тишина",
@@ -24,6 +25,7 @@
       done: "Готово", over: "Время вышло — можно остаться столько, сколько хочется.",
     },
     en: {
+      rvQ: ["What was good this week?", "What was hard?", "What did you learn?", "What do you carry into next week?"], rvPh: "write here — a few words are enough", rvNext: "next", rvSaved: "The week is written down.", rvKeep: "Your answers stay on this device only.",
       kicker: "Silence", open1: "Nothing needs to be done.", open2: "Just the water and your breath.",
       drift: "Carried off by a thought? Touch the water and come back.", eyes: "You can close your eyes. A bell will call you.",
       silent: "silence",
@@ -35,6 +37,7 @@
       done: "Done", over: "Time is up — stay as long as you like.",
     },
     uk: {
+      rvQ: ["Що цього тижня було добрим?", "Що далося важко?", "Чого ти навчився?", "Що береш із собою в наступний тиждень?"], rvPh: "пиши тут — можна кілька слів", rvNext: "далі", rvSaved: "Тиждень записано.", rvKeep: "Відповіді лишилися тільки на цьому пристрої.",
       kicker: "Тиша", open1: "Нічого не треба робити.", open2: "Лише вода і твій подих.",
       drift: "Віднесло думкою — торкнися води й повернись.", eyes: "Можна заплющити очі. Дзвіночок покличе.",
       silent: "тиша", intentQ: "Яким ти хочеш бути сьогодні?", intentPick: "Торкнися слова, що відгукується.",
@@ -45,6 +48,7 @@
       done: "Готово", over: "Час минув — можна лишитися, скільки хочеться.",
     },
     es: {
+      rvQ: ["¿Qué fue bueno esta semana?", "¿Qué fue difícil?", "¿Qué aprendiste?", "¿Qué llevas a la próxima semana?"], rvPh: "escribe aquí, bastan unas palabras", rvNext: "sigue", rvSaved: "La semana quedó escrita.", rvKeep: "Tus respuestas se quedan solo en este dispositivo.",
       kicker: "Silencio", open1: "No hace falta hacer nada.", open2: "Solo el agua y tu respiración.",
       drift: "¿Te llevó un pensamiento? Toca el agua y vuelve.", eyes: "Puedes cerrar los ojos. Una campana te llamará.",
       silent: "silencio", intentQ: "¿Cómo quieres estar hoy?", intentPick: "Toca la palabra que resuena.",
@@ -55,6 +59,7 @@
       done: "Listo", over: "Se acabó el tiempo; quédate cuanto quieras.",
     },
     fr: {
+      rvQ: ["Qu’est-ce qui a été bon cette semaine ?", "Qu’est-ce qui a été difficile ?", "Qu’as-tu appris ?", "Qu’emportes-tu dans la semaine prochaine ?"], rvPh: "écris ici — quelques mots suffisent", rvNext: "suite", rvSaved: "La semaine est écrite.", rvKeep: "Tes réponses restent seulement sur cet appareil.",
       kicker: "Silence", open1: "Rien à faire.", open2: "Juste l'eau et ta respiration.",
       drift: "Emporté par une pensée ? Touche l'eau et reviens.", eyes: "Tu peux fermer les yeux. Une cloche t'appellera.",
       silent: "silence", intentQ: "Comment veux-tu être aujourd'hui ?", intentPick: "Touche le mot qui résonne.",
@@ -65,6 +70,7 @@
       done: "Terminé", over: "Le temps est écoulé — reste autant que tu veux.",
     },
     de: {
+      rvQ: ["Was war gut in dieser Woche?", "Was war schwer?", "Was hast du gelernt?", "Was nimmst du mit in die nächste Woche?"], rvPh: "schreib hier – ein paar Worte genügen", rvNext: "weiter", rvSaved: "Die Woche ist aufgeschrieben.", rvKeep: "Deine Antworten bleiben nur auf diesem Gerät.",
       kicker: "Stille", open1: "Nichts ist zu tun.", open2: "Nur das Wasser und dein Atem.",
       drift: "Von einem Gedanken fortgetragen? Berühre das Wasser und komm zurück.", eyes: "Du kannst die Augen schließen. Eine Glocke ruft dich.",
       silent: "Stille", intentQ: "Wie möchtest du heute sein?", intentPick: "Berühre das Wort, das anklingt.",
@@ -75,6 +81,7 @@
       done: "Fertig", over: "Die Zeit ist um — bleib, so lange du magst.",
     },
     th: {
+      rvQ: ["สัปดาห์นี้มีอะไรดีบ้าง?", "อะไรที่ยาก?", "ได้เรียนรู้อะไร?", "จะพาอะไรไปสู่สัปดาห์หน้า?"], rvPh: "เขียนตรงนี้ แค่ไม่กี่คำก็พอ", rvNext: "ต่อไป", rvSaved: "บันทึกสัปดาห์นี้แล้ว", rvKeep: "คำตอบอยู่บนเครื่องนี้เท่านั้น",
       kicker: "ความเงียบ", open1: "ไม่ต้องทำอะไร", open2: "มีแค่น้ำและลมหายใจของคุณ",
       drift: "ความคิดพาไปไกล? แตะน้ำแล้วกลับมา", eyes: "หลับตาได้ เสียงระฆังจะเรียกคุณ",
       silent: "เงียบ", intentQ: "วันนี้อยากเป็นแบบไหน?", intentPick: "แตะคำที่ใช่สำหรับคุณ",
@@ -85,6 +92,7 @@
       done: "เสร็จ", over: "หมดเวลาแล้ว อยู่ต่อได้ตามใจ",
     },
     vi: {
+      rvQ: ["Tuần này có điều gì tốt đẹp?", "Điều gì khó khăn?", "Bạn đã học được gì?", "Bạn mang gì sang tuần tới?"], rvPh: "viết ở đây — vài chữ là đủ", rvNext: "tiếp", rvSaved: "Tuần này đã được ghi lại.", rvKeep: "Câu trả lời chỉ ở trên thiết bị này.",
       kicker: "Tĩnh lặng", open1: "Không cần làm gì cả.", open2: "Chỉ có mặt nước và hơi thở.",
       drift: "Bị suy nghĩ cuốn đi? Chạm vào nước và quay về.", eyes: "Bạn có thể nhắm mắt. Tiếng chuông sẽ gọi.",
       silent: "tĩnh lặng", intentQ: "Hôm nay bạn muốn là người thế nào?", intentPick: "Chạm vào từ khiến bạn rung động.",
@@ -100,6 +108,7 @@
     const s = String(title || "").toLowerCase();
     if (/намерен|intention/.test(s)) return "intent";
     if (/отпуска|let go/.test(s)) return "letgo";
+    if (/ревизи|review/.test(s)) return "review";
     if (/^«?тишина|^silence/.test(s)) return /закрыт|closed/.test(s) ? "eyes" : "silence";
     return null;
   }
@@ -113,8 +122,9 @@
     let total = Math.max(60, ctx.stepSec || 180);
     try { const d = Number(localStorage.getItem("dsm_tishina_demo")); if (d > 0) total = d; } catch (_) {} // short run for recording
     // the last part of the step is the question; plain silence is silence all the way
-    const askAt = variant === "intent" || variant === "letgo" ? Math.max(Math.min(30, total * 0.4), total - Math.min(75, total * 0.42)) : Infinity;
+    const askAt = variant === "review" ? 7.5 : variant === "intent" || variant === "letgo" ? Math.max(Math.min(30, total * 0.4), total - Math.min(75, total * 0.42)) : Infinity;
     let alive = true, ended = false, e = 0, phase = "open", picked = null, lets = 0, returns = 0;
+    const answers = [];
     const offs = [];
     const chop0 = W.params && typeof W.params.chopT === "number" ? W.params.chopT : 0.6;
     const later = (sec, fn) => { const id = setTimeout(() => { if (alive) fn(); }, sec * 1000); offs.push(() => clearTimeout(id)); };
@@ -178,7 +188,7 @@
     offs.push(() => W.offFrame(loop));
 
     /* ---------- touching the water = returning (and, at the end, letting go) */
-    const skip = (ev) => ev.target && ev.target.closest && ev.target.closest(".whm-top, .run-foot, .stone, button, a, .ti-w");
+    const skip = (ev) => ev.target && ev.target.closest && ev.target.closest(".whm-top, .run-foot, .stone, button, a, .ti-w, .ti-write, textarea");
     const onDown = (ev) => {
       if (!alive || skip(ev)) return;
       if (phase === "letgo" || phase === "after-letgo") { setLight(ev.clientX, ev.clientY); return; }
@@ -225,6 +235,7 @@
       bell(variant === "intent" ? 594 : 440);
       SN.haptic("light");
       surface(ui.hint, "");
+      if (variant === "review") return startReview();
       if (variant === "intent") {
         surface(ui.word, L.intentQ);
         later(1.8, () => surface(ui.hint, L.intentPick));
@@ -299,6 +310,61 @@
       }
       ctx.track("letgo_set", { n: lets });
     }
+    /* ---------- the week's review: questions rise from the water, the words you write sink into it */
+    function startReview() {
+      phase = "review";
+      surface(ui.word, "");
+      surface(ui.hint, "");
+      const w = document.createElement("div");
+      w.className = "ti-write";
+      w.innerHTML = `<div class="ti-q"></div><textarea rows="3" maxlength="600" spellcheck="true" placeholder="${esc(L.rvPh)}"></textarea><button type="button" class="ti-next">${esc(L.rvNext)} ↵</button>`;
+      scr.appendChild(w);
+      const q = w.querySelector(".ti-q"), ta = w.querySelector("textarea"), nx = w.querySelector(".ti-next");
+      let k = 0;
+      const show = () => { surface(q, L.rvQ[k]); ta.value = ""; setTimeout(() => { if (alive && document.activeElement !== ta) try { ta.focus({ preventScroll: true }); } catch (_) {} }, 700); };
+      const next = () => {
+        if (!alive || phase !== "review") return;
+        const v = ta.value.trim();
+        answers.push(v);
+        if (v) {
+          // the written line sinks into the water and leaves a ring
+          const r = ta.getBoundingClientRect();
+          const d = document.createElement("div");
+          d.className = "ti-sink";
+          d.textContent = v.length > 90 ? v.slice(0, 88) + "…" : v;
+          d.style.left = `${r.left + r.width / 2}px`;
+          d.style.top = `${r.top + 8}px`;
+          document.body.appendChild(d);
+          const hy = W.horizonY();
+          const dy = Math.max(60, hy + 60 - r.top);
+          d.animate([{ opacity: 1, transform: "translate(-50%, 0)", filter: "blur(0)" }, { opacity: 0, transform: `translate(-50%, ${dy}px) scale(.8)`, filter: "blur(5px)" }], { duration: 1800, easing: "cubic-bezier(.4,.1,.6,1)", fill: "forwards" }).onfinish = () => d.remove();
+          offs.push(() => d.remove());
+          later(1.4, () => rippleAt(innerWidth / 2, hy + 60, 0.9));
+          if (window.DSMTouch && window.DSMTouch.tap) later(1.4, () => window.DSMTouch.tap("water", { size: 0.5 }));
+        }
+        SN.haptic("light");
+        k += 1;
+        if (k < L.rvQ.length) return show();
+        // the week is written: kept only on this device
+        try {
+          const ls = JSON.parse(localStorage.getItem("dsm_review_v1") || "[]");
+          ls.push({ ts: Date.now(), a: answers.slice() });
+          localStorage.setItem("dsm_review_v1", JSON.stringify(ls.slice(-52)));
+        } catch (_) {}
+        ctx.track("review_done", { filled: answers.filter(Boolean).length });
+        phase = "after";
+        try { ta.blur(); } catch (_) {}
+        w.animate([{ opacity: 1 }, { opacity: 0, filter: "blur(6px)" }], { duration: 700, fill: "forwards" }).onfinish = () => w.remove();
+        bell(594, 0.03);
+        later(0.8, () => { surface(ui.word, L.rvSaved); surface(ui.hint, L.rvKeep); });
+        later(2, offerDone);
+      };
+      nx.addEventListener("click", next);
+      ta.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); next(); } });
+      offs.push(() => w.remove());
+      show();
+    }
+
     let doneShown = false;
     function offerDone() {
       if (doneShown || !alive) return;
@@ -332,7 +398,7 @@
       if (ended) return;
       ended = true;
       cleanup();
-      ctx.finish(Boolean(completed) && (variant === "silence" || variant === "eyes" || picked || lets > 0 || e >= total));
+      ctx.finish(Boolean(completed) && (variant === "silence" || variant === "eyes" || picked || lets > 0 || answers.some(Boolean) || e >= total));
     }
     return { destroy: cleanup };
   });
