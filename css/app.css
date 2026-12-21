@@ -4,7 +4,7 @@
   --ink: #f4f8fb;
   --ink-soft: rgba(244, 248, 251, 0.78);
   --ink-faint: rgba(244, 248, 251, 0.52);
-  --shadow-text: 0 1px 2px rgba(0, 10, 20, 0.35), 0 0 22px rgba(0, 10, 25, 0.25);
+  --shadow-text: 0 1px 2px rgba(0, 10, 20, 0.42), 0 0 7px rgba(0, 10, 25, 0.3), 0 0 22px rgba(0, 10, 25, 0.34);
   --mist: rgba(12, 22, 34, 0.26);
   --mist-edge: rgba(255, 255, 255, 0.16);
   --accent: #ffe2b0;
@@ -80,6 +80,25 @@ html[data-blackout="true"] #eyes-veil { opacity: 0.94; pointer-events: auto; }
   -webkit-backdrop-filter: blur(18px) saturate(1.25);
   backdrop-filter: blur(18px) saturate(1.25);
   box-shadow: 0 10px 40px rgba(0, 10, 20, 0.12);
+}
+/* v5.4: no framed windows in the world. A panel is a patch of mist: no edge, no shadow, it thins out
+   into the air over its own padding (the words inside stay whole; scrolled lines fade at the rim). */
+@supports ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) {
+  .glass {
+    border-color: transparent; box-shadow: none; border-radius: 0;
+    --feather: 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent), linear-gradient(180deg, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent), linear-gradient(180deg, transparent, #000 var(--feather), #000 calc(100% - var(--feather)), transparent);
+    mask-composite: intersect;
+    text-shadow: var(--shadow-text);
+  }
+  .list.glass { padding-top: 14px; padding-bottom: 14px; }
+  .list.glass .li { border-bottom-color: transparent; background: linear-gradient(90deg, transparent, var(--mist-edge), transparent) bottom / 100% 1px no-repeat; }
+  .list.glass .li:last-child { background: none; }
+  .list.glass .opt { border-bottom-color: transparent; background: linear-gradient(90deg, transparent, var(--mist-edge), transparent) bottom / 100% 1px no-repeat; }
+  .list.glass .opt:last-child { background: none; }
+  .wave-box.glass { padding: 16px; }
 }
 
 /* ---------------- stones ---------------- */
@@ -567,7 +586,7 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
 .between .bt-air .h-air { margin-top: 6px; }
 .between .bt-lead { margin: 12px auto 0; max-width: 22em; text-align: center; }
 .between .bt-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding-bottom: 8px; pointer-events: none; }
-.between .bt-walk { min-height: 1.3em; text-align: center; max-width: 22em; font-size: 13.5px; text-shadow: var(--shadow-text); }
+.between .bt-walk { min-height: 1.3em; text-align: center; max-width: 22em; margin: 14px auto 0; font-size: 13.5px; text-shadow: var(--shadow-text); }
 .between .bt-stop { pointer-events: auto; padding: 10px 16px; font-size: 13px; opacity: .8; text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 4px; }
 .between .ps.cur i { animation: psBreath 4.2s ease-in-out infinite; }
 @keyframes psBreath { 0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 230, 180, .45)); } 50% { filter: drop-shadow(0 0 22px rgba(255, 230, 180, .9)); } }
