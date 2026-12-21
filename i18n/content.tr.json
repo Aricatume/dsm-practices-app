@@ -1,0 +1,948 @@
+{
+"practices": {
+"fiziologicheskij-vzdoh": {
+"title": "Fizyolojik iç çekiş",
+"summary": "Gerginliği düşürmenin en hızlı yolu. Arada nefes vermeden art arda iki nefes almak akciğerleri tamamen açar, uzun ve yavaş bir nefes verme de sinir sisteminin frenine basar. Bir döngü bir dakikadan kısa sürer: stresin geldiği anda yapabilirsin."
+},
+"krest-razvyazki": {
+"title": "Bakışı dikkatten ayırmak",
+"summary": "İki kanalın adım adım ayrılması: gözlerin hareketi ve dikkatin ışını. Dikkat bakıştan bağımsız hareket etmeyi öğrendiğinde iç gevezelik çabucak susar, odağı yönetmek sakin ve hassas hale gelir."
+},
+"tryaska": {
+"title": "Silkelenme",
+"summary": "Tüm bedeni güçlüce silkelemek kas gerginliğini bırakır ve biriken uyarılmayı üstünden atar; tıpkı hayvanların bir korku ya da kavgadan sonra bütün bedenleriyle silkelenmesi gibi."
+},
+"kategorii": {
+"title": "Kategoriler",
+"summary": "Çevrende belirli kategorilerden nesneler ararsın ve beyin iç senaryolardan, iç konuşmadan gerçekten önünde olana geçer. Bu gözler kapalı bir meditasyon değil: gözler açık, etrafına bakar ve somut şeyleri bir ayrıntısıyla adlandırırsın. Dışarıya yönelmiş üç dakikalık dikkat."
+},
+"nazyvanie-emocij": {
+"title": "Duyguları adlandırmak",
+"summary": "Bir duyguyu tam yerinde bir sözcükle adlandırdığında, kaygıyı ve savaş ya da kaç tepkisini tetikleyen bölge olan amigdalanın etkinliği düşer. Adı konan bir duygu seni gölgeden yönetmeyi bırakır: adsız kaldığı sürece kararları ve ruh halini çeken bir arka plan gibi çalışır. Ona bir ad ver, artık yanında kalabileceğin bir deneyime dönüşür; ne kaçarsın ne de içinde boğulursun.\n\nBu bir bastırma tekniği ya da bir duygudan «kurtulma» yolu değil. Duygunun kendisinde hiçbir şeyi değiştirmezsin, sadece onu doğru adlandırırsın; bu kadarı bile tutuşunu gevşetmeye yeter."
+},
+"kvadratnoe-dyhanie": {
+"title": "Kare nefes",
+"summary": "«Dört, dört, dört, dört» düzenli ritminde nefes alırsın: dört sayıda nefes al, dört sayı dolu tut, dört sayıda ver, dört sayı boş tut. Saymak zihni meşgul eder, yavaş ve düzenli nefes verme de sinir sisteminin sakinleştirici dalını devreye sokar. Tek bir basit hareket iki şey yapar: zihne bir çapa verir ve nefesi yavaşlatır."
+},
+"panorama": {
+"title": "Panorama",
+"summary": "Bakışını bir noktada tutarken algını görüş alanının kenarlarına kadar genişletirsin. Dikkat tüm alanı doldurur ve iç monolog kendiliğinden susar."
+},
+"lokalizaciya-zvuka": {
+"title": "Sesin yerini bulmak",
+"summary": "Dikkatini sessiz bir ses kaynağında tutarsın. Bu, bakışı sabitlemenin işitsel ikizidir: göz karşısına çıkan her şeye atlamamayı öğrendiği gibi, kulak da her sese yapışmamayı ve seçtiği tek sesi tutmayı öğrenir. Özel haller yok: sadece dikkatin nereye gittiğini fark et ve geri getir."
+},
+"dyhanie-4-7-8": {
+"title": "4-7-8 nefesi",
+"summary": "Nefes aldıktan sonra tutma ile uzun bir nefes verme: beden için derin bir gevşeme. Uyumadan önce kapanmanın ve kaygıyı hafifletmenin klasik yolu: 4 sayıda al, 7 tut, 8 sayıda ver. Nefes verme, almanın neredeyse iki katı; sakinleştiren de bu."
+},
+"skanirovanie-tela": {
+"title": "Beden taraması",
+"summary": "Dikkati başın tepesinden ayaklara, bölge bölge indirmek. Her bölgede sadece orada ne hissedildiğini fark edersin; yargılamadan ve bir şeyi düzeltmeye çalışmadan. Topraklar, uyarılmayı düşürür ve bedeni düşündüğün gibi değil, olduğu gibi duymayı öğretir."
+},
+"gudenie": {
+"title": "Mırıldanma",
+"summary": "Nefes verirken, dudaklar kapalı, alçak bir «mmm» uzatırsın. Mırıltı dudaklarda, gırtlakta ve göğüste titreşir; nefes verme her tekrarda kendiliğinden uzar, çaba göstermeden, sadece titreşimle. Nefes yavaşlar, beden sakinleşir."
+},
+"holod": {
+"title": "Soğuk",
+"summary": "Yüze ya da bileklere soğuk su, bedenin içinde hazır bulunan dalış refleksini tetikler: kalp birkaç saniye yavaşlar ve nefes kendiliğinden sakinleşir. Aşırı yüklenmeyi kapatmanın en hızlı bedensel yolu: ilaç yok, uzun hazırlık yok, sadece su ve deri."
+},
+"progressivnaya-relaksaciya": {
+"title": "Aşamalı gevşeme",
+"summary": "Kas gruplarını sırayla 5–7 saniye kasar, sonra birden bırakırsın. Gerginlik ile gevşeme arasındaki zıtlık bedene nerede tuttuğunu fark etmeyi ve bırakmayı öğretir. Uygulama 8 dakika sürer, uzanarak ya da oturarak."
+},
+"5-4-3-2-1": {
+"title": "5-4-3-2-1: beş duyuyla topraklanma",
+"summary": "Beş duyu kanalıyla tutunmak dikkati içerideki fırtınadan burada ve şimdiye çeker. Panik, geri dönüşler ve istemsiz düşünceler için standart araç; içten sürüklendiğini hissettiğinde. Durumu değiştirmezsin: dikkati bedenin şu an gerçekten algıladığına geri getirirsin."
+},
+"vrashchenie-vnimaniya": {
+"title": "Dikkati döndürmek",
+"summary": "Hareketsiz bir noktaya bakarken dikkat odada bir daire çizer ve karşılaştıklarını adlandırır: duvarın rengi, pencerenin biçimi, yerdeki ışık. Gözler kıpırdamaz, sadece dikkat hareket eder. Dikkati bakıştan ayrı yönetmeyi çalıştırır; gözleri yormayan yumuşak bir sürüm."
+},
+"rasfokus": {
+"title": "Odağı bırakmak",
+"summary": "Düz ve tekdüze bir arka plana uzun süre baktığında görme korteksi alışık olduğu «tutamakları» alamaz ve görüntüyü kendisi tamamlamaya başlar: hafif bir pus, «parazit», ışık lekeleri, hareket. Bu, görme sisteminin normal etkinliğidir (Ganzfeld etkisi). Uygulama «yakalamadan bakmayı» çalıştırır: bakışı yumuşak tutmak, beliren şeyi fark etmek ve ona tutunmamak."
+},
+"pole-zvuka": {
+"title": "Ses alanı",
+"summary": "Tek tek kaynaklara takılmadan tüm ses alanını aynı anda açıkça dinlemek. Geniş dikkatin («panorama») işitsel ikizi: neyi dinleyeceğini seçmezsin, her şeyi bir bütün olarak duyarsın. İç konuşmadan çabucak çıkarır, çünkü iç ses de «kafadaki bir ses»tir ve ona ayar yapmayı bırakırsın."
+},
+"vydoh-dlinnee": {
+"title": "Verişi alıştan uzun tutmak",
+"summary": "Nefes vermenin almaktan belirgin şekilde uzun olduğu biçimde nefes alırsın: 4 sayıda al, 6–8 sayıda ver, arada duraklama yok. Bu ritim beden ve zihnin uyarılmasını nazikçe frenler, neredeyse her yerde işe yarar; ne sessizlik ne de kapalı gözler gerekir."
+},
+"zazemlenie-stopy": {
+"title": "Ayaklarla topraklanma",
+"summary": "Dikkatini ayaklara ve yere değdikleri yere taşırsın; birkaç dakikada dönüp duran düşüncelerden bedene dönersin. Dikkat dağıldığında ve «her şey kafanın içinde» olduğunda kaygı için temel bir teknik."
+},
+"blizhnij-dalnij": {
+"title": "Yakın ve uzak",
+"summary": "Sırayla yakındaki bir nesneye (20–30 cm) ve pencereden uzaktaki bir nesneye odaklanırsın. Odağın esnekliğini, gözün yakından uzağa hızla geçme yeteneğini çalıştırır ve uzun ekran işinden sonra görsel dikkati sıfırlar. Zorlamadan: görüntüyü «çekmezsin», göze netliği tamamlaması için zaman tanırsın."
+},
+"otslezhivanie": {
+"title": "Gözle takip",
+"summary": "Gözlerine yavaşça kayan bir parmağı izleyerek akıcı ve düzenli hareket etmeyi öğretirsin. Baş sabit, sadece bakış çalışır. Gözler hedefe sarsılmadan ve kaymadan eşlik ettiğinde dikkat sakin ve dengeli olur: «sakin gözün» temeli, sporcuların hassas bir vuruştan önce kullandığı huzurlu bakış."
+},
+"trataka": {
+"title": "Yumuşak bakış sabitleme",
+"summary": "Görsel dikkatin adım adım çalışılması: gözlerin hafif ısınması → sıcak bir ışık kaynağına sakin sabitleme → gözler kapalıyken ard görüntüyü tutma → geniş bir odak bırakma. Bakışın dengesini ve görsel çalışma belleğini güçlendirir."
+},
+"tri-kruga-zvuka": {
+"title": "Üç ses çemberi",
+"summary": "İşitme üç çemberle adım adım genişler: yakın (beden ve oda), orta (ev ve sokak), uzak (şehir ve doğa). Önce her çemberi ayrı dinlersin; sonunda üçünü birlikte tek bir alan olarak tutarsın. Dikkatin ölçeğini değiştirmeyi ve tek tek sesleri değil tüm arka planı duymayı çalıştırır."
+},
+"serijnye-semyorki": {
+"title": "Yedişer yedişer çıkarma",
+"summary": "Art arda zihinden çıkarma, çalışma belleğini tamamen dolduran bir bilişsel yüktür. Bir sayıyı tutup sonraki adımı hesaplarken kaygılı senaryoları döndürmeye yer kalmaz. Bu «zihni boşaltmak» ya da başlı başına sakinleşmek değil: geviş getirir gibi düşünmeyi bir süreliğine hesapla dışarı itmektir."
+},
+"drop-anchor": {
+"title": "Demir atmak",
+"summary": "«Demir atma» tekniği: şu an içeride bir fırtına olduğunu kabul et, kaygı, dönüp duran düşünceler, bedende gerginlik; sonra bedene dön ve çevrende olup bitene katıl. Düşünceler susturulmaz: sen hareket ederken arka plana geçer. Art arda üç kısa adım: fırtınayı kabul et → bedene dön → dünyaya katıl."
+},
+"krest-ruk": {
+"title": "Çapraz kol çemberleri",
+"summary": "Kolların zıt yönlerde dönerken iki hareket kalıbını aynı anda tutarsın. Kısa bir koordinasyon egzersizi: dikkati beden yoluyla uyandırır ve kafa takıldığında ya da dağıldığında vites değiştirmeye yardım eder."
+},
+"palcevaya-gimnastika": {
+"title": "Parmak jimnastiği",
+"summary": "İki elle eşzamansız parmak dizileri: parmakları teker teker kaldırırsın, bazen birlikte, bazen birbirine doğru giden iki dalga gibi. Sağ ve sol elin aynı anda farklı şeyler yapmayı öğrendiği ince koordinasyon: iki dakikalık kısa bir ısınma, masada ya da avuçlar dizlerde."
+},
+"perekryostnye-shagi": {
+"title": "Çapraz adımlar",
+"summary": "Yerinde yürürken dirseğinle karşı dizine dokunursun: sağ kol sol bacağa, sol kol sağa. Bu kollar ve bacakların büyük çapraz koordinasyonudur. Bedeni uyandırır, dikkati toplar ve işe yumuşakça girmeye yardım eder. Uygulama üç dakika sürer."
+},
+"lenivye-vosmyorki": {
+"title": "Tembel sekizler",
+"summary": "Gözlerin, yüzünün önünde yatay bir sekiz çizen başparmağını izler. Göz kaslarını nazikçe esnetir, bakışı elin hareketine bağlar ve uzun süre tek bir noktaya, ekrana ya da kitaba bakmanın yorgunluğunu alır. Güç ya da hız gerekmez, sadece akıcı takip."
+},
+"dvuruchnoe-risovanie": {
+"title": "İki elle çizim",
+"summary": "İki el kâğıda aynı anda şekiller çizer, önce ayna gibi, sonra aynı yönde aynı şekilde. Amaç güzel bir sonuç değil, sen fark ederken bedenin iki yolu aynı anda tutmasıdır. 3 dakikada göz-el koordinasyonunu ve iki elin iş birliğini nazikçe çalıştırır."
+},
+"kasina-prostranstva": {
+"title": "Açık alan (sınırsız arka plan)",
+"summary": "Dikkatin nesnesi şeylerin kendisi değil, aralarındaki boşluğun hacmidir. Algıyı nesneye dar odaktan sakin ve geniş bir varoluşa taşır."
+},
+"tishina-bez-obekta": {
+"title": "Nesnesiz sessizlik",
+"summary": "Dayanaksız dikkat: farkında olmanın kendisinde dinlenmek. Dayanaklar katman katman kaldırılır: nefes → beden → alan."
+},
+"kasina-sveta": {
+"title": "Işık lekesi (bir imgeyi tutmak)",
+"summary": "Görsel bir imgeyle adım adım çalışma: sıcak bir ışık kaynağına yumuşak bakış → gözler kapalıyken ard görüntüyü sakince izleme."
+},
+"sozercanie-neba": {
+"title": "Gökyüzünü seyretmek",
+"summary": "Hareketsiz gözler açık gökyüzünde dinlenir: düzgün aydınlık alan görme sistemini rahatlatır ve düşünceler kendiliğinden durulur."
+},
+"zevok": {
+"title": "Esneme",
+"summary": "Esneme, gerinme ve bırakmayla gelen refleks bir derin nefestir. Uygulama: bir esnemeyi davet et ve bedene ne yaptığını fark et."
+},
+"myagkoe-dyhanie": {
+"title": "Yumuşak nefes",
+"summary": "Uyuyan biri gibi nefes almak: sessiz, hafif, alışılmıştan daha az hava alarak ve çabasız. İşe yarayan hacim değil, hafifliktir."
+},
+"dyhanie-volna": {
+"title": "Dalga nefesi",
+"summary": "Nefes bedende bir dalga gibi ilerler: alış aşağıdan yukarı, veriş yukarıdan aşağı. Dikkat nefesle birlikte yolculuk eder."
+},
+"kogerentnoe-dyhanie": {
+"title": "Uyumlu nefes",
+"summary": "Sayarak düzenli ve yavaş nefes: alış ve veriş eşit uzunlukta, her biri yaklaşık 5–6 saniye, dakikada aşağı yukarı beş nefes."
+},
+"nablyudenie-dyhaniya": {
+"title": "Nefesi izlemek",
+"summary": "Alışı ve verişi hiçbir şeyi değiştirmeden fark etmek. Nefes kontrolü değil, dikkat çalışmasıdır."
+},
+"nadi-shodhana": {
+"title": "Burun delikleriyle dönüşümlü nefes (sol ↔ sağ)",
+"summary": "Sol ve sağ burun deliğinden dönüşümlü, yavaş ve eşit ritimde nefes (alış = veriş). Yumuşak bir geçiş ve dengeleme."
+},
+"pauza-posle-vydoha": {
+"title": "Verişten sonraki duraklama",
+"summary": "Sadece nefes verdikten sonra kendiliğinden gelen kısa sessizliği fark edersin: hava çıkmış, sonraki alış henüz başlamamışken."
+},
+"svyaznoe-dyhanie": {
+"title": "Bağlantılı nefes",
+"summary": "Duraklamasız sürekli nefes: alış hemen verişe, veriş alışa dönüşür, bir daire gibi."
+},
+"sakkady": {
+"title": "Sakkadlar",
+"summary": "Gözlerin iki nokta arasında hızlı ve isabetli sıçramaları. Görsel taramanın temeli olan sakkadik sistemi çalıştırır."
+},
+"vizualnaya-fiksaciya": {
+"title": "Görsel sabitleme",
+"summary": "Bakışı küçük bir noktada seriler halinde tutmak: dikkatin dar «ışınını», panoramanın öbür yüzünü çalıştırmak."
+},
+"utrennij-svet": {
+"title": "Sabah ışığı",
+"summary": "Uyandıktan sonraki ilk saatlerde 10 dakika dış ışık. Gözlerin açık, aydınlık bir yerde durursun, o kadar."
+},
+"uderzhanie-zvuka": {
+"title": "Bir sesi tutmak",
+"summary": "Dikkati bir ses kaynağında, bakışı bir noktada tutar gibi tutarsın. Ses bir çapadır, çözümlenecek bir nesne değil."
+},
+"medlennoe-dvizhenie": {
+"title": "Yavaş hareket",
+"summary": "Sıradan bir eylem, el kaldırmak, sandalyeden kalkmak, bir dakikaya yayılır. Dikkat hareketin tam içinde yaşar."
+},
+"glubokij-otdyh": {
+"title": "Derin dinlenme (NSDR)",
+"summary": "Uyumadan derin dinlenme: uzanarak dikkati bedende sakince gezdirip her bölgeyi gevşetmek, sonra serbest dinlenme."
+},
+"dvojnaya-zadacha": {
+"title": "Çift görev",
+"summary": "Aynı anda iki görev: yürümek + saymak, dinlemek + parmaklar. Amaç ikisini kusursuz yapmak değil, dikkatin nasıl bölündüğünü fark etmek."
+},
+"dekoncentraciya-vnimaniya": {
+"title": "Dikkati dağıtmak",
+"summary": "Dikkate tek bir noktaya yapışmamayı, eşit biçimde yayılmayı öğretirsin: önce gözlerin önündeki düzlemde, sonra alanda."
+},
+"kolca": {
+"title": "Halkalar",
+"summary": "Başparmak sırayla her parmağın ucuna dokunur: ileri, geri, iki elle birlikte ve kaydırmalı."
+},
+"kulak-rebro-ladon": {
+"title": "Yumruk – kenar – avuç",
+"summary": "Elin konumunu sırayla değiştirirsin: yumruk → kenar → avuç → yumruk, düzenli tempoda. Önce bir el, sonra ikisi."
+},
+"ritm-tepping": {
+"title": "Ritim vurma",
+"summary": "Kalıbı değiştirerek bir ritim vurmak. Motor zamanlamayı çalıştırır: bedenin vuruşu yakalama ve geçiş yapma yeteneği."
+},
+"sustavnaya-tochnost": {
+"title": "Eklem hassasiyeti",
+"summary": "Bir eklemin nerede olduğunu bakmadan hissetmeyi öğrenirsin: bir konumu ezberle, çık, gözler kapalı geri dön."
+},
+"nevedushchaya-ruka": {
+"title": "Baskın olmayan el",
+"summary": "Gündelik işleri baskın olmayan elle yapmak: çizmek, çay karıştırmak, diş fırçalamak, fermuar çekmek."
+},
+"motornaya-posledovatelnost": {
+"title": "Hareket dizisi",
+"summary": "Beş hareketlik bir zinciri öğren ve ileri, geri ve daha hızlı yap. Beynin hareketi nasıl planladığını çalıştırır."
+},
+"balans": {
+"title": "Denge",
+"summary": "Giderek zorlaşan bir dayanakla tek ayak üstünde durmak: önce gözler açık, sonra kapalı."
+},
+"stabilizaciya-vzglyada": {
+"title": "Bakışı sabitleme",
+"summary": "Başını ve bedenini hareket ettirirken sabit bir noktaya bakarsın. Tek görev: nokta her an net kalmalı."
+},
+"zhonglirovanie": {
+"title": "Jonglörlük",
+"summary": "İki yumuşak top göz hizasının üstünde yay çizerek uçarken bakış ileride kalır: toplar çevresel görüşle izlenir."
+},
+"vzglyad-za-celyu": {
+"title": "Hedefi izlemek",
+"summary": "Bir hedefi elinle (bir parmak ya da kalem) yönlendirirsin, baş ve bakış birlikte onu izler."
+},
+"dyhanie-mehami": {
+"title": "Aktif diyafram nefesi («körük»)",
+"summary": "Sağlam bir zeminde dik oturarak, 20–25 ritmik ve eşit derecede aktif nefesten oluşan üç kısa seri yaparsın."
+},
+"rezkij-vydoh-zhivotom": {
+"title": "Karından ritmik kesik nefes verme",
+"summary": "Göğüs hareketsiz ve sakince açıkken, karnın ittiği 30–50 kısa ve kesik nefes vermeden oluşan üç seri yaparsın."
+},
+"levostoronnee-dyhanie": {
+"title": "Sol taraftan serinleten nefes",
+"summary": "Akşamın sessiz sükûnetinde nefesi, yavaşlamaya yardım eden sabit, tek taraflı bir yolda yönlendirirsin."
+},
+"pauza-na-pustom-vydohe": {
+"title": "Boş verişte duraklama",
+"summary": "Burundan sakin, zorlamasız bir alış, yumuşak ve tam bir veriş, ve boş akciğerlerle durgun bir duraklamada kalırsın."
+},
+"pravostoronnee-dyhanie": {
+"title": "Sağ taraftan ısıtan nefes",
+"summary": "Nefes, döngüden döngüye yol değiştirmeden, kesinlikle tek ve sabit bir yönde akar."
+},
+"zvukovoj-rezonans-v-tishine": {
+"title": "Kapalı duyularla ses rezonansı",
+"summary": "Dik oturarak kulak kanallarını başparmaklarınla hafifçe kapatır ve mırıldanırsın, içteki yankıyı dinleyerek."
+},
+"dyhanie-s-zaderzhkami": {
+"title": "Duraklamalı nefes",
+"summary": "Hareketsiz oturur ve sayarak nefes alırsın: alış, duraklama, veriş. Uygulamanın tamamı duraklamadadır."
+},
+"stupenchatoe-dyhanie": {
+"title": "Basamaklı nefes",
+"summary": "Tek bir sürekli alış ya da veriş yerine, nefesi minik duraklamalarla üç dört eşit basamağa bölersin."
+},
+"ciklicheskoe-dyhanie-s-pauzoj": {
+"title": "Veriş duraklamalı döngüsel derin nefes",
+"summary": "Kuru bir mat ya da yatakta düz uzanarak, verişteki bir duraklamayla biten üç net derin nefes turundan geçersin."
+},
+"poperechnoe-dyhanie-s-pauzoj": {
+"title": "Duraklamalı dönüşümlü nefes (1:2:2)",
+"summary": "Dik oturarak sağ elin parmaklarıyla burun deliklerini hafifçe kapatır, solu ve sağı dönüşümlü kullanarak nefes alırsın."
+},
+"shipyaschee-dyhanie": {
+"title": "Daraltılmış boğazla hışırtılı nefes",
+"summary": "Dudaklar kapalı, sadece burundan nefes alır, ses yarığını hafifçe daraltarak deniz gibi yumuşak bir ses çıkarırsın."
+},
+"umenshennoe-tihoe-dyhanie": {
+"title": "Azaltılmış sessiz nefes ve kontrol duraklaması",
+"summary": "Dik oturur ve en sessiz, en tutumlu biçimde, kesinlikle burundan nefes alırsın."
+},
+"dvizhenie-na-fazah-dyhaniya": {
+"title": "Nefesle eşzamanlı hareket",
+"summary": "Oturarak kol ve göğüsle üç basit simetrik dizi yaparsın; her yolu nefesin bir evresine denk getirirsin."
+},
+"pauza-mezhdu-vdohom-i-vydohom": {
+"title": "Alış ile veriş arasındaki dönüm noktası",
+"summary": "Her doğal nefes serbest bir sarkaç gibidir: bir hareket ötekine dönmeden önce bir anlık durgunluk vardır."
+},
+"teplo-v-centre-zhivota": {
+"title": "Karnın ortasında sıcaklığı tutmak",
+"summary": "Sakin, bırakan bir verişten sonra alt karına yumuşak ve dolu bir nefes alır, dikkati orada bir sıcaklık olarak dinlendirirsin."
+},
+"vertikal-vnimaniya-k-makushke": {
+"title": "Dikey eksende başın tepesine dikkat",
+"summary": "Oturarak bedenin net bir iç dikeyini kurarsın: alt karındaki sıcak merkezden başın tepesine kadar."
+},
+"chetyre-stupeni-sobrannosti": {
+"title": "Toplanmanın dört basamağı",
+"summary": "Zihnin kendiliğinden toplanmasına izin verdiğin oturarak yapılan bir uygulama: sıradan dağınıklıktan durgunluğa, adım adım."
+},
+"dyhanie-po-osi-pozvonochnika": {
+"title": "Omurga boyunca nefes",
+"summary": "Sağlam ve serbestçe hizalanmış bir omurgayla oturarak, sakin ve uzatılmış nefesi omurga boyunca ilerleyen dikkatle birleştirirsin."
+},
+"holodnaya-voda": {
+"title": "Soğuk su ve berraklık",
+"summary": "Soğuk su dayanmakla ilgili değil; bedenin kendini tek bir anda bütünüyle toplaması gerektiğinde olanla ilgilidir."
+},
+"malyj-krug-vnimaniya": {
+"title": "Sırt ve göğüste küçük dikkat çemberi",
+"summary": "Deneyimli oturanlar için: dikkat nefesle birlikte yavaşça sırttan yukarı, bedenin önünden aşağı dolaşır."
+},
+"molitva-serdca-na-dyhanii": {
+"title": "Kalp ve nefes ritminde sessiz bir cümle",
+"summary": "Kısa bir cümleyi içinden tekrarlar ve bir ezgiyi ritme yerleştirir gibi nefesin üstüne yerleştirirsin."
+},
+"obraznaya-peresborka-na-dyhanii": {
+"title": "Bir alışkanlığı yeniden kurmak için nefesle imgeleme",
+"summary": "Sakin nefes ve canlı imgeler, otomatik bir alışkanlık yerine yeni bir tepkiyi prova etmeye yardım eder."
+},
+"odnorodnoe-pole-vospriyatiya": {
+"title": "Işık ve sesin tekdüze alanı",
+"summary": "Yirmi dakika boyunca açık gözler ve kulaklar için tamamen tekdüze bir alan yaratırsın: kenarsız, gölgesiz, olaysız."
+},
+"osoznannoe-snovidenie-vhod": {
+"title": "Rüyayı fark etme niyetiyle uyanmak",
+"summary": "4,5–6 saatlik uykudan sonra uyanır, loş ışıkta 15–20 dakika sakince uyanık kalır, sonra bir niyetle yeniden uykuya dönersin."
+},
+"otmechanie": {
+"title": "Not etmek: her şeyin doğup geçtiğini görmek",
+"summary": "Fark ettiğin her şey belirir ve kaybolur. Her deneyimi hafifçe not eder ve geçip gidişini izlersin."
+},
+"ritmicheskoe-dyhanie-so-slovom": {
+"title": "Çapa sözcükle ritmik nefes",
+"summary": "Üç basit öğeyi tek bir sarkaçta birleştirirsin: bağlantılı sakin nefes, sabit ritim ve bir çapa sözcük."
+},
+"shag-navstrechu-strahu": {
+"title": "Korkuya doğru bir adım: savunmayı gevşetmek",
+"summary": "Kaygı, utanç ya da korku belirdiğinde beden bir anda savunma kurar. Burada onu nazikçe yumuşatır ve orada kalırsın."
+},
+"stoyanie-stolbom": {
+"title": "Ağaç gibi durmak",
+"summary": "Bir ağaç gibi hareketsiz dur ve hiçbir şey yapma, ama bunu bütünüyle, beden ve dikkatle yap. Bacaklar kök gibi, başın tepesi yukarı uzanır."
+},
+"svyaznoe-dyhanie-otpuskanie": {
+"title": "Bağlantılı nefes ve gerginliği bırakmak",
+"summary": "Sırtüstü uzanarak burundan sürekli ve yumuşak bir nefes çemberi kurar, gerginliğin erimesine izin verirsin."
+},
+"vzglyad-sverhu": {
+"title": "Yukarıdan bakış",
+"summary": "Küçük bir şey boğazına yapıştığında her şeyi kaplayacak kadar büyür. Gerçek boyutuna dönene kadar hayalinde yükselirsin."
+},
+"yasnost-na-poroge-sna": {
+"title": "Uykunun eşiğinde berraklık",
+"summary": "Yatakta, ışık kapalı, kasların tüm ağırlığını bırakır ve uyanıklığın uykuya dönüşünü yumuşak bir berraklıkla izlersin."
+},
+"pamyat-o-smerti": {
+"title": "Sonluluğu hatırlayan sabah",
+"summary": "Kısa bir sabah uygulaması: gün seni alıp götürmeden önce durur ve zamanın sınırlı olduğunu bedeninle hissetmene izin verirsin."
+},
+"kto-sejchas-smotrit": {
+"title": "Şu an kim bakıyor: gözlemciyi incelemek",
+"summary": "Gözlerin arkasında ayrı küçük bir «sahip» oturuyormuş gibi görünür. Burada onu dikkatle ararsın."
+},
+"pustota-veschej": {
+"title": "Bir şeyi boşluğa kadar sökmek",
+"summary": "Sıradan bir nesne alırsın, bir fincan, bir taş, bir bozuk para, ve parçalara ve ilişkilere çözülene kadar onu beden ve dikkatle incelersin."
+},
+"nastavlenie-starshego": {
+"title": "Daha yaşlı halinden bir mektup",
+"summary": "Dönüşmekte olduğun kişiden kendine bir mektup yazarsın: önündekileri çoktan yaşamış, daha yaşlı bir sen."
+},
+"nepreryvnoe-svyaznoe-dyhanie": {
+"title": "Kesintisiz bağlantılı nefes (uzun döngü)",
+"summary": "Düz bir matta sırtüstü uzanarak, ana evre boyunca bağlantılı nefesin kesintisiz bir dalgasını sürdürürsün."
+},
+"peshij-vyhod-bez-svyazi": {
+"title": "Bağlantısız bir yürüyüş",
+"summary": "Gün ışığında, seçtiğin açık bir doğa rotasında 10–15 km yürürsün, telefon bildirimleri olmadan."
+},
+"slovo-na-dyhanii": {
+"title": "Nefeste tek sözcük",
+"summary": "İki heceli tek bir sözcük ve nefes: alışta bir hece, verişte öteki, başka hiçbir şey."
+},
+"sozercanie-tela-i-brennosti": {
+"title": "Olduğu gibi beden: geçiciliği seyretmek",
+"summary": "Bedene doğrudan bakarsın, hayal etmeye alıştığın gibi değil, olduğu gibi; ve sürekli değişimini görürsün."
+},
+"svecha-i-vnutrennij-otpechatok": {
+"title": "Mum alevi ve içsel ışık izi",
+"summary": "Loş ve sakin bir odada yanan bir mumu göz hizasına koyar, ona bakar, sonra gözler kapalıyken içsel izini tutarsın."
+},
+"nochnoe-bdenie": {
+"title": "Sessizlikte gece nöbeti",
+"summary": "Gece, ev ve şehir sessizleştiğinde kalkar, 20–40 dakika karanlıkta ve sessizlikte ayakta kalırsın."
+},
+"den-tishiny-i-posta": {
+"title": "Sessizlik ve hafif oruç günü",
+"summary": "Bir günü, uyanıştan uykuya, sessizlik ve hafif yiyecekle geçirirsin: konuşma yok, mesaj yok, ekran kaydırma yok."
+},
+"predelnoe-zatihanie-vospriyatiya": {
+"title": "Algının son derece dinginleşmesi (ince dayanaklar)",
+"summary": "Dikkat sessiz bir toplanmışlıkta uzun süre dinlenebildiğinde, giderek daha ince dayanaklara geçersin."
+},
+"pyat-sloev-vnimaniya-lyozha": {
+"title": "Uzanarak özdeşleşmeyi bırakmak: deneyimin beş katmanı",
+"summary": "Tam bir hareketsizlik içinde uzanarak dikkati deneyimin art arda gelen beş katmanından geçirirsin."
+},
+"zhar-i-ochischenie": {
+"title": "Isı ve arınma: bir sıcaklık seansı",
+"summary": "Bedeninin iyice ısınmasına bilerek izin verirsin; zaten tanıdığın sıcak bir küvette, saunada ya da buhar odasında."
+},
+"chas-polnoj-temnoty": {
+"title": "Tam karanlık ve sessizlikte bir saat",
+"summary": "Tamamen karartılmış, sessiz bir odada gözlerin açık, tam altmış dakika uyanık geçirirsin."
+}
+},
+"programs": {
+"утро": {
+"title": "Berrak sabah",
+"goal": "Bedeni ve gözleri uyandırmak, sabah sisini dağıtmak ve gün için sakin bir odak koymak.",
+"custom": {
+"5": "Sessizlik + günün niyeti"
+}
+},
+"день": {
+"title": "Öğle sıfırlaması",
+"goal": "İş koşturmacasını 10 dakikada kapatıp kahvesiz, taze bir kafaya dönmek."
+},
+"вечер": {
+"title": "Günü kapatmak",
+"goal": "Biriken gerginliği bırakmak ve geceden önce yarım kalmış düşünceleri salıvermek.",
+"custom": {
+"3": "«Bugün bıraktığım şey»"
+}
+},
+"перед-сном": {
+"title": "Uykuya yumuşak giriş",
+"goal": "Düşünceleri döndürmeden uykuya dalmak için sinir sistemini dinlenme moduna geçirmek."
+},
+"тяжёлый-день": {
+"title": "Stres sıfırlama",
+"goal": "Bedensel uyarılmayı, aşırı yüklenmeyi ve zihinsel sakızı hızla bırakmak."
+},
+"дистальный-ум": {
+"title": "Geniş bakış",
+"goal": "Stres tünelinden çıkıp duruma geniş ve sakin bir bakışa geçmek."
+},
+"глубокая-суббота": {
+"title": "Derin nefes ve yavaşlama",
+"goal": "Nabzı dengelemek, verişi derinleştirmek ve sağlam bir sakinlik rezervi oluşturmak.",
+"custom": {
+"6": "Sessizlik"
+}
+},
+"глубокая-вторник": {
+"title": "Bedendeki gerginliği çözmek",
+"goal": "Omuzlarda, çenede ve sırttaki kronik gerginliği bırakıp dayanağını yeniden hissetmek.",
+"custom": {
+"5": "Sessizlik"
+}
+},
+"глубокая-воскресенье": {
+"title": "Gözler ve zihin için dinlenme",
+"goal": "Ekran yorgunluğunu almak, çevresel görüşü genişletmek ve telaşı durdurmak.",
+"custom": {
+"6": "Gözler kapalı sessizlik"
+}
+},
+"глубокая-среда": {
+"title": "Dinleyerek sessizlik",
+"goal": "İç konuşmayı açık ve ferah bir dinlemeyle kapatmak.",
+"custom": {
+"4": "Sessizlik"
+}
+},
+"глубокая-понедельник": {
+"title": "Toplanmış ve berrak",
+"goal": "Düşüncelerle savaşmadan ve işler arasında sıçramadan sağlam dikkati geri kazanmak.",
+"custom": {
+"6": "Sessizlik"
+}
+},
+"глубокая-четверг": {
+"title": "Nöro sıfırlama ve koordinasyon",
+"goal": "Hassas, koordineli hareketle takılmış düşünceden çıkmak.",
+"custom": {
+"6": "Sessizlik"
+}
+},
+"глубокая-пятница": {
+"title": "Tam bütünleşme",
+"goal": "Nefesi, bedeni, duyuları ve dikkati nazikçe tek bir bütün, sağlam hale birleştirmek.",
+"custom": {
+"1": "Her kategoriden seçtiğin bir uygulama (nefes, görme, işitme, beden, dikkat, nöro)",
+"3": "Haftanın yazılı değerlendirmesi"
+}
+}
+},
+"ui": {
+"need.q": "Şu an nasılsın?",
+"need.calm": "Sakinleşmek",
+"need.energy": "Uyanmak",
+"need.focus": "Odak toplamak",
+"need.ground": "Bedene dönmek",
+"need.release": "Gerginliği bırakmak",
+"need.sleep": "Uykuya dalmak",
+"need.eyes": "Gözleri dinlendirmek",
+"need.deep": "Sessizlik",
+"home.now": "şu an senin için",
+"home.path": "Günün yolu",
+"home.shore": "Kıyı",
+"home.shoreSub": "{n} taş · {k} senin",
+"plane.need": "Hal",
+"plane.element": "Öge",
+"plane.depth": "Derinlik",
+"plane.mine": "Benimkiler",
+"el.air": "Rüzgâr · nefes",
+"el.light": "Işık · görme",
+"el.echo": "Yankı · işitme",
+"el.earth": "Toprak · beden",
+"el.water": "Su · dikkat",
+"el.grove": "Koru · hareket",
+"depth.1": "Pınar",
+"depth.2": "Dere",
+"depth.3": "Nehir",
+"depth.4": "Derinlik",
+"shore.rites": "Canlı hikâyeler",
+"shore.rite": "canlı hikâye",
+"shore.locked": "Henüz su altında · {s} uygulama · {d} gün",
+"shore.mineEmpty": "Taşların ilk uygulamandan sonra burada toplanacak.",
+"lock.title": "Bu taş henüz su altında",
+"lock.text": "Genellikle {s} uygulama ve {d} gün düzenli pratikten sonra yüzeye çıkar.",
+"lock.why": "Derin ve yoğun uygulamalar en iyi çalışılmış bir temelde işler. Zaten deneyimin varsa, onu bilinçli olarak çıkarabilirsin.",
+"lock.open": "Bilinçli olarak çıkar",
+"set.legacy": "Klasik arayüz",
+"rite.ciklicheskoe-dyhanie-s-pauzoj": "Wim Hof tarzı nefes",
+"whm.kicker": "Nefes · gölün bir yılı tek turda",
+"whm.setupTitle": "Başlamadan önce",
+"whm.safetyTitle": "Güvenlik, her zaman",
+"whm.safe1": "Kuru bir yere uzan: yatak ya da mat. Asla suda, küvette, duşta, araç kullanırken ya da ayakta değil.",
+"whm.safe2": "Karıncalanma ve baş hafifliği normaldir; görüş kararırsa, kramp ya da korku gelirse dur ve burundan sakince nefes al.",
+"whm.safe3": "Hamilelik, epilepsi, kalp hastalığı, bayılma eğilimi ya da panik bozukluğu için değil.",
+"whm.safe4": "Tutma, beden hava istediğinde biter; asla bir sayı için değil.",
+"whm.breaths": "Nefesler",
+"whm.rounds": "Turlar",
+"whm.pace": "Tempo",
+"whm.calm": "sakin",
+"whm.std": "düzenli",
+"whm.fast": "hızlı",
+"whm.voice": "Ses",
+"whm.eyes": "Gözler kapalı",
+"whm.last": "Geçen sefer",
+"whm.rule": "Tam nefes al, önce karın sonra göğüs; verişi sadece bırak.",
+"whm.agree": "Kuru yerdeyim, başla",
+"whm.start": "Başla",
+"whm.round": "Tur {n} / {m}",
+"whm.roundShort": "tur {n}",
+"whm.breatheHint": "Al: tam, önce karın sonra göğüs. Ver: sadece bırak, sonuna kadar değil.",
+"whm.lastOut": "Son veriş: havayı bırak… ve nefes alma",
+"whm.hold": "Durgunluk",
+"whm.holdHint": "Nefes alma. Beden kendiliğinden hava istediğinde suya dokun.",
+"whm.recover": "Tam nefes al ve tut",
+"whm.recoverHint": "{n} saniye. Yukarı doğru hafif bir sıkma, yüz yumuşak, zorlamadan.",
+"whm.rest": "İki rahat nefes",
+"whm.after": "Nefesi bırak",
+"whm.afterHint": "Bir iki dakika hareketsiz uzan. Nefes kendiliğinden gelir. Sıcaklığı, sessizliği, berraklığı fark et.",
+"whm.noRace": "Tutmalar genellikle turdan tura uzar. Bu bir yarış değil, kendinle bile.",
+"whm.done": "Tamam",
+"whm.v.begin": "Derin nefes al. Tam doldur ve bırak.",
+"whm.v.again": "Yine. Derin al, bırak.",
+"whm.v.last": "Son veriş. Hepsini bırak ve nefes alma.",
+"whm.v.hold": "Durgunluk.",
+"whm.v.minutes": "{m}. dakika.",
+"whm.v.free": "Havaya ihtiyacın varsa nefes al.",
+"whm.v.recover": "Tam nefes al ve tut.",
+"whm.v.release": "Bırak.",
+"whm.v.rest": "İki rahat nefes.",
+"whm.v.after": "Nefesi bırak. Sadece uzan.",
+"whm.vs.sub": "Üç tur · yaklaşık 12 dakika · uzanarak",
+"whm.vs.tide": "Önce met. Otuz derin nefes: tam al, önce karın sonra göğüs. Verirken sadece bırakırsın.",
+"whm.vs.still": "Sonra cezir. Son bir veriş ve durgunluk. Göl donar. Beden kendiliğinden hava isteyene kadar nefes almazsın.",
+"whm.vs.spring": "Sonra suya dokun. Bir tam nefes al: buz erirken onu tut.",
+"whm.vs.ring": "Bırak. Suyun üstünde bir halka yayılır. Böyle üç kez.",
+"whm.vs.land": "Sadece kuru yerde: yatakta ya da matta uzanarak.",
+"whm.vs.never": "Asla suda, küvette ya da duşta, asla araç kullanırken ya da ayaktayken: burada hiçbir uyarı olmadan bayılabilirsin.",
+"whm.vs.notfor": "Hamilelik, epilepsi, kalp hastalığı, bayılma eğilimi ya da panik bozukluğu için değil.",
+"whm.vs.signs": "Karıncalanma ve baş hafifliği normaldir. Görüş kararırsa, bir yer kasılırsa ya da korku gelirse dur ve burundan sakince nefes al.",
+"whm.vs.noise": "Şu an kafanın içinde ne kadar gürültü var?",
+"whm.vs.readyFirst": "Kuru bir yerde uzanıyorsan ve bunların hepsi seninle ilgiliyse taşa dokun.",
+"whm.vs.ready": "Hazır olduğunda taşa dokun.",
+"whm.o.breaths": "{n} nefes",
+"whm.o.rounds": "{n} tur",
+"whm.o.paceLead": "tempo",
+"whm.o.pace.calm": "acelesiz",
+"whm.o.pace.std": "düzenli",
+"whm.o.pace.fast": "canlı",
+"whm.o.guideLead": "yönlendiren",
+"whm.o.guide.sound": "nefes ve bir çanak",
+"whm.o.guide.voice": "bir ses",
+"whm.o.eyesOpen": "gözler açık",
+"whm.o.eyesClosed": "gözler kapalı",
+"whm.o.tapHint": "Seansın. Değiştirmek için vurgulu bir sözcüğe dokun.",
+"whm.vs.scroll": "Aşağı kaydır: hazırlık ve seans ayarların aşağıda",
+"whm.o.lastLead": "son nefes:",
+"whm.o.fullPreOff": "doğrudan tutmaya",
+"whm.o.fullPreOn": "önce 10 sn dolu ciğerle",
+"whm.o.recoveryLead": "toparlanma nefesi tutulur:",
+"whm.o.recovery": "{n} sn",
+"whm.fullIn": "Son alış: tam, ve tut",
+"whm.o.voiceWeak": "Bu cihazda yalnızca mekanik bir ses var, bu yüzden seni nefes ve çanak yönlendirecek. iPhone'da canlı bir ses için: Ayarlar → Erişilebilirlik → Seslendirilen İçerik → Sesler → Geliştirilmiş ya da Premium bir ses seç.",
+"rite.fiziologicheskij-vzdoh": "Fizyolojik iç çekiş",
+"sigh.kicker": "Nefes · su üstünde sis",
+"sigh.vs.sub": "bir dakika · beş iç çekiş",
+"sigh.vs.how": "Burundan nefes al. Vermeden, kısa bir yudum daha al, en tepeye kadar. Sonra ağızdan yavaşça, sonuna kadar ver.",
+"sigh.vs.touch": "Suyun üstündeki parmak alıştır. Kaldır ve yeniden bastır: ek yudum. Bırak: uzun veriş. Ya da hiç dokunma: ses ve su yönlendirir.",
+"sigh.vs.safe": "Oturarak ya da ayakta, karnı sıkan bir şey olmadan. Baş dönmesi ya da nefes darlığı olursa bir dakika normal nefes al, sonra ek yudum olmadan devam et.",
+"sigh.vs.noise": "Şu an ne kadar gerginsin, 0'dan 10'a? Su gösterecek.",
+"sigh.o.min": "{n} dk",
+"sigh.o.micOff": "dinleme",
+"sigh.o.micOn": "verişimi dinle",
+"sigh.last": "geçen sefer verişin {s} sn'ye ulaştı",
+"sigh.hint1": "parmak suya: al",
+"sigh.in": "burundan al",
+"sigh.sip": "biraz daha",
+"sigh.out": "ağızdan yavaşça ver",
+"sigh.longer": "veriş kendiliğinden uzayabilir",
+"sigh.after": "berrak su",
+"sigh.outs": "veriş: {a} sn → {b} sn",
+"scan.breath": "Nefes: dakikada {a} → {b}",
+"scan.title": "Beden taraması",
+"scan.kicker": "Beden · ışık sudan geçerek senden ufka gider",
+"scan.v1": "Sırtüstü uzan, kollar yanlarda.",
+"scan.v2": "Göl sensin: başın tepesi kıyıda, ayak tabanları ufukta.",
+"scan.v3": "Sıcak bir ışık suyu bölge bölge geçecek. Sadece orada ne olduğunu fark et.",
+"scan.v4": "Bir şey hissedersen suya dokun. Hiçbir şey de bir cevaptır.",
+"scan.v5": "Parmağını suyun üstünde tut, ışık bekleyecek.",
+"scan.v6": "Telefonu göğsüne koyabilirsin: nefesini hissedecek.",
+"scan.go": "uzan",
+"scan.len3": "3 dakika",
+"scan.len5": "5 dakika",
+"scan.len10": "10 dakika",
+"scan.arrive": "Beden dayanağında",
+"scan.arriveHint": "Birkaç sıradan veriş. İstersen gözlerini kapat.",
+"scan.all": "Bütün beden, tek bir alan",
+"scan.allHint": "Başın tepesi, ayaklar ve aradaki her şey, aynı anda.",
+"scan.out": "İstediğinde gözlerini aç",
+"scan.stay": "Işık bekliyor. Bölgeyi dayanağa bastır ya da biraz oynat.",
+"scan.done": "tamam",
+"scan.back": "Devam edelim: {z}",
+"scan.z.crown": "Başın tepesi",
+"scan.z.skull": "Kafatası",
+"scan.z.brow": "Alın",
+"scan.z.lids": "Göz kapakları",
+"scan.z.eyes": "Gözler",
+"scan.z.temples": "Şakaklar",
+"scan.z.ears": "Kulaklar",
+"scan.z.nose": "Burun deliklerindeki hava",
+"scan.z.jaw": "Çene",
+"scan.z.mouth": "Dil, dudaklar",
+"scan.z.nape": "Ense ve boyun",
+"scan.z.throat": "Boğaz",
+"scan.z.shoulders": "Omuzlar. Karşılaştır",
+"scan.z.armR": "Sağ kol",
+"scan.z.handR": "Sağ el",
+"scan.z.fingersR": "Parmaklar, tek tek",
+"scan.z.armL": "Sol kol",
+"scan.z.handL": "Sol el",
+"scan.z.fingersL": "Parmaklar. Hangi el daha sıcak?",
+"scan.z.chest": "Göğüs kendiliğinden yükselir",
+"scan.z.ribs": "Kaburgalar, sağ ve sol",
+"scan.z.belly": "Karın",
+"scan.z.lowback": "Bel dayanakta",
+"scan.z.upperback": "Kürek kemiklerinin arası",
+"scan.z.spine": "Omurga tek bir çizgi gibi",
+"scan.z.pelvis": "Leğen dayanakta",
+"scan.z.legR": "Sağ bacak",
+"scan.z.footR": "Sağ ayak: topuk, kemer, parmaklar",
+"scan.z.legL": "Sol bacak",
+"scan.z.footL": "Sol ayak",
+"scan.z.head": "Baş",
+"scan.z.arms": "Omuzlar ve kollar",
+"scan.z.torso": "Gövde",
+"scan.z.legs": "Bacaklar ve ayaklar",
+"rite.skanirovanie-tela": "Beden taraması",
+"rite.gudenie": "Mırıltılı nefes",
+"hum.kicker": "Nefes · gece suyunda bir ses",
+"hum.sub": "5 dakika · oturarak · en iyisi akşam",
+"hum.scroll": "Aşağı kaydır: nasıl mırıldanılır ve ayarların",
+"hum.vs.how": "Burundan nefes al. Verirken, dudaklar kapalı, dişler hafif aralık, alçak bir «mmm» uzat.",
+"hum.vs.water": "Su seni duyacak. Mırıltıdan üstünde ince halkalar koşacak, sesin alçaldıkça ışık da aşağı iner.",
+"hum.vs.rings": "Her veriş suda kendi halkasını bırakır. Uzunların peşine düşme: kendiliğinden büyümelerine izin ver.",
+"hum.vs.ears": "İstersen kulaklarını avuçlarınla kapat: parmaklar ensede, dirsekler aşağıda. Mırıltı içeri geçer.",
+"hum.vs.safe": "Dudaklarda hafif gıdıklanma normaldir. Boğazda ağrı ya da kaşınma, baş dönmesi, hava açlığı olursa dur ve normal nefes al.",
+"hum.o.tapHint": "Değiştirmek için vurgulu bir sözcüğe dokun.",
+"hum.o.listenLead": "mırıltıyı duyan:",
+"hum.o.listen.mic": "mikrofon",
+"hum.o.listen.touch": "suyun üstündeki parmak",
+"hum.o.eyesOpen": "gözler açık",
+"hum.o.eyesClosed": "gözler kapalı",
+"hum.o.micNote": "Mikrofon sadece burada ve şimdi dinler. Hiçbir şey kaydedilmez ya da gönderilmez.",
+"hum.o.touchNote": "Mırıldanırken parmağını suyun üstünde tut, veriş bitince kaldır.",
+"hum.vs.last": "Geçen sefer en uzun verişin {s} sn'ydi.",
+"hum.vs.ready": "Rahatça oturduğunda taşa dokun.",
+"hum.start": "Başla",
+"hum.p.arrive": "Varış",
+"hum.p.tune": "Tonu bulmak",
+"hum.p.series": "Veriş serisi",
+"hum.p.last": "Son veriş",
+"hum.p.silence": "Sessizlik",
+"hum.arrive": "Burundan al… ve sessiz, hafif bir veriş",
+"hum.arriveHint": "Sadece şu an nasıl nefes aldığını fark et.",
+"hum.in": "Burundan al",
+"hum.mmm": "mmm…",
+"hum.tuneHint": "Ses titremeye başlayana kadar aşağı in, sonra bir basamak yukarı çık.",
+"hum.tuneFound": "Bu senin tonun. Çabasızca akıyor.",
+"hum.shaky": "Ses titriyor: bir basamak yukarı.",
+"hum.where": "Mırıltı nerede yankılanıyor: dudaklar, damak, boğaz, göğüs?",
+"hum.a.lips": "Dudakları dinle: bir gıdıklanma, ince bir titreşim.",
+"hum.a.chest": "Şimdi göğüs: avucunu oraya koyarsan altındaki mırıltı.",
+"hum.a.head": "Şimdi baş: mırıltı içeride, dışarıda değil.",
+"hum.a.fade": "Verişin sonunda mırıltının sönüşünü dinle.",
+"hum.a.nopush": "Havayı dışarı itme. Veriş kendiliğinden uzar.",
+"hum.a.miss": "Şaştın ya da ağızdan nefes aldın: hata değil. Sonraki veriş yine «mmm».",
+"hum.lastWord": "Sonuncusu, en uzunu",
+"hum.lastHint": "Zorlamadan gittiği kadar.",
+"hum.silence": "Sessizlik",
+"hum.silenceHint": "Sesten sonra dudaklarda ve göğüste kalanı dinle.",
+"hum.after": "Veriş uzadı",
+"hum.afterEven": "Nefes düzene girdi",
+"hum.afterHint": "İlk veriş {a} sn, en uzunu {b} sn. Yarış değil: beden kendiliğinden böyle yavaşlar.",
+"hum.n": "veriş {n}",
+"hum.sec": "{s} sn",
+"hum.noMic": "Mikrofon yok: mırıldanırken parmağını suyun üstünde tut.",
+"hum.notHeard": "Mırıltı duymuyorum. Mırıldanırken parmağını suyun üstünde tutabilirsin.",
+"hum.done": "Tamam"
+},
+"rites": {
+"dyhanie-4-7-8": {
+"kicker": "nefes · akşam ve uyku",
+"title": "4-7-8 nefesi",
+"sub": "su cama dönüşür, gök geceye geçer",
+"scroll": "aşağı kaydır",
+"v1": "Uyumadan önceki gibi uzan ya da otur. Dilinin ucu üst dişlerinin hemen arkasında durur ve orada kalır.",
+"v2": "Burundan dört sayıda al. Yedi sayı tut. Ağızdan yumuşak bir «şşş» ile sekiz sayıda ver.",
+"v3": "Parmağını suya koy: bu alış. Orada tut: su cama dönüşür. Bırak: veriş, ve bir halka ufka doğru gider.",
+"v4": "Dokunmak zorunda değilsin: ses ve hafif bir titreşim ritmi taşır. Gözlerini kapatabilirsin.",
+"safe": "Başın dönerse normal nefes al ya da daha yumuşak ritmi seç: 4-4-6.",
+"tap": "Senin akşamın. Değiştirmek için vurgulu bir sözcüğe dokun.",
+"rounds": "{n} tur",
+"rounds5": "{n} tur",
+"roundsLocked": "6 ve 8 tur, {n} akşamdan sonra açılır",
+"tempoLead": "sayım",
+"tempo_calm": "sakin",
+"tempo_std": "düzenli",
+"tempo_quick": "biraz daha hızlı",
+"rhythmLead": "ritim",
+"rhythm_full": "4-7-8",
+"rhythm_soft": "daha yumuşak · 4-4-6",
+"eyesLead": "gözler",
+"eyes_open": "açık",
+"eyes_closed": "kapalı",
+"last": "geçen sefer: {when} · {n}",
+"noise": "İçerideki su şu an ne kadar huzursuz?",
+"ready": "Hazır olduğunda taşa dokun.",
+"start": "Başla",
+"enter1": "dil üst dişlerin arkasında",
+"enter2": "istersen gözlerini kapat",
+"enter3": "her şeyi ağızdan ver: şşş",
+"round": "tur {n} / {m}",
+"inhale": "al",
+"hold": "tut",
+"exhale": "ver · şşş",
+"hintTouch": "parmak suda: al · bırak: ver",
+"hintNoTouch": "parmak gerekmez: sesi izle",
+"notice1": "boğaz ve göğüs: sakin mi, bastırıyor mu?",
+"notice4": "göz kapakları, omuzlar: ne ağırlaştı?",
+"release": "bırak",
+"resume": "alıştan devam ediyoruz",
+"soft": "daha yumuşak",
+"full": "4-7-8",
+"free1": "sayımı bırak",
+"free2": "nefes nasıl gelirse öyle al",
+"free3": "veriş artık kendiliğinden çıkıyor",
+"free4": "beden her verişte yerine oturuyor",
+"exit1": "ağızdan yavaş bir veriş",
+"exit2": "istediğinde gözlerini aç",
+"mirror": "su aynaya dönüştü",
+"done": "tamam",
+"today": "bugün, {t}",
+"yesterday": "dün, {t}"
+},
+"nazyvanie-emocij": {
+"kicker": "iki dakika · suyun üstünde sözcükler",
+"o1": "Sözcükler suyun üstünde yapraklar gibi süzülecek.",
+"o2": "İçinde karşılık bulanlara dokun. «Kötü» ya da «idare eder»den daha net.",
+"o3": "Sonra duygunun bedende nerede yaşadığını ve ne kadar güçlü olduğunu bulacaksın.",
+"begin": "Başla",
+"last": "Geçen sefer",
+"stop": "Dur.",
+"stopHint": "Yavaş bir veriş. Seni taşıyanı hisset.",
+"ask": "Şu an ne hissediyorum?",
+"askHint": "Hemen cevaplama. İlk neyin yüzeye çıktığını dinle.",
+"pick": "Karşılık veren sözcüklere dokun",
+"pickHint": "En fazla üç. Bir tane yeter.",
+"more": "Varsa, daha fazla",
+"back": "Havadaki bir sözcüğe dokun, suya geri ver",
+"stuck": "Sözcük gelmiyor mu? Sırayla dolaş: öfke? üzüntü? korku? utanç? sevinç?",
+"stuck2": "«Boş», «düz», «sakin» de birer haldir ve adları vardır.",
+"next": "İleri",
+"quiet": "Şu an sakin",
+"where": "Bedende nerede yaşıyor?",
+"whereHint": "O yere dokun. Yüz ufukta, ayaklar sana yakın.",
+"what": "Nasıl bir şey?",
+"whatHint": "Sadece fark et. Hiçbir şeyi değiştirme.",
+"how": "Ne kadar güçlü?",
+"howHint": "Parmağını suyun üstünde yukarı ya da aşağı kaydır",
+"dunno": "Bilmiyorum",
+"let": "Duyguyla hiçbir şey yapma.",
+"letHint": "Sadece adı kondu. Sakin bir alış ve veriş.",
+"quietLet": "Şu an sakin.",
+"quietLetHint": "Bu da bir hal. Sıkıp çıkaracak bir şey yok.",
+"done": "Tamam",
+"of10": "/ 10"
+},
+"nazyvanie-emocij.lex": {
+"fam": [
+[
+"öfke",
+"sinirlilik",
+"rahatsızlık",
+"kırgınlık",
+"sabırsızlık",
+"içerleme"
+],
+[
+"üzüntü",
+"keder",
+"özlem",
+"hayal kırıklığı",
+"yalnızlık",
+"pişmanlık"
+],
+[
+"korku",
+"kaygı",
+"endişe",
+"şaşkınlık",
+"gerginlik",
+"güvensizlik"
+],
+[
+"utanç",
+"mahcubiyet",
+"suçluluk",
+"sıkılganlık"
+],
+[
+"sevinç",
+"rahatlama",
+"minnet",
+"şefkat",
+"hafiflik",
+"heyecan"
+],
+[
+"ilgi",
+"merak",
+"beklenti",
+"coşku"
+],
+[
+"yorgunluk",
+"boşluk",
+"uyuşukluk",
+"aşırı yük"
+],
+[
+"huzur",
+"sakin",
+"düz",
+"boş",
+"can sıkıntısı"
+]
+],
+"zones": [
+[
+"yüz",
+"yüzde"
+],
+[
+"çene",
+"çenede"
+],
+[
+"boğaz",
+"boğazda"
+],
+[
+"omuzlar",
+"omuzlarda"
+],
+[
+"göğüs",
+"göğüste"
+],
+[
+"karın",
+"karında"
+],
+[
+"eller",
+"ellerde"
+],
+[
+"bacaklar",
+"bacaklarda"
+],
+[
+"tüm beden",
+"tüm bedende"
+]
+],
+"qual": [
+"sıkışma",
+"baskı",
+"sıcaklık",
+"soğukluk",
+"ağırlık",
+"titreme",
+"düğüm",
+"boşluk",
+"karıncalanma",
+"yanma"
+]
+}
+}
+}

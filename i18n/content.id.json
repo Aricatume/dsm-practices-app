@@ -1,0 +1,948 @@
+{
+"practices": {
+"fiziologicheskij-vzdoh": {
+"title": "Desahan fisiologis",
+"summary": "Cara cepat meredakan ketegangan. Dua tarikan napas berturut-turut tanpa embusan di antaranya membuka paru-paru sepenuhnya, dan embusan yang panjang dan pelan menginjak rem sistem saraf. Satu siklus kurang dari semenit, bisa kamu lakukan tepat saat stres datang."
+},
+"krest-razvyazki": {
+"title": "Memisahkan pandangan dan perhatian",
+"summary": "Pemisahan bertahap dua saluran: gerak mata dan sorot perhatian. Saat perhatian belajar bergerak lepas dari pandangan, celoteh batin cepat mereda, dan mengarahkan fokus menjadi tenang dan tepat."
+},
+"tryaska": {
+"title": "Mengguncang tubuh",
+"summary": "Mengguncang seluruh tubuh dengan kuat melepas ketegangan otot dan membuang rangsangan yang menumpuk, seperti hewan yang mengguncang seluruh tubuhnya setelah ketakutan atau berkelahi."
+},
+"kategorii": {
+"title": "Kategori",
+"summary": "Kamu mencari benda dari kategori tertentu di sekitarmu, dan otak berpindah dari skenario dan dialog batin ke apa yang benar-benar ada di depanmu. Ini bukan meditasi dengan mata tertutup: mata terbuka, kamu melihat sekeliling dan menyebut benda nyata beserta satu detailnya. Tiga menit perhatian yang diarahkan ke luar."
+},
+"nazyvanie-emocij": {
+"title": "Menamai emosi",
+"summary": "Saat kamu menamai perasaan dengan kata yang tepat, aktivitas amigdala turun, yaitu bagian otak yang memicu cemas dan respons lawan-atau-lari. Emosi yang sudah bernama berhenti mengendalikanmu dari balik bayangan: selama perasaan belum bernama, ia bekerja sebagai latar yang menarik keputusan dan suasana hati. Beri ia nama, dan ia menjadi sekadar pengalaman yang bisa kamu temani tanpa lari dan tanpa tenggelam di dalamnya.\n\nIni bukan teknik menekan atau cara “menyingkirkan” perasaan. Kamu tidak mengubah apa pun pada emosinya, kamu hanya menamainya dengan tepat, dan itu saja sudah cukup untuk melonggarkan cengkeramannya."
+},
+"kvadratnoe-dyhanie": {
+"title": "Box breathing (napas kotak)",
+"summary": "Kamu bernapas dengan ritme rata “empat, empat, empat, empat”: empat hitungan tarik, empat hitungan tahan dengan paru penuh, empat hitungan embus, empat hitungan tahan dengan paru kosong. Menghitung membuat pikiran sibuk, dan embusan yang pelan dan rata menyalakan cabang sistem saraf yang menenangkan. Satu tindakan sederhana memberi dua hal sekaligus: jangkar untuk pikiran dan napas yang melambat."
+},
+"panorama": {
+"title": "Panorama",
+"summary": "Kamu menatap satu titik dan sekaligus melebarkan persepsi sampai ke tepi bidang pandang. Perhatian mengisi seluruh bidang, dan monolog batin mereda dengan sendirinya."
+},
+"lokalizaciya-zvuka": {
+"title": "Melacak arah suara",
+"summary": "Kamu menahan perhatian pada satu sumber suara yang pelan. Ini kembaran pendengaran dari fiksasi pandangan: seperti mata belajar tidak melompat ke segala hal, telinga belajar tidak menyambar setiap bunyi dan tetap pada satu suara pilihan. Tanpa keadaan khusus: cukup sadari ke mana perhatian pergi, lalu bawa kembali."
+},
+"dyhanie-4-7-8": {
+"title": "Napas 4-7-8",
+"summary": "Embusan panjang dengan jeda setelah tarikan: pengereman yang dalam untuk tubuh. Cara klasik untuk melepas hari sebelum tidur dan meredakan cemas: tarik 4 hitungan, tahan 7, embus 8. Embusan hampir dua kali lebih panjang dari tarikan, dan itulah yang menenangkan."
+},
+"skanirovanie-tela": {
+"title": "Body scan (memindai tubuh)",
+"summary": "Perhatian bergerak dari ubun-ubun ke telapak kaki, bagian demi bagian. Di tiap bagian kamu hanya mencatat apa yang terasa, tanpa menilai dan tanpa membetulkan apa pun. Membumikan, menurunkan ketegangan, dan mengajarkanmu mendengar tubuh apa adanya, bukan seperti yang kamu pikirkan tentangnya."
+},
+"gudenie": {
+"title": "Bersenandung",
+"summary": "Saat mengembus, kamu menyenandungkan “mmm” rendah dengan bibir tertutup. Dengungnya bergema di bibir, tenggorokan, dan dada, dan embusan memanjang dengan sendirinya di setiap pengulangan, tanpa usaha, cukup dari getarannya. Napas melambat dan tubuh menjadi tenang."
+},
+"holod": {
+"title": "Dingin",
+"summary": "Air dingin di wajah atau pergelangan tangan memicu refleks menyelam bawaan tubuh: jantung melambat beberapa detik dan napas tenang dengan sendirinya. Ini cara tubuh tercepat untuk mematikan kelebihan beban, tanpa obat dan tanpa persiapan panjang, cukup air dan kulit."
+},
+"progressivnaya-relaksaciya": {
+"title": "Relaksasi progresif",
+"summary": "Kamu menegangkan kelompok otot satu per satu selama 5–7 detik lalu melepasnya sekaligus. Kontras antara tegang dan lepas mengajari tubuh menyadari di mana ia menahan ketegangan dan melepaskannya. Seluruh latihan 8 menit, berbaring atau duduk."
+},
+"5-4-3-2-1": {
+"title": "5-4-3-2-1: membumi lewat lima indra",
+"summary": "Berlabuh lewat lima saluran indra menarik perhatian dari badai batin ke sini dan sekarang. Alat standar untuk panik, kilas balik, dan pikiran yang mengganggu, saat kamu merasa terbawa ke dalam. Kamu tidak mengubah situasinya, kamu mengembalikan perhatian ke apa yang benar-benar dirasakan tubuh saat ini."
+},
+"vrashchenie-vnimaniya": {
+"title": "Memutar perhatian",
+"summary": "Kamu menatap satu titik diam sementara perhatian berkeliling ruangan dan menyebut apa yang ditemuinya: warna dinding, bentuk jendela, cahaya di lantai. Mata tidak bergerak, hanya perhatian yang bergerak. Melatih kemampuan mengarahkan perhatian terpisah dari pandangan, versi lembut tanpa membebani mata."
+},
+"rasfokus": {
+"title": "Pandangan lepas fokus",
+"summary": "Saat lama menatap latar yang rata dan seragam, korteks visual kehilangan “kait” biasanya dan mulai mengisi gambar sendiri: muncul kabut tipis, “derau”, bercak cahaya, gerakan. Ini aktivitas normal sistem penglihatan (efek Ganzfeld). Latihan ini mengajarkan “melihat tanpa menggenggam”: kamu menjaga pandangan lembut, menyadari apa yang muncul, dan tidak berpegang padanya."
+},
+"pole-zvuka": {
+"title": "Medan suara",
+"summary": "Mendengarkan seluruh medan suara sekaligus dengan terbuka, tanpa berpegang pada sumber tertentu. Kembaran pendengaran dari perhatian luas (“panorama”): kamu tidak memilih apa yang didengar, kamu mendengar semuanya sebagai satu kesatuan. Cepat mengeluarkanmu dari dialog batin, karena ucapan batin juga “suara di kepala”, dan kamu berhenti menyetel diri ke sana."
+},
+"vydoh-dlinnee": {
+"title": "Embusan lebih panjang dari tarikan",
+"summary": "Kamu bernapas sehingga embusan jelas lebih panjang dari tarikan: tarik 4 hitungan, embus 6–8, tanpa jeda di antaranya. Ritme ini dengan lembut mengerem kegelisahan tubuh dan pikiran, bisa dilakukan hampir di mana saja, dan tidak butuh hening atau mata tertutup."
+},
+"zazemlenie-stopy": {
+"title": "Membumi lewat telapak kaki",
+"summary": "Kamu memindahkan perhatian ke telapak kaki dan sentuhannya dengan tanah, dan dalam beberapa menit kembali dari pikiran yang berputar ke tubuh. Teknik dasar untuk cemas, saat perhatian tercerai-berai dan “semuanya ada di kepala”."
+},
+"blizhnij-dalnij": {
+"title": "Pandangan dekat-jauh",
+"summary": "Kamu bergantian menajamkan pandangan ke benda dekat (20–30 cm) dan benda jauh di luar jendela. Ini melatih kelenturan fokus, kemampuan mata berpindah cepat dari dekat ke jauh, dan menyegarkan perhatian visual setelah lama di depan layar. Tanpa memaksa: kamu tidak “menarik” gambar, cukup beri mata waktu untuk menajamkan sendiri."
+},
+"otslezhivanie": {
+"title": "Mengikuti dengan mata",
+"summary": "Kamu mengajari mata bergerak mulus dan rata mengikuti jari yang bergerak pelan. Kepala diam, hanya pandangan yang bekerja. Saat mata mengikuti sasaran tanpa sentakan dan tergelincir, perhatian menjadi tenang dan stabil: dasar dari “quiet eye”, pandangan tenang pada sasaran yang dipakai atlet sebelum gerakan presisi."
+},
+"trataka": {
+"title": "Fiksasi pandangan lembut",
+"summary": "Latihan bertahap perhatian visual: pemanasan mata yang lembut → fiksasi tenang pada sumber cahaya hangat → menahan bayangan sisa dengan mata tertutup → pandangan lepas fokus yang luas. Memperkuat kestabilan pandangan dan memori kerja visual."
+},
+"tri-kruga-zvuka": {
+"title": "Tiga lingkaran suara",
+"summary": "Memperluas pendengaran bertahap melalui tiga lingkaran: dekat (tubuh dan ruangan), tengah (rumah dan jalan), jauh (kota dan alam). Mula-mula kamu mendengarkan tiap lingkaran sendiri, di akhir menahan ketiganya sekaligus sebagai satu medan. Melatih perubahan skala perhatian dan mendengar bukan bunyi satu per satu, tetapi seluruh latar."
+},
+"serijnye-semyorki": {
+"title": "Kurangi tujuh berturut-turut",
+"summary": "Pengurangan di kepala secara berurutan adalah beban kognitif yang menyita seluruh memori kerja. Selama kamu menahan angka dan menghitung langkah berikutnya, tak ada ruang tersisa untuk memutar ulang skenario cemas. Ini bukan “mengosongkan pikiran” atau menenangkan diri, melainkan menggeser sementara pikiran yang berputar dengan hitungan."
+},
+"drop-anchor": {
+"title": "Lempar jangkar",
+"summary": "Teknik “lempar jangkar”: akui bahwa sekarang ada badai di dalam, cemas, pikiran berputar, tegang di tubuh, lalu kembali ke tubuh dan terlibat dengan apa yang terjadi di sekitarmu. Pikiran tidak dibungkam: ia ditaruh di latar sementara kamu bertindak. Tiga langkah pendek berturut-turut: akui badainya → kembali ke tubuh → terlibat dengan dunia."
+},
+"krest-ruk": {
+"title": "Silang lengan",
+"summary": "Lenganmu berputar ke arah berlawanan sementara kamu menahan dua pola gerak sekaligus. Latihan koordinasi singkat: membangunkan perhatian lewat tubuh dan membantu berpindah saat kepala macet atau terpencar."
+},
+"palcevaya-gimnastika": {
+"title": "Senam jari",
+"summary": "Urutan jari yang tidak serempak dengan dua tangan: kamu mengangkat jari satu per satu, kadang bersamaan, kadang sebagai dua gelombang yang saling mendekat. Koordinasi halus di mana tangan kanan dan kiri belajar melakukan hal berbeda sekaligus, pemanasan singkat dua menit. Di meja atau dengan telapak di lutut."
+},
+"perekryostnye-shagi": {
+"title": "Langkah silang",
+"summary": "Berjalan di tempat sambil menyentuh lutut yang berlawanan dengan siku: lengan kanan ke kaki kiri, lengan kiri ke kaki kanan. Ini koordinasi silang besar antara lengan dan kaki. Membangunkan tubuh, mengumpulkan perhatian, dan membantu masuk ke pekerjaan dengan lembut. Seluruh latihan tiga menit."
+},
+"lenivye-vosmyorki": {
+"title": "Angka delapan malas",
+"summary": "Matamu mengikuti ibu jari yang menggambar angka delapan rebah di depan wajah. Ini meregangkan otot mata dengan lembut, menghubungkan pandangan dengan gerak tangan, dan meredakan lelah dari menatap satu titik lama-lama, layar atau buku. Tak perlu tenaga atau kecepatan, hanya mengikuti dengan mulus."
+},
+"dvuruchnoe-risovanie": {
+"title": "Menggambar dengan dua tangan",
+"summary": "Kedua tangan menggambar bentuk di kertas bersamaan, mula-mula bercermin, lalu sama dan searah. Tujuannya bukan hasil yang indah, melainkan agar tubuh menahan dua jalur sekaligus sementara kamu menyadarinya. Dalam 3 menit dengan lembut melatih koordinasi mata dan tangan serta kerja sama kedua tangan."
+},
+"kasina-prostranstva": {
+"title": "Ruang terbuka (latar tanpa batas)",
+"summary": "Objek perhatian adalah volume ruang di antara benda-benda, bukan bendanya sendiri. Menggeser persepsi dari fokus sempit pada objek ke kehadiran yang tenang dan luas."
+},
+"tishina-bez-obekta": {
+"title": "Hening tanpa objek",
+"summary": "Perhatian tanpa pegangan, bersandar pada kenyataan bahwa kamu sadar. Pegangan dilepas lapis demi lapis: napas → tubuh → ruang."
+},
+"kasina-sveta": {
+"title": "Titik cahaya (menahan bayangan)",
+"summary": "Kerja bertahap dengan citra visual: pandangan lembut ke sumber cahaya hangat → pengamatan tenang bayangan sisa dengan mata tertutup."
+},
+"sozercanie-neba": {
+"title": "Memandang langit",
+"summary": "Mata yang diam beristirahat di langit terbuka: bidang terang yang rata meringankan sistem penglihatan, dan pikiran mengendap dengan sendirinya."
+},
+"zevok": {
+"title": "Menguap",
+"summary": "Menguap adalah tarikan napas refleks yang dalam dengan peregangan dan pelepasan. Latihannya: undang kuapan dan sadari apa yang dilakukannya pada tubuh."
+},
+"myagkoe-dyhanie": {
+"title": "Napas lembut",
+"summary": "Bernapas seperti orang tidur: pelan, ringan, menghirup sedikit lebih sedikit udara dari biasanya dan tanpa usaha. Yang bekerja bukan volumenya, tetapi kemudahannya."
+},
+"dyhanie-volna": {
+"title": "Gelombang napas",
+"summary": "Napas bergerak melalui tubuh seperti gelombang: tarikan dari bawah ke atas, embusan dari atas ke bawah. Perhatian ikut bersama napas."
+},
+"kogerentnoe-dyhanie": {
+"title": "Napas koheren",
+"summary": "Napas rata dan pelan dengan hitungan: tarikan dan embusan sama panjang, masing-masing sekitar 5–6 detik, kira-kira lima napas per menit."
+},
+"nablyudenie-dyhaniya": {
+"title": "Mengamati napas",
+"summary": "Menyadari tarikan dan embusan tanpa mengubah apa pun. Bukan latihan mengendalikan napas, melainkan latihan perhatian."
+},
+"nadi-shodhana": {
+"title": "Napas lubang hidung bergantian (kiri ↔ kanan)",
+"summary": "Bernapas bergantian lewat lubang hidung kiri dan kanan dengan ritme rata dan pelan (tarik = embus). Peralihan dan penyeimbangan yang lembut."
+},
+"pauza-posle-vydoha": {
+"title": "Jeda setelah embusan",
+"summary": "Kamu hanya menyadari hening singkat yang datang sendiri setelah embusan, saat udara sudah keluar dan tarikan berikutnya belum dimulai."
+},
+"svyaznoe-dyhanie": {
+"title": "Napas bersambung",
+"summary": "Napas tanpa jeda: tarikan langsung menjadi embusan dan embusan menjadi tarikan, seperti lingkaran."
+},
+"sakkady": {
+"title": "Sakade",
+"summary": "Lompatan mata yang cepat dan tepat di antara dua titik. Melatih sistem sakade, dasar dari memindai dengan mata."
+},
+"vizualnaya-fiksaciya": {
+"title": "Fiksasi visual",
+"summary": "Menahan pandangan pada satu titik kecil secara berseri: melatih “sorot” perhatian yang sempit, sisi lain dari panorama."
+},
+"utrennij-svet": {
+"title": "Cahaya pagi",
+"summary": "10 menit cahaya luar ruangan di jam-jam pertama setelah bangun. Kamu cukup berada di tempat terang dengan mata terbuka."
+},
+"uderzhanie-zvuka": {
+"title": "Menahan satu suara",
+"summary": "Kamu menahan perhatian pada satu sumber suara seperti menahan pandangan pada satu titik. Suara itu jangkar, bukan objek untuk dianalisis."
+},
+"medlennoe-dvizhenie": {
+"title": "Gerak lambat",
+"summary": "Gerakan biasa, mengangkat tangan, bangkit dari kursi, diregangkan sampai satu menit. Perhatian tinggal di dalam gerakan itu sendiri."
+},
+"glubokij-otdyh": {
+"title": "Istirahat dalam (NSDR)",
+"summary": "Istirahat dalam tanpa tidur: berbaring, perhatian melewati tubuh dengan tenang sambil melepas tiap bagian, lalu istirahat bebas."
+},
+"dvojnaya-zadacha": {
+"title": "Tugas ganda",
+"summary": "Dua tugas sekaligus: berjalan + berhitung, mendengar + jari. Intinya bukan melakukan keduanya dengan sempurna, tetapi menyadari bagaimana perhatian terbagi."
+},
+"dekoncentraciya-vnimaniya": {
+"title": "Dekonsentrasi perhatian",
+"summary": "Kamu mengajari perhatian untuk tidak melekat pada satu titik, tetapi menyebar merata: mula-mula ke bidang di depan mata, lalu ke seluruh ruang."
+},
+"kolca": {
+"title": "Cincin",
+"summary": "Ibu jari menyentuh ujung tiap jari bergantian: maju, mundur, kedua tangan bersamaan dan tidak serempak."
+},
+"kulak-rebro-ladon": {
+"title": "Kepalan–sisi–telapak",
+"summary": "Kamu mengganti posisi tangan bergantian: kepalan → sisi telapak → telapak → kepalan, dengan tempo rata. Mula-mula satu tangan, lalu keduanya."
+},
+"ritm-tepping": {
+"title": "Mengetuk ritme",
+"summary": "Mengetuk ritme sambil mengganti polanya. Melatih ketepatan waktu gerak, kemampuan tubuh untuk tepat ketukan dan berganti."
+},
+"sustavnaya-tochnost": {
+"title": "Ketepatan sendi",
+"summary": "Kamu belajar merasakan letak sendi tanpa melihatnya: ingat satu posisi, tinggalkan, kembali ke sana dengan mata tertutup."
+},
+"nevedushchaya-ruka": {
+"title": "Tangan yang tidak dominan",
+"summary": "Melakukan hal sehari-hari dengan tangan yang tidak dominan: menggambar, mengaduk teh, menyikat gigi, menutup ritsleting jaket."
+},
+"motornaya-posledovatelnost": {
+"title": "Urutan gerak",
+"summary": "Pelajari rangkaian lima gerakan dan jalankan maju, mundur, dan lebih cepat. Melatih cara otak merencanakan gerakan."
+},
+"balans": {
+"title": "Keseimbangan",
+"summary": "Berdiri dengan satu kaki dengan tumpuan yang makin sulit: mula-mula mata terbuka, lalu tertutup."
+},
+"stabilizaciya-vzglyada": {
+"title": "Menstabilkan pandangan",
+"summary": "Kamu menatap titik yang diam sambil menggerakkan kepala dan tubuh. Satu tugas: titik itu harus tetap tajam sepanjang waktu."
+},
+"zhonglirovanie": {
+"title": "Juggling",
+"summary": "Dua bola lembut melayang melengkung di atas garis mata sementara pandangan tetap ke depan, bola diikuti dengan penglihatan tepi."
+},
+"vzglyad-za-celyu": {
+"title": "Mengikuti sasaran",
+"summary": "Kamu menggerakkan sasaran dengan tangan (jari atau pensil), dan kepala serta pandangan berbelok mengikutinya bersama-sama."
+},
+"dyhanie-mehami": {
+"title": "Napas diafragma aktif (“bellows”)",
+"summary": "Duduk tegak di atas alas yang stabil, kamu melakukan tiga seri pendek 20–25 napas berirama yang aktif dan rata."
+},
+"rezkij-vydoh-zhivotom": {
+"title": "Embusan perut tajam berirama",
+"summary": "Dengan dada yang diam dan terbuka tenang, kamu melakukan tiga seri 30–50 embusan pendek dan cepat yang digerakkan perut."
+},
+"levostoronnee-dyhanie": {
+"title": "Tarikan menyejukkan lewat sisi kiri",
+"summary": "Dalam ketenangan malam kamu mengarahkan napas lewat jalur satu sisi yang tetap, yang membantu tubuh melambat."
+},
+"pauza-na-pustom-vydohe": {
+"title": "Jeda pada embusan kosong",
+"summary": "Tarikan tenang tanpa paksaan lewat hidung, embusan lembut yang penuh, dan kamu tinggal dalam jeda yang hening dengan paru kosong."
+},
+"pravostoronnee-dyhanie": {
+"title": "Tarikan menghangatkan lewat sisi kanan",
+"summary": "Napas mengalir tegas ke satu arah yang tetap, tanpa mengganti jalur dari siklus ke siklus."
+},
+"zvukovoj-rezonans-v-tishine": {
+"title": "Resonansi suara dengan indra tertutup",
+"summary": "Duduk tegak, kamu menutup lubang telinga dengan ibu jari dengan lembut dan bersenandung, mendengarkan resonansi di dalam."
+},
+"dyhanie-s-zaderzhkami": {
+"title": "Napas dengan jeda",
+"summary": "Kamu duduk diam dan bernapas dengan hitungan: tarik, jeda, embus. Seluruh latihan ada di jeda itu."
+},
+"stupenchatoe-dyhanie": {
+"title": "Napas bertangga",
+"summary": "Alih-alih satu tarikan atau embusan utuh, kamu membagi napas menjadi tiga atau empat anak tangga sama panjang dengan jeda kecil."
+},
+"ciklicheskoe-dyhanie-s-pauzoj": {
+"title": "Napas dalam bersiklus dengan jeda setelah embusan",
+"summary": "Berbaring telentang di matras kering atau kasur, kamu melewati tiga putaran jelas napas dalam yang berakhir dengan jeda setelah embusan."
+},
+"poperechnoe-dyhanie-s-pauzoj": {
+"title": "Napas bergantian dengan jeda (1:2:2)",
+"summary": "Duduk tegak, kamu menutup lubang hidung dengan jari tangan kanan dengan lembut dan bernapas bergantian kiri dan kanan."
+},
+"shipyaschee-dyhanie": {
+"title": "Napas berdesis dengan tenggorokan menyempit",
+"summary": "Kamu bernapas hanya lewat hidung dengan bibir tertutup, menyempitkan celah suara dengan lembut hingga terdengar bunyi lembut seperti ombak."
+},
+"umenshennoe-tihoe-dyhanie": {
+"title": "Napas pelan yang dikurangi dan jeda kontrol",
+"summary": "Kamu duduk tegak dan bernapas hanya lewat hidung dalam mode sehening dan sehemat mungkin."
+},
+"dvizhenie-na-fazah-dyhaniya": {
+"title": "Gerak selaras dengan napas",
+"summary": "Sambil duduk kamu melakukan tiga rangkaian sederhana yang simetris untuk lengan dan dada, mencocokkan tiap lintasan dengan fase napas."
+},
+"pauza-mezhdu-vdohom-i-vydohom": {
+"title": "Titik balik antara tarikan dan embusan",
+"summary": "Setiap napas alami seperti bandul bebas: sebelum satu gerak berubah menjadi yang lain, ada sekejap diam."
+},
+"teplo-v-centre-zhivota": {
+"title": "Menahan hangat di tengah perut",
+"summary": "Setelah embusan yang tenang dan melepas, kamu menarik napas lembut dan penuh ke perut bawah dan mengistirahatkan perhatian di sana sebagai kehangatan."
+},
+"vertikal-vnimaniya-k-makushke": {
+"title": "Perhatian di garis tegak sampai ubun-ubun",
+"summary": "Sambil duduk kamu membangun garis tegak batin yang jelas di tubuh, dari pusat hangat di perut bawah sampai ubun-ubun."
+},
+"chetyre-stupeni-sobrannosti": {
+"title": "Empat tangga keterkumpulan",
+"summary": "Latihan duduk di mana kamu membiarkan pikiran terkumpul dengan sendirinya, tangga demi tangga, dari keadaan terpencar biasa sampai hening."
+},
+"dyhanie-po-osi-pozvonochnika": {
+"title": "Napas di sepanjang tulang belakang",
+"summary": "Duduk dengan tulang belakang yang stabil dan lurus dengan bebas, kamu menghubungkan napas tenang yang memanjang dengan perhatian yang bergerak di sepanjangnya."
+},
+"holodnaya-voda": {
+"title": "Air dingin dan kejernihan",
+"summary": "Air dingin bukan soal menahan diri, melainkan soal apa yang terjadi saat tubuh harus mengumpulkan seluruh dirinya dalam satu saat."
+},
+"malyj-krug-vnimaniya": {
+"title": "Lingkaran kecil perhatian di punggung dan dada",
+"summary": "Untuk yang sudah berpengalaman duduk: perhatian beredar pelan naik di punggung dan turun di depan tubuh bersama napas."
+},
+"molitva-serdca-na-dyhanii": {
+"title": "Kalimat hening seirama jantung dan napas",
+"summary": "Kamu mengulang satu kalimat pendek dalam hati dan meletakkannya di atas napas, seperti melodi diletakkan di atas ritme."
+},
+"obraznaya-peresborka-na-dyhanii": {
+"title": "Imajinasi bersama napas untuk menyusun ulang kebiasaan",
+"summary": "Napas tenang dan gambaran yang hidup membantu melatih respons baru sebagai ganti kebiasaan otomatis."
+},
+"odnorodnoe-pole-vospriyatiya": {
+"title": "Medan cahaya dan suara yang seragam",
+"summary": "Selama dua puluh menit kamu menciptakan medan yang benar-benar rata untuk mata terbuka dan telinga, tanpa tepi, bayangan, atau peristiwa."
+},
+"osoznannoe-snovidenie-vhod": {
+"title": "Bangun dengan niat mengenali mimpi",
+"summary": "Kamu bangun setelah 4,5–6 jam tidur, tetap terjaga dengan tenang 15–20 menit dalam cahaya redup, lalu kembali tidur dengan satu niat."
+},
+"otmechanie": {
+"title": "Mencatat: melihat segala sesuatu muncul dan berlalu",
+"summary": "Semua yang kamu sadari muncul dan menghilang. Kamu mencatat setiap pengalaman dengan ringan dan melihatnya berlalu."
+},
+"ritmicheskoe-dyhanie-so-slovom": {
+"title": "Napas berirama dengan kata jangkar",
+"summary": "Kamu menyatukan tiga unsur sederhana menjadi satu bandul: napas tenang yang bersambung, ritme yang mantap, dan kata jangkar."
+},
+"shag-navstrechu-strahu": {
+"title": "Selangkah menuju rasa takut: melonggarkan pertahanan",
+"summary": "Saat cemas, malu, atau takut muncul, tubuh membangun pertahanan dalam sekejap. Di sini kamu melunakkannya dengan lembut dan tetap hadir."
+},
+"stoyanie-stolbom": {
+"title": "Berdiri seperti pohon",
+"summary": "Berdiri diam seperti pohon dan tidak melakukan apa-apa, tetapi sepenuhnya, dengan tubuh dan perhatian. Kaki seperti akar, ubun-ubun menjulang ke atas."
+},
+"svyaznoe-dyhanie-otpuskanie": {
+"title": "Napas bersambung dan melepas ketegangan",
+"summary": "Berbaring telentang, kamu membangun lingkaran napas yang lembut dan tak terputus lewat hidung dan membiarkan ketegangan mencair."
+},
+"vzglyad-sverhu": {
+"title": "Pandangan dari atas",
+"summary": "Saat hal kecil mencengkeram lehermu, ia membesar hingga memenuhi segalanya. Kamu naik dalam bayangan sampai ia kembali ke ukuran sebenarnya."
+},
+"yasnost-na-poroge-sna": {
+"title": "Kejernihan di ambang tidur",
+"summary": "Di tempat tidur, lampu padam, kamu melepas seluruh berat otot dan dengan kejernihan lembut menyaksikan terjaga berubah menjadi tidur."
+},
+"pamyat-o-smerti": {
+"title": "Pagi dengan mengingat kefanaan",
+"summary": "Latihan pagi singkat: sebelum hari membawamu, kamu berhenti sejenak dan membiarkan diri merasakan dengan tubuh bahwa waktu terbatas."
+},
+"kto-sejchas-smotrit": {
+"title": "Siapa yang sedang melihat: memeriksa sang pengamat",
+"summary": "Rasanya jelas bahwa ada “pemilik” kecil yang terpisah duduk di balik mata. Di sini kamu mencarinya dengan saksama."
+},
+"pustota-veschej": {
+"title": "Mengurai benda sampai kosong",
+"summary": "Kamu mengambil satu benda biasa, cangkir, batu, koin, dan memeriksanya dengan tubuh dan perhatian sampai ia terurai menjadi bagian dan hubungan."
+},
+"nastavlenie-starshego": {
+"title": "Surat dari dirimu yang lebih tua",
+"summary": "Kamu menulis surat untuk dirimu dari sosok yang sedang kamu tuju, diri yang lebih tua yang sudah melewati apa yang ada di depan."
+},
+"nepreryvnoe-svyaznoe-dyhanie": {
+"title": "Napas bersambung tanpa henti (siklus panjang)",
+"summary": "Berbaring telentang di matras yang rata, selama fase utama kamu menjaga gelombang napas bersambung yang tak terputus."
+},
+"peshij-vyhod-bez-svyazi": {
+"title": "Berjalan keluar dengan detoks digital",
+"summary": "Di siang hari kamu menempuh rute alam yang jelas sepanjang 10–15 km, tanpa notifikasi ponsel."
+},
+"slovo-na-dyhanii": {
+"title": "Satu kata di atas napas",
+"summary": "Satu kata dua suku dan napas: satu suku saat tarikan, suku lainnya saat embusan, tidak ada yang lain."
+},
+"sozercanie-tela-i-brennosti": {
+"title": "Tubuh apa adanya: merenungkan ketidakkekalan",
+"summary": "Kamu melihat tubuh secara langsung, apa adanya, bukan seperti yang biasa kamu bayangkan, dan melihat perubahannya yang terus-menerus."
+},
+"svecha-i-vnutrennij-otpechatok": {
+"title": "Nyala lilin dan jejak cahaya di dalam",
+"summary": "Di ruangan redup dan hening kamu menaruh lilin menyala setinggi mata, menatapnya, lalu menahan jejaknya di dalam dengan mata tertutup."
+},
+"nochnoe-bdenie": {
+"title": "Berjaga malam dalam hening",
+"summary": "Di malam hari, saat rumah dan kota menjadi sunyi, kamu bangun dan tetap berdiri dalam gelap dan hening selama 20–40 menit."
+},
+"den-tishiny-i-posta": {
+"title": "Sehari hening dan puasa ringan",
+"summary": "Satu hari, dari bangun sampai tidur, kamu lewati dalam hening dan dengan makanan ringan: tanpa bicara, berkirim pesan, atau menggulir layar."
+},
+"predelnoe-zatihanie-vospriyatiya": {
+"title": "Peredaan persepsi terdalam (pegangan halus)",
+"summary": "Saat perhatian sudah bisa lama beristirahat dalam keterkumpulan yang tenang, kamu beralih ke pegangan yang makin halus."
+},
+"pyat-sloev-vnimaniya-lyozha": {
+"title": "Melepas identifikasi sambil berbaring: lima lapis pengalaman",
+"summary": "Berbaring dalam diam sepenuhnya, kamu membawa perhatian melewati lima lapis pengalaman berturut-turut."
+},
+"zhar-i-ochischenie": {
+"title": "Panas dan pembersihan: sesi panas",
+"summary": "Kamu sengaja membiarkan tubuh menghangat sepenuhnya, di bak air panas, sauna, atau ruang uap yang sudah kamu kenal."
+},
+"chas-polnoj-temnoty": {
+"title": "Satu jam gelap total dan hening",
+"summary": "Kamu melewati tepat enam puluh menit terjaga dengan mata terbuka di ruangan yang benar-benar gelap dan sunyi."
+}
+},
+"programs": {
+"утро": {
+"title": "Pagi yang jernih",
+"goal": "Membangunkan tubuh dan mata, menghalau kabut pagi, dan menetapkan fokus yang tenang untuk hari ini.",
+"custom": {
+"5": "Hening + niat untuk hari ini"
+}
+},
+"день": {
+"title": "Jeda siang",
+"goal": "Mematikan kejar-kejaran kerja dalam 10 menit dan mendapatkan kepala yang segar lagi, tanpa kopi."
+},
+"вечер": {
+"title": "Menutup hari",
+"goal": "Melepas ketegangan yang terkumpul dan pikiran yang belum selesai sebelum malam.",
+"custom": {
+"3": "“Apa yang kulepaskan hari ini”"
+}
+},
+"перед-сном": {
+"title": "Masuk tidur dengan lembut",
+"goal": "Memindahkan sistem saraf ke mode melambat agar tertidur tanpa memutar ulang pikiran."
+},
+"тяжёлый-день": {
+"title": "Reset antistres",
+"goal": "Cepat melepas ketegangan tubuh, kelebihan beban, dan pikiran yang terus berputar."
+},
+"дистальный-ум": {
+"title": "Pandangan luas",
+"goal": "Keluar dari stres yang menyempit ke pandangan yang lapang dan tenang atas situasi."
+},
+"глубокая-суббота": {
+"title": "Napas dalam dan melambat",
+"goal": "Meratakan nadi, memperdalam embusan, dan membangun cadangan tenang yang stabil.",
+"custom": {
+"6": "Hening"
+}
+},
+"глубокая-вторник": {
+"title": "Melepas ketegangan tubuh",
+"goal": "Melepas ketegangan menahun di bahu, rahang, dan punggung, dan kembali merasakan tumpuanmu.",
+"custom": {
+"5": "Hening"
+}
+},
+"глубокая-воскресенье": {
+"title": "Istirahat untuk mata dan pikiran",
+"goal": "Meredakan lelah layar, memperluas penglihatan tepi, dan menghentikan keriuhan.",
+"custom": {
+"6": "Hening dengan mata tertutup"
+}
+},
+"глубокая-среда": {
+"title": "Hening lewat pendengaran",
+"goal": "Mematikan dialog batin lewat mendengarkan yang terbuka dan lapang.",
+"custom": {
+"4": "Hening"
+}
+},
+"глубокая-понедельник": {
+"title": "Terkumpul dan jernih",
+"goal": "Mendapatkan kembali perhatian yang stabil tanpa melawan pikiran dan tanpa melompat antar tugas.",
+"custom": {
+"6": "Hening"
+}
+},
+"глубокая-четверг": {
+"title": "Neuro reset dan koordinasi",
+"goal": "Keluar dari pikiran yang macet lewat gerakan yang tepat dan terkoordinasi.",
+"custom": {
+"6": "Hening"
+}
+},
+"глубокая-пятница": {
+"title": "Rakitan utuh",
+"goal": "Dengan lembut menyatukan napas, tubuh, indra, dan perhatian menjadi satu keadaan yang utuh dan stabil.",
+"custom": {
+"1": "Satu latihan pilihanmu dari tiap kategori (napas, penglihatan, pendengaran, tubuh, perhatian, neuro)",
+"3": "Ulasan tertulis minggu ini"
+}
+}
+},
+"ui": {
+"need.q": "Bagaimana kamu sekarang?",
+"need.calm": "Menenangkan diri",
+"need.energy": "Bangun",
+"need.focus": "Mengumpulkan fokus",
+"need.ground": "Kembali ke tubuh",
+"need.release": "Melepas ketegangan",
+"need.sleep": "Tertidur",
+"need.eyes": "Mengistirahatkan mata",
+"need.deep": "Hening",
+"home.now": "untukmu sekarang",
+"home.path": "Jalan hari ini",
+"home.shore": "Tepian",
+"home.shoreSub": "{n} batu · {k} milikmu",
+"plane.need": "Keadaan",
+"plane.element": "Unsur",
+"plane.depth": "Kedalaman",
+"plane.mine": "Milikku",
+"el.air": "Angin · napas",
+"el.light": "Cahaya · penglihatan",
+"el.echo": "Gema · pendengaran",
+"el.earth": "Tanah · tubuh",
+"el.water": "Air · perhatian",
+"el.grove": "Hutan kecil · gerak",
+"depth.1": "Mata air",
+"depth.2": "Anak sungai",
+"depth.3": "Sungai",
+"depth.4": "Kedalaman",
+"shore.rites": "Kisah hidup",
+"shore.rite": "kisah hidup",
+"shore.locked": "Masih di bawah air · {s} latihan · {d} hari lagi",
+"shore.mineEmpty": "Batu-batumu akan berkumpul di sini setelah latihan pertama.",
+"lock.title": "Batu ini masih di bawah air",
+"lock.text": "Biasanya ia muncul setelah {s} latihan lagi dan {d} hari latihan rutin.",
+"lock.why": "Latihan yang dalam dan intens paling baik di atas dasar yang terlatih. Kalau kamu sudah berpengalaman, kamu bisa mengangkatnya dengan sadar.",
+"lock.open": "Angkat dengan sadar",
+"set.legacy": "Tampilan klasik",
+"rite.ciklicheskoe-dyhanie-s-pauzoj": "Napas gaya Wim Hof",
+"whm.kicker": "Napas · setahun danau dalam satu putaran",
+"whm.setupTitle": "Sebelum mulai",
+"whm.safetyTitle": "Keamanan, selalu",
+"whm.safe1": "Berbaring di tempat kering: kasur atau matras. Jangan pernah di air, di bak mandi, di pancuran, saat mengemudi atau berdiri.",
+"whm.safe2": "Kesemutan dan kepala ringan itu normal; pandangan menggelap, kram, atau rasa takut: berhenti dan bernapas pelan lewat hidung.",
+"whm.safe3": "Bukan untuk kehamilan, epilepsi, penyakit jantung, kecenderungan pingsan, atau gangguan panik.",
+"whm.safe4": "Tahanan selesai saat tubuh meminta udara, bukan demi angka.",
+"whm.breaths": "Napas",
+"whm.rounds": "Putaran",
+"whm.pace": "Tempo",
+"whm.calm": "tenang",
+"whm.std": "rata",
+"whm.fast": "cepat",
+"whm.voice": "Suara",
+"whm.eyes": "Mata tertutup",
+"whm.last": "Terakhir kali",
+"whm.rule": "Tarik penuh lewat perut dan dada; embusan cukup dilepaskan.",
+"whm.agree": "Aku di tempat kering, mulai",
+"whm.start": "Mulai",
+"whm.round": "Putaran {n} dari {m}",
+"whm.roundShort": "putaran {n}",
+"whm.breatheHint": "Tarik penuh, perut lalu dada. Embus, cukup lepaskan, tidak sampai habis.",
+"whm.lastOut": "Embusan terakhir, lepaskan udaranya… dan jangan menarik napas",
+"whm.hold": "Diam",
+"whm.holdHint": "Jangan bernapas. Saat tubuh meminta udara dengan sendirinya, sentuh air.",
+"whm.recover": "Tarik napas penuh, dan tahan",
+"whm.recoverHint": "{n} detik. Tekanan lembut ke atas, wajah lembut, tanpa memaksa.",
+"whm.rest": "Dua napas santai",
+"whm.after": "Lepaskan napas",
+"whm.afterHint": "Berbaring diam semenit atau dua. Napas datang sendiri. Sadari hangat, hening, jernih.",
+"whm.noRace": "Tahanan biasanya makin panjang dari putaran ke putaran. Ini bukan lomba, bahkan dengan dirimu sendiri.",
+"whm.done": "Selesai",
+"whm.v.begin": "Bernapas dalam. Tarik penuh, dan lepaskan.",
+"whm.v.again": "Lagi. Tarik dalam, lepaskan.",
+"whm.v.last": "Embusan terakhir. Lepaskan semuanya, dan jangan menarik napas.",
+"whm.v.hold": "Diam.",
+"whm.v.minutes": "Menit {m}.",
+"whm.v.free": "Kalau butuh udara, tarik napas.",
+"whm.v.recover": "Tarik napas penuh, dan tahan.",
+"whm.v.release": "Lepaskan.",
+"whm.v.rest": "Dua napas santai.",
+"whm.v.after": "Lepaskan napas. Berbaring diam saja.",
+"whm.vs.sub": "Tiga putaran · sekitar 12 menit · berbaring",
+"whm.vs.tide": "Mula-mula, pasang. Tiga puluh napas dalam: tarik penuh, perut lalu dada. Embus, cukup kamu lepaskan.",
+"whm.vs.still": "Lalu surut. Satu embusan terakhir, dan diam. Danau membeku. Kamu tidak bernapas sampai tubuh meminta udara dengan sendirinya.",
+"whm.vs.spring": "Lalu sentuh air. Satu tarikan penuh, tahan selagi es mencair.",
+"whm.vs.ring": "Lepaskan. Sebuah lingkaran menyebar di air. Tiga kali seperti ini.",
+"whm.vs.land": "Hanya di tempat kering: berbaring di kasur atau matras.",
+"whm.vs.never": "Jangan pernah di air, bak mandi, atau pancuran, jangan saat mengemudi atau berdiri: di sini kamu bisa pingsan tanpa tanda apa pun.",
+"whm.vs.notfor": "Bukan untuk kehamilan, epilepsi, penyakit jantung, kecenderungan pingsan, atau gangguan panik.",
+"whm.vs.signs": "Kesemutan dan kepala ringan itu normal. Kalau pandangan menggelap, ada yang kram, atau rasa takut datang, berhenti dan bernapas pelan lewat hidung.",
+"whm.vs.noise": "Seberapa riuh kepalamu sekarang?",
+"whm.vs.readyFirst": "Kalau kamu berbaring di tempat kering dan semua ini cocok untukmu, sentuh batunya.",
+"whm.vs.ready": "Saat kamu siap, sentuh batunya.",
+"whm.o.breaths": "{n} napas",
+"whm.o.rounds": "{n} putaran",
+"whm.o.paceLead": "tempo",
+"whm.o.pace.calm": "tanpa buru-buru",
+"whm.o.pace.std": "rata",
+"whm.o.pace.fast": "cepat",
+"whm.o.guideLead": "dipandu oleh",
+"whm.o.guide.sound": "napas dan mangkuk",
+"whm.o.guide.voice": "suara",
+"whm.o.eyesOpen": "mata terbuka",
+"whm.o.eyesClosed": "mata tertutup",
+"whm.o.tapHint": "Sesimu. Sentuh kata yang menyala untuk mengubahnya.",
+"whm.vs.scroll": "Gulir ke bawah: persiapan dan pengaturan sesimu ada di bawah",
+"whm.o.lastLead": "napas terakhir:",
+"whm.o.fullPreOff": "langsung ke tahanan",
+"whm.o.fullPreOn": "dulu 10 dtk dengan paru penuh",
+"whm.o.recoveryLead": "napas pemulihan ditahan",
+"whm.o.recovery": "{n} dtk",
+"whm.fullIn": "Tarikan terakhir, penuh, dan tahan",
+"whm.o.voiceWeak": "Perangkat ini hanya punya suara mekanis, jadi napas dan mangkuk yang akan memandu. Untuk suara yang hidup di iPhone: Pengaturan → Aksesibilitas → Konten Lisan → Suara → pilih suara Ditingkatkan atau Premium.",
+"rite.fiziologicheskij-vzdoh": "Desahan fisiologis",
+"sigh.kicker": "Napas · kabut di atas air",
+"sigh.vs.sub": "satu menit · lima desahan",
+"sigh.vs.how": "Tarik napas lewat hidung. Tanpa mengembus, hirup sekali lagi sedikit udara, sampai paling atas. Lalu embuskan pelan lewat mulut, sampai habis.",
+"sigh.vs.touch": "Jari di air adalah tarikan. Angkat dan tekan lagi, itu hirupan tambahan. Lepaskan, embusan panjang. Atau jangan menyentuh sama sekali: suara dan air yang memandu.",
+"sigh.vs.safe": "Duduk atau berdiri, tak ada yang menekan perut. Pusing atau sesak, bernapaslah biasa semenit, lalu tanpa hirupan tambahan.",
+"sigh.vs.noise": "Seberapa tegang kamu sekarang, 0 sampai 10? Air akan menunjukkannya.",
+"sigh.o.min": "{n} mnt",
+"sigh.o.micOff": "jangan mendengarkan",
+"sigh.o.micOn": "dengarkan embusanku",
+"sigh.last": "terakhir kali embusanmu sampai {s} dtk",
+"sigh.hint1": "jari di air: tarik",
+"sigh.in": "tarik lewat hidung",
+"sigh.sip": "sedikit lagi",
+"sigh.out": "embus pelan lewat mulut",
+"sigh.longer": "embusan bisa memanjang dengan sendirinya",
+"sigh.after": "air yang jernih",
+"sigh.outs": "embusan: {a} dtk → {b} dtk",
+"scan.breath": "Napas: {a} → {b} per menit",
+"scan.title": "Body scan",
+"scan.kicker": "Tubuh · cahaya menyeberangi air darimu ke cakrawala",
+"scan.v1": "Berbaring telentang, lengan di sisi tubuh.",
+"scan.v2": "Danau ini adalah kamu: ubun-ubun di tepian, telapak kaki di cakrawala.",
+"scan.v3": "Cahaya hangat akan menyeberangi air bagian demi bagian. Cukup sadari apa yang ada.",
+"scan.v4": "Terasa sesuatu? Sentuh air. Tidak ada apa-apa juga sebuah jawaban.",
+"scan.v5": "Letakkan jari di air, dan cahayanya akan menunggu.",
+"scan.v6": "Kamu bisa menaruh ponsel di dada: ia akan merasakan napasmu.",
+"scan.go": "berbaring",
+"scan.len3": "3 menit",
+"scan.len5": "5 menit",
+"scan.len10": "10 menit",
+"scan.arrive": "Tubuh di atas tumpuannya",
+"scan.arriveHint": "Beberapa embusan biasa. Pejamkan mata kalau mau.",
+"scan.all": "Seluruh tubuh, satu medan",
+"scan.allHint": "Ubun-ubun, telapak kaki, dan semua di antaranya, sekaligus.",
+"scan.out": "Buka mata saat kamu mau",
+"scan.stay": "Cahaya menunggu. Tekan bagian itu ke tumpuan atau gerakkan sedikit.",
+"scan.done": "selesai",
+"scan.back": "Kita lanjut: {z}",
+"scan.z.crown": "Ubun-ubun",
+"scan.z.skull": "Tengkorak",
+"scan.z.brow": "Dahi",
+"scan.z.lids": "Kelopak mata",
+"scan.z.eyes": "Mata",
+"scan.z.temples": "Pelipis",
+"scan.z.ears": "Telinga",
+"scan.z.nose": "Udara di lubang hidung",
+"scan.z.jaw": "Rahang",
+"scan.z.mouth": "Lidah, bibir",
+"scan.z.nape": "Belakang kepala dan leher",
+"scan.z.throat": "Tenggorokan",
+"scan.z.shoulders": "Bahu. Bandingkan keduanya",
+"scan.z.armR": "Lengan kanan",
+"scan.z.handR": "Tangan kanan",
+"scan.z.fingersR": "Jari, satu per satu",
+"scan.z.armL": "Lengan kiri",
+"scan.z.handL": "Tangan kiri",
+"scan.z.fingersL": "Jari. Tangan mana yang lebih hangat?",
+"scan.z.chest": "Dada naik dengan sendirinya",
+"scan.z.ribs": "Rusuk, kanan dan kiri",
+"scan.z.belly": "Perut",
+"scan.z.lowback": "Punggung bawah di atas tumpuan",
+"scan.z.upperback": "Di antara tulang belikat",
+"scan.z.spine": "Tulang belakang sebagai satu garis",
+"scan.z.pelvis": "Panggul di atas tumpuan",
+"scan.z.legR": "Kaki kanan",
+"scan.z.footR": "Telapak kaki kanan: tumit, lengkung, jari",
+"scan.z.legL": "Kaki kiri",
+"scan.z.footL": "Telapak kaki kiri",
+"scan.z.head": "Kepala",
+"scan.z.arms": "Bahu dan lengan",
+"scan.z.torso": "Badan",
+"scan.z.legs": "Kaki dan telapak kaki",
+"rite.skanirovanie-tela": "Body scan",
+"rite.gudenie": "Napas bersenandung",
+"hum.kicker": "Napas · suara di atas air malam",
+"hum.sub": "5 menit · duduk · paling baik malam hari",
+"hum.scroll": "Gulir ke bawah: cara bersenandung dan pengaturanmu",
+"hum.vs.how": "Tarik napas lewat hidung. Saat mengembus, bibir tertutup, gigi sedikit renggang, senandungkan “m-m-m” yang rendah.",
+"hum.vs.water": "Air akan mendengarmu. Lingkaran halus berlarian di permukaannya dari senandungmu, dan cahaya turun lebih rendah saat nadamu lebih rendah.",
+"hum.vs.rings": "Setiap embusan meninggalkan lingkarannya sendiri di air. Jangan mengejar yang panjang: biarkan tumbuh sendiri.",
+"hum.vs.ears": "Kalau mau, tutup telinga dengan telapak tangan: jari di belakang kepala, siku ke bawah. Senandung pindah ke dalam.",
+"hum.vs.safe": "Sedikit geli di bibir itu normal. Nyeri atau perih di tenggorokan, pusing, kekurangan udara: berhenti dan bernapas biasa.",
+"hum.o.tapHint": "Sentuh kata yang menyala untuk mengubahnya.",
+"hum.o.listenLead": "senandung didengar oleh:",
+"hum.o.listen.mic": "mikrofon",
+"hum.o.listen.touch": "jari di air",
+"hum.o.eyesOpen": "mata terbuka",
+"hum.o.eyesClosed": "mata tertutup",
+"hum.o.micNote": "Mikrofon hanya mendengar di sini dan sekarang. Tidak ada yang direkam atau dikirim ke mana pun.",
+"hum.o.touchNote": "Tahan jari di air selama bersenandung, angkat saat embusan selesai.",
+"hum.vs.last": "Terakhir kali embusan terpanjangmu {s} dtk.",
+"hum.vs.ready": "Saat kamu sudah duduk nyaman, sentuh batunya.",
+"hum.start": "Mulai",
+"hum.p.arrive": "Tiba",
+"hum.p.tune": "Mencari nada",
+"hum.p.series": "Serangkaian embusan",
+"hum.p.last": "Embusan terakhir",
+"hum.p.silence": "Hening",
+"hum.arrive": "Tarik napas lewat hidung… dan embusan pelan, tanpa suara",
+"hum.arriveHint": "Cukup sadari bagaimana kamu bernapas sekarang.",
+"hum.in": "Tarik napas lewat hidung",
+"hum.mmm": "m-m-m…",
+"hum.tuneHint": "Turun lebih rendah sampai suara mulai bergetar, lalu naik lagi satu tingkat.",
+"hum.tuneFound": "Itulah nadamu. Mengalir tanpa usaha.",
+"hum.shaky": "Suara bergetar, naik satu tingkat.",
+"hum.where": "Di mana senandung bergema: bibir, langit-langit mulut, tenggorokan, dada?",
+"hum.a.lips": "Dengarkan bibir: geli, getaran halus.",
+"hum.a.chest": "Sekarang dada: senandung di bawah telapak tanganmu, kalau kamu menaruhnya di sana.",
+"hum.a.head": "Sekarang kepala: senandung di dalam, bukan di luar.",
+"hum.a.fade": "Dengarkan senandung memudar di akhir embusan.",
+"hum.a.nopush": "Jangan memeras udara. Embusan memanjang dengan sendirinya.",
+"hum.a.miss": "Kehilangan atau bernapas lewat mulut, bukan kesalahan. Embusan berikutnya “m-m-m” lagi.",
+"hum.lastWord": "Yang terakhir, yang terpanjang",
+"hum.lastHint": "Sepanjang yang bisa tanpa memaksa.",
+"hum.silence": "Hening",
+"hum.silenceHint": "Dengarkan apa yang tersisa di bibir dan dada setelah suaranya.",
+"hum.after": "Embusan jadi lebih panjang",
+"hum.afterEven": "Napas jadi lebih rata",
+"hum.afterHint": "Embusan pertama {a} dtk, terpanjang {b} dtk. Bukan lomba: begini tubuh melambat dengan sendirinya.",
+"hum.n": "embusan {n}",
+"hum.sec": "{s} dtk",
+"hum.noMic": "Tak ada mikrofon, tahan jari di air selama bersenandung.",
+"hum.notHeard": "Aku tidak mendengar senandung. Kamu bisa menahan jari di air selama bersenandung.",
+"hum.done": "Selesai"
+},
+"rites": {
+"dyhanie-4-7-8": {
+"kicker": "napas · malam dan tidur",
+"title": "Napas 4-7-8",
+"sub": "air menjadi kaca, langit berganti malam",
+"scroll": "gulir ke bawah",
+"v1": "Berbaring atau duduk, seperti sebelum tidur. Ujung lidah di belakang gigi atas, dan tetap di sana.",
+"v2": "Tarik lewat hidung empat hitungan. Tahan tujuh. Embus lewat mulut dengan “shh” lembut delapan hitungan.",
+"v3": "Letakkan jari di air: itu tarikan. Tahan di sana: air menjadi kaca. Lepaskan: embusan, dan sebuah lingkaran berjalan ke cakrawala.",
+"v4": "Kamu tak perlu menyentuh: suara dan getaran ringan membawa ritmenya. Kamu boleh memejamkan mata.",
+"safe": "Kalau pusing, bernapaslah biasa, atau pilih ritme yang lebih lembut: 4-4-6.",
+"tap": "Malammu. Sentuh kata yang menyala untuk mengubahnya.",
+"rounds": "{n} putaran",
+"rounds5": "{n} putaran",
+"roundsLocked": "6 dan 8 putaran terbuka setelah {n} malam",
+"tempoLead": "hitungan",
+"tempo_calm": "tenang",
+"tempo_std": "rata",
+"tempo_quick": "sedikit lebih cepat",
+"rhythmLead": "ritme",
+"rhythm_full": "4-7-8",
+"rhythm_soft": "lebih lembut · 4-4-6",
+"eyesLead": "mata",
+"eyes_open": "terbuka",
+"eyes_closed": "tertutup",
+"last": "terakhir kali: {when} · {n}",
+"noise": "Seberapa gelisah air di dalam sekarang?",
+"ready": "Saat kamu siap, sentuh batunya.",
+"start": "Mulai",
+"enter1": "lidah di belakang gigi atas",
+"enter2": "pejamkan mata kalau mau",
+"enter3": "embuskan semuanya: shh",
+"round": "putaran {n} dari {m}",
+"inhale": "tarik",
+"hold": "tahan",
+"exhale": "embus · shh",
+"hintTouch": "jari di air: tarik · lepas: embus",
+"hintNoTouch": "tak perlu jari: ikuti suaranya",
+"notice1": "tenggorokan dan dada: tenang, atau menekan?",
+"notice4": "kelopak mata, bahu: apa yang terasa lebih berat?",
+"release": "lepaskan",
+"resume": "kita lanjut dari tarikan",
+"soft": "lebih lembut",
+"full": "4-7-8",
+"free1": "lepaskan hitungannya",
+"free2": "bernapaslah sebagaimana ia bernapas",
+"free3": "embusan sekarang keluar sendiri",
+"free4": "tubuh mengendap di setiap embusan",
+"exit1": "satu embusan pelan lewat mulut",
+"exit2": "buka mata saat kamu mau",
+"mirror": "air telah menjadi cermin",
+"done": "selesai",
+"today": "hari ini, {t}",
+"yesterday": "kemarin, {t}"
+},
+"nazyvanie-emocij": {
+"kicker": "dua menit · kata-kata di atas air",
+"o1": "Kata-kata akan hanyut di atas air, seperti daun.",
+"o2": "Sentuh yang menjawab di dalam dirimu. Lebih tepat dari “buruk” atau “biasa saja”.",
+"o3": "Lalu kamu akan menemukan di mana perasaan itu tinggal di tubuh, dan seberapa kuat.",
+"begin": "Mulai",
+"last": "Terakhir kali",
+"stop": "Berhenti sejenak.",
+"stopHint": "Satu embusan pelan. Rasakan apa yang menopangmu.",
+"ask": "Apa yang kurasakan sekarang?",
+"askHint": "Jangan jawab dulu. Dengarkan apa yang muncul lebih dulu.",
+"pick": "Sentuh kata yang menjawab",
+"pickHint": "Paling banyak tiga. Satu sudah cukup.",
+"more": "Lagi, kalau ada",
+"back": "Sentuh kata di udara untuk mengembalikannya ke air",
+"stuck": "Kata tak datang? Coba berkeliling: marah? sedih? takut? malu? senang?",
+"stuck2": "“Kosong”, “datar”, “tenang” juga keadaan, dan punya nama.",
+"next": "Lanjut",
+"quiet": "Tenang sekarang",
+"where": "Di mana ia tinggal di tubuh?",
+"whereHint": "Sentuh tempatnya. Wajah di cakrawala, kaki di dekatmu.",
+"what": "Seperti apa rasanya?",
+"whatHint": "Cukup sadari. Jangan ubah apa pun.",
+"how": "Seberapa kuat?",
+"howHint": "Geser jari ke atas atau ke bawah di air",
+"dunno": "Tidak yakin",
+"let": "Jangan lakukan apa pun dengan perasaan itu.",
+"letHint": "Ia hanya diberi nama. Satu tarikan dan embusan yang tenang.",
+"quietLet": "Tenang sekarang.",
+"quietLetHint": "Itu juga sebuah keadaan. Tak ada yang perlu diperas.",
+"done": "Selesai",
+"of10": "dari 10"
+},
+"nazyvanie-emocij.lex": {
+"fam": [
+[
+"marah",
+"kesal",
+"jengkel",
+"sakit hati",
+"tidak sabar",
+"geram"
+],
+[
+"sedih",
+"duka",
+"rindu",
+"kecewa",
+"kesepian",
+"menyesal"
+],
+[
+"takut",
+"cemas",
+"khawatir",
+"bingung",
+"tegang",
+"tidak yakin"
+],
+[
+"malu",
+"canggung",
+"bersalah",
+"kikuk"
+],
+[
+"senang",
+"lega",
+"bersyukur",
+"kasih sayang",
+"ringan",
+"bersemangat"
+],
+[
+"tertarik",
+"penasaran",
+"menanti-nanti",
+"antusias"
+],
+[
+"lelah",
+"hampa",
+"lesu",
+"kewalahan"
+],
+[
+"damai",
+"tenang",
+"datar",
+"kosong",
+"bosan"
+]
+],
+"zones": [
+[
+"wajah",
+"di wajah"
+],
+[
+"rahang",
+"di rahang"
+],
+[
+"tenggorokan",
+"di tenggorokan"
+],
+[
+"bahu",
+"di bahu"
+],
+[
+"dada",
+"di dada"
+],
+[
+"perut",
+"di perut"
+],
+[
+"tangan",
+"di tangan"
+],
+[
+"kaki",
+"di kaki"
+],
+[
+"seluruh tubuh",
+"di seluruh tubuh"
+]
+],
+"qual": [
+"sesak",
+"tekanan",
+"hangat",
+"dingin",
+"berat",
+"gemetar",
+"gumpalan",
+"kosong",
+"kesemutan",
+"panas"
+]
+}
+}
+}
