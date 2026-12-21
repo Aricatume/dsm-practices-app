@@ -169,7 +169,7 @@
     const { W, SN, AC, AMB, t, esc } = ctx;
     addMinerals();
     const lang = (ctx.lang || "en").slice(0, 2);
-    const T = TX[lang] || TX.en;
+    const T = window.DSMi18n.riteText(ID, TX, lang);
     const history = ls.get("dsm_kat_v1", []);
     const seen = ls.get("dsm_kat_seen", false);
     const inProgram = Boolean(ctx.stepSec);

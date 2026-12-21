@@ -2,6 +2,21 @@
  * and the next layer settles out of the air like sand. */
 (function () {
   "use strict";
+  // Thai, Vietnamese tone marks, CJK: a grain is a whole grapheme, and a "word" is what the language calls one
+  const SEG = typeof Intl !== "undefined" && Intl.Segmenter;
+  const gSeg = SEG ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+  const wSeg = SEG ? new Intl.Segmenter(document.documentElement.lang || undefined, { granularity: "word" }) : null;
+  const graphemes = (t) => (gSeg ? Array.from(gSeg.segment(t), (x) => x.segment) : Array.from(t));
+  function wordsOf(t) {
+    const parts = t.split(/(\s+)/);
+    if (!wSeg || !/[\u0E00-\u0EFF\u1000-\u109F\u3040-\u30FF\u3400-\u9FFF]/.test(t)) return parts;
+    const out = [];
+    for (const p of parts) {
+      if (!p || /^\s+$/.test(p)) { out.push(p); continue; }
+      for (const x of wSeg.segment(p)) out.push(x.segment);
+    }
+    return out;
+  }
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function splitText(root) {
@@ -20,13 +35,13 @@
     for (const n of nodes) {
       const frag = document.createDocumentFragment();
       // keep words together so line-wrapping is unchanged
-      const parts = n.nodeValue.split(/(\s+)/);
+      const parts = wordsOf(n.nodeValue);
       for (const part of parts) {
         if (!part) continue;
         if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
         const w = document.createElement("span");
         w.className = "wword";
-        for (const ch of Array.from(part)) {
+        for (const ch of graphemes(part)) {
           const s = document.createElement("span");
           s.className = "wg";
           s.textContent = ch;
