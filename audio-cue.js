@@ -395,7 +395,7 @@
     } catch (_) {}
   }
   /**
-   * playBreath({ inhale, dur, level, warmth, fill, even, sh })
+   * playBreath({ inhale, dur, level, warmth, fill, even, sh, pan })
    * level 0..1 (≈ loudness, default 0.5), warmth 0..1 (darker = calmer).
    * fill: share of `dur` the sound occupies; even: a steady exhale stream instead of a let-go sigh;
    * sh 0..1: a soft "sh" through the lips on the exhale (4-7-8).
@@ -430,9 +430,13 @@
           fader.gain.value = 1;
           // mostly air: a little of the breath reaches you directly, most of it through the space
           const dry = c.createGain(); dry.gain.value = 0.38;
-          gain.connect(fader); fader.connect(dry); dry.connect(c.destination);
+          // pan -1…1: the breath comes from one side (alternate-nostril breathing); the room around it stays wide
+          const pan = Number(o.pan) && c.createStereoPanner ? c.createStereoPanner() : null;
+          if (pan) pan.pan.value = Math.max(-1, Math.min(1, Number(o.pan)));
+          gain.connect(fader); fader.connect(dry);
+          if (pan) { dry.connect(pan); pan.connect(c.destination); } else dry.connect(c.destination);
           const sp = getSpace(c);
-          if (sp) { const wet = c.createGain(); wet.gain.value = texture === "whisper" ? breathSpace : 1.3; fader.connect(wet); wet.connect(sp); }
+          if (sp) { const wet = c.createGain(); wet.gain.value = (texture === "whisper" ? breathSpace : 1.3) * (pan ? 0.7 : 1); fader.connect(wet); wet.connect(sp); }
           const nodes = [];
           if (texture === "whisper") {
             gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(1, now);
