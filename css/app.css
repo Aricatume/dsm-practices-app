@@ -587,3 +587,24 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
   background: radial-gradient(ellipse, rgba(255, 200, 130, .55), rgba(255, 200, 130, 0) 70%); filter: blur(1.5px); }
 @keyframes tiFlick { 0%, 100% { opacity: .9; transform: scale(1); } 40% { opacity: 1; transform: scale(1.08); } 70% { opacity: .82; transform: scale(.96); } }
 .in-prog .scan-opt { display: none; } /* the program step sets the scan length */
+
+/* ---- the week's review (tishina «review») and the per-category choice on the water */
+.ti-write { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); width: min(30em, 88vw); z-index: 5; text-align: center; }
+.ti-write .ti-q { font-family: var(--serif); font-size: 22px; color: var(--ink); text-shadow: var(--shadow-text); min-height: 1.3em; margin-bottom: 14px; }
+.ti-write textarea { width: 100%; resize: none; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); outline: none; color: var(--ink);
+  font-family: var(--serif); font-size: 19px; line-height: 1.45; text-align: center; text-shadow: var(--shadow-text); padding: 6px 4px 10px; caret-color: #ffe3b0; }
+.ti-write textarea::placeholder { color: var(--ink-faint); font-style: italic; }
+.ti-write .ti-next { margin-top: 12px; padding: 8px 16px; font-size: 14px; color: var(--ink-soft); text-shadow: var(--shadow-text); letter-spacing: .04em; }
+.ti-sink { position: fixed; z-index: 4; max-width: 80vw; text-align: center; font-family: var(--serif); font-size: 18px; color: var(--ink); text-shadow: var(--shadow-text); pointer-events: none; }
+.pick .pk-words { z-index: 3; }
+.pick .pk-w { font-size: 21px; }
+.pick .pk-w.chosen { color: #ffe3b0; text-shadow: 0 0 18px rgba(255, 200, 120, .8), var(--shadow-text); }
+.pick .bt-foot { flex-direction: row; justify-content: center; gap: 18px; }
+.pick .bt-air { margin-top: 8vh; text-align: center; }
+.pick .bt-onward { margin-top: 18px; font-size: 13px; letter-spacing: .14em; text-transform: lowercase; color: var(--ink-faint); text-shadow: var(--shadow-text); }
+.pick .bt-air .h-air { margin-top: 6px; }
+.pick .bt-lead { margin: 12px auto 0; max-width: 22em; text-align: center; }
+.pick .bt-foot { display: flex; align-items: center; margin-top: auto; padding-bottom: 8px; pointer-events: none; }
+.pick .bt-stop { pointer-events: auto; padding: 10px 12px; font-size: 13px; opacity: .8; text-decoration: underline; text-decoration-color: rgba(255,255,255,.25); text-underline-offset: 4px; }
+.pick .pk-w { white-space: normal; max-width: 86vw; text-align: center; }
+.pick .pk-w { text-shadow: 0 1px 3px rgba(0, 8, 20, .55), var(--shadow-text); }

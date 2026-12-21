@@ -865,6 +865,13 @@
     state.saving = false;
     state.programStep = i;
     const step = pr.steps[i];
+    // «one practice of your choice from each category»: the choice is made on the water, category by category
+    if (isPickStep(step)) {
+      if (!state.pick || state.pick.step !== i || state.pick.prog !== pr.id) state.pick = { prog: pr.id, step: i, idx: 0, chosen: [], running: false };
+      state.pick.running = false;
+      return go("pick", {}, { clearHistory: true });
+    }
+    if (state.pick && state.pick.step !== i) state.pick = null;
     const p = step.kind === "practice" && step.practice_id ? findPractice(step.practice_id) : null;
     if (p) state.practice = p;
     else {
@@ -966,9 +973,9 @@
       doneLabel: inProg && !lastStep ? t("prog.next") : null,
       addReturn: () => { state.focusReturns += 1; },
       // in a program the step has its own length (e.g. body scan "short — 3 min"); rites fit their story into it
-      stepSec: state.runMode === "program" && state.program && state.program.steps[state.programStep] ? state.program.steps[state.programStep].duration_sec : null,
+      stepSec: stepSecNow(),
       programId: state.runMode === "program" && state.program ? state.program.id : null,
-      kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}` : null,
+      kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}${state.pick && state.pick.running ? ` · ${t(`cat.${CAT[PICK_ORDER[state.pick.idx]].key}`)}` : ""}` : null,
       stoneEl, liveStone, track, waterScale,
       lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
       // a program measured the water once, before its first step: a step inside it does not overwrite that
@@ -1238,7 +1245,17 @@
     state.finishing = true;
     state.phaseStarted = false;
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
+    if (state.runMode === "program" && state.pick && state.pick.running && state.pick.step === state.programStep) {
+      state.pick.running = false;
+      state.pick.idx += 1;
+      if (state.pick.idx < PICK_ORDER.length) {
+        await go("pick", {}, { clearHistory: true, force: true });
+        state.finishing = false;
+        return;
+      }
+    }
     if (state.runMode === "program") {
+      if (state.pick && state.pick.step === state.programStep) state.pick = null;
       // the path leads on at once; the step is written down behind the scenes (Telegram storage is slow)
       const step = { run_id: state.programRunId, step_idx: state.programStep, duration_sec: Math.max(10, Math.round(state.stepElapsed || 60)), skipped: Boolean(skipped) };
       persist(() => state.client.advanceProgramStep(step)).catch(() => {});
@@ -1469,6 +1486,100 @@
     fr();
     return box;
   }
+
+  // ---- PICK: one live practice from each category, chosen on the water (a program step of its own)
+  const PICK_ORDER = ["дыхание", "зрение", "слух", "тело", "внимание", "нейрогимнастика"];
+  function isPickStep(step) {
+    return Boolean(step && step.kind !== "practice" && /по одной практике|one practice/i.test(step.title || ""));
+  }
+  function stepSecNow() {
+    if (state.runMode !== "program" || !state.program) return null;
+    const st = state.program.steps[state.programStep];
+    if (!st) return null;
+    // each chosen practice gets its share of the step (30 min / 6 = 5 min)
+    if (state.pick && state.pick.running) return Math.max(120, Math.round(st.duration_sec / PICK_ORDER.length));
+    return st.duration_sec;
+  }
+  SCREENS.pick = (scr) => {
+    flora.setMode("soft");
+    const pr = state.program;
+    const pk = state.pick;
+    if (!pr || !pk) return go("home", {}, { replace: true, force: true, clearHistory: true });
+    const cat = PICK_ORDER[pk.idx];
+    const step = pr.steps[pk.step];
+    const per = Math.max(2, Math.round(step.duration_sec / PICK_ORDER.length / 60));
+    const live = state.catalog.practices.filter((p) => p.category === cat && p.layer !== "deep" && window.DSMRites && window.DSMRites.has(p.id));
+    scr.classList.add("pick");
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="layer bt-air pk-air">
+        <div class="kicker">${esc(prTitle(pr))} · ${esc(t("prog.step", { n: pk.step + 1, m: pr.steps.length }))}</div>
+        <div class="bt-onward">${esc(t("pick.of", { c: t(`cat.${CAT[cat].key}`), n: pk.idx + 1, m: PICK_ORDER.length }))}</div>
+        <h1 class="h-air">${esc(t("pick.title"))}</h1>
+        <p class="p-air bt-lead">${esc(per)} ${esc(t("min"))} · ${esc(t("pick.touch"))}</p>
+      </div>
+      <div class="ti-words pk-words"></div>
+      <div class="run-foot layer bt-foot"><button type="button" class="bt-stop meta-air pk-skip">${esc(t("pick.skip"))}</button><button type="button" class="bt-stop meta-air pk-stop">${esc(t("prog.stop"))}</button></div>`);
+    waterTap(scr);
+    const box = scr.querySelector(".pk-words");
+    const air = scr.querySelector(".pk-air"), foot = scr.querySelector(".bt-foot");
+    let gone = false;
+    const items = live.map((p, k) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "ti-w pk-w";
+      el.textContent = pTitle(p);
+      box.appendChild(el);
+      // titles drift on the near water in two loose rows, the last practice of the kind you chose sits closer
+      // one title per row in the open water between the words and the foot, far ones smaller, each a little to the side
+      const it = { el, p, k, u: live.length > 1 ? k / (live.length - 1) : 0.5, born: performance.now() + k * 260 };
+      el.addEventListener("click", () => choose(it));
+      return it;
+    });
+    const fr = () => {
+      if (!box.isConnected) { W.offFrame(fr); return; }
+      const now = performance.now();
+      const top = Math.max(W.horizonY() + 24, air.getBoundingClientRect().bottom + 34);
+      const bot = foot.getBoundingClientRect().top - 12;
+      items.forEach((it) => {
+        if (it.picked) return;
+        const life = (now - it.born) / 1000;
+        const y = top + (bot - top) * (0.08 + it.u * 0.88) + Math.sin(now / 900 + it.k) * 2;
+        const x = innerWidth / 2 + (it.k % 2 ? 1 : -1) * Math.min(56, innerWidth * 0.08) + Math.sin(now / 4000 + it.k) * 6;
+        const sc = 0.82 + it.u * 0.22;
+        it.el.style.opacity = clamp(life / 1.2, 0, 1).toFixed(2);
+        it.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%) scale(${sc.toFixed(3)})`;
+      });
+    };
+    W.onFrame(fr);
+    fr();
+    function choose(it) {
+      if (gone || scr.classList.contains("leaving")) return;
+      gone = true;
+      it.picked = true;
+      const r = it.el.getBoundingClientRect();
+      const wp = W.screenToWater(r.left + r.width / 2, r.bottom);
+      if (wp) W.ripple(wp[0], wp[1], 1.2);
+      if (TT) TT.tap("water", { size: 0.7 }); else SN.haptic("light");
+      it.el.classList.add("chosen");
+      items.forEach((o) => { if (o !== it) o.el.animate([{ opacity: o.el.style.opacity }, { opacity: 0, filter: "blur(4px)" }], { duration: 700, fill: "forwards" }); });
+      pk.chosen.push(it.p.id);
+      track("pick_practice", { program_id: pr.id, category: CAT[cat].key, practice_id: it.p.id });
+      setTimeout(() => {
+        state.practice = it.p;
+        pk.running = true;
+        state.finishing = false;
+        go("run", {}, { clearHistory: true }); // stepElapsed keeps counting the whole step across the chosen practices
+      }, 650);
+    }
+    scr.querySelector(".pk-skip").addEventListener("click", () => {
+      if (gone) return;
+      gone = true;
+      pk.running = true; // the category is passed over: as if its practice had ended
+      state.finishing = false;
+      finishPracticeOrStep(true);
+    });
+    scr.querySelector(".pk-stop").addEventListener("click", () => { gone = true; go("home", {}, { clearHistory: true, replace: true, dir: -1 }); });
+  };
 
   // ---- BETWEEN program steps: no "step complete" card. You step onto the next stone of the path,
   // the next practice's name rises from the water, and the path leads on by itself after a few breaths.
