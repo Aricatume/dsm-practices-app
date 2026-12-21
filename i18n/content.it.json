@@ -122,307 +122,3080 @@
 },
 "kasina-prostranstva": {
 "title": "Spazio aperto (sfondo senza confini)",
-"summary": "L'oggetto dell'attenzione è il volume di spazio tra le cose, non le cose. Sposta la percezione dal focus stretto sull'oggetto a una presenza calma e ampia."
+"summary": "L'oggetto dell'attenzione è il volume di spazio tra le cose, non le cose. Sposta la percezione dal focus stretto sull'oggetto a una presenza calma e ampia.",
+"phases": [
+{
+"title": "Fase 1 — entrata (2 min)",
+"steps": [
+"Siediti, sciogli la mandibola e le spalle, lasciale «pendere». Senti i piedi sul pavimento o sul cuscino, il loro peso.",
+"Tre respiri lenti, l'espirazione più lunga dell'inspirazione; nota come l'aria rinfresca le narici inspirando e le scalda espirando.",
+"Guarda la stanza come al solito e nota onestamente: ora vedi cose, non spazio. È il punto di partenza, non un fallimento."
+]
+},
+{
+"title": "Fase 2 — la stanza come volume (5 min)",
+"steps": [
+"Sposta l'attenzione dalle pareti e dagli oggetti all'aria tra di essi: pavimento, soffitto e pareti sono i confini, l'aria è il contenuto.",
+"Nota l'altezza: la distanza dal pavimento al soffitto come un tutto. Senti che sopra la testa c'è volume, non solo «un soffitto».",
+"Nota la profondità: da te alla parete in fondo come un tutto. Nota l'aria sia davanti al viso sia dietro la schiena.",
+"Tieni tutto il volume: non «cose in una stanza» ma «una stanza con dentro delle cose». Lo sguardo morbido, sfocato, senza mirare.",
+"Quando il volume collassa in una cosa o in un pensiero, raccoglilo di nuovo: confini → contenuto → tutto."
+]
+},
+{
+"title": "Fase 3 — espansione (8 min)",
+"steps": [
+"Spingi i confini verso l'esterno: stanza → tutto l'appartamento o l'edificio; immagina il volume oltre le pareti.",
+"Edificio → quartiere: strade, cortili, tetti come un unico volume.",
+"Quartiere → città o paesaggio fino all'orizzonte.",
+"A ogni salto nota il momento in cui lo spazio smette di essere sfondo e diventa ciò che percepisci: il «ribaltamento» stesso. Può durare una frazione di secondo; non aspettarti un lampo né un dramma.",
+"Se l'espansione si spezza, torna indietro di una tappa (la stanza) e riparti, più lentamente."
+]
+},
+{
+"title": "Fase 4 — tenere il massimo (4 min)",
+"steps": [
+"Tieni il volume più grande che riesci, senza aggiungere nulla.",
+"Nota i confini del corpo dentro questo volume: dove sono «io» e dove è lo spazio. Spesso il confine si sfuma: notalo e basta.",
+"Nota i pensieri: arrivano nel grande volume o si quietano? Non scacciarli, nota soltanto.",
+"Se ti stanchi, non restringerti di colpo: torna con dolcezza al volume della stanza."
+]
+},
+{
+"title": "Fase 5 — uscita (1 min)",
+"steps": [
+"Riporta l'attenzione al respiro: tre respiri lenti.",
+"Senti i piedi sul pavimento, il peso del corpo sull'appoggio, le mani sulle ginocchia.",
+"Lascia che lo sguardo torni normale; resta seduto 30 secondi e nota come senti la stanza «dopo»."
+]
+}
+]
 },
 "tishina-bez-obekta": {
 "title": "Silenzio senza oggetto",
-"summary": "Attenzione senza appoggio, che riposa sul semplice fatto di essere consapevoli. Gli appoggi si tolgono strato dopo strato: respiro → corpo → spazio."
+"summary": "Attenzione senza appoggio, che riposa sul semplice fatto di essere consapevoli. Gli appoggi si tolgono strato dopo strato: respiro → corpo → spazio.",
+"phases": [
+{
+"title": "Fase 1 — ancora: il respiro (5 min)",
+"steps": [
+"Siediti, imposta un timer di 20 min, occhi chiusi o socchiusi.",
+"Attenzione alle narici: l'inspirazione un po' più fresca, l'espirazione più calda.",
+"Conta le espirazioni fino a 10, poi ricomincia da 1; se perdi il conto, ricomincia da 1 senza fastidio.",
+"Ultimo minuto della fase: segui inspirazione ed espirazione come un tutto, senza più numeri."
+]
+},
+{
+"title": "Fase 2 — ancora: il corpo (5 min)",
+"steps": [
+"Sposta l'attenzione dalle narici a tutto il corpo insieme, come un unico campo.",
+"Nota i punti d'appoggio: ischi, piedi, ginocchia; il peso su ciascuno.",
+"Nota ora il respiro come parte del corpo: petto e pancia si muovono con esso.",
+"Tieni il corpo come un tutto; se l'attenzione cade in una sola zona, torna con dolcezza al tutto."
+]
+},
+{
+"title": "Fase 3 — ancora: lo spazio (5 min)",
+"steps": [
+"Allarga l'attenzione dal corpo verso l'esterno: il luogo intorno a te come un volume in cui sei seduto.",
+"I suoni fanno parte di questo spazio, vicini e lontani; non aggrapparti alle loro fonti.",
+"Nota il confine «corpo — spazio» e cosa gli succede quando non ci premi sopra."
+]
+},
+{
+"title": "Fase 4 — senza ancora (5 min)",
+"steps": [
+"Lascia andare anche lo spazio; non resta nessuna ancora.",
+"Resta il semplice fatto «sono consapevole»: notalo senza cercarlo né controllare se «ha funzionato».",
+"È arrivato un pensiero: vedilo, non trattenerlo; se n'è andato: non cercare il successivo.",
+"Nota gli spazi tra i pensieri: si allungano?",
+"Quando suona il timer, non saltare su: resta 30 s a occhi chiusi, poi aprili lentamente."
+]
+}
+]
 },
 "kasina-sveta": {
 "title": "Macchia di luce (tenere un'immagine)",
-"summary": "Lavoro graduale con un'immagine visiva: sguardo morbido su una fonte di luce calda → osservazione calma dell'immagine residua a occhi chiusi."
+"summary": "Lavoro graduale con un'immagine visiva: sguardo morbido su una fonte di luce calda → osservazione calma dell'immagine residua a occhi chiusi.",
+"phases": [
+{
+"title": "Fase 1 — entrata (2 min)",
+"steps": [
+"Siediti con la schiena dritta, la luce all'altezza degli occhi.",
+"Chiudi gli occhi per mezzo minuto: tre espirazioni più lunghe dell'inspirazione.",
+"Nota cosa c'è ora sul tuo schermo interiore, «prima» della pratica: avrai qualcosa con cui confrontare dopo."
+]
+},
+{
+"title": "Fase 2 — fissazione e immagine residua (8 min)",
+"steps": [
+"Apri gli occhi e posa lo sguardo sulla fiamma (o sulla lampada); sbatti le palpebre di rado, solo se gli occhi sono a disagio.",
+"Nota la fiamma: la forma, il colore del nucleo, l'alone, il tremolio; lo sguardo morbido, senza trapanare.",
+"Dopo uno o due minuti chiudi gli occhi: sullo schermo interiore resta un'immagine residua, è il segno preliminare.",
+"Quando il segno svanisce, apri gli occhi, torna alla fiamma e ripeti. Fai due o tre giri così.",
+"Nota di che colore è il segno, dove «sta sospeso», come svanisce."
+]
+},
+{
+"title": "Fase 3 — stabilizzare il segno (8 min)",
+"steps": [
+"Occhi chiusi; osserva come cambia l'immagine residua: colore, bordi, scintillio.",
+"Quando resta solo una macchia di luce chiara senza dettagli, quello è il segno stabile.",
+"Non aspettarlo apposta: se i dettagli non se ne vanno, guarda semplicemente ciò che c'è.",
+"Nota per quanti secondi il segno resta senza saltare né dissolversi."
+]
+},
+{
+"title": "Fase 4 — espandere il segno (5 min)",
+"steps": [
+"Comincia ad allargare dolcemente il segno nella mente: fino alla grandezza di una ruota.",
+"Poi fino alla grandezza della stanza.",
+"Poi della casa.",
+"Poi la città, il cielo. Ogni passo senza sforzo, come se il segno stesso occupasse lo spazio.",
+"Nota a quale scala il segno collassa: è il tuo limite di oggi."
+]
+},
+{
+"title": "Fase 5 — tenere (2 min)",
+"steps": [
+"Tieni il segno più grande che sei riuscito a ottenere.",
+"Se collassa, raccoglilo di nuovo da piccolo e allargalo ancora.",
+"Nota i pensieri: cosa succede loro con il segno espanso."
+]
+},
+{
+"title": "Fase 6 — uscita (5 min)",
+"steps": [
+"Lascia andare il segno; occhi chiusi, cinque minuti di silenzio.",
+"Non tenere nulla e non cercare nulla: solo ciò che c'è.",
+"Apri gli occhi lentamente, guarda la stanza buia; nota come senti la luce «dopo»."
+]
+}
+]
 },
 "sozercanie-neba": {
 "title": "Contemplare il cielo",
-"summary": "Occhi fermi riposano sul cielo aperto: il campo chiaro e uniforme scarica il sistema visivo, e i pensieri si depositano da soli."
+"summary": "Occhi fermi riposano sul cielo aperto: il campo chiaro e uniforme scarica il sistema visivo, e i pensieri si depositano da soli.",
+"phases": [
+{
+"title": "Fase 1 — entrata (3 min)",
+"steps": [
+"Sdraiati o siediti con un appoggio per la testa; il cielo riempie il campo visivo.",
+"Controlla con gli occhi: il sole è fuori dal campo; lo sguardo senza sforzo.",
+"Tre espirazioni lente più lunghe dell'inspirazione; rilassa il viso: fronte, palpebre, mandibola."
+]
+},
+{
+"title": "Fase 2 — il campo immobile (10 min)",
+"steps": [
+"Guarda una zona sgombra del cielo; occhi rilassati e fermi, senza perlustrare.",
+"Abbraccia tutto il campo insieme: colore, nuvole, lontananza, bordi.",
+"Nota come luminosità e profondità del cielo cambiano da sole.",
+"Se gli occhi scattano di lato, torna al punto di partenza e ammorbidisci lo sguardo.",
+"Arrivano pensieri: lasciali passare sullo sfondo del campo, non inseguirli."
+]
+},
+{
+"title": "Fase 3 — fenomeni (10 min)",
+"steps": [
+"Senza cercarli, nota nel campo: punti di luce, catenelle, macchie, «rumore».",
+"Nomina tra te ciò che vedi, senza giudicare: «punto», «catenella», «striscia luminosa».",
+"Nota la tua reazione (interesse, paura, noia) come un evento, non come un ordine.",
+"I fenomeni si muovono: lasciali; non inseguirli con gli occhi."
+]
+},
+{
+"title": "Fase 4 — inseguimento morbido (2 min)",
+"steps": [
+"Se vuoi seguire un fenomeno, seguilo lentamente, senza scatti degli occhi.",
+"Quando il fenomeno scompare, riporta lo sguardo al punto di partenza del campo.",
+"Torna allo sguardo immobile: il campo senza inseguimento."
+]
+},
+{
+"title": "Fase 5 — uscita (5 min)",
+"steps": [
+"Chiudi gli occhi per 2–3 min: nota cosa resta sullo schermo interiore.",
+"Nota se c'è stata la sensazione «guarda il cielo, non io».",
+"Apri gli occhi lentamente, abbassa lo sguardo; resta seduto 30 s prima di alzarti."
+]
+}
+]
 },
 "zevok": {
 "title": "Sbadiglio",
-"summary": "Lo sbadiglio è un'inspirazione profonda riflessa con allungamento e rilascio. La pratica: invitare uno sbadiglio e notare cosa fa al corpo."
+"summary": "Lo sbadiglio è un'inspirazione profonda riflessa con allungamento e rilascio. La pratica: invitare uno sbadiglio e notare cosa fa al corpo.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Siediti o stai in piedi; niente di stretto intorno al collo.",
+"Due respiri normali, con calma."
+]
+},
+{
+"title": "Fase 1 — invitarlo (30 s)",
+"steps": [
+"Apri la bocca più del solito e prendi aria come se sbadigliassi.",
+"Aggiungi uno stiramento: le spalle salgono, la schiena si inarca un poco, come in un vero sbadiglio.",
+"Ripeti 2–3 volte. Nota il momento in cui il «finto» è diventato vero: il respiro è arrivato da solo, più profondo di quanto chiedessi."
+]
+},
+{
+"title": "Fase 2 — l'onda dello sbadiglio (1 min)",
+"steps": [
+"Lascia che lo sbadiglio passi fino in fondo: inspirazione → stiramento → espirazione, non interromperlo.",
+"Nota cosa succede nel corpo: spalle, collo, viso, palpebre. Se vengono le lacrime, è normale.",
+"Lascia che gli sbadigli arrivino uno dopo l'altro, quanti ne vogliono. Non serrare la mandibola, non trattenerti."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Due o tre respiri normali.",
+"Nota il tuo stato: viso, spalle, chiarezza nella testa."
+]
+}
+]
 },
 "myagkoe-dyhanie": {
 "title": "Respiro morbido",
-"summary": "Respirare come chi dorme: quieto, leggero, prendendo meno aria del solito e senza sforzo. Funziona non il volume ma la leggerezza."
+"summary": "Respirare come chi dorme: quieto, leggero, prendendo meno aria del solito e senza sforzo. Funziona non il volume ma la leggerezza.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Mettiti comodo, chiudi gli occhi.",
+"Fai due respiri normali. Nota quanta aria prendi ora: è la tua misura «abituale»."
+]
+},
+{
+"title": "Fase 1 — trovare lo sforzo (1 min)",
+"steps": [
+"Inspirando, nota chi respira: petto, spalle, collo.",
+"Trova i muscoli che «aiutano» l'inspirazione senza bisogno.",
+"Espirando lasciali cadere: spalle giù, collo più lungo."
+]
+},
+{
+"title": "Fase 2 — respirare meno (1 min)",
+"steps": [
+"Inspira un terzo d'aria in meno di quanto vorresti; espirando lascia andare, non soffiare.",
+"Lascia che il respiro diventi più silenzioso: punta a un'inspirazione e un'espirazione senza suono.",
+"Nota una leggera fame d'aria. Non dovrebbe crescere; se cresce, respira un po' più a fondo."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Torna al respiro normale.",
+"Un respiro tranquillo. Apri gli occhi. Nota come respiri «dopo»."
+]
+}
+]
 },
 "dyhanie-volna": {
 "title": "Respiro a onda",
-"summary": "Il respiro attraversa il corpo come un'onda: inspirazione dal basso in alto, espirazione dall'alto in basso. L'attenzione viaggia con il respiro."
+"summary": "Il respiro attraversa il corpo come un'onda: inspirazione dal basso in alto, espirazione dall'alto in basso. L'attenzione viaggia con il respiro.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti o sdraiati; chiudi gli occhi.",
+"Due respiri normali; nota dove senti il respiro in questo momento."
+]
+},
+{
+"title": "Fase 1 — l'onda davanti (2 min)",
+"steps": [
+"Inspirando, porta l'attenzione in su dal perineo: pancia → petto → gola.",
+"Espirando, di nuovo giù: gola → petto → pancia → perineo.",
+"Un'onda = un respiro; senza fretta.",
+"Se l'onda si spezza, ricomincia dal basso; non è un errore.",
+"Nota dove l'onda passa facilmente e dove «inciampa»."
+]
+},
+{
+"title": "Fase 2 — l'onda lungo la colonna (2 min)",
+"steps": [
+"Inspirando, porta l'attenzione dal coccige su per la schiena fino alla sommità del capo.",
+"Espirando, dalla sommità del capo giù per la schiena fino al coccige.",
+"Confronta con quella davanti: quale onda è più facile?",
+"Nota le zone tese: non forzarle, passa solo più lentamente."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Lascia l'onda; senti tutto il corpo come un unico campo.",
+"Un'inspirazione profonda, un'espirazione lenta; apri gli occhi."
+]
+}
+]
 },
 "kogerentnoe-dyhanie": {
 "title": "Respirazione coerente",
-"summary": "Respirazione regolare e lenta contando: inspirazione ed espirazione della stessa durata, circa 5–6 secondi ciascuna, più o meno cinque respiri al minuto."
+"summary": "Respirazione regolare e lenta contando: inspirazione ed espirazione della stessa durata, circa 5–6 secondi ciascuna, più o meno cinque respiri al minuto.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti dritto; occhi chiusi o socchiusi.",
+"Espira completamente una volta.",
+"Verifica il tuo conteggio dei secondi: conta «uno-due-tre-quattro-cinque» a un ritmo comodo, è il tuo metronomo."
+]
+},
+{
+"title": "Fase 1 — costruire il ritmo (2 min)",
+"steps": [
+"Inspira dal naso per 5–6 tempi, in un flusso uniforme.",
+"Espira dal naso per gli stessi 5–6 tempi, in un flusso uniforme.",
+"Nessuna pausa tra inspirazione ed espirazione: l'espirazione comincia appena finisce l'inspirazione.",
+"Tienile uguali: se l'espirazione è più corta dell'inspirazione, abbassa il conteggio di uno.",
+"Il respiro è leggero: meno aria che in un respiro normale."
+]
+},
+{
+"title": "Fase 2 — flusso uniforme (2 min)",
+"steps": [
+"Mantieni il ritmo senza interruzioni: il conteggio è come un metronomo.",
+"Se scivoli, torna a conteggi uguali e prosegui; non è un errore.",
+"Nota i palmi: calore, pesantezza, battito.",
+"I pensieri cedono al conteggio: nota che il dialogo interiore si è quietato da solo."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Lascia il conteggio; respira al tuo ritmo abituale per 30 secondi.",
+"Nota la differenza tra il ritmo e il respiro normale; apri gli occhi."
+]
+}
+]
 },
 "nablyudenie-dyhaniya": {
 "title": "Osservare il respiro",
-"summary": "Notare l'inspirazione e l'espirazione senza cambiare nulla. Non è controllo del respiro, ma allenamento dell'attenzione."
+"summary": "Notare l'inspirazione e l'espirazione senza cambiare nulla. Non è controllo del respiro, ma allenamento dell'attenzione.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti o sdraiati; chiudi gli occhi.",
+"Fai un respiro normale.",
+"Chiediti: «come sto respirando adesso?» e non rispondere a parole, resta solo con questo."
+]
+},
+{
+"title": "Fase 1 — osservare (2 min)",
+"steps": [
+"Trova l'inspirazione: dove la senti per prima, alle narici, nel petto, nella pancia.",
+"Trova l'espirazione: dove la senti per ultima.",
+"Nota la differenza: l'aria è più fresca inspirando, più calda espirando.",
+"Conta i cicli tra te fino a 10 e di nuovo: il conteggio mette solo in luce, non cambia nulla.",
+"Se un pensiero ti ha portato via, torna all'inspirazione successiva. Non è un errore, è l'allenamento stesso."
+]
+},
+{
+"title": "Fase 2 — ammorbidire (2 min)",
+"steps": [
+"Nota dove nel corpo respirare costa sforzo: spalle, collo, pancia.",
+"A ogni espirazione lascia che le spalle scendano di mezzo centimetro.",
+"Respira piano, senza suono, come se qualcuno ti osservasse a tua insaputa.",
+"Lascia che l'espirazione si allunghi da sola, senza conteggi né comandi.",
+"Nota: il respiro è cambiato rispetto alla fase 1, e sei stato tu a cambiarlo?"
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Lascia che l'attenzione esca dal respiro.",
+"Un'inspirazione profonda, un'espirazione lenta; apri gli occhi."
+]
+}
+]
 },
 "nadi-shodhana": {
 "title": "Respirazione a narici alterne (sinistra ↔ destra)",
-"summary": "Respirare alternando narice sinistra e destra con un ritmo lento e regolare (inspiro = espiro). Un passaggio e un equilibrio delicati."
+"summary": "Respirare alternando narice sinistra e destra con un ritmo lento e regolare (inspiro = espiro). Un passaggio e un equilibrio delicati.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti; occhi chiusi o socchiusi.",
+"Espira da entrambe le narici.",
+"Verifica quale narice respira più libera in questo momento."
+]
+},
+{
+"title": "Fase 1 — costruire il ciclo (2 min)",
+"steps": [
+"Chiudi la narice destra con il pollice; inspira dalla sinistra per 4 tempi.",
+"Chiudi la sinistra con l'anulare; espira dalla destra per 4 tempi.",
+"Inspira dalla destra per 4 tempi.",
+"Chiudi la destra; espira dalla sinistra per 4 tempi. Questo è un ciclo.",
+"Fai 4–5 cicli lentamente; bada che le dita non premano sul naso, lo coprano soltanto."
+]
+},
+{
+"title": "Fase 2 — flusso (2 min)",
+"steps": [
+"Continua i cicli con un ritmo uniforme, inspirazione = espirazione.",
+"Ascolta il suono dell'aria in ogni narice: dov'è più quieto, dove più pieno.",
+"Se un pensiero ti ha portato via, torna al conteggio; non è un errore.",
+"Nota i palmi e la fronte: c'è calore, chiarezza?"
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Abbassa la mano; inspira ed espira da entrambe le narici.",
+"Respira al tuo ritmo abituale per 30 secondi; apri gli occhi."
+]
+}
+]
 },
 "pauza-posle-vydoha": {
 "title": "La pausa dopo l'espirazione",
-"summary": "Noti soltanto il breve silenzio che arriva da sé dopo l'espirazione, quando l'aria è uscita e la nuova inspirazione non è ancora cominciata."
+"summary": "Noti soltanto il breve silenzio che arriva da sé dopo l'espirazione, quando l'aria è uscita e la nuova inspirazione non è ancora cominciata.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti; chiudi gli occhi.",
+"Tre espirazioni lente più lunghe dell'inspirazione.",
+"Lascia il controllo: che il respiro vada da solo."
+]
+},
+{
+"title": "Fase 1 — trovare la pausa (2 min)",
+"steps": [
+"Espira con calma, senza spremere l'aria.",
+"Proprio alla fine dell'espirazione c'è quiete: un breve vuoto in cui nulla si muove.",
+"Trova questa quiete 5–10 volte, un ciclo alla volta.",
+"Nota la durata della pausa: non trattenerla, notala soltanto."
+]
+},
+{
+"title": "Fase 2 — lasciar arrivare il respiro (2 min)",
+"steps": [
+"Non avviare tu l'inspirazione: lasciala arrivare.",
+"Guarda la pausa come il «fondo» del ciclo: l'inspirazione sale da lì.",
+"Nota: le pause si sono allungate da sole oppure no?",
+"I pensieri come al solito: notato, tornato alla pausa."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Un'inspirazione profonda, un'espirazione lenta.",
+"Apri gli occhi; nota come respiri «dopo»."
+]
+}
+]
 },
 "svyaznoe-dyhanie": {
 "title": "Respiro connesso",
-"summary": "Un respiro continuo senza pause: l'inspirazione diventa subito espirazione e l'espirazione inspirazione, come un cerchio."
+"summary": "Un respiro continuo senza pause: l'inspirazione diventa subito espirazione e l'espirazione inspirazione, come un cerchio.",
+"phases": [
+{
+"title": "Entrata (1 min)",
+"steps": [
+"Sdraiati sulla schiena; puoi piegare le ginocchia; una mano sulla pancia.",
+"Fai due o tre espirazioni lente più lunghe dell'inspirazione, per atterrare."
+]
+},
+{
+"title": "Fase 1 — il cerchio connesso (4 min)",
+"steps": [
+"Inspira dal naso o dalla bocca: attivo, ma senza sforzo.",
+"Espira subito: lascia andare, non spingere fuori.",
+"Inspira-espira-inspira senza pausa, come una ruota: l'espirazione scorre nell'inspirazione senza vuoti.",
+"Il ritmo un po' più veloce del solito, uniforme; non stringere la gola.",
+"Attenzione alla giuntura: dove l'espirazione diventa inspirazione senza vuoto."
+]
+},
+{
+"title": "Fase 2 — il corpo nel cerchio (3 min)",
+"steps": [
+"Mantieni il cerchio; nota cosa arriva: calore, formicolio, tremore.",
+"Se le mani si contraggono, non lottare; lascia mani e viso come sono.",
+"Se la contrazione aumenta, rallenta il cerchio di un terzo.",
+"L'espirazione è morbida; non fischiare l'aria fuori."
+]
+},
+{
+"title": "Fase 3 — discesa morbida (1 min)",
+"steps": [
+"Rallenta il cerchio gradualmente, in 3–4 cicli.",
+"Passa al respiro normale.",
+"Respira lentamente: l'espirazione più lunga dell'inspirazione, 5–6 volte."
+]
+},
+{
+"title": "Uscita (1 min)",
+"steps": [
+"Resta sdraiato a occhi chiusi per 1 minuto; nota il tuo stato.",
+"Alzati lentamente, girandoti su un fianco."
+]
+}
+]
 },
 "sakkady": {
 "title": "Saccadi",
-"summary": "Salti rapidi e precisi degli occhi tra due punti. Allena il sistema saccadico, la base dell'esplorazione visiva."
+"summary": "Salti rapidi e precisi degli occhi tra due punti. Allena il sistema saccadico, la base dell'esplorazione visiva.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Siediti; trova due punti su una linea orizzontale.",
+"Tieni la testa ferma: lavora solo lo sguardo.",
+"Verifica: vedi entrambi i punti senza girare la testa."
+]
+},
+{
+"title": "Fase 1 — orizzontale (60 s)",
+"steps": [
+"Porta lo sguardo dal punto sinistro a quello destro con un unico salto preciso.",
+"Nitidezza istantanea sul punto, e subito il salto indietro.",
+"Un salto ≈ 1 s; fai 30–40 salti.",
+"Se «manchi» il punto o «ci scivoli dentro», rallenta di un terzo; la precisione conta più della velocità."
+]
+},
+{
+"title": "Fase 2 — verticale e diagonale (45 s)",
+"steps": [
+"Lo stesso tra un punto in alto e uno in basso: 15–20 salti.",
+"Poi tra angoli opposti: 15–20 salti.",
+"Nota in quale direzione l'atterraggio è più preciso."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Sbatti dolcemente le palpebre qualche volta.",
+"Guarda lontano per 10 s; nota come si sentono gli occhi."
+]
+}
+]
 },
 "vizualnaya-fiksaciya": {
 "title": "Fissazione visiva",
-"summary": "Tenere lo sguardo su un piccolo punto a serie: allenare il «fascio» stretto dell'attenzione, l'altra faccia del panorama."
+"summary": "Tenere lo sguardo su un piccolo punto a serie: allenare il «fascio» stretto dell'attenzione, l'altra faccia del panorama.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Siediti di fronte al punto.",
+"Tre espirazioni tranquille; nota dov'è la tua attenzione in questo momento."
+]
+},
+{
+"title": "Fase 1 — serie di fissazione (2 min)",
+"steps": [
+"Guarda il punto; nota i suoi dettagli: bordi, colore, contrasto con lo sfondo.",
+"Tieni l'attenzione sul punto per 40 s: se scivola via, riportala senza fastidio.",
+"Pausa di 10 s: guarda lontano, sbatti le palpebre qualche volta.",
+"Ripeti la serie altre 2 volte (3 serie in tutto).",
+"Nota in quale serie la tenuta è stata più lunga."
+]
+},
+{
+"title": "Fase 2 — restringere e allargare (45 s)",
+"steps": [
+"15 s: fuoco stretto sul punto.",
+"15 s: panorama di tutto il campo, il punto solo parte dello sfondo.",
+"15 s: di nuovo il punto.",
+"Nota come si alternano le modalità e cosa succede ai pensieri."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Lascia il punto; guarda lontano.",
+"Un'espirazione lenta; nota il tuo stato."
+]
+}
+]
 },
 "utrennij-svet": {
 "title": "Luce del mattino",
-"summary": "10 minuti di luce all'aperto nelle prime ore dopo il risveglio. Resti semplicemente in un luogo luminoso a occhi aperti."
+"summary": "10 minuti di luce all'aperto nelle prime ore dopo il risveglio. Resti semplicemente in un luogo luminoso a occhi aperti.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Esci in un luogo luminoso e mettiti di fronte al cielo.",
+"Controlla con gli occhi: il sole non è sulla tua linea di vista diretta; guarda il cielo e gli oggetti lontani vicino a esso, non il disco solare.",
+"Un'espirazione lenta, spalle giù, occhi aperti."
+]
+},
+{
+"title": "Fase 1 — luce e lontananza (8 min)",
+"steps": [
+"2 min: stai semplicemente in piedi, lo sguardo vaga morbido su oggetti lontani: una casa, un albero, una nuvola, il cielo. Non «tenere» nulla; puoi sbattere le palpebre.",
+"2 min: panorama; scegli un punto all'altezza degli occhi, poi allarga l'attenzione a tutto il campo visivo e tienila ampia (vedi la pratica Panorama).",
+"2 min: camminata leggera sul posto o intorno a casa; lo sguardo libero, il viso ancora rivolto alla luce.",
+"2 min: tieni la luce + tre espirazioni lente più lunghe dell'inspirazione."
+]
+},
+{
+"title": "Uscita (90 s)",
+"steps": [
+"Valuta vigilanza e chiarezza su una scala da 0 a 10 (annotalo in «Osservazione»).",
+"Ancora un minuto stai in piedi o seduto: luce negli occhi, non fare nulla.",
+"Torna alla tua giornata. Schermi non prima di 15 minuti dopo la luce, perché la luce vicina e forte non annulli l'effetto."
+]
+}
+]
 },
 "uderzhanie-zvuka": {
 "title": "Tenere un suono",
-"summary": "Tieni l'attenzione su una fonte sonora come tieni lo sguardo su un punto. Il suono è un'àncora, non un oggetto da analizzare."
+"summary": "Tieni l'attenzione su una fonte sonora come tieni lo sguardo su un punto. Il suono è un'àncora, non un oggetto da analizzare.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Siediti, chiudi gli occhi.",
+"Trova con l'udito la tua fonte di suono; un'espirazione lenta."
+]
+},
+{
+"title": "Fase 1 — serie di tenuta (2 min)",
+"steps": [
+"Tieni l'attenzione sul suono per 30 s.",
+"Mentre lo tieni, esplora le sue qualità: volume, altezza, ritmo, pause tra gli eventi.",
+"Pausa di 10 s: lascia il suono, attenzione al silenzio.",
+"Ripeti la serie altre 2 volte (3 in tutto).",
+"Nota in quale serie la tenuta è durata di più, fino alla prima scivolata."
+]
+},
+{
+"title": "Fase 2 — il suono nel campo (30 s)",
+"steps": [
+"Tieni la fonte a fuoco e, insieme, tutto il campo sonoro intorno.",
+"La fonte è il centro, gli altri suoni lo sfondo; prova a sentire entrambi insieme.",
+"Nota: il fuoco «mangia» il campo, o il campo «mangia» il fuoco?"
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Lascia il fuoco; ascolta solo tutto il campo per 10 s.",
+"Apri gli occhi; nota come suona la stanza «dopo»."
+]
+}
+]
 },
 "medlennoe-dvizhenie": {
 "title": "Movimento lento",
-"summary": "Un gesto comune, alzare una mano, alzarsi da una sedia, allungato fino a durare un minuto. L'attenzione abita il movimento stesso."
+"summary": "Un gesto comune, alzare una mano, alzarsi da una sedia, allungato fino a durare un minuto. L'attenzione abita il movimento stesso.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti su una sedia, mani sulle ginocchia.",
+"Tre espirazioni tranquille.",
+"Nota come respiri prima di muoverti."
+]
+},
+{
+"title": "Fase 1 — il braccio (2 min)",
+"steps": [
+"Solleva il braccio destro in avanti in 40 s; lungo il percorso nota il peso del braccio, lo sforzo che tira, le micropause.",
+"In alto, 5 s, il braccio resta semplicemente lì.",
+"Abbassalo altrettanto lentamente, in 35 s.",
+"Braccio sinistro: su in 20 s, giù in 20 s, con la stessa uniformità.",
+"Confronta: quale braccio si è mosso più fluido, dove volevi dare uno strattone."
+]
+},
+{
+"title": "Fase 2 — alzarsi (2 min)",
+"steps": [
+"Alzati dalla sedia in 60 s: sollevare il bacino, portare il peso sui piedi, raddrizzarti, tutto senza interruzioni.",
+"Nota come il peso scorre attraverso i piedi.",
+"Risiediti in 60 s, altrettanto lentamente.",
+"Se resta tempo, ripeti il ciclo ancora una volta."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Movimento normale: alzati e siediti come al solito.",
+"Nota il contrasto di velocità e come si sente il corpo."
+]
+}
+]
 },
 "glubokij-otdyh": {
 "title": "Riposo profondo (NSDR)",
-"summary": "Riposo profondo senza sonno: sdraiati, un passaggio calmo dell'attenzione nel corpo sciogliendo ogni zona, poi riposo libero."
+"summary": "Riposo profondo senza sonno: sdraiati, un passaggio calmo dell'attenzione nel corpo sciogliendo ogni zona, poi riposo libero.",
+"phases": [
+{
+"title": "Entrata (1 min)",
+"steps": [
+"Sdraiati sulla schiena; braccia lungo il corpo, palmi in su.",
+"Tre espirazioni lente più lunghe dell'inspirazione.",
+"Lascia andare mandibola, spalle, pancia."
+]
+},
+{
+"title": "Fase 1 — attraversare il corpo (10 min)",
+"steps": [
+"Piede destro: lascia le dita, l'arco, il tallone.",
+"Stinco destro, ginocchio destro, coscia destra.",
+"Piede sinistro, stinco sinistro, ginocchio sinistro, coscia sinistra.",
+"Bacino, zona lombare, pancia, petto.",
+"Braccio destro: dita, mano, avambraccio, spalla.",
+"Braccio sinistro: dita, mano, avambraccio, spalla.",
+"Collo, nuca, viso: mandibola, guance, palpebre, fronte.",
+"Tutto il corpo insieme: un campo pesante, caldo, calmo."
+]
+},
+{
+"title": "Fase 2 — respiro e pesantezza (5 min)",
+"steps": [
+"Il respiro va da solo; non guidarlo.",
+"A ogni espirazione il corpo affonda di un millimetro nell'appoggio.",
+"Nota calore e pesantezza; se arriva un pensiero, lascialo passare.",
+"Conta le espirazioni fino a 10 e di nuovo, pigramente."
+]
+},
+{
+"title": "Fase 3 — intenzione (2 min)",
+"steps": [
+"Forma una breve frase per il resto della giornata: «il corpo è leggero, la testa è chiara».",
+"Ripetila tra te 3 volte, senza sforzo.",
+"Lascia andare anche la frase; resta sdraiato in silenzio."
+]
+},
+{
+"title": "Uscita (2 min)",
+"steps": [
+"Muovi le dita delle mani e dei piedi.",
+"Stirati, come dopo il sonno.",
+"Girati su un fianco, resta così 30 s; alzati lentamente."
+]
+}
+]
 },
 "dvojnaya-zadacha": {
 "title": "Doppio compito",
-"summary": "Due compiti insieme: camminare + contare, ascoltare + dita. Non si tratta di farli entrambi alla perfezione, ma di notare come si divide l'attenzione."
+"summary": "Due compiti insieme: camminare + contare, ascoltare + dita. Non si tratta di farli entrambi alla perfezione, ma di notare come si divide l'attenzione.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Alzati, piedi alla larghezza dei fianchi. Tre espirazioni tranquille dal naso.",
+"Valuta il rumore nella testa su una scala da 0 a 10: 0 è silenzio, 10 è un ronzio."
+]
+},
+{
+"title": "Fase 1 — camminare + contare (90 s)",
+"steps": [
+"Cammina lentamente, a passo normale.",
+"Nello stesso tempo sottrai 7 da 100: 100, 93, 86…",
+"Se perdi il conto, ricomincia il conto. Se il passo si rompe, ritrova un passo uniforme.",
+"Nota cosa soffre per primo: il passo o il conto.",
+"Dopo 90 s fermati."
+]
+},
+{
+"title": "Fase 2 — udito + dita (60 s)",
+"steps": [
+"Siediti. Trova un suono lontano: la strada fuori, un ventilatore, un ronzio.",
+"Tieni il suono a fuoco e nello stesso tempo muovi le dita di entrambe le mani fuori sincronia: la destra dal pollice al mignolo, la sinistra dal mignolo al pollice.",
+"Nota cosa «cade» per primo: il suono o le dita."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Ferma tutto, metti le mani sulle ginocchia.",
+"Un'espirazione lenta. Valuta il rumore dopo (0–10) e nota cosa è cambiato."
+]
+}
+]
 },
 "dekoncentraciya-vnimaniya": {
 "title": "Deconcentrazione dell'attenzione",
-"summary": "Insegni all'attenzione a non incollarsi a un punto ma a distribuirsi in modo uniforme: prima sul piano davanti agli occhi, poi nello spazio."
+"summary": "Insegni all'attenzione a non incollarsi a un punto ma a distribuirsi in modo uniforme: prima sul piano davanti agli occhi, poi nello spazio.",
+"phases": [
+{
+"title": "Entrata (1 min)",
+"steps": [
+"Siediti comodo; occhi aperti.",
+"Uno sguardo normale alla stanza; nota come l'attenzione ora salta da un oggetto all'altro.",
+"Tre espirazioni tranquille; spalle e viso lasciano andare la tensione."
+]
+},
+{
+"title": "Fase 1 — deconcentrazione piatta (3 min)",
+"steps": [
+"Lo sguardo riposa fermo su un punto medio davanti a te; sbattere le palpebre va bene.",
+"Distribuisci l'attenzione su tutto il piano davanti a te insieme: alto, basso, bordo sinistro, bordo destro, in modo uniforme.",
+"Se l'attenzione si «raccoglie» di nuovo nel punto, distribuiscila ancora. È ripetizione, non errore.",
+"Nota il momento in cui il piano si regge da solo, senza sforzo."
+]
+},
+{
+"title": "Fase 2 — deconcentrazione nel volume (3 min)",
+"steps": [
+"La stessa uniformità, ma in profondità: tutto il volume della stanza insieme.",
+"Includi vicino e lontano, pavimento e soffitto, lo spazio dietro la schiena.",
+"Pareti e aria sono un unico sfondo; non trasformare il volume in «un panorama con un centro»."
+]
+},
+{
+"title": "Fase 3 — altri canali (2 min)",
+"steps": [
+"Senza uscire dal volume, aggiungi l'udito: tutto il campo sonoro insieme, senza scegliere una fonte.",
+"Aggiungi il corpo: le sensazioni su tutta la superficie della pelle insieme.",
+"Tieni tre canali contemporaneamente: vista + udito + corpo, in modo uniforme."
+]
+},
+{
+"title": "Uscita (1 min)",
+"steps": [
+"Raccogli l'attenzione in un punto normale: sul palmo davanti a te.",
+"Torna alla modalità punto; senti nel corpo il contrasto «punto ↔ distribuito»."
+]
+}
+]
 },
 "kolca": {
 "title": "Anelli",
-"summary": "Il pollice tocca a turno la punta di ogni dito: avanti, indietro, con le due mani insieme e sfasate."
+"summary": "Il pollice tocca a turno la punta di ogni dito: avanti, indietro, con le due mani insieme e sfasate.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Siediti; appoggia i palmi sciolti, le dita un po' aperte.",
+"Fai un anello: il pollice tocca l'indice; lascia, torna all'inizio.",
+"Lo stesso con l'altra mano. Nota quale mano obbedisce subito e quale resta indietro o si trascina dietro dita in più."
+]
+},
+{
+"title": "Fase 1 — in sincronia (45 s)",
+"steps": [
+"Entrambe le mani insieme: pollice → indice → medio → anulare → mignolo.",
+"Un tocco ≈ 1 s; porta ogni tocco fino al contatto dei polpastrelli.",
+"Ordine inverso: mignolo → anulare → medio → indice.",
+"Avanti e indietro 5 volte lentamente. Bada che entrambe le mani vadano pari, nessuna in anticipo."
+]
+},
+{
+"title": "Fase 2 — fuori sincronia (45 s)",
+"steps": [
+"La mano destra va avanti (indice → mignolo), la sinistra nello stesso tempo indietro (mignolo → indice).",
+"Un passo ≈ 1 s; tieni entrambe le mani in vista insieme, non far saltare lo sguardo tra di esse.",
+"Se sbagli, fermati, riporta entrambe le mani all'inizio e continua dallo stesso punto. Non «recuperare» accelerando.",
+"Inverti le direzioni: sinistra avanti, destra indietro. Percorrilo allo stesso modo."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Scuoti le mani, apri e chiudi le dita qualche volta.",
+"Nota come si sentono le dita «dopo»: più calde, più libere, più pesanti, o nessun cambiamento."
+]
+}
+]
 },
 "kulak-rebro-ladon": {
 "title": "Pugno – taglio – palmo",
-"summary": "Cambi a turno la posizione della mano: pugno → taglio → palmo → pugno, a ritmo regolare. Prima una mano, poi entrambe."
+"summary": "Cambi a turno la posizione della mano: pugno → taglio → palmo → pugno, a ritmo regolare. Prima una mano, poi entrambe.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Mano destra sul tavolo.",
+"Percorri lentamente le tre posizioni una alla volta: pugno, taglio, palmo. Guarda la mano e verifica che ogni posizione sia netta.",
+"Torna al pugno."
+]
+},
+{
+"title": "Fase 1 — mano dominante (40 s)",
+"steps": [
+"Fai la serie pugno → taglio → palmo → pugno, una posizione al secondo.",
+"Fai 10 serie, contando tra te «uno-due-tre» per ogni terna.",
+"Se sbagli, fermati, chiudi il pugno e ricomincia la serie."
+]
+},
+{
+"title": "Fase 2 — mano non dominante (40 s)",
+"steps": [
+"Lo stesso con la mano sinistra (se sei mancino, inverti le mani rispetto alla fase 1).",
+"Annota tra te in quale serie hai sbagliato la prima volta."
+]
+},
+{
+"title": "Fase 3 — entrambe le mani in sincronia (30 s)",
+"steps": [
+"Entrambe le mani fanno la serie insieme, come una sola.",
+"Ritmo un po' più lento: circa 1,5 secondi per posizione."
+]
+},
+{
+"title": "Fase 4 — sfasate (30 s)",
+"steps": [
+"Le mani sono in posizioni diverse: quando la destra è pugno, la sinistra è taglio (sfasamento di una posizione).",
+"Muovile insieme mantenendo lo sfasamento: la destra va pugno → taglio → palmo, la sinistra nello stesso istante taglio → palmo → pugno.",
+"È la parte più difficile; qui gli errori sono normali. Se sbagli, riporta entrambe allo sfasamento iniziale e continua."
+]
+},
+{
+"title": "Uscita (10 s)",
+"steps": [
+"Scuoti entrambe le mani, apri e chiudi le dita un paio di volte.",
+"Nota quale delle quattro fasi ti è venuta più facile."
+]
+}
+]
 },
 "ritm-tepping": {
 "title": "Tapping ritmico",
-"summary": "Battere un ritmo cambiando lo schema. Allena il timing motorio: la capacità del corpo di cadere sul tempo e cambiare."
+"summary": "Battere un ritmo cambiando lo schema. Allena il timing motorio: la capacità del corpo di cadere sul tempo e cambiare.",
+"phases": [
+{
+"title": "Entrata (15 s)",
+"steps": [
+"Siediti, palmi sul tavolo.",
+"Batti un impulso regolare con il palmo destro: circa un colpo al secondo. Ascolta il suono del colpo e il rimbalzo nel palmo."
+]
+},
+{
+"title": "Fase 1 — impulso regolare (1 min)",
+"steps": [
+"Destra: 30 secondi di impulso regolare, 1 colpo/s.",
+"Sinistra: 30 secondi dello stesso.",
+"Nota quale mano «deriva» e a quale secondo."
+]
+},
+{
+"title": "Fase 2 — schemi (90 s)",
+"steps": [
+"Valzer: «UNO-due-tre, UNO-due-tre», il primo colpo più forte. 30 s.",
+"Marcia: «uno-due, uno-due», uniforme, senza accento. 30 s.",
+"Alternanza: 4 battute di valzer → 4 battute di marcia, senza fermarti. 30 s.",
+"Nota dove lo schema si rompe quando cambi."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Fermati; 10 secondi di silenzio.",
+"Nota se il corpo continua a «battere» dentro."
+]
+}
+]
 },
 "sustavnaya-tochnost": {
 "title": "Precisione articolare",
-"summary": "Impari a sentire dov'è un'articolazione senza guardarla: memorizzare una posizione, uscirne, tornarci a occhi chiusi."
+"summary": "Impari a sentire dov'è un'articolazione senza guardarla: memorizzare una posizione, uscirne, tornarci a occhi chiusi.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti su una sedia, piedi a terra, schiena dritta.",
+"Distendi il braccio destro in avanti all'altezza della spalla; guardalo.",
+"Tre espirazioni tranquille senza cambiare posizione."
+]
+},
+{
+"title": "Fase 1 — braccia (2 min)",
+"steps": [
+"Gomito destro: piega il braccio ad angolo retto (90°), memorizza la posizione con gli occhi.",
+"Chiudi gli occhi; distendi il braccio e riporta il gomito a «quei 90° esatti» a sensazione.",
+"Apri gli occhi, confronta e annota l'errore in centimetri (di quanto è spostata la mano o l'avambraccio).",
+"Ripeti 3 volte; poi il gomito sinistro, 3 volte.",
+"Spalla: alza il braccio di lato a 45°; lo stesso, 3 volte per braccio.",
+"Polso: palmo in su, piega la mano a 45°; 3 volte per ciascuno."
+]
+},
+{
+"title": "Fase 2 — gambe (1 min)",
+"steps": [
+"Da seduto, alza il ginocchio destro finché lo stinco è parallelo al pavimento; memorizzalo.",
+"Chiudi gli occhi; riproduci l'angolo; aprili e confronta.",
+"3 volte con la destra, 3 con la sinistra.",
+"Caviglia: punta le dita del piede in avanti a 30°; 2 volte per piede."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Alzati, scuoti braccia e gambe.",
+"Nota se senti le articolazioni più precise «dopo» che «prima»."
+]
+}
+]
 },
 "nevedushchaya-ruka": {
 "title": "Mano non dominante",
-"summary": "Fare cose quotidiane con la mano non dominante: disegnare, girare il tè, lavarti i denti, chiudere una zip."
+"summary": "Fare cose quotidiane con la mano non dominante: disegnare, girare il tè, lavarti i denti, chiudere una zip.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti al tavolo, prendi una penna con la mano non dominante.",
+"Nota come la penna sta «storta»: le dita cercano appoggio, la presa è incerta.",
+"Un'espirazione lenta."
+]
+},
+{
+"title": "Fase 1 — linee e forme (2 min)",
+"steps": [
+"Con la mano non dominante disegna un cerchio, grande e lento.",
+"Poi un quadrato, un otto, una spirale.",
+"Scrivi il tuo nome.",
+"Nota il tremolio della linea, gli strappi, la tensione in più nella spalla e nel collo."
+]
+},
+{
+"title": "Fase 2 — gesti quotidiani (2 min)",
+"steps": [
+"Tre gesti abituali con la mano non dominante, 30–40 secondi ciascuno: girare il tè, pettinarti, chiudere una cerniera.",
+"Vai piano, con piena attenzione alle dita.",
+"Nota quale gesto viene più facile."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Riporta gli oggetti alla mano dominante; confronta le sensazioni: cosa è cambiato.",
+"Scuoti entrambe le mani."
+]
+}
+]
 },
 "motornaya-posledovatelnost": {
 "title": "Sequenza motoria",
-"summary": "Impara una catena di cinque movimenti ed eseguila avanti, all'indietro e più veloce. Allena il modo in cui il cervello pianifica il movimento."
+"summary": "Impara una catena di cinque movimenti ed eseguila avanti, all'indietro e più veloce. Allena il modo in cui il cervello pianifica il movimento.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Inventa la tua catena di cinque movimenti.",
+"Percorrila due volte lentamente, dicendola ad alta voce: «battito, spalla, ginocchio, schiocco, naso»."
+]
+},
+{
+"title": "Fase 1 — impararla (1 min)",
+"steps": [
+"Ripeti la catena in avanti, un elemento ≈ 1 s.",
+"Fai 4–6 passaggi senza errori.",
+"Se sbagli, non ricominciare tutto: torna indietro di un elemento.",
+"Nota a quale elemento si spezza la catena."
+]
+},
+{
+"title": "Fase 2 — all'indietro (1 min)",
+"steps": [
+"Percorri la catena in ordine inverso: naso, schiocco, ginocchio, spalla, battito.",
+"Lentamente, non dalla memoria della «lista» ma dalla memoria del corpo: lascia che la mano ricordi da sola dove toccare dopo.",
+"Fai 3–5 passaggi; nota dove l'ordine inverso si sfalda."
+]
+},
+{
+"title": "Fase 3 — velocità (1 min)",
+"steps": [
+"In avanti, accelerando gradualmente: prima 2 elementi al secondo, poi più veloce.",
+"Trova la soglia dove cominciano gli errori.",
+"Resta appena sotto la soglia per 20 secondi."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Fermati; un'espirazione lenta.",
+"Nota: la catena resta «nel corpo» dopo che ti fermi, le mani vogliono continuare?"
+]
+}
+]
 },
 "balans": {
 "title": "Equilibrio",
-"summary": "Stare su una gamba con un appoggio sempre più difficile: prima a occhi aperti, poi chiusi."
+"summary": "Stare su una gamba con un appoggio sempre più difficile: prima a occhi aperti, poi chiusi.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Stai in piedi vicino a un appoggio; piedi alla larghezza del bacino.",
+"Trova un punto da guardare, all'altezza degli occhi, a 2–3 metri.",
+"Nota dove preme ora il peso nei piedi: tallone, avampiede, bordo esterno."
+]
+},
+{
+"title": "Fase 1 — una gamba, occhi aperti (circa 2 min)",
+"steps": [
+"Porta il peso sulla gamba destra; solleva la sinistra di 5 cm da terra.",
+"Tieni lo sguardo sul punto; nota come il piede fa microcorrezioni.",
+"Resta così 30 s, torna su due piedi, pausa di 10 s.",
+"Lo stesso sulla sinistra: 30 s.",
+"Ripeti il giro ancora una volta: destra 30 s, sinistra 30 s.",
+"Confronta i lati: quale è più stabile."
+]
+},
+{
+"title": "Fase 2 — una gamba, occhi chiusi (circa 2 min)",
+"steps": [
+"Di nuovo la destra: su una gamba, sguardo sul punto.",
+"Chiudi gli occhi; resisti 20 s o quanto riesci.",
+"Aprili, torna su due piedi; pausa di 10 s.",
+"Sinistra: lo stesso.",
+"Ripeti il giro; confronta con gli occhi aperti."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Stai su entrambi i piedi; scuoti le gambe.",
+"Nota come senti l'equilibrio «dopo»."
+]
+}
+]
 },
 "stabilizaciya-vzglyada": {
 "title": "Stabilizzazione dello sguardo",
-"summary": "Guardi un punto fermo mentre muovi testa e corpo. Un solo compito: il punto deve restare nitido tutto il tempo."
+"summary": "Guardi un punto fermo mentre muovi testa e corpo. Un solo compito: il punto deve restare nitido tutto il tempo.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Stai in piedi di fronte a un punto a 1–2 m; piedi alla larghezza delle spalle, ginocchia morbide.",
+"Guarda il punto: lascia che gli occhi mettano a fuoco finché è nitido.",
+"Nota il punto in sé: colore, bordi; è la tua ancora per tutta la pratica."
+]
+},
+{
+"title": "Fase 1 — la testa (90 s)",
+"steps": [
+"Senza staccare lo sguardo dal punto, gira la testa a sinistra e a destra: una rotazione ≈ 2 s.",
+"Il punto resta nitido tutto il tempo; se si sfoca, vai più piano.",
+"Fai 20 rotazioni; poi su e giù, 10 volte."
+]
+},
+{
+"title": "Fase 2 — il corpo (90 s)",
+"steps": [
+"Sguardo sul punto; marcia sul posto o sposta il peso da un piede all'altro.",
+"Aggiungi inclinazioni laterali del busto; il punto resta nitido.",
+"Aggiungi le braccia: movimenti tranquilli, come spostare qualcosa da un posto all'altro.",
+"Nota quale movimento «butta giù» di più il punto."
+]
+},
+{
+"title": "Fase 3 — la periferia (60 s)",
+"steps": [
+"Sguardo sul punto; il corpo continua a muoversi.",
+"Allarga l'attenzione ai bordi del campo visivo: cosa si muove lì.",
+"Tieni entrambe le cose insieme: un punto nitido al centro + una periferia viva."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Fermati; sbatti le palpebre qualche volta.",
+"Nota la chiarezza dello sguardo e l'equilibrio."
+]
+}
+]
 },
 "zhonglirovanie": {
 "title": "Giocoleria",
-"summary": "Due palline morbide volano ad arco sopra il livello degli occhi mentre lo sguardo resta in avanti: le palline si seguono con la visione periferica."
+"summary": "Due palline morbide volano ad arco sopra il livello degli occhi mentre lo sguardo resta in avanti: le palline si seguono con la visione periferica.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Alzati; una pallina in ogni mano.",
+"Un lancio dalla mano destra alla sinistra con un arco sopra l'altezza degli occhi; prendila.",
+"Nota l'altezza d'arco che ti va bene."
+]
+},
+{
+"title": "Fase 1 — una pallina (90 s)",
+"steps": [
+"Lancia con la destra → prendi con la sinistra, lancia con la sinistra → prendi con la destra.",
+"L'arco sopra l'altezza degli occhi; lo sguardo avanti.",
+"Arriva a 30 lanci senza farla cadere.",
+"Nota quale mano lancia più precisa e quale prende più morbida."
+]
+},
+{
+"title": "Fase 2 — due palline, cascata (150 s)",
+"steps": [
+"Una pallina in ogni mano; lancia la destra e, quando è in alto, lancia la sinistra sotto di essa.",
+"Comincia con due lanci di fila, poi tre, quattro.",
+"Se ne cade una, raccoglila e torna a due lanci.",
+"Obiettivo della sessione: una serie di 10–20 lanci senza cadute."
+]
+},
+{
+"title": "Uscita (30 s)",
+"steps": [
+"Posa le palline; scuoti le braccia, abbassa le spalle.",
+"Un'espirazione lenta; nota dove era diretta l'attenzione alla fine."
+]
+}
+]
 },
 "vzglyad-za-celyu": {
 "title": "Seguire il bersaglio",
-"summary": "Guidi un bersaglio con la mano (un dito o una matita), e testa e sguardo lo seguono insieme."
+"summary": "Guidi un bersaglio con la mano (un dito o una matita), e testa e sguardo lo seguono insieme.",
+"phases": [
+{
+"title": "Entrata (30 s)",
+"steps": [
+"Siediti; un dito a braccio teso davanti agli occhi.",
+"Porta lo sguardo sul dito finché è nitido.",
+"Verifica: spalle giù, collo libero."
+]
+},
+{
+"title": "Fase 1 — seguire con la testa (90 s)",
+"steps": [
+"Muovi lentamente il dito verso sinistra; la testa lo segue, lo sguardo sul dito.",
+"Fino a un limite comodo, e altrettanto fluido verso destra.",
+"Un ciclo ≈ 4 s; fai 10–15 cicli.",
+"Se il bersaglio si sfoca, rallenta; la nitidezza conta più dell'ampiezza."
+]
+},
+{
+"title": "Fase 2 — la croce (45 s)",
+"steps": [
+"Muovi il dito su e giù, la testa lo segue; 5 cicli.",
+"Poi in diagonale: in alto a sinistra ↔ in basso a destra; 5 cicli.",
+"Nota su quale asse il bersaglio tiene peggio."
+]
+},
+{
+"title": "Uscita (15 s)",
+"steps": [
+"Abbassa il braccio; sbatti dolcemente le palpebre qualche volta.",
+"Nota: capogiro, chiarezza, come si sente il collo."
+]
+}
+]
 },
 "dyhanie-mehami": {
 "title": "Respirazione diaframmatica attiva («mantice»)",
-"summary": "Seduto dritto su una base stabile, fai tre brevi serie di 20–25 respiri ritmici, ugualmente attivi."
+"summary": "Seduto dritto su una base stabile, fai tre brevi serie di 20–25 respiri ritmici, ugualmente attivi.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e liberare il movimento del diaframma (2 min)",
+"steps": [
+"Chiudi gli occhi e per un minuto respira dal naso con calma e in silenzio, controllando che le spalle siano basse e che pancia e costole inferiori si allarghino liberamente ai lati inspirando.",
+"Fai 3–4 cicli elastici di prova a metà forza: un'inspirazione percettibile dal naso, aprendo costole inferiori e pancia, e un'espirazione elastica altrettanto lunga dal naso, rientrando la pancia.",
+"Torna per qualche secondo al respiro normale, verificando che il busto non oscilli avanti e indietro e che il viso resti rilassato."
+]
+},
+{
+"title": "Fase 2 — primo giro di «mantice» e pausa di riposo tranquilla (2 min)",
+"steps": [
+"Fai il primo giro di 20 cicli ritmici dal naso (circa 1 ciclo al secondo): l'inspirazione attiva apre pancia e costole inferiori, l'espirazione attiva le raccoglie in modo simmetrico.",
+"Bada che le ali del naso non si chiudano nell'inspirazione rapida e che il suono dell'aria in inspirazione ed espirazione abbia la stessa durata e densità.",
+"Dopo la ventesima espirazione fai un'inspirazione piena, fluida e calma e una lunga espirazione morbida senza trattenere, poi lascia completamente il respiro per il resto della fase e osserva la quiete calda nel corpo."
+]
+},
+{
+"title": "Fase 3 — secondo giro di «mantice» e ritmo uniforme (2 min)",
+"steps": [
+"Se la testa è del tutto lucida e non c'è capogiro, comincia il secondo giro di 20–25 inspirazioni ed espirazioni attive dal naso con lo stesso metronomo uniforme.",
+"Tieni stabili sterno e spalle: lavorano solo la cupola del diaframma, gli intercostali inferiori e la parete addominale.",
+"Chiudi il giro con un'inspirazione morbida e profonda e un'espirazione lunga e fluida dal naso, poi restituisci il respiro alla sua autoregolazione naturale: se per qualche secondo diventa quasi impercettibile da solo, non intervenire e non stringere la gola."
+]
+},
+{
+"title": "Fase 4 — terzo giro di «mantice» e quiete naturale (2 min)",
+"steps": [
+"Controlla il tuo stato: se sei del tutto stabile, fai un terzo giro di 20–25 cicli (se già nel secondo giro è comparso un lieve formicolio alle dita o pesantezza alle tempie, salta il giro attivo e respira con calma).",
+"Mantieni la stessa ampiezza dal primo all'ultimo ciclo del giro: non accelerare verso la fine e non accorciare l'inspirazione.",
+"Dopo l'espirazione finale fai un'inspirazione lenta di recupero e una lunga espirazione setosa, rilassando del tutto la pancia e i palmi sulle cosce."
+]
+},
+{
+"title": "Fase 5 — uscita immobile e ritorno allo scambio gassoso normale (2 min)",
+"steps": [
+"Resta seduto completamente immobile a occhi chiusi per due minuti pieni, lasciando che il centro del respiro ritrovi da solo il ritmo e la profondità abituali.",
+"Porta l'attenzione al calore al centro del busto, al peso del bacino sull'appoggio e al contatto saldo dei piedi con il pavimento o il tappetino.",
+"Apri dolcemente gli occhi e resta seduto ancora qualche istante con lo sguardo tranquillo prima di alzarti."
+]
+}
+]
 },
 "rezkij-vydoh-zhivotom": {
 "title": "Espirazione addominale vivace e ritmica",
-"summary": "Con il petto fermo e tranquillamente aperto, fai tre serie di 30–50 espirazioni brevi e vivaci spinte dalla pancia."
+"summary": "Con il petto fermo e tranquillamente aperto, fai tre serie di 30–50 espirazioni brevi e vivaci spinte dalla pancia.",
+"phases": [
+{
+"title": "Fase 1 — petto fermo e pancia libera (2 min)",
+"steps": [
+"Chiudi gli occhi, raddrizza la schiena, apri e stabilizza dolcemente il petto, rilassando del tutto pancia, mandibola e muscoli del viso.",
+"Metti un palmo sul basso ventre (appena sotto l'ombelico) e l'altro al centro del petto, e fai 5–6 brevi espirazioni di prova dal naso, spingendo la pancia verso la colonna e lasciandola subito tornare avanti senza inspirare di proposito.",
+"Verifica che il palmo in alto sul petto resti fermo, che le spalle non sobbalzino e che tra un'espirazione e l'altra la pancia diventi davvero morbida; poi riporta entrambi i palmi sulle ginocchia."
+]
+},
+{
+"title": "Fase 2 — primo giro: 30–40 espirazioni e quiete libera (2 min)",
+"steps": [
+"Fai un'inspirazione calma e parziale nella pancia e poi 30–40 espirazioni brevi e nette dal naso a un ritmo regolare di circa un impulso al secondo, lasciando ogni volta del tutto la parete addominale perché l'aria rientri passivamente.",
+"Non arricciare il naso e non tendere la gola: il breve suono dell'aria nasce sulla punta delle narici dal movimento del diaframma sotto, non da una stretta nel rinofaringe.",
+"Dopo l'espirazione finale fai un'inspirazione calma e fluida e un'espirazione morbida e piena, poi per un minuto di riposo lascia ogni controllo e osserva semplicemente la pausa di calma e il respiro quieto che emergono."
+]
+},
+{
+"title": "Fase 3 — secondo giro: 35–50 espirazioni e osservare la pausa (2 min)",
+"steps": [
+"Quando il respiro naturale si è del tutto calmato, fai un secondo giro di 35–50 espirazioni ritmiche con la pancia, mantenendo perfettamente fermi l'asse della colonna e le spalle.",
+"Osserva la sottigliezza principale: se verso il trentesimo ciclo ti sembra di «restare senza aria», stai dimenticando di rilassare del tutto la pancia tra le spinte; rendi il rilascio un po' più netto e l'inspirazione riempirà da sola la parte bassa dei polmoni.",
+"Chiudi il giro con un'espirazione calma e lascia andare il respiro per un minuto: nota i secondi di quiete naturale in cui il corpo non vuole ancora inspirare, ma non allungare questa quiete con la forza di volontà."
+]
+},
+{
+"title": "Fase 4 — terzo giro: ritmo preciso senza le spalle (2 min)",
+"steps": [
+"Verifica che non ci sia capogiro né pesantezza alle tempie; se lo stato è stabile e lucido, fai un giro finale di 35–50 brevi espirazioni con un ritmo pulito, regolare come un metronomo.",
+"Tieni viso, palpebre e collo del tutto tranquilli: tutto il lavoro è solo nel movimento elastico della parete addominale anteriore.",
+"Dopo l'ultimo impulso inspira dolcemente, espira fluido fino a una fine comoda e ferma ogni lavoro attivo della pancia."
+]
+},
+{
+"title": "Fase 5 — recupero calmo e uscita lucida (2 min)",
+"steps": [
+"Resta seduto immobile a occhi chiusi per due minuti, lasciando che il respiro ritrovi da solo profondità e ritmo naturali.",
+"Nota la sensazione di chiarezza fresca nelle vie nasali, di leggerezza intorno alla fronte e di calore calmo al centro della pancia.",
+"Senti il peso del bacino e dei piedi, apri dolcemente gli occhi e non avere fretta di alzarti."
+]
+}
+]
 },
 "levostoronnee-dyhanie": {
 "title": "Inspirazione rinfrescante dal lato sinistro",
-"summary": "Nella quiete della sera guidi il respiro lungo un percorso fisso da un solo lato, che aiuta a rallentare."
+"summary": "Nella quiete della sera guidi il respiro lungo un percorso fisso da un solo lato, che aiuta a rallentare.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi la sera e lasciar andare il tono della giornata (2 min)",
+"steps": [
+"Chiudi gli occhi, appoggia entrambi i palmi sulle cosce e fai 6–8 inspirazioni naturali senza fretta ed espirazioni morbide e allungate da entrambe le narici.",
+"A ogni espirazione lascia andare consapevolmente i muscoli intorno agli occhi, separa i denti, lascia cadere il peso delle spalle e ammorbidire la pancia.",
+"Verifica che l'aria passi libera nella narice sinistra e porta la mano destra su un appoggio preparato sotto il gomito."
+]
+},
+{
+"title": "Fase 2 — percorso a senso unico senza pausa: dentro a sinistra, fuori a destra (2 min)",
+"steps": [
+"Chiudi dolcemente la narice destra con il pollice e fai un'inspirazione silenziosa e fresca dalla sinistra per 4 tempi, senza alzare le spalle.",
+"Chiudi la narice sinistra con l'anulare, libera la destra e, fluido e senza spingere, lascia uscire l'aria dalla destra per 6–8 tempi.",
+"Richiudi subito la destra e inspira dalla sinistra per 4 tempi; ripeti 5–6 cicli tranquilli così senza pausa, con dita morbide ed economiche."
+]
+},
+{
+"title": "Fase 3 — cicli di lavoro con una pausa morbida dopo l'espirazione (4 min)",
+"steps": [
+"Chiudi la narice destra e inspira con calma dalla sinistra per 4 tempi.",
+"Cambia le dita, apri la narice destra ed espira da essa lentamente e senza interruzioni per 6 o 8 tempi, lasciando che costole e pancia si raccolgano del tutto verso il centro, ma senza stringere.",
+"Alla fine dell'espirazione chiudi dolcemente entrambe le narici (o ferma solo il flusso senza stringere la gola) per 2–3 tempi: riposa in questo punto basso di quiete totale mentre il diaframma è del tutto rilassato.",
+"Apri la narice sinistra e lascia entrare fluida e silenziosa la successiva inspirazione di 4 tempi; se la prima inspirazione dopo la pausa è brusca e avida, la pausa o l'espirazione erano troppo lunghe: accorcia la pausa a 2 secondi."
+]
+},
+{
+"title": "Fase 4 — rallentare espirazione e pausa senza sforzo (3 min)",
+"steps": [
+"Se il ciclo 4–8–2 è del tutto libero e setoso, lascia che la pausa bassa di riposo si allarghi dolcemente a 3–4 tempi (rapporto 4–8–4), senza mai entrare nemmeno per un secondo in fame d'aria.",
+"Ascolta la freschezza nella narice sinistra a ogni inspirazione e la sensazione del peso del corpo che scende in profondità nel bacino e nei piedi durante ogni pausa bassa.",
+"Tieni la gola aperta e la pancia morbida: la pausa dopo l'espirazione qui non è trattenere il vuoto con la volontà, ma una breve culla di quiete tra i cicli."
+]
+},
+{
+"title": "Fase 5 — respiro nasale libero e quiete della sera (1 min)",
+"steps": [
+"Chiudi l'ultimo ciclo con un'espirazione calma a destra e una breve pausa bassa, poi abbassa dolcemente la mano destra sulla coscia.",
+"Smetti di contare e lascia che il respiro scorra per un minuto da entrambe le narici, riposando in uno stato quieto, fresco e rallentato prima di aprire dolcemente gli occhi."
+]
+}
+]
 },
 "pauza-na-pustom-vydohe": {
 "title": "Pausa a polmoni vuoti",
-"summary": "Un'inspirazione calma e senza sforzo dal naso, un'espirazione morbida e completa, e resti in una pausa ferma a polmoni vuoti."
+"summary": "Un'inspirazione calma e senza sforzo dal naso, un'espirazione morbida e completa, e resti in una pausa ferma a polmoni vuoti.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi su un appoggio asciutto ed espirazione morbida (2 min)",
+"steps": [
+"Chiudi gli occhi e per un minuto e mezzo o due respira dal naso in modo del tutto naturale, senza approfondire né accelerare l'inspirazione.",
+"Nota il secondo naturale di quiete che compare da solo in fondo a ogni espirazione normale, prima che il corpo chieda una nuova inspirazione.",
+"Verifica che pancia, collo e corde vocali restino morbidi e il polso regolare e calmo."
+]
+},
+{
+"title": "Fase 2 — primo giro di brevi pause dopo l'espirazione (3 min)",
+"steps": [
+"Fai un'inspirazione normale e calma dal naso (senza ingoiare aria in più come riserva) e, fluido e senza spremere l'ultima goccia dai polmoni, lascia uscire un'espirazione calma e piena dal naso.",
+"Fermati in fondo all'espirazione in completa immobilità del corpo: non stringere la gola, non tirare dentro forte la pancia, non tendere il viso; riposa semplicemente nella quiete senza respirare.",
+"Aspetta il primo impulso chiaro ma ancora morbido a inspirare (un leggero movimento del diaframma o una richiesta calma del corpo; di solito tra 6–8 e 15–20 secondi, secondo il tuo livello) e subito, senza lotta, lascia entrare un'inspirazione fluida e silenziosa dal naso.",
+"Fai sempre 3–4 respiri di recupero del tutto liberi finché il ritmo è di nuovo uniforme, e solo allora passa alla pausa successiva (in tre minuti vengono circa 4–5 cicli tranquilli)."
+]
+},
+{
+"title": "Fase 3 — riposo intermedio con respiro libero (2 min)",
+"steps": [
+"Interrompi del tutto le pause per due minuti e lascia che il corpo respiri come sceglie.",
+"Osserva il peso della schiena o del bacino sull'appoggio, il calore nelle mani e la densità mutevole del dialogo interiore.",
+"Controlla come ti senti: non devono esserci pesantezza pulsante alla testa, ronzio nelle orecchie o battito accelerato."
+]
+},
+{
+"title": "Fase 4 — secondo giro di pause fino al primo impulso del diaframma (3 min)",
+"steps": [
+"Riprendi i cicli tranquilli: un'inspirazione normale dal naso, un'espirazione piena e fluida, una pausa quieta senza respiro rigorosamente fino al primo impulso netto del diaframma.",
+"Durante la pausa tieni l'attenzione al centro del corpo (plesso solare e pancia morbida), osservando con quanta calma batte il cuore nella quiete intorno.",
+"Chiudi ogni pausa con un'inspirazione morbida e vellutata dal naso senza singhiozzo, e riposa 3–4 respiri normali tra un giro e l'altro; non cercare di allungare il tempo di giro in giro."
+]
+},
+{
+"title": "Fase 5 — ritrovare il ritmo e osservare la quiete (2 min)",
+"steps": [
+"Lascia ogni controllo del respiro e resta immobile due minuti a occhi chiusi.",
+"Nota la chiarezza calma dell'attenzione e lo sfondo uniforme e caldo nel corpo, poi muovi dolcemente le dita, apri gli occhi e non avere fretta di alzarti."
+]
+}
+]
 },
 "pravostoronnee-dyhanie": {
 "title": "Inspirazione riscaldante dal lato destro",
-"summary": "Il respiro scorre rigorosamente in un'unica direzione costante, senza cambiare percorso da un ciclo all'altro."
+"summary": "Il respiro scorre rigorosamente in un'unica direzione costante, senza cambiare percorso da un ciclo all'altro.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi al mattino e verificare che il lato destro sia libero (2 min)",
+"steps": [
+"Chiudi gli occhi, lascia le mani sulle cosce e fai 6–8 respiri tranquilli da entrambe le narici, allungando la colonna e lasciando andare mandibola e pancia.",
+"Verifica dolcemente come passa l'aria nel lato destro e sinistro del naso, e imposta dentro un conteggio regolare dei secondi.",
+"Alza la mano destra con un appoggio sotto il gomito, senza sollevare la spalla né inclinare la testa verso le dita."
+]
+},
+{
+"title": "Fase 2 — percorso a senso unico senza pausa: dentro a destra, fuori a sinistra (2 min)",
+"steps": [
+"Chiudi dolcemente la narice sinistra con l'anulare e fai un'inspirazione fluida e silenziosa dalla destra per 4 tempi, aprendo pancia e costole inferiori.",
+"Subito chiudi la narice destra con il pollice, libera la sinistra ed espira con calma dalla sinistra per 6–8 tempi in un unico flusso uniforme.",
+"Richiudi la sinistra e inspira dalla destra per 4 tempi; fai 5–6 cicli introduttivi così senza pausa, consolidando l'abitudine a senso unico delle dita."
+]
+},
+{
+"title": "Fase 3 — cicli di lavoro con una pausa morbida dopo l'inspirazione (4 min)",
+"steps": [
+"Chiudi la narice sinistra e inspira fluido dalla destra per 4 tempi (riempiendo circa tre quarti di un volume comodo, senza riempire troppo la parte alta dei polmoni).",
+"Chiudi dolcemente entrambe le narici per 4 tempi: avvicina il mento al collo di un centimetro, tieni rilassati corde vocali e viso, sentendo un calore calmo al centro del petto e nel plesso solare.",
+"Apri la narice sinistra ed espira da essa lentamente e del tutto fluido per 8 tempi, lasciando andare via via le costole e rientrando la pancia verso la fine dell'espirazione.",
+"Senza pausa in basso, richiudi la sinistra, apri la destra e comincia la successiva inspirazione a destra; continua questo cerchio misurato 4–4–8."
+]
+},
+{
+"title": "Fase 4 — ritmo stabile con espirazione sinistra allungata (3 min)",
+"steps": [
+"Se il ciclo 4–4–8 scorre facile e il primo secondo dell'espirazione resta del tutto silenzioso, allarga dolcemente il conteggio a 5–5–10 (inspirare a destra 5 secondi, pausa morbida 5 secondi, espirare a sinistra 10 secondi), oppure resta tranquillamente a 4–4–8.",
+"Tieni l'attenzione sul contrasto tra i lati: a destra entra un flusso fresco e raccolto, si scalda dolcemente nella pausa ferma dentro il busto ed esce lungo e calmo a sinistra.",
+"Se noti la minima tensione alle tempie o fretta nell'espirazione, torna subito a 4–4–8 o accorcia la pausa a 2 secondi."
+]
+},
+{
+"title": "Fase 5 — liberare la mano e verificare la vigilanza raccolta (1 min)",
+"steps": [
+"Chiudi l'ultimo ciclo con un'espirazione piena e fluida dalla narice sinistra e abbassa dolcemente la mano destra sulla coscia.",
+"Respira libero da entrambe le narici per 40–60 secondi, notando il calore uniforme nel corpo, la testa lucida e la prontezza ad agire, poi apri gli occhi."
+]
+}
+]
 },
 "zvukovoj-rezonans-v-tishine": {
 "title": "Risonanza sonora a sensi chiusi",
-"summary": "Seduto dritto, chiudi delicatamente i condotti uditivi con i pollici e ronzi, ascoltando la risonanza interna."
+"summary": "Seduto dritto, chiudi delicatamente i condotti uditivi con i pollici e ronzi, ascoltando la risonanza interna.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e suono di prova a mani libere (2 min)",
+"steps": [
+"Chiudi gli occhi, lascia le mani posate sulle cosce e fai quattro o cinque respiri calmi e naturali dal naso, lasciando andare spalle e nuca.",
+"Fai due espirazioni di prova con un ronzio senza alzare le mani (6–8 secondi ciascuna) per trovare un'altezza comoda, media o medio-bassa, in cui la radice del naso, il palato e i seni vibrano dolcemente senza solleticare la gola."
+]
+},
+{
+"title": "Fase 2 — coprire dolcemente orecchie e palpebre: primo giro di cicli (4 min)",
+"steps": [
+"Alza le mani con i gomiti sciolti ai lati (o appoggiati a un cuscino alto davanti al petto) e chiudi dolcemente i condotti uditivi premendo i trago delle orecchie con i polpastrelli dei pollici.",
+"Posa indice e medio senza peso, come una piuma, sulle sopracciglia e sulle palpebre chiuse, rigorosamente senza premere sui bulbi oculari, e lascia che anulare e mignolo riposino sugli zigomi accanto al naso senza stringere le narici.",
+"Fai da 5 a 6 cicli senza fretta: un'inspirazione calma e silenziosa dal naso, un'espirazione con ronzio fluida e uniforme fino alla sua fine naturale e comoda senza spremere l'aria rimasta, e un respiro normale silenzioso in totale silenzio tra un ronzio e l'altro, per sentire la risonanza che resta."
+]
+},
+{
+"title": "Fase 3 — abbassare le mani e riposare le spalle (2 min)",
+"steps": [
+"Togli dolcemente le dita da orecchie e viso, abbassa le mani sulle ginocchia o sulle cosce senza aprire gli occhi.",
+"Lascia andare il peso di spalle, scapole e collo; osserva la sensazione dello spazio acustico intorno che si allarga all'improvviso e un calore sottile dentro il viso e la testa."
+]
+},
+{
+"title": "Fase 4 — secondo giro di ronzio con pausa d'ascolto (2 min)",
+"steps": [
+"Richiudi dolcemente i trago con i pollici e posa le dita senza peso su sopracciglia e palpebre senza premere sugli occhi (se le spalle sono stanche, chiudi solo i trago con pollici o indici, gomiti in basso).",
+"Fai altre 3–5 espirazioni con ronzio uniformi e vellutate a volume medio, rendendo il suono un po' più quieto e sottile verso l'ultimo ciclo e ascoltando attentamente la risonanza ossea al centro della testa."
+]
+},
+{
+"title": "Fase 5 — il silenzio della risonanza, senza ronzio (2 min)",
+"steps": [
+"Dopo l'ultimo ciclo abbassa dolcemente le mani sulle cosce, tenendo gli occhi chiusi e il corpo del tutto immobile.",
+"Per due minuti respira in modo naturale e silenzioso, tenendo l'attenzione nel silenzio interiore pulito rimasto dove la vibrazione si è spenta, poi sbatti lentamente le palpebre e apri gli occhi."
+]
+}
+]
 },
 "dyhanie-s-zaderzhkami": {
 "title": "Respiro con pause",
-"summary": "Siedi fermo e respiri contando: inspiro, pausa, espiro. Tutta la pratica è nella pausa."
+"summary": "Siedi fermo e respiri contando: inspiro, pausa, espiro. Tutta la pratica è nella pausa.",
+"phases": [
+{
+"title": "Fase 1. Sistemarsi (3 min)",
+"steps": [
+"Chiudi gli occhi. Per due o tre minuti respira come al solito, senza contare. Senti gli ischi sull'appoggio, allungati verso l'alto dalla sommità del capo, lascia andare spalle e viso. Verifica che il naso sia libero e che tu abbia caldo. Di' tra te il conteggio: quattro, otto, otto."
+]
+},
+{
+"title": "Fase 2. Inspirazione: accordare un ingresso fluido (2 min)",
+"steps": [
+"Porta lentamente l'aria dal naso per 4 tempi. Prima si riempie morbida la pancia, poi sale il petto. Senza strappi, come versare acqua in una brocca."
+]
+},
+{
+"title": "Fase 3. Ritenzione: primo giro di cicli 4–8–8 (3 min)",
+"steps": [
+"Ferma dolcemente il respiro e trattieni per 8 tempi. Non stringere la gola, non tendere spalle e viso: è una pausa, non una lotta. Porta tutta l'attenzione alla base della colonna. Lì ascolta soltanto: calore, pesantezza, una lieve pulsazione o silenzio. Non inventare nulla: aspetta ciò che si mostra da sé. La regola principale di questa fase: in 8 secondi non deve esserci una forte fame d'aria, e l'espirazione alla fine deve restare fluida. Se vuoi buttare fuori l'aria di colpo, la ritenzione era troppo lunga; accorciala a 6 o 4."
+]
+},
+{
+"title": "Fase 4. Espirazione: secondo giro con un flusso uniforme (3 min)",
+"steps": [
+"Chiudi la narice destra con il pollice destro ed espira dalla sinistra per 8 tempi. Tieni la gola socchiusa: verrà un suono basso e uniforme, come alitare su un vetro appannato. La pancia rientra gradualmente fin dall'inizio dell'espirazione, non di colpo alla fine. L'espirazione è un unico flusso continuo e uniforme. Se le dita sul naso ti distraggono, nelle prime sessioni espira solo dal naso e aggiungi la narice sinistra quando la postura si è assestata."
+]
+},
+{
+"title": "Fase 5. Ripetere e uscire (2 min)",
+"steps": [
+"Ripeti il ciclo. Dopo quattro-sei ripetizioni torna per un minuto al respiro normale e resta seduto a occhi chiusi. Nota cosa è cambiato nel respiro e nella testa.",
+"Quando 4:8:8 diventa facile, la tradizione conosce una forma più piena, 4:16:8 (inspira 4, trattieni 16, espira 8). Ci si passa non «per volontà», ma quando la ritenzione da 8 è diventata facile e l'espirazione resta setosa. Praticanti esperti in questi testi descrivono anche una ritenzione «pura» spontanea, senza inspirazione né espirazione deliberate, ma non è una meta né un compito; secondo la tradizione arriva da sola dopo una lunga pratica."
+]
+}
+]
 },
 "stupenchatoe-dyhanie": {
 "title": "Respiro a gradini",
-"summary": "Invece di un'unica inspirazione o espirazione continua, dividi il respiro in tre o quattro gradini uguali con pause minime."
+"summary": "Invece di un'unica inspirazione o espirazione continua, dividi il respiro in tre o quattro gradini uguali con pause minime.",
+"phases": [
+{
+"title": "Fase 1 — allineare la postura e il ritmo di base (2 min)",
+"steps": [
+"Chiudi gli occhi e per un minuto osserva il respiro naturale dal naso, senza correggere nulla.",
+"Senti i tre livelli del volume del respiro: la morbida apertura delle costole laterali inferiori, l'allargarsi del centro del petto e un leggero sollevarsi dello sterno alto sotto le clavicole.",
+"Controlla la gola nel passaggio normale dall'inspirazione all'espirazione: ricorda la sensazione di corde vocali aperte e silenziose, senza scatti né blocchi."
+]
+},
+{
+"title": "Fase 2 — inspirare a porzioni con un'espirazione uniforme (4 min)",
+"steps": [
+"Dopo un'espirazione calma, prendi il primo terzo dell'inspirazione dal naso nelle costole inferiori (circa 2 secondi) e ferma dolcemente il movimento per 2 secondi, tenendo le costole aperte senza stringere la gola.",
+"Aggiungi il secondo terzo dell'inspirazione al centro del petto (2 secondi) e fermati di nuovo per 2 secondi in una pausa calma e chiara.",
+"Porta l'ultimo terzo dell'inspirazione alle costole alte e alla zona sotto le clavicole senza alzare le spalle (2 secondi), resta in alto in un arresto morbido di due secondi, senza riempire fino al limite.",
+"Lascia uscire l'aria in un'unica espirazione nasale unita, uniforme e silenziosa dall'alto in basso in 6–8 secondi; se dopo un ciclo senti la minima stanchezza, aggiungi un respiro libero normale prima del successivo ciclo a gradini."
+]
+},
+{
+"title": "Fase 3 — un'inspirazione uniforme ed espirare a porzioni (4 min)",
+"steps": [
+"Fai un'unica inspirazione intera, fluida e quieta dal naso dal basso in alto in 5–6 secondi, aprendo il petto in modo uniforme senza strappi.",
+"Espira il primo terzo del volume dalla parte alta del petto (2 secondi) e ferma dolcemente il flusso per 2 secondi, con viso, mandibola e corde vocali rilassati.",
+"Espira il secondo terzo dal centro del petto (2 secondi), fermati di nuovo in una micropausa quieta di due secondi senza afflosciare la colonna.",
+"Lascia uscire con calma il terzo restante finché il basso ventre scende morbido e naturale, riposa un secondo e fai di nuovo un'inspirazione intera e fluida; alterna i cicli di lavoro con un respiro normale quando serve."
+]
+},
+{
+"title": "Fase 4 — ciclo a gradini in entrambi i sensi (3 min)",
+"steps": [
+"Unisci entrambi i lati in un unico disegno misurato: tre gradini morbidi d'inspirazione con arresti di due secondi dal basso in alto, e tre gradini altrettanto morbidi d'espirazione dall'alto in basso.",
+"Bada che ogni porzione successiva cominci senza spinta né singhiozzo: il suono dell'aria alle narici resta appena udibile e vellutato.",
+"Riduci la profondità complessiva se noti tensione al collo o alle tempie: precisione e leggerezza delle micropause contano più della grandezza dell'inspirazione."
+]
+},
+{
+"title": "Fase 5 — lasciare il conteggio e respiro quieto (1 min)",
+"steps": [
+"Smetti di dividere il respiro in gradini e lascia del tutto il conteggio interiore.",
+"Resta immobile un minuto a occhi chiusi, osservando quanto uniformi, lunghe e libere sono diventate da sole l'inspirazione e l'espirazione normali, poi apri dolcemente gli occhi."
+]
+}
+]
 },
 "ciklicheskoe-dyhanie-s-pauzoj": {
 "title": "Respirazione profonda ciclica con pausa espiratoria",
-"summary": "Sdraiato su un tappetino o un letto asciutti, attraversi tre giri chiari di respiri profondi che finiscono con una pausa sull'espirazione."
+"summary": "Sdraiato su un tappetino o un letto asciutti, attraversi tre giri chiari di respiri profondi che finiscono con una pausa sull'espirazione.",
+"phases": [
+{
+"title": "Fase 1 — sdraiarsi su una superficie asciutta (2 min)",
+"steps": [
+"Distribuisci il peso di nuca, scapole, zona lombare e gambe sul tappetino o sul letto, verificando che nulla intorno disturbi il riposo completo.",
+"Metti un palmo sulla pancia e l'altro al centro del petto, per sentire l'onda di riempimento in due tempi.",
+"Accordati con te sulla regola principale di tutti e tre i giri: la pausa dura solo fino al primo impulso chiaro a inspirare, senza forzarla con la volontà."
+]
+},
+{
+"title": "Fase 2 — primo giro: una serie di respiri, pausa dopo l'espirazione e respiro di recupero (4 min)",
+"steps": [
+"Fai 25–30 respiri profondi uniti in un'onda (dal naso o con la bocca leggermente aperta): l'inspirazione riempie fluida prima la pancia, poi il petto fino a una pienezza comoda, e l'espirazione si lascia andare da sola, senza sforzo e senza spremere l'aria fino in fondo (lasciando un piccolo volume naturale).",
+"Al 25°–30° respiro lascia uscire con calma un'espirazione libera, chiudi la bocca, rilassa del tutto pancia, spalle e gola e resta in una pausa quieta senza respirare: ascolta solo il battito e la quiete nel corpo fino al primo sussulto netto del diaframma o desiderio di inspirare.",
+"Al primo impulso fai un'inspirazione piena e fluida, trattieni dolcemente l'aria per 15 secondi senza tendere collo e tempie (corde vocali non serrate, viso rilassato) ed espira con calma."
+]
+},
+{
+"title": "Fase 3 — secondo giro: un'onda uniforme e la quiete calma della pausa (4 min)",
+"steps": [
+"Fai due respiri normali ed entra nella seconda serie di 25–30 respiri profondi a onda con un rilascio morbido e passivo dell'espirazione, mantenendo un ritmo moderato e continuo.",
+"Dopo l'ultima espirazione libera fermati di nuovo in completa immobilità muscolare: se senti formicolio o un leggero silenzio ronzante in dita, palmi o viso, registrali con calma come una normale risposta al cambiamento dello scambio gassoso.",
+"Alla prima contrazione morbida del diaframma o a un deglutire, fai con calma un'inspirazione piena di recupero, trattienila 15 secondi con le spalle rilassate e lascia andare fluida l'espirazione."
+]
+},
+{
+"title": "Fase 4 — terzo giro: senza inseguire i secondi (3 min)",
+"steps": [
+"Fai la terza serie di 25–30 inspirazioni profonde ed espirazioni libere; se formicolio o leggerezza alla testa sono già forti, accorcia la serie a 20 respiri calmi dal naso.",
+"All'ultima espirazione libera entra nella pausa quieta finale, senza confrontarne la durata con i giri precedenti, ed esci esattamente alla prima richiesta calma del corpo.",
+"Chiudi il giro con un'inspirazione piena e fluida, una ritenzione morbida di quindici secondi senza pressione alla testa e una lunga espirazione rilassata."
+]
+},
+{
+"title": "Fase 5 — uniformare il respiro e tornare all'appoggio del corpo (2 min)",
+"steps": [
+"Lascia ogni controllo del respiro e resta sdraiato immobile sulla schiena, lasciando che il ritmo nasale naturale e l'equilibrio dei gas si ristabiliscano con calma.",
+"Senti l'appoggio saldo sotto scapole e bacino, muovi le dita di mani e piedi, apri gli occhi e guarda la stanza.",
+"Girati su un fianco, resta qualche secondo e solo quando sei del tutto stabile siediti lentamente."
+]
+}
+]
 },
 "poperechnoe-dyhanie-s-pauzoj": {
 "title": "Respirazione alternata con pausa (1:2:2)",
-"summary": "Seduto dritto, chiudi delicatamente le narici con le dita della mano destra e respiri alternando sinistra e destra."
+"summary": "Seduto dritto, chiudi delicatamente le narici con le dita della mano destra e respiri alternando sinistra e destra.",
+"phases": [
+{
+"title": "Fase 1 — allineare la postura e verificare le vie nasali (2 min)",
+"steps": [
+"Chiudi gli occhi, lascia entrambe le mani sulle cosce e fai 6–8 respiri calmi e naturali da entrambe le narici, lasciando andare mandibola, lingua e muscoli della pancia.",
+"Nota l'asimmetria naturale: quale narice lascia passare ora in inspirazione un flusso più ampio e fresco, e quale respira un po' più stretta e calda.",
+"Allinea dolcemente la colonna dagli ischi alla sommità del capo e imposta un quieto metronomo interiore di circa un secondo per tempo."
+]
+},
+{
+"title": "Fase 2 — alternare i lati in modo uniforme senza pausa (2 min)",
+"steps": [
+"Alza la mano destra con un appoggio sotto il gomito, chiudi dolcemente la narice destra con il pollice e fai un'inspirazione calma dalla sinistra per 4 tempi.",
+"Chiudi la narice sinistra con l'anulare, libera la destra ed espira fluido dalla destra per 6–8 tempi senza trattenere in alto.",
+"Inspira dalla stessa narice destra per 4 tempi ed espira dalla sinistra per 6–8; fai 3 giri introduttivi morbidi così, consolidando il lavoro silenzioso delle dita."
+]
+},
+{
+"title": "Fase 3 — giri di lavoro con pausa a 4–8–8 (5 min)",
+"steps": [
+"Comincia il ciclo principale: inspira dalla narice sinistra per 4 tempi, riempiendo prima il basso ventre, poi le costole inferiori senza alzare le clavicole.",
+"Chiudi dolcemente entrambe le narici per 8 tempi: dentro, le corde vocali restano aperte e rilassate; l'aria è tenuta solo dal tono calmo delle costole e dalle dita ai lati del naso.",
+"Apri la narice destra e lascia uscire l'aria in un unico flusso continuo e quieto per 8 tempi; se nel primo secondo l'aria esce con una spinta, accorcia la pausa a 6 tempi.",
+"Subito inspira dalla narice destra per 4 tempi, tieni una pausa morbida di 8 ed espira in modo uniforme dalla sinistra per 8: questo è un giro completo; continua i giri senza fretta."
+]
+},
+{
+"title": "Fase 4 — approfondire il ritmo a 5–10–10, o tenere stabile 4–8–8 (4 min)",
+"steps": [
+"Valuta la qualità dell'espirazione: se dopo la pausa di otto secondi l'espirazione scorre del tutto silenziosa e senza il minimo affanno, passa dolcemente a un conteggio di 5–10–10 (inspira 5, pausa 10, espira 10).",
+"Se a 5–10–10 compare la minima tensione in fronte, collo o pancia, torna subito al rapporto 4–8–8: pulizia e fluidità del flusso contano più della lunghezza dei numeri.",
+"Durante ogni pausa tieni l'attenzione nel centro fermo del petto e lascia andare la pelle del viso, lasciando che la quiete tra inspirazione ed espirazione diventi un appoggio stabile."
+]
+},
+{
+"title": "Fase 5 — liberare la mano e osservare in quiete la simmetria (2 min)",
+"steps": [
+"Chiudi il giro in corso con un'espirazione piena e calma dalla narice sinistra e abbassa fluido la mano destra sul ginocchio o sulla coscia.",
+"Smetti di contare e lascia ogni controllo del respiro: lascia che l'aria entri ed esca da entrambe le narici insieme.",
+"Nota la sensazione di un flusso pieno e simmetrico nelle vie nasali e la chiarezza ferma dell'attenzione prima di aprire dolcemente gli occhi."
+]
+}
+]
 },
 "shipyaschee-dyhanie": {
 "title": "Respiro sibilante a gola ristretta",
-"summary": "Respiri solo dal naso a labbra chiuse, restringendo appena la glottide per creare un suono morbido come il mare."
+"summary": "Respiri solo dal naso a labbra chiuse, restringendo appena la glottide per creare un suono morbido come il mare.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e trovare un restringimento morbido nell'espirazione (3 min)",
+"steps": [
+"Chiudi gli occhi e respira normalmente per un minuto, lasciando andare spalle, pancia e radice della lingua.",
+"Per trovare la giusta posizione della laringe, per 2–3 espirazioni schiudi un poco le labbra ed espira con il suono di un sussurro caldo e quieto «haaa», come alitando dolcemente su uno specchio freddo, notando un leggero restringimento in fondo alla gola.",
+"Ora chiudi le labbra e mantieni esattamente la stessa posizione morbida della laringe lasciando uscire l'aria dal naso: un suono sibilante, uniforme e vellutato resta dentro la gola nell'espirazione, mentre l'inspirazione per ora resta normale e silenziosa."
+]
+},
+{
+"title": "Fase 2 — portare il sibilo quieto in inspirazione ed espirazione (3 min)",
+"steps": [
+"Mantenendo lo stesso delicato restringimento delle corde vocali, aggiungi un morbido fruscio sibilante anche all'inspirazione dal naso (l'inspirazione suona naturalmente un po' più alta, l'espirazione un po' più bassa e calda).",
+"Verifica dove nasce il suono: non devono esserci tirate su col naso né ali del naso che rientrano; le vie nasali sono del tutto rilassate e ampie, e la valvola morbida lavora solo in fondo alla gola, alla base del collo.",
+"Leviga i flussi: togli gradini, strappi all'inizio dell'inspirazione e uno scarico brusco d'aria all'inizio dell'espirazione."
+]
+},
+{
+"title": "Fase 3 — un filo continuo di suono di durata uniforme (5 min)",
+"steps": [
+"Imposta un ritmo calmo, senza fretta e senza conteggio rigido (circa 5–6 secondi per l'inspirazione e 6–8 per l'espirazione) e ascolta la trama sonora continua di ogni ciclo dal primo all'ultimo istante.",
+"Inspirando senti il flusso sottile allargare fluido le costole inferiori e laterali verso l'esterno e verso l'alto; espirando lascia che costole e pancia si raccolgano morbide verso il centro senza premere.",
+"Se i pensieri portano via l'attenzione, non rimproverarti: riporta solo l'udito al centro del sibilo, verificando che il suo volume resti uniforme, come un nastro liscio."
+]
+},
+{
+"title": "Fase 4 — affinare il suono e osservare il suo quietarsi naturale (3 min)",
+"steps": [
+"Rendi il sibilo due volte più quieto e sottile, riducendo lo sforzo muscolare nella laringe a un tocco setoso appena percettibile.",
+"Nota come, man mano che il corpo si calma, il volume del respiro diventa più piccolo da solo, e in cima all'inspirazione e soprattutto in fondo dopo l'espirazione compaiono secondi naturali, non forzati, di silenzio completo.",
+"In nessun caso trattenere queste pause apposta né chiudere la gola: lascia solo riposare l'attenzione in queste finestre spontanee di silenzio esattamente finché il corpo non vuole ancora cominciare l'inspirazione successiva."
+]
+},
+{
+"title": "Fase 5 — liberare la gola e uscita calma (1 min)",
+"steps": [
+"Apri e rilassa del tutto le corde vocali, deglutisci dolcemente se serve e lascia che il respiro passi a un modo del tutto silenzioso e naturale.",
+"Resta mezzo minuto in un silenzio interiore immobile, notando il contrasto tra il suono di poco fa e la calma senza suono di adesso, poi apri dolcemente gli occhi."
+]
+}
+]
 },
 "umenshennoe-tihoe-dyhanie": {
 "title": "Respiro ridotto e pausa di controllo",
-"summary": "Siedi dritto e respiri rigorosamente dal naso, nel massimo silenzio e risparmio d'aria."
+"summary": "Siedi dritto e respiri rigorosamente dal naso, nel massimo silenzio e risparmio d'aria.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi con calma e prima misura della pausa di controllo (3 min)",
+"steps": [
+"Resta seduto del tutto calmo per un minuto e mezzo a bocca chiusa, lasciando andare mandibola, spalle e parete anteriore della pancia, finché il respiro arriva al suo livello di fondo abituale.",
+"Dopo un'espirazione normale e poco profonda (senza svuotare apposta fino in fondo) stringi dolcemente le ali del naso con due dita e guarda i secondi.",
+"Tieni questa pausa solo fino al primissimo segnale leggero del corpo (un sussulto appena percettibile del diaframma sotto il palmo o il primo desiderio di deglutire) e lascia subito il naso: la prova che la misura era giusta è che la prima inspirazione dopo la pausa resta quieta e piccola come prima."
+]
+},
+{
+"title": "Fase 2 — prima onda di respiro ridotto attraverso il rilassamento (5 min)",
+"steps": [
+"Comincia a ridurre dolcemente il volume di ogni inspirazione di circa il 15–20 per cento: immagina una piuma sottile sotto le narici che non deve muoversi né in inspirazione né in espirazione.",
+"Ottieni il volume piccolo non stringendo il petto ma ammorbidendo del tutto pancia, spalle e intercostali: l'espirazione scivola via quieta da sola, e l'inspirazione successiva prende un po' meno aria di quanto chieda l'abitudine.",
+"Mantieni una sensazione uniforme e morbida di «leggera fame d'aria» (circa 3 su 10: vorresti respirare un po' più a fondo, ma puoi restare in questo stato per minuti con calma, senza ansia).",
+"Se il centro del respiro «si rompe» e vuoi ingoiare aria, hai ridotto troppo l'inspirazione; fai con calma un'inspirazione un po' più libera dal naso e torna a una riduzione molto leggera, appena percettibile."
+]
+},
+{
+"title": "Fase 3 — riposo con respiro nasale naturale (2 min)",
+"steps": [
+"Lascia la riduzione voluta e lascia che il corpo respiri dal naso come vuole ora, senza intervenire su profondità e ritmo.",
+"Nota i segnali cambiati nel corpo: dita più calde, umidità morbida in bocca, aria più libera nel naso."
+]
+},
+{
+"title": "Fase 4 — seconda onda di leggera fame d'aria (3 min)",
+"steps": [
+"Lascia di nuovo dolcemente il tono del diaframma e trasforma il respiro in un filo nasale quieto, quasi invisibile da fuori, con la stessa sensazione comoda di un leggero desiderio di respirare un po' più pieno.",
+"Controlla viso, collo e zona lombare: più morbidi sono i muscoli del busto, meno ossigeno usa il corpo e più serenamente si tollera il respiro quieto."
+]
+},
+{
+"title": "Fase 5 — misurare di nuovo la pausa di controllo e uscita (2 min)",
+"steps": [
+"Lascia che il respiro si uniformi con calma per 40–50 secondi senza controllo, poi, dopo un'espirazione normale e morbida, misura di nuovo la pausa di controllo comoda fino al primo segnale leggero del diaframma.",
+"Lascia il naso perché la prima inspirazione passi di nuovo silenziosa e senza strappo, annota senza giudicare la differenza con la misura del mattino o iniziale e torna con calma alla tua giornata, tenendo la bocca dolcemente chiusa."
+]
+}
+]
 },
 "dvizhenie-na-fazah-dyhaniya": {
 "title": "Movimento sincronizzato con il respiro",
-"summary": "Da seduto fai tre semplici sequenze simmetriche di braccia e petto, accordando ogni traiettoria a una fase del respiro."
+"summary": "Da seduto fai tre semplici sequenze simmetriche di braccia e petto, accordando ogni traiettoria a una fase del respiro.",
+"phases": [
+{
+"title": "Fase 1 — impostare l'asse e un respiro libero in quattro tempi (3 min)",
+"steps": [
+"Seduto immobile con i palmi sulle ginocchia, per un minuto osserva l'inspirazione e l'espirazione normali dal naso, lasciando andare le tensioni di spalle e mandibola.",
+"Per due minuti uniforma dolcemente il ritmo del respiro senza muovere le mani: un'inspirazione fluida di 4 tempi dalla pancia alle costole medie, una pausa morbida e aperta di due secondi senza stringere la gola, un'espirazione lunga e uniforme di 6 tempi (puoi lasciare che l'aria frusci appena in fondo alla gola), un secondo di riposo prima della nuova inspirazione."
+]
+},
+{
+"title": "Fase 2 — prima sequenza: aprire il petto e raccogliere al centro (5 min)",
+"steps": [
+"Alza le mani davanti al petto basso, palmi uno di fronte all'altro, come se tenessi un piccolo pallone, gomiti morbidamente bassi, senza alzare le spalle.",
+"Esattamente con la prima frazione di secondo dell'inspirazione (4 tempi), apri fluide e simmetriche le braccia ai lati all'altezza del centro del petto, girando i palmi verso l'esterno e l'alto e aprendo dolcemente sterno e costole laterali: il movimento delle braccia deve finire esattamente nell'ultima frazione di secondo dell'inspirazione.",
+"Nella pausa morbida di due secondi resta nella forma aperta e viva senza inarcare la zona lombare né stringere le corde vocali, sentendo l'ampiezza tra i palmi e al centro del petto.",
+"Esattamente con la prima frazione di secondo dell'espirazione (6 tempi), comincia a riportare fluide le braccia ad arco al centro del petto, arrotondando dolcemente le scapole e raccogliendo le costole, in modo che i palmi si fermino uno di fronte all'altro proprio quando l'espirazione si esaurisce; riposa un secondo in silenzio e ripeti il ciclo senza fretta (circa 16–18 cicli misurati per fase)."
+]
+},
+{
+"title": "Fase 3 — seconda sequenza: alzare le braccia in verticale e abbassarle fluide (5 min)",
+"steps": [
+"Abbassa le mani accanto alle cosce, punte delle dita in giù. Esattamente all'inizio dell'inspirazione (4 tempi) porta le braccia, dritte ma con i gomiti morbidi, di lato in un ampio arco sopra la testa, palmi uno di fronte all'altro, riempiendo d'aria a turno pancia, costole laterali e petto alto (le spalle non schiacciano il collo).",
+"In cima all'inspirazione unisci le punte delle dita o tieni i palmi paralleli sopra la sommità del capo e fermati 2 secondi in una pausa aperta, sentendo tutta la linea verticale allungarsi dagli ischi alle punte delle dita.",
+"Esattamente all'inizio della lunga espirazione (6 tempi), gira i palmi in giù e lentamente, come lisciando acqua densa davanti a viso, petto e pancia, abbassa le mani lungo la linea centrale fino alle ginocchia o alle cosce, in modo che tocchino l'appoggio esattamente con l'ultima goccia dell'espirazione; riposa un secondo e comincia un nuovo ciclo (se le spalle si stancano, ogni 4 cicli riposa due respiri liberi con le mani sulle ginocchia)."
+]
+},
+{
+"title": "Fase 4 — terza sequenza: un allungamento diagonale morbido con pausa di riposo (3 min)",
+"steps": [
+"Dalle mani al centro del petto, inspirando (4 tempi) apri fluide le braccia in avanti e in fuori-in alto a circa quarantacinque gradi, palmi in su, sollevando dolcemente lo sterno senza buttare indietro la testa.",
+"Nella pausa di due secondi senti con calma l'appoggio diagonale dal bacino attraverso le costole aperte fino ai palmi aperti, con la gola del tutto morbida.",
+"Nella lunga espirazione di sei secondi piega fluido i gomiti e abbassa i palmi attraverso il centro del corpo fin sul basso ventre (un palmo sull'altro sotto l'ombelico), raccogliendo tutto il peso e l'attenzione nel centro basso esattamente alla fine dell'espirazione e riposando 2 secondi di silenzio calmo sull'espirazione vuota e morbida prima del giro successivo."
+]
+},
+{
+"title": "Fase 5 — restare seduti immobili e ascoltare il ritmo rimasto (2 min)",
+"steps": [
+"Lascia che i palmi riposino tranquilli sulle ginocchia o sul basso ventre, chiudi gli occhi e smetti del tutto di contare e controllare il respiro.",
+"Per due minuti resta in completa immobilità, ascoltando il sottile ronzio di calore in palmi e spalle e osservando il respiro scorrere da solo lento, silenzioso e intero, poi apri dolcemente gli occhi."
+]
+}
+]
 },
 "pauza-mezhdu-vdohom-i-vydohom": {
 "title": "Il punto di svolta tra inspirazione ed espirazione",
-"summary": "Ogni respiro naturale è come un pendolo libero: prima che un movimento diventi l'altro c'è un istante di quiete."
+"summary": "Ogni respiro naturale è come un pendolo libero: prima che un movimento diventi l'altro c'è un istante di quiete.",
+"phases": [
+{
+"title": "Fase 1 — lasciare il controllo del respiro (3 min)",
+"steps": [
+"Per i primi minuti non cercare nulla ai bordi del ciclo: lascia solo che il corpo respiri come respira da sé a riposo, anche se ora i respiri sono corti, lunghi o un po' irregolari.",
+"Nota e lascia cadere dolcemente l'abitudine di «aiutare» il processo: appena ti sorprendi ad allungare un po' l'inspirazione o a spingere l'espirazione con la pancia, togli quello sforzo in più.",
+"Senti le due zone fisiche dell'onda del respiro: un allargarsi morbido in fondo al petto e alla pancia, e il quieto dissolversi del flusso caldo espirato nell'aria a pochi centimetri davanti alla punta del naso."
+]
+},
+{
+"title": "Fase 2 — i punti di svolta in alto e in basso (6 min)",
+"steps": [
+"Segui con l'attenzione l'inspirazione naturale fino alla fine e nota sottilmente il minuscolo istante della cima: l'inspirazione è finita da sola e l'espirazione non è ancora cominciata.",
+"Non trattenere questa cima con gola o costole: lascia che l'espirazione scorra libera fino alla sua fine naturale nello spazio davanti alle narici, e con la stessa dolcezza sii testimone del punto basso di riposo, dove l'espirazione si è spenta del tutto e l'impulso di una nuova inspirazione sta solo maturando dentro.",
+"Se noti che «tieni» senza volere la pausa per vederla meglio, rilassa subito la gola: lascia che la micropausa duri mezzo secondo o due, esattamente quanto decide il corpo.",
+"Continua ad accogliere ogni svolta in alto e in basso con una curiosità leggera, che non afferra, notando come il respiro stesso diventa sempre più sottile e quieto grazie a questo ascolto attento."
+]
+},
+{
+"title": "Fase 3 — lo spazio di silenzio tra due pensieri (6 min)",
+"steps": [
+"Tenendo le svolte morbide del respiro al bordo dell'attenzione, nota cosa succede negli stessi istanti al flusso di commenti e immagini interiori.",
+"Nota: in cima all'inspirazione e soprattutto sul fondo calmo dell'espirazione conclusa, il commentatore interiore tace per un attimo: un pensiero è finito e se n'è andato, e il successivo non si è ancora formato.",
+"Non lottare con i pensieri che sorgono né scacciarli: sposta semplicemente l'interesse dal contenuto delle frasi allo spazio chiaro e quieto tra di esse, che coincide con il punto di riposo del pendolo del respiro.",
+"Quando il respiro stesso diventa appena percettibile e le finestre quiete si uniformano, riposa semplicemente in questa quiete chiara e vigile tra i movimenti."
+]
+},
+{
+"title": "Fase 4 — presenza ampia e uscita (3 min)",
+"steps": [
+"Lascia la mira sottile sui punti di svolta e allarga l'attenzione a tutto il corpo seduto e al volume sonoro della stanza intorno.",
+"Nota come il silenzio calmo trovato nel micro-spazio ora si sente come uno sfondo comune e uniforme, su cui respiro e suoni accadono senza disturbarsi.",
+"Lascia che il corpo faccia uno o due respiri naturali un po' più pieni, muovi dolcemente le dita, apri gli occhi con calma e non avere fretta di alzarti per il primo mezzo minuto."
+]
+}
+]
 },
 "teplo-v-centre-zhivota": {
 "title": "Tenere il calore al centro della pancia",
-"summary": "Dopo un'espirazione calma che scioglie, fai un'inspirazione morbida e piena nel basso ventre e lasci riposare lì l'attenzione come calore."
+"summary": "Dopo un'espirazione calma che scioglie, fai un'inspirazione morbida e piena nel basso ventre e lasci riposare lì l'attenzione come calore.",
+"phases": [
+{
+"title": "Fase 1 — allineare la verticale e liberare l'espirazione (3 min)",
+"steps": [
+"Chiudi gli occhi e per un minuto verifica l'asse del corpo dagli ischi alla sommità del capo: lascia andare spalle, mandibola e pelle della fronte, sposta la sensazione di peso in basso, nel bacino e alla base della pancia.",
+"Fai tre cicli calmi di pulizia dal naso: un'inspirazione naturale uniforme e una lunga espirazione senza fretta finché la pancia si svuota morbida, come lasciando uscire aria calda stantia e la tensione in più della giornata.",
+"Porta l'attenzione al centro tre o quattro dita sotto l'ombelico (un po' più in profondità della parete anteriore della pancia, più vicino all'asse centrale del bacino) e resta lì con respiro libero per mezzo minuto."
+]
+},
+{
+"title": "Fase 2 — conoscere la forma morbida di un vaso nel basso ventre (4 min)",
+"steps": [
+"Comincia un'inspirazione fluida e silenziosa dal naso (in 4–5 secondi), dirigendo l'espansione non verso le clavicole ma verso il basso: la cupola del diaframma scende dolcemente, il basso ventre e i lati della vita si arrotondano fino a circa il 70–75% del volume, senza riempire troppo il petto.",
+"Alla fine dell'inspirazione aggiungi dolcemente dal basso un leggero contro-tono del pavimento pelvico (15–20% di sforzo), così che la pressione del respiro dall'alto e l'appoggio morbido dal basso si incontrino in un «vaso» rotondo ed elastico sotto l'ombelico.",
+"Tieni questa pausa calma solo 4–6 secondi con la gola del tutto aperta, non serrata, e il viso morbido, poi prima lascia fluido il pavimento pelvico e fai uscire una lunga espirazione uniforme dal naso.",
+"Riposa due respiri liberi normali tra i cicli di prova, verificando che non ci sia la minima tensione a tempie o collo."
+]
+},
+{
+"title": "Fase 3 — serie principale di pause moderate del vaso (6 min)",
+"steps": [
+"Fai una serie misurata di cicli di lavoro con riposo obbligatorio (uno o due respiri liberi tra ogni ciclo del vaso): un'inspirazione fluida nel basso ventre, un raccoglimento morbido del «vaso» dall'alto e dal basso, una pausa calma di 6–10 secondi senza lottare per l'aria.",
+"Durante ogni pausa tieni tutta l'attenzione dentro il centro caldo e rotondo sotto l'ombelico: non spingere la sensazione verso la testa, lascia che calore e una stabilità densa e viva si raccolgano proprio nella coppa bassa della pancia.",
+"Espira dal naso in modo molto fluido e uniforme (in 6–8 secondi), lasciando mentalmente il calore raccolto dentro il centro della pancia, come se l'aria uscisse mentre la brace calda in basso continua a brillare quieta."
+]
+},
+{
+"title": "Fase 4 — lasciare il tono muscolare e diffondere il calore (3 min)",
+"steps": [
+"Interrompi del tutto le pause e il sollevamento muscolare del pavimento pelvico, passando a un respiro nasale del tutto libero e naturale.",
+"Lascia che il calore raccolto nel basso ventre si diffonda da solo e morbido nella zona lombare, nel bacino, nelle cosce, nel petto e nelle punte delle dita, senza spingere nulla con la forza di volontà."
+]
+},
+{
+"title": "Fase 5 — uscita calma e consolidare l'appoggio (2 min)",
+"steps": [
+"Senti il peso solido del bacino sul cuscino o sulla sedia, la freschezza di un'inspirazione normale nelle narici e il silenzio uniforme e sobrio nella testa.",
+"Passa dolcemente i palmi su cosce e ginocchia, apri lentamente gli occhi e resta seduto tranquillo un altro mezzo minuto prima di alzarti."
+]
+}
+]
 },
 "vertikal-vnimaniya-k-makushke": {
 "title": "Attenzione lungo la verticale fino alla sommità del capo",
-"summary": "Da seduto costruisci una chiara verticale interiore del corpo, dal centro caldo del basso ventre fino alla sommità del capo."
+"summary": "Da seduto costruisci una chiara verticale interiore del corpo, dal centro caldo del basso ventre fino alla sommità del capo.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e allineare la verticale centrale (4 min)",
+"steps": [
+"Chiudi gli occhi, senti il peso simmetrico degli ischi sull'appoggio e porta l'attenzione al centro calmo del basso ventre, circa tre dita sotto l'ombelico e più vicino al centro del busto.",
+"Per qualche ciclo respira morbido e naturale verso questo punto basso, sentendo la pancia scaldarsi un poco e diventare la base di una colonna interiore.",
+"Traccia mentalmente una linea verticale dritta, cava e libera dentro il busto, non lungo le ossa della schiena ma rigorosamente attraverso il centro geometrico del corpo: dal basso ventre attraverso il centro del petto, il centro della gola e la profondità della testa fino alla sommità del capo."
+]
+},
+{
+"title": "Fase 2 — tracciare la linea che sale fino alla sommità del capo (5 min)",
+"steps": [
+"Tenendo il respiro uniforme, senza strappi e senza sforzarti di trattenere l'aria, in un'inspirazione calma raccogli la chiarezza dell'attenzione nel punto basso della pancia.",
+"In una lunga espirazione libera guida fluido il raggio dell'attenzione dritto in su lungo la verticale centrale, attraverso petto e collo, fino a un punto in cima alla testa, come una bolla d'aria leggera e calda che sale libera in un tubo verticale verso la superficie.",
+"Bada che salga solo l'attenzione, non le spalle, le sopracciglia o il petto: viso, mandibola e corde vocali restano del tutto morbidi.",
+"Ripeti dieci-dodici passaggi ascendenti tranquilli così, sentendo ogni volta l'asse verticale più dritto, più chiaro e più libero da pareti interne."
+]
+},
+{
+"title": "Fase 3 — rilasciare nello spazio aperto sopra la testa (5 min)",
+"steps": [
+"Quando il percorso verticale è diventato netto e facile, nella successiva espirazione morbida guida l'attenzione dal basso ventre alla sommità del capo e non fermarla alla pelle della testa, ma lasciala andare con calma più in su: nello spazio aperto venti o trenta centimetri sopra la testa e più ampio, come nell'alta volta di un cielo sereno.",
+"Dopo tre o quattro espirazioni morbide di rilascio così, smetti di muovere il raggio verso l'alto e lascia semplicemente riposare l'attenzione in questo volume ampio, luminoso e senza limiti sopra la sommità del capo.",
+"Nota il quieto cambio di prospettiva: la strettezza abituale a tempie e petto si apre, i pensieri non trovano pareti dure e si quietano nel campo ampio e aperto.",
+"Resta calmo e sobrio: non stai tirando il collo in su e non perdi la consapevolezza del corpo seduto sotto questa ampiezza."
+]
+},
+{
+"title": "Fase 4 — un ritorno obbligatorio e saldo del peso nella pancia e nei piedi (4 min)",
+"steps": [
+"Chiudi consapevolmente la fase alta: in un'inspirazione calma e una lunga espirazione morbida raccogli l'attenzione sparsa sopra la testa, guidala fluida indietro attraverso la sommità del capo giù lungo l'asse centrale e posala salda in fondo alla pancia, sotto l'ombelico.",
+"«Chiudi» mentalmente il punto sulla sommità del capo: immagina che la cima della testa sia diventata calma, calda e ben protetta, e che tutto il baricentro del corpo si sia posato in profondità nel bacino.",
+"Porta entrambi i palmi sul basso ventre, senti il calore vivo delle mani attraverso i vestiti e con uno sforzo moderato premi entrambi i piedi nel pavimento, sentendo l'appoggio saldo sotto le piante.",
+"Apri gli occhi, guarda il pavimento, il tavolo e le tue mani, chiudi e apri le dita e resta seduto ancora mezzo minuto in questa presenza corporea densa e pesante prima di alzarti."
+]
+}
+]
 },
 "chetyre-stupeni-sobrannosti": {
 "title": "Quattro gradini di raccoglimento",
-"summary": "Una pratica seduta in cui lasci che la mente si raccolga da sola, passo dopo passo, dalla dispersione comune alla quiete."
+"summary": "Una pratica seduta in cui lasci che la mente si raccolga da sola, passo dopo passo, dalla dispersione comune alla quiete.",
+"phases": [
+{
+"title": "Fase 1 — entrata (2 min)",
+"steps": [
+"Siediti, chiudi gli occhi, fai qualche respiro lento. Abbassa le spalle, senti dove il corpo tocca la seduta e il pavimento. Posa l'attenzione sull'ancora. Nota dove sei ora: come suona la voce interiore, come si sente il corpo."
+]
+},
+{
+"title": "Fase 2 — primo grado: raccoglimento vivo (6 min)",
+"steps": [
+"Ancora e ancora dirigi l'attenzione sull'ancora: sei andato al respiro, ti sei allontanato, l'hai riportata. La mente è attiva: cerca il respiro e lo tiene. La voce interiore «guida» ancora. Eppure c'è vivacità: un leggero calore nel petto, forse un sorriso appena percettibile, una sensazione di «è interessante». Questo grado nasce dal farsi da parte rispetto alla spinta del «voglio — non voglio»."
+]
+},
+{
+"title": "Fase 3 — secondo e terzo grado: posarsi e ammorbidirsi (7 min)",
+"steps": [
+"A un certo punto lo sforzo di «guidare» cade da solo: l'attenzione riposa sul respiro, non serve più spingerla. La conversazione interiore si dirada, compare una calma uniforme e unificata, una pienezza quieta nel petto o nel viso. Poi la sfumatura eccitata della gioia si calma: resta una soddisfazione uniforme, un calore morbido o una pienezza nel corpo, non euforia. La consapevolezza è chiara e senza tensione, una sensazione di «va tutto bene, non c'è nulla da aggiustare»."
+]
+},
+{
+"title": "Fase 4 — quarto grado: equanimità (3 min)",
+"steps": [
+"Persino la sensazione piacevole stessa viene lasciata andare. Resta una vasta equanimità, né piacevole né spiacevole. Silenzio, chiarezza, equilibrio completo. Il corpo può sentirsi molto leggero, come se i suoi confini si fossero ammorbiditi. È il grado più profondo; molte sessioni non ci arrivano, ed è normale."
+]
+},
+{
+"title": "Fase 5 — uscita (2 min)",
+"steps": [
+"Lascia andare dolcemente l'ancora. Senti tutto il corpo: il peso sulla seduta, i piedi, le mani. Apri lentamente gli occhi, guarda un punto. Resta così un minuto prima di alzarti. Nota come si sente ora il corpo.",
+"Un'immagine luminosa. A volte, quando la mente si posa, compare un'immagine interiore luminosa e incolore, come la luna che esce dalle nuvole, come una conchiglia levigata o uno specchio. Non ha colore né forma, ed è più chiara di qualsiasi cosa vedano gli occhi. Se compare, resta con essa con leggerezza, non afferrarla né smontarla. Se no, va bene; la pratica non è meno reale per questo."
+]
+}
+]
 },
 "dyhanie-po-osi-pozvonochnika": {
 "title": "Respirare lungo la colonna",
-"summary": "Seduto con la colonna stabile e liberamente allineata, unisci un respiro calmo e allungato all'attenzione che si muove lungo di essa."
+"summary": "Seduto con la colonna stabile e liberamente allineata, unisci un respiro calmo e allungato all'attenzione che si muove lungo di essa.",
+"phases": [
+{
+"title": "Fase 1 — allineare la verticale dal sacro alla nuca (3 min)",
+"steps": [
+"Chiudi gli occhi e senti la base della postura: la pressione uniforme di entrambi gli ischi sull'appoggio e il peso calmo delle gambe.",
+"Traccia mentalmente l'asse dalla punta del coccige e dal sacro dritto in su attraverso il centro del busto e del collo fino alla base del cranio, come se le vertebre galleggiassero morbide una sopra l'altra senza contrazioni muscolari.",
+"Lascia che il respiro scorra dal naso libero e uniforme, lasciando andare pancia, intercostali e pelle del viso."
+]
+},
+{
+"title": "Fase 2 — conoscere i segmenti dell'asse della colonna con il respiro normale (3 min)",
+"steps": [
+"Senza cambiare il ritmo naturale del respiro, illumina a turno con l'attenzione corporea cinque zone d'appoggio lungo la colonna (30–35 secondi ciascuna): sacro e coccige, il centro della zona lombare di fronte all'ombelico, il centro della schiena alta tra le scapole, la base del collo, poi la base del cranio all'altezza del punto tra le sopracciglia.",
+"Non disegnare forme visive complesse né colori: cerca una reale sensazione fisica della profondità dei tessuti, calore, pulsazione o densità quieta dentro ogni segmento dell'asse."
+]
+},
+{
+"title": "Fase 3 — muovere l'attenzione in su inspirando e in giù espirando (9 min)",
+"steps": [
+"Passa a un respiro nasale misurato, fluido e quasi silenzioso (circa 5–7 secondi per l'inspirazione e 5–7 per l'espirazione, rigorosamente alla tua misura comoda, senza fame d'aria).",
+"Con il primo secondo dell'inspirazione comincia a guidare fluido il raggio dell'attenzione in su dentro l'asse della colonna: dal sacro, attraverso la zona lombare, attraverso il centro della schiena alta, attraverso il collo, fino alla base del cranio e a un punto in profondità dietro le sopracciglia, esattamente alla fine dell'inspirazione.",
+"Nel naturale punto di svolta di un secondo in alto non chiudere la gola; con il primo secondo dell'espirazione guida l'attenzione altrettanto continua e morbida in giù lungo la stessa verticale interna: dalla nuca e dal collo, tra le scapole, attraverso la zona lombare, di nuovo al sacro, esattamente alla fine dell'espirazione.",
+"Mantieni la sensazione di un tubo cavo e liscio o di una corda sottile dentro il busto: il respiro nel naso e il movimento dell'attenzione lungo l'asse sono sincronizzati uno a uno, senza strappi e senza spingere con i muscoli della schiena."
+]
+},
+{
+"title": "Fase 4 — presenza quieta su tutto l'asse senza guidare (3 min)",
+"steps": [
+"Lascia il muovere apposta l'attenzione su e giù, e lascia che il respiro sia sottile e quieto quanto è diventato da solo dopo nove minuti di ritmo.",
+"Senti tutta la verticale dal sacro alla nuca insieme, come un'unica asta ferma e trasparente di calma al centro del corpo che respira."
+]
+},
+{
+"title": "Fase 5 — abbassare il peso nel bacino e uscita morbida (2 min)",
+"steps": [
+"Sposta fluido il centro dell'attenzione in basso: nel sacro, nel bacino, nelle cosce e nei piedi, sentendo il contatto affidabile con il pavimento e il peso vivo della metà inferiore del corpo.",
+"Fai due respiri naturali un po' più profondi, muovi le dita, massaggia dolcemente i palmi e apri lentamente gli occhi."
+]
+}
+]
 },
 "holodnaya-voda": {
 "title": "Acqua fredda e chiarezza",
-"summary": "L'acqua fredda non è questione di resistere, ma di ciò che accade quando il corpo deve raccogliersi tutto in un istante."
+"summary": "L'acqua fredda non è questione di resistere, ma di ciò che accade quando il corpo deve raccogliersi tutto in un istante.",
+"phases": [
+{
+"title": "Fase 1 — prepararsi e spogliarsi (0–3 min)",
+"steps": [
+"Spogliati. Fai 5–8 espirazioni lente dal naso, più lunghe dell'inspirazione. Non prepararti a «resistere»: nota solo il corpo, dov'è caldo, dov'è già fresco. Verifica che asciugamano, vestiti caldi e tappetino siano a portata di mano, e che ci sia qualcuno vicino o che tu abbia avvisato chi è in casa."
+]
+},
+{
+"title": "Fase 2 — entrare gradualmente (3–6 min)",
+"steps": [
+"Entra gradualmente. Prima piedi e stinchi, poi bacino, pancia, petto. Dai al corpo 10–15 secondi per ogni zona nuova. Non mettere la testa sott'acqua: viso e testa restano asciutti e fuori dall'acqua. Conta sia secondo la fonte sia per la sicurezza. Respira tutto il tempo: un'inspirazione lenta dal naso, un'espirazione piena e calma dalla bocca o dal naso. Non trattenere il respiro nemmeno per un attimo: è proprio durante una ritenzione che il freddo «colpisce» più forte e si perde la lucidità. Nei primi secondi il corpo vorrà boccheggiare: non discutere con lui, ma torna subito a un'espirazione lenta."
+]
+},
+{
+"title": "Fase 3 — restare (6–9 min)",
+"steps": [
+"Quando l'acqua ti copre il petto e ci sei dentro fino al collo, fermati. Non muoverti di scatto, non agitare le braccia. Senti come la pelle grida di freddo mentre dentro, sotto quella pelle, il corpo raccoglie calore. Nota il confine: fuori, freddo; dentro, calore vivo. Resta su questo confine. Uno o due minuti di vera presenza qui valgono più di dieci minuti di lotta. Se il corpo comincia a tremare forte o la testa si annebbia, vai subito all'uscita."
+]
+},
+{
+"title": "Fase 4 — uscire e riscaldarsi (9–20 min)",
+"steps": [
+"Esci da solo, senza aspettare che diventi insopportabile. Mettiti sul tappetino, avvolgiti subito nell'asciugamano, indossa vestiti caldi e calzini. Riscaldati con il movimento: piegamenti lenti, slanci delle braccia, camminata sul posto, finché senti che la pelle non è più gelida. Poi una bevanda calda. Nota il momento in cui il calore torna da dentro: non è «riscaldarsi», è il lavoro del tuo stesso corpo."
+]
+}
+]
 },
 "malyj-krug-vnimaniya": {
 "title": "Piccolo cerchio dell'attenzione su schiena e petto",
-"summary": "Per chi pratica da tempo: l'attenzione circola lenta salendo lungo la schiena e scendendo sul davanti del corpo, con il respiro."
+"summary": "Per chi pratica da tempo: l'attenzione circola lenta salendo lungo la schiena e scendendo sul davanti del corpo, con il respiro.",
+"phases": [
+{
+"title": "Fase 1 — raccogliere l'attenzione nel basso ventre (4 min)",
+"steps": [
+"Raccogli l'attenzione nel basso ventre, due o tre dita sotto l'ombelico. Non premere, non disegnare nulla lì: senti solo questo luogo da dentro, come si allarga inspirando e scende espirando. Respira come respiri, senza rallentare nulla a forza. Resta qui qualche minuto finché il respiro diventa più quieto da solo e nella pancia compare un lieve calore, una pienezza o almeno una sensazione di «vita». Se non compare nulla, continua: anche questo fa parte della pratica."
+]
+},
+{
+"title": "Fase 2 — salire lungo la schiena (3 min)",
+"steps": [
+"Quando la pancia si è «accesa», comincia a guidare l'attenzione in su lungo la schiena: dal coccige e dal fondo della zona lombare, su lungo la colonna, vertebra dopo vertebra, attraverso il centro della schiena, tra le scapole, nel collo, fino alla nuca. Vai piano, come passando un palmo da dentro. Non trattenere il respiro e non tendere i muscoli."
+]
+},
+{
+"title": "Fase 3 — attraversare la sommità del capo e scendere davanti (3 min)",
+"steps": [
+"Attraverso la nuca sali alla sommità del capo. Non fermarti qui a lungo: rotola dolcemente sopra la testa e comincia a scendere davanti: fronte, viso, gola, petto, pancia, di nuovo dove hai cominciato."
+]
+},
+{
+"title": "Fase 4 — il cerchio chiuso (7 min)",
+"steps": [
+"Questo è un cerchio. Percorrilo ancora qualche volta, con calma, al tuo ritmo. Il cerchio non deve essere vivido: spesso è solo una traccia d'attenzione appena percettibile. Dopo qualche cerchio smetti di «spingerlo» e guarda se il cerchio va avanti da solo. A volte l'attenzione comincia a scivolare lungo il percorso senza sforzo, come una ruota che ha preso slancio e rotola da sola. Se è così, osserva soltanto. Se no, continua a guidarla dolcemente."
+]
+},
+{
+"title": "Fase 5 — finire (3 min)",
+"steps": [
+"Finisci due o tre minuti prima della fine: ferma il cerchio, riporta l'attenzione al basso ventre, resta seduto immobile, poi apri lentamente gli occhi."
+]
+}
+]
 },
 "molitva-serdca-na-dyhanii": {
 "title": "Una frase silenziosa al ritmo di cuore e respiro",
-"summary": "Ripeti dentro di te una frase breve e la appoggi sul respiro, come una melodia si appoggia su un ritmo."
+"summary": "Ripeti dentro di te una frase breve e la appoggi sul respiro, come una melodia si appoggia su un ritmo.",
+"phases": [
+{
+"title": "Fase 1 — entrata (circa 3 minuti)",
+"steps": [
+"Scegli la frase in anticipo. Una breve, per un'espirazione calma, circa cinque-sette sillabe. Dev'essere una frase con cui il tuo cuore è d'accordo, che per te significhi «sono intero, sono a casa, sono al sicuro». Nella tradizione era l'invocazione del Nome; se ti è vicina, prendila; se no, prendi qualcosa di tuo, altrettanto breve e vero.",
+"Siediti o stai in piedi come descritto nella preparazione. Tieni il palmo sullo sterno o posa le mani sulle cosce. Chiudi gli occhi o lasciali socchiusi, lo sguardo sfocato sul pavimento davanti a te.",
+"Tre o quattro respiri normali, l'espirazione un po' più lunga dell'inspirazione. Trova il movimento del petto sotto il palmo: lì si poserà la tua attenzione."
+]
+},
+{
+"title": "Fase 2 — il cuore della pratica (circa 14 minuti)",
+"steps": [
+"Comincia a dire la frase tra te, non ad alta voce, solo con le «labbra interiori». Lascia che scorra al suo ritmo naturale, senza forzare il respiro.",
+"Posa dolcemente la frase sul respiro: la prima metà sull'inspirazione, la seconda sull'espirazione; oppure tutta la frase sull'espirazione, con silenzio sull'inspirazione. Prova entrambi i modi e tieni quello in cui la frase «respira» da sola, senza aggiustare. Non trattenere né allungare il respiro a forza: porta soltanto la frase, come un fiume porta una foglia.",
+"Tieni l'attenzione non nella fronte ma nel petto, dove si sente la frase. Ogni volta che noti di essere «volato via» in un pensiero, torna dolcemente al petto e all'inspirazione successiva con la frase. Tornare è la pratica stessa, non un fallimento.",
+"Ogni tanto ascolta il battito del cuore: non il polso alle tempie, ma il colpo sordo nel petto. Non serve adattare la frase ai battiti; basta notare ogni tanto che la frase e il cuore battono in uno stesso corpo, uno accanto all'altro.",
+"Se nel petto compare calore, non afferrarlo, annota solo: «calore». Se non compare, annota anche questo e continua. Resta in questo come una colonna immobile: il vento dei pensieri soffia e tu non cadi."
+]
+},
+{
+"title": "Fase 3 — uscita (circa 3 minuti)",
+"steps": [
+"Smetti di ripetere la frase, lascia solo il respiro e il calore (o la sua assenza). Resta così, senza cercare nulla.",
+"Apri lentamente gli occhi. Resta seduto ancora qualche secondo prima di alzarti, perché il passaggio alla vita normale non sia brusco."
+]
+}
+]
 },
 "obraznaya-peresborka-na-dyhanii": {
 "title": "Immaginazione guidata dal respiro per rifare un'abitudine",
-"summary": "Un respiro calmo e immagini vivide aiutano a provare una risposta nuova al posto di un'abitudine automatica."
+"summary": "Un respiro calmo e immagini vivide aiutano a provare una risposta nuova al posto di un'abitudine automatica.",
+"phases": [
+{
+"title": "Fase 1 — restringere il fuoco con il respiro e scegliere un anello (4 min)",
+"steps": [
+"Chiudi gli occhi e porta il respiro a un ritmo morbido di frenata: un'inspirazione calma dal naso per 4 tempi, un'espirazione lunga e fluida per 6–7 tempi, senza pause tese.",
+"A ogni espirazione lascia andare l'agitazione ai bordi: le palpebre si fanno pesanti, la mandibola si allenta, le spalle scendono, i suoni esterni passano sullo sfondo.",
+"Tieni al centro dell'attenzione la situazione concreta che hai scelto per oggi, lasciando tutto il resto fuori da questi venti minuti."
+]
+},
+{
+"title": "Fase 2 — trovare il precursore corporeo della vecchia reazione (4 min)",
+"steps": [
+"Ricorda un episodio reale recente, due o tre secondi prima che scattasse la vecchia abitudine: dove sei, cosa vedi davanti, che ora del giorno è.",
+"Rallenta questo fotogramma e trova il primissimo innesco corporeo: una leggera stretta alla bocca dello stomaco, un prurito d'impazienza nelle dita, un'inspirazione trattenuta o pesantezza nel petto.",
+"Non rimproverarti e non montare un dramma: riconosci solo con chiarezza questo marcatore corporeo precoce: «ecco il segnale da cui partiva il pilota automatico»."
+]
+},
+{
+"title": "Fase 3 — tre prove corporee e immaginate della nuova azione (8 min)",
+"steps": [
+"Primo passaggio: richiama di nuovo l'ambiente noto e lo stesso segnale corporeo precoce, ma proprio nel punto del segnale fai un'espirazione reale, calma e lunga e, in prima persona (con i tuoi occhi e i tuoi muscoli, non guardandoti da fuori), vivi la nuova azione: senti il movimento delle mani, la rotazione del busto, l'appoggio dei piedi e il sollievo calmo dopo la scelta.",
+"Fai due respiri uniformi come pausa, pulendo lo schermo.",
+"Secondo passaggio: rendi la scena un po' più difficile (sei un po' più stanco o intorno c'è rumore), riconosci di nuovo l'innesco nel corpo, espira e, altrettanto corporeamente, passo dopo passo, compi la nuova risposta dall'inizio a una fine calma.",
+"Terzo passaggio: esegui tutto l'anello «segnale → espirazione lunga → nuova azione» al ritmo naturale della vita reale, sentendo il nuovo percorso diventare semplice, familiare e quotidiano."
+]
+},
+{
+"title": "Fase 4 — verificare la lucidità e uscire contando verso la vigilanza (4 min)",
+"steps": [
+"Lascia andare tutte le scene e riporta l'attenzione alla sedia reale sotto di te e all'aria nelle narici.",
+"Conta mentalmente da uno a cinque, ritrovando a ogni numero il tuo tono diurno abituale: «uno», un respiro profondo nelle costole; «due», muovi le dita di mani e piedi; «tre», stira spalle e schiena; «quattro», freschezza alle palpebre; «cinque», occhi del tutto aperti, sguardo chiaro e nitido.",
+"Guarda la stanza, alzati, fai qualche passo e verifica che nel corpo non resti torpore né «nebbia»."
+]
+}
+]
 },
 "odnorodnoe-pole-vospriyatiya": {
 "title": "Campo uniforme di luce e suono",
-"summary": "Per venti minuti crei per gli occhi aperti e le orecchie un campo del tutto uniforme: senza bordi, ombre né eventi."
+"summary": "Per venti minuti crei per gli occhi aperti e le orecchie un campo del tutto uniforme: senza bordi, ombre né eventi.",
+"phases": [
+{
+"title": "Fase 1 — preparare l'ambiente: luce diffusa e rumore uniforme (3 min)",
+"steps": [
+"Appoggia busto e testa, indossa cuffie con un morbido rumore rosa, metti davanti agli occhi un diffusore smerigliato e regola la lampada esterna in modo che, guardando a sinistra, a destra, in alto e in basso, la luminosità resti uguale e calma.",
+"Lascia gli occhi naturalmente aperti dentro il campo di luce smerigliata; lascia che le palpebre sbattano di rado e morbide quando gli occhi hanno bisogno di umidità, senza sforzarti di tenerli spalancati.",
+"Controlla mandibola, spalle e mani: lascia il tono muscolare e lascia che il respiro si posi in un ritmo uniforme e poco profondo."
+]
+},
+{
+"title": "Fase 2 — uniformare il campo visivo e uditivo (7 min)",
+"steps": [
+"Guarda dritto attraverso la luce uniforme, senza cercare di mettere a fuoco la superficie interna del diffusore: lascia che la superficie perda ogni distanza definita.",
+"Nota con calma le prime tappe regolari dell'adattamento: la tinta calda della luce sbiadisce poco a poco in una nebbia neutra biancastra o grigio-argento, e il rumore uniforme nelle cuffie smette di essere notato come un suono esterno a parte.",
+"Se per qualche secondo hai la strana impressione che la luce sia sparita o di non sapere più se hai gli occhi aperti (lo spegnersi temporaneo di un campo uniforme), non allarmarti e non muovere gli occhi di scatto: continua solo a respirare; al successivo battito morbido delle palpebre il campo luminoso ricomparirà e si sfumerà di nuovo in nebbia."
+]
+},
+{
+"title": "Fase 3 — osservare la percezione che riempie i vuoti, senza farsi coinvolgere (7 min)",
+"steps": [
+"Mantieni uno sguardo aperto e panoramico dentro questa nebbia senza limiti e osserva come la percezione comincia a cercare qualcosa a cui aggrapparsi: nel campo uniforme possono comparire onde morbide di profondità, vortici colorati, griglie geometriche o brevi scene visive, e nel monotono rumore rosa ritmi fantasma, il fruscio della pioggia o lontani frammenti d'intonazione.",
+"Tratta ogni sagoma o schema sonoro che compare come l'autocompletamento del cervello al lavoro: noti che dal rumore si è formata una forma, non le inventi una storia e la lasci con la stessa libertà sciogliersi di nuovo nello sfondo uniforme.",
+"Mantieni un legame corporeo sottile con il peso reale di schiena e testa sulla sedia, per non scivolare nel sonno e restare un esploratore lucido del processo."
+]
+},
+{
+"title": "Fase 4 — togliere lo schermo e tornare ai contorni del corpo con il tatto (3 min)",
+"steps": [
+"Quando la traccia finisce o il timer dà un segnale morbido, prima chiudi le palpebre sotto il diffusore, abbassa o spegni il rumore rosa e togli le cuffie, ascoltando il silenzio reale e pieno della stanza.",
+"Togli il diffusore smerigliato a occhi chiusi, chiudi e apri le dita con decisione, strofina i palmi, passali su viso, avambracci e ginocchia, ritrovando i confini tattili netti del corpo.",
+"Apri dolcemente gli occhi, sposta con calma lo sguardo dal bordo vicino della sedia all'angolo lontano della stanza e resta un minuto, notando il ritorno di bordi netti, ombre e della profondità tridimensionale degli oggetti."
+]
+}
+]
 },
 "osoznannoe-snovidenie-vhod": {
 "title": "Svegliarsi con l'intenzione di riconoscere il sogno",
-"summary": "Ti svegli dopo 4,5–6 ore di sonno, resti sveglio con calma 15–20 minuti in luce soffusa, poi torni a dormire con un'intenzione."
+"summary": "Ti svegli dopo 4,5–6 ore di sonno, resti sveglio con calma 15–20 minuti in luce soffusa, poi torni a dormire con un'intenzione.",
+"phases": [
+{
+"title": "Fase 1 — alzarsi con calma e scrivere l'ultimo sogno (5 min)",
+"steps": [
+"Quando suona la sveglia, resta immobile mezzo minuto a occhi chiusi e richiama con calma dalla memoria l'ultima trama, immagine o conversazione che stavi sognando.",
+"Siediti o alzati dal letto, accendi una lucina calda minima, se vuoi bevi un sorso d'acqua e scrivi i dettagli chiave del sogno nel quaderno al presente, senza ritocchi letterari: solo le scene d'appoggio, i volti, i luoghi e le sensazioni.",
+"Sveglia del tutto la testa tenendo il corpo caldo e calmo: non camminare veloce, non accendere la luce del soffitto e non metterti a fare faccende, perché la sonnolenza non sparisca del tutto ma la nebbia del primo risveglio si diradi."
+]
+},
+{
+"title": "Fase 2 — passare in rassegna i tuoi segni di sogno (5 min)",
+"steps": [
+"Rileggi l'annotazione fresca (o una precedente del quaderno se il sogno di oggi è sfuggito) e individua uno o due chiari segni di sogno: un dettaglio impossibile o insolito nella veglia, un cambio istantaneo di stanza, un oggetto che funziona in modo strano, la presenza di qualcuno del lontano passato.",
+"Nota con calma come esattamente, nel sogno, la mente ha accettato questa incoerenza come ovvia e non si è nemmeno posta una domanda.",
+"Scegli una scena concreta di questo sogno come punto di riferimento per la fase successiva, spegni la lucina e torna nel letto caldo."
+]
+},
+{
+"title": "Fase 3 — sintonizzare la memoria e tornare dolcemente al sonno (10 min)",
+"steps": [
+"Sistemati in una posizione comoda per addormentarti, lascia andare i muscoli di viso, spalle e pancia, lascia che il respiro diventi naturale e lento.",
+"Formula tra te una frase d'intenzione semplice e calma per un'azione futura: «La prossima volta che sognerò, ricorderò di notare che sto sognando». Non ripeterla meccanicamente come uno scioglilingua: mettici la sensazione precisa di un vero compito di memoria.",
+"Torna mentalmente alla scena del sogno che hai appena scritto, rivedi l'incoerenza trovata e vivi dentro quella scena un momento calmo di scoperta: guardi lo spazio intorno, ne senti la trama e capisci con chiarezza «questo è un sogno».",
+"Se i pensieri scivolano verso i piani del giorno, torna dolcemente al legame «scena del sogno + riconoscimento + intenzione quieta», e quando senti un'onda naturale di calore assonnato, lascia ogni sforzo e permettiti di addormentarti liberamente."
+]
+}
+]
 },
 "otmechanie": {
 "title": "Annotare: vedere tutto sorgere e passare",
-"summary": "Tutto ciò che noti appare e scompare. Annoti leggermente ogni esperienza e la guardi passare."
+"summary": "Tutto ciò che noti appare e scompare. Annoti leggermente ogni esperienza e la guardi passare.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e il respiro (0–5 min)",
+"steps": [
+"Chiudi gli occhi o tieni uno sguardo morbido e sfocato verso il basso, lascia che il respiro vada come va. Posa l'attenzione sulla pancia e annota tra te «sale… scende… sale… scende»: la parola accompagna il movimento, non lo precede. Se la mente se ne va in un pensiero, annota «pensare» e torna. Questi cinque minuti servono solo a posarsi: il corpo affonda, l'attenzione si abitua all'ancora."
+]
+},
+{
+"title": "Fase 2 — annotare ciò che sorge (5–15 min)",
+"steps": [
+"Allarga l'annotare: qualsiasi cosa sorga (un prurito, un pensiero, un suono, noia, irritazione, calore), nominala brevemente con la prima parola che viene, senza verdetto e senza dividere in «mi piace / non mi piace». L'hai nominata: lascia andare dolcemente e torna alla pancia. Se la mente è scappata in un lungo pensiero e sei tornato solo «alla fine della storia», annota «stavo pensando» e torna: non è mai troppo tardi."
+]
+},
+{
+"title": "Fase 3 — sorgere e svanire, chiusura (15–20 min)",
+"steps": [
+"Segui la coppia «è sorto — se n'è andato»: un prurito cresce e si spegne, un pensiero finisce e se ne va, un suono risuona e si scioglie. Non aspettare apposta lo «svanire»: nota solo che è già avvenuto. Nell'ultimo minuto torna al semplice «sale… scende», e al segnale apri gli occhi, resta seduto qualche secondo e alzati con calma."
+]
+}
+]
 },
 "ritmicheskoe-dyhanie-so-slovom": {
 "title": "Respiro ritmico con una parola àncora",
-"summary": "Unisci tre elementi semplici in un solo pendolo: un respiro calmo e connesso, un ritmo stabile e una parola àncora."
+"summary": "Unisci tre elementi semplici in un solo pendolo: un respiro calmo e connesso, un ritmo stabile e una parola àncora.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e scegliere una frase in due parti (3 min)",
+"steps": [
+"Fai tre cicli di respiro calmi con l'espirazione dolcemente allungata, sentendo il peso del bacino sull'appoggio e i piedi in contatto con il pavimento.",
+"Di' tra te due o tre volte la frase in due parti che hai scelto senza legarla al respiro, verificando che le parole suonino semplici, neutre e non risveglino una discussione interiore.",
+"Nota un punto d'attenzione dietro lo sterno, al centro del petto: è il punto d'arrivo di ogni oscillazione del respiro."
+]
+},
+{
+"title": "Fase 2 — costruire il pendolo del respiro (4 min)",
+"steps": [
+"Passa a un respiro nasale uniforme e connesso: un'inspirazione calma di media profondità si trasforma fluida, senza pausa né strappo, in un'espirazione calma altrettanto lunga (circa 4–5 secondi per fase).",
+"Non gonfiare il petto fino al limite: il volume dell'inspirazione resta normale e comodo; è proprio il battito continuo del pendolo che fa il lavoro.",
+"Aggiungi un accenno corporeo di ritmo appena percettibile: inspirando lascia che la testa o il busto si inclinino letteralmente di un paio di millimetri a destra, ed espirando torna morbido esattamente alla verticale centrale, verso lo sterno."
+]
+},
+{
+"title": "Fase 3 — unire ritmo, parola e la linea verso il centro del petto (10 min)",
+"steps": [
+"Posa la frase in due parti sul pendolo del respiro: inspirando suona la prima parte («il superfluo se ne va»), l'attenzione sembra spazzare dai bordi il rumore laterale dei pensieri; espirando suona la seconda («resta la chiarezza»), l'attenzione si posa morbida e mette radici al centro del petto.",
+"Dopo 2–3 minuti ferma del tutto il micromovimento esterno della testa, mantenendo solo il movimento spaziale interno dell'attenzione: inspirare dai bordi, espirare dritto nel centro dietro lo sterno.",
+"Se la mente si lascia trascinare da una catena di pensieri o comincia ad accelerare il respiro, notalo con calma e alla prossima inspirazione rientra nel conteggio uniforme a due tempi, senza fastidio.",
+"Tieni rilassate corde vocali, labbra e lingua: la parola suona solo nell'udito interiore, senza diventare un'articolazione tesa."
+]
+},
+{
+"title": "Fase 4 — silenzio dopo il ritmo e uscita (3 min)",
+"steps": [
+"Lascia andare la frase e la linea spaziale, lasciando che il respiro diventi del tutto libero e quieto.",
+"Ascolta l'effetto che resta al centro del petto: una sensazione di densità raccolta, calore uniforme e un busto verticale stabile.",
+"Senti il peso di piedi e palmi, apri dolcemente gli occhi e resta seduto tranquillo mezzo minuto prima di alzarti."
+]
+}
+]
 },
 "shag-navstrechu-strahu": {
 "title": "Un passo verso la paura: allentare la difesa",
-"summary": "Quando sorgono ansia, vergogna o paura, il corpo alza una difesa in un istante. Qui la ammorbidisci con delicatezza e resti presente."
+"summary": "Quando sorgono ansia, vergogna o paura, il corpo alza una difesa in un istante. Qui la ammorbidisci con delicatezza e resti presente.",
+"phases": [
+{
+"title": "Fase 1 — appoggio nel peso del corpo e scelta di un segnale moderato (4 min)",
+"steps": [
+"Senti il peso solido del bacino sulla seduta e delle piante sul pavimento, fai qualche espirazione naturale e calma, notando quanto è stabile la stanza intorno a te.",
+"Con dolcezza, con una scena chiara o una frase breve, ricorda la situazione evitata che hai scelto, senza raccontare tutta la storia e senza discutere con essa nella testa.",
+"Appena compare nel corpo la prima vera fitta di ansia, diffidenza o riluttanza, lascia andare la storia a parole: non ti serve più; da qui lavori solo con la traccia corporea viva."
+]
+},
+{
+"title": "Fase 2 — una mappa precisa della contrazione protettiva (5 min)",
+"steps": [
+"Dirigi un raggio d'attenzione calmo ed esplorativo dove il corpo ha costruito all'istante un'armatura intorno al segnale sgradevole: controlla plesso solare, basso ventre, costole, gola, spalle e mandibola.",
+"Distingui i due strati: la sensazione cruda e vulnerabile in sé (un brivido, vuoto alla bocca dello stomaco, polso veloce, bruciore) e il guscio muscolare secondario intorno: come il corpo si irrigidisce, trattiene l'espirazione e si stringe per «non far entrare» la sensazione.",
+"Nota il micro-impulso di evitamento che l'accompagna: la voglia di ritrarti, di incurvare il petto, di deglutire o di cominciare subito a giustificarti nella testa.",
+"Resta con questa mappa onestamente e con precisione, senza cambiare nulla per ora: ecco il segnale, ed ecco quanta forza va ogni minuto nel tenere lo scudo intorno a esso."
+]
+},
+{
+"title": "Fase 3 — voltarsi verso di essa e allentare volontariamente il guscio (6 min)",
+"steps": [
+"Fai una svolta interiore di centottanta gradi: invece di respingere la sensazione o proteggerti da essa, dille mentalmente «qui c'è spazio» e smetti di sorvegliare il centro contratto.",
+"A ogni espirazione calma allenta consapevolmente il contorno esterno dell'armatura: lascia la pancia, abbassa le spalle, ammorbidisci la radice della lingua e lo sterno proprio intorno all'epicentro dell'ansia, come aprendo un pugno chiuso con il palmo in su.",
+"Lascia che la sensazione cruda di vulnerabilità si espanda libera nello spazio aperto di tutto il busto e della stanza, senza alcun tentativo di aggiustarla, ridurla o spiegarla.",
+"Se il guscio si richiude per abitudine, nota con calma questo riflesso protettivo e allenta di nuovo dolcemente i muscoli intorno al centro, osservando come, senza nulla che spinga contro, il nodo denso comincia a perdere i bordi duri e diventa una semplice onda fluida di calore o vibrazione."
+]
+},
+{
+"title": "Fase 4 — riposare nell'apertura e radicarsi nella stanza (5 min)",
+"steps": [
+"Quando la lotta acuta tra sensazione e difesa si è quietata, lascia la ricerca mirata in petto e pancia e resta tre minuti in un'attenzione ampia e uniforme a tutto il corpo.",
+"Nota il cambio di trama: la vulnerabilità non è più vissuta come un nemico da cui nascondersi, e il respiro passa libero dall'alto in basso senza il gradino della contrazione.",
+"Negli ultimi due minuti torna con decisione ai confini fisici: premi i piedi nel pavimento, passa i palmi su cosce e avambracci, senti il peso e il calore del tuo corpo vivo.",
+"Apri del tutto gli occhi, guarda con calma gli angoli della stanza, la finestra e gli oggetti davanti a te, fai un respiro profondo e chiudi la pratica lucido e raccolto."
+]
+}
+]
 },
 "stoyanie-stolbom": {
 "title": "In piedi come un albero",
-"summary": "Stai fermo come un albero e non fare nulla, ma fallo per intero, con il corpo e l'attenzione. Le gambe come radici, la sommità del capo verso l'alto."
+"summary": "Stai fermo come un albero e non fare nulla, ma fallo per intero, con il corpo e l'attenzione. Le gambe come radici, la sommità del capo verso l'alto.",
+"phases": [
+{
+"title": "Tappa 1 — entrata (0–3 min)",
+"steps": [
+"Piedi circa alla larghezza del bacino, paralleli, il peso distribuito in modo uguale su entrambe le gambe, un po' più verso l'avampiede. Ginocchia morbide, leggermente piegate, ma non rivolte all'interno. Il bacino raccolto quanto basta perché la zona lombare né si inarchi né si arrotondi. La sommità del capo tende verso l'alto, il mento un po' rientrato, come se un filo ti tirasse dolcemente verso il soffitto. Braccia arrotondate davanti a te, come abbracciando una grande palla: palmi verso il corpo, gomiti che pendono liberi, spalle giù, non sollevate. Occhi socchiusi o che guardano morbidi avanti. Respira dal naso, uniforme, senza sforzo. La lingua riposa sciolta dietro i denti superiori. Lascia andare nel corpo tutto ciò che si può lasciare: mandibola, fronte, spalle, pancia."
+]
+},
+{
+"title": "Tappa 2 — stare in piedi (3–18 min)",
+"steps": [
+"Non sistemarti per piccole cose, non grattarti se non serve, non spostare il peso da un piede all'altro. Se una parte del corpo chiede di muoversi, prima notalo soltanto; non muoverti. Lascia che la postura respiri, che il corpo ondeggi un poco, come un albero al vento. Per tutto questo tempo stai semplicemente in piedi e osservi ciò che accade: il peso nei piedi, il respiro nel naso, i suoni intorno. Quando l'attenzione si allontana, riportala dolcemente a una delle ancore."
+]
+},
+{
+"title": "Tappa 3 — uscita (18–20 min)",
+"steps": [
+"Non saltare fuori dalla postura. Abbassa lentamente le braccia, raddrizza gradualmente le ginocchia, sposta il peso da un piede all'altro, scuoti braccia e piedi. Fai qualche respiro tranquillo, apri gli occhi, guardati intorno. Lascia che il corpo torni prima di camminare."
+]
+}
+]
 },
 "svyaznoe-dyhanie-otpuskanie": {
 "title": "Respiro connesso e rilascio della tensione",
-"summary": "Sdraiato sulla schiena costruisci un cerchio di respiro continuo e morbido dal naso e lasci sciogliere la tensione."
+"summary": "Sdraiato sulla schiena costruisci un cerchio di respiro continuo e morbido dal naso e lasci sciogliere la tensione.",
+"phases": [
+{
+"title": "Fase 1 — sdraiarsi e verificare che il naso sia libero (3 min)",
+"steps": [
+"Senti il peso di nuca, scapole, bacino e talloni sull'appoggio; verifica che i denti siano separati e che la lingua riposi morbida in bocca.",
+"Fai cinque o sei respiri normali e calmi dal naso, notando sotto i palmi l'ampiezza naturale del movimento di costole e sterno.",
+"Nota la micropausa abituale che il corpo di solito fa alla fine dell'espirazione o in cima all'inspirazione, ancora senza cambiare nulla."
+]
+},
+{
+"title": "Fase 2 — chiudere un morbido cerchio nasale (4 min)",
+"steps": [
+"Unisci inspirazione ed espirazione dal naso in un anello continuo senza arresti: un'inspirazione morbida che riempie sale fluida dalle costole inferiori al petto alto sotto il palmo superiore.",
+"In cima all'inspirazione non trattenere l'aria nemmeno per una frazione di secondo: spegni di colpo lo sforzo dell'inspirazione, lasciando che il petto ricada da solo, come una molla rilasciata.",
+"In fondo alla discesa naturale non spremere l'aria rimasta con la pancia e non aspettare una pausa: cogli subito con dolcezza la successiva inspirazione nasale."
+]
+},
+{
+"title": "Fase 3 — trovare e togliere i freni sull'espirazione (9 min)",
+"steps": [
+"Mantieni un ritmo nasale quieto e misurato (senza tirare su col naso né far rientrare di scatto le ali del naso) e dirigi tutta l'attenzione alla qualità dell'espirazione passiva.",
+"Passa in rassegna i punti tipici di frenata nascosta: le corde vocali trattengono il flusso in gola? Le costole alte si fermano «a gradini»? Si tendono il plesso solare o la mandibola?",
+"Ogni volta che trovi un'espirazione a gradini o trattenuta, al ciclo successivo lascia andare ancora più pienamente il peso dello sterno sotto il palmo, come un quieto sospiro di sollievo, ma rigorosamente dal naso.",
+"Se compare un lieve formicolio alle dita o un'onda di calore nel petto, prendili come uno sfondo calmo; se il formicolio cresce, rendi l'inspirazione un po' più sottile e lenta senza spezzare il cerchio connesso."
+]
+},
+{
+"title": "Fase 4 — passare al respiro naturale e quieto e uscita (4 min)",
+"steps": [
+"Abbassa entrambe le braccia lungo il corpo, palmi in su, e lascia andare gradualmente la chiusura voluta del cerchio, restituendo al respiro le sue pause naturali.",
+"Osserva quanto è diventato libero, morbido e quasi senza peso il respiro normale una volta tolta la presa di petto e gola.",
+"Senti il contatto saldo di tutta la parte posteriore del corpo con il pavimento, muovi dolcemente le dita, apri gli occhi e alzati lentamente a sedere girandoti sul fianco destro o sinistro."
+]
+}
+]
 },
 "vzglyad-sverhu": {
 "title": "Sguardo dall'alto",
-"summary": "Quando una cosa piccola ti prende alla gola, cresce fino a riempire tutto. Ti innalzi con l'immaginazione finché non ritrova la sua vera misura."
+"summary": "Quando una cosa piccola ti prende alla gola, cresce fino a riempire tutto. Ti innalzi con l'immaginazione finché non ritrova la sua vera misura.",
+"phases": [
+{
+"title": "Fase 1. Nomina la cosa piccola (2 min)",
+"steps": [
+"Nomina in una frase ciò che ti riempie: «questo litigio», «questa paura». Senti come tiene il corpo: tensione, un nodo, calore. Non lottare, nota solo la sua grandezza: ora è tutto."
+]
+},
+{
+"title": "Fase 2. Allarga gradualmente (6 min)",
+"steps": [
+"Non correre subito a tutta la Terra. Prima lascia che lo sguardo salga da questa cosa alla stanza. Poi alla finestra, al cielo, alla città fuori. A ogni passo sentiti come un punto in questo spazio più grande. La cosa non sparisce: diventa semplicemente proporzionata, più piccola rispetto alla cornice in cui ora la vedi."
+]
+},
+{
+"title": "Fase 3. La cornice ampia (5 min)",
+"steps": [
+"Resta nella vista allargata per qualche respiro. Tutte queste faccende umane, anche le tue, sono brevi, piccole e numerose. Non è il verdetto «nulla conta», solo un fatto di scala. Lascia che il corpo lo registri: spesso il respiro diventa da solo un respiro più profondo, le spalle scendono, la mandibola si scioglie. Non inseguire l'immagine: se arriva da sola, lasciala, ma non aggrapparti. Lo spostamento non è un'immagine, è un allentare la presa."
+]
+},
+{
+"title": "Fase 4. Ritorno (4 min)",
+"steps": [
+"Questa è la parte principale, non una ritirata. Torna al tuo piccolo angolo: questo corpo, questo momento, questa unica cosa che è davvero in tuo potere. Qui si posa il valore: vedi la cosa nella sua vera grandezza e vedi un passo concreto che è tuo. Dillo: «ecco cosa posso davvero fare»."
+]
+},
+{
+"title": "Fase 5. Fallo o portalo con te (3 min)",
+"steps": [
+"O fai ora questa piccola cosa, o porta la calma chiarita nell'ora successiva. La pratica non finisce con una vista, ma con un ritorno all'azione."
+]
+}
+]
 },
 "yasnost-na-poroge-sna": {
 "title": "Chiarezza sulla soglia del sonno",
-"summary": "A letto, luce spenta, lasci andare tutto il peso dei muscoli e osservi con morbida chiarezza la veglia che diventa sonno."
+"summary": "A letto, luce spenta, lasci andare tutto il peso dei muscoli e osservi con morbida chiarezza la veglia che diventa sonno.",
+"phases": [
+{
+"title": "Fase 1 — lasciare che il materasso prenda il peso del corpo (5 min)",
+"steps": [
+"Chiudi gli occhi, fai due inspirazioni morbide e poco profonde dal naso con una lunga espirazione libera, e lascia che il materasso prenda del tutto il peso di testa, scapole, bacino e gambe.",
+"Passa l'attenzione dall'alto in basso senza sforzo: allenta la radice dei denti e la lingua, distendi la pelle intorno agli occhi e tra le sopracciglia, abbassa le spalle, lascia la parete anteriore della pancia.",
+"Lascia il respiro del tutto autonomo: non allungarlo né contarlo; il corpo comincia a respirare quieto e uniforme come chi già dorme."
+]
+},
+{
+"title": "Fase 2 — un'ancora sottile di presenza quieta (5 min)",
+"steps": [
+"Posa una sensazione di presenza molto leggera, appena percettibile, nel calore morbido al centro del petto o nel movimento calmo dell'aria alla base della gola: lo sforzo non più del dieci per cento di una pratica d'attenzione diurna.",
+"Nota come i pensieri del giorno continuano ad arrivare per inerzia come frasi e piani collegati; non discutere con loro né pensarli fino in fondo, torna solo al calore quieto nel petto.",
+"Se sorprendi gli occhi sotto le palpebre chiuse a «guardare» tesi in avanti, lascia che i bulbi oculari affondino dolcemente nelle orbite, come se lo sguardo fosse ricaduto verso la nuca."
+]
+},
+{
+"title": "Fase 3 — osservare le parole sciogliersi in immagini pre-sonno (7 min)",
+"steps": [
+"Resta immobile e nota la svolta tipica al bordo del sonno: le frasi diventano frammentarie e illogiche, e sullo sfondo scuro delle palpebre chiuse affiorano da sole macchie di colore, linee, volti fugaci, paesaggi o brevi frammenti sonori.",
+"Guarda queste immagini pre-sonno con morbida indifferenza, come riflessi sull'acqua: non scrutare i dettagli e non dire mentalmente «ecco un'immagine!», o il commento verbale ti riporterà subito alla piena veglia.",
+"Se un muscolo della gamba sussulta o compare una sensazione fugace di caduta o dondolio, prendila come un normale segno fisiologico del sistema nervoso che entra nel sonno e resta calmo."
+]
+},
+{
+"title": "Fase 4 — scivolare liberamente nel sonno naturale (3 min)",
+"steps": [
+"Lascia andare anche l'ancora corporea sottile nel petto o nella gola, lasciando solo un accordo aperto e silenzioso con il sonno.",
+"Lascia che le immagini pre-sonno si addensino o cedano il posto a un silenzio buio completo, senza il minimo tentativo di mantenere il controllo.",
+"Addormentati liberamente in un normale sonno notturno profondo fino al mattino."
+]
+}
+]
 },
 "pamyat-o-smerti": {
 "title": "Mattino con il ricordo della finitudine",
-"summary": "Una breve pratica del mattino: prima che la giornata ti porti via, ti fermi e lasci che il corpo senta che il tempo è limitato."
+"summary": "Una breve pratica del mattino: prima che la giornata ti porti via, ti fermi e lasci che il corpo senta che il tempo è limitato.",
+"phases": [
+{
+"title": "Fase 1. Entrare nel corpo (2–3 minuti)",
+"steps": [
+"Siediti. Senti come la sedia o il letto reggono il tuo peso, come i piedi premono sul pavimento. Due o tre respiri lenti, senza cambiare nulla. Nota: sei già sveglio, ora sei qui."
+]
+},
+{
+"title": "Fase 2. L'ancora «ora sono vivo» (3–4 minuti)",
+"steps": [
+"Metti il palmo sul petto, dove senti il cuore. Non premere, tienilo solo lì. Senti i battiti sotto il palmo. Conta dieci battiti, poi altri dieci, senza fretta. A ogni battito annota tra te: «vivo». Senti il petto alzarsi e abbassarsi con inspirazione ed espirazione. Questa è la tua ancora: non un pensiero, ma il fatto stesso; proprio ora sei vivo, e lo si può sentire."
+]
+},
+{
+"title": "Fase 3. La morte come fatto (6–8 minuti)",
+"steps": [
+"Con il palmo lì o abbassandolo, come preferisci, lascia entrare una cosa semplice: questi battiti un giorno finiranno. Questo respiro ha il suo numero, e ci sarà un ultimo. Non evocare la paura e non scacciarla. Guarda le tue mani: la pelle, le linee, il calore. Questo corpo è temporaneo. Lascia che il fatto si posi nel corpo: «un giorno non sarò qui, con la stessa certezza con cui ora sono qui». Se sorgono una stretta al petto, un nodo in gola, calore o lacrime, resta con loro; passeranno. Se sorge la paura, non è la meta né un errore; notala e torna al respiro. Non inventare immagini di funerali e non sprofondare in storie cupe: ti serve il fatto in sé, non un film su di esso."
+]
+},
+{
+"title": "Fase 4. Ritorno e scelta (5–6 minuti)",
+"steps": [
+"Torna lentamente. Apri gli occhi se erano chiusi. Guarda la stanza, trova tre cose concrete. Chiediti piano: «se oggi fosse l'ultimo giorno normale, cosa non voglio rimandare? Cosa faccio solo per abitudine? A chi o a cosa voglio dare la mia attenzione?». Non fare una lista: lascia affiorare una o due cose. Scegli una piccola cosa che farai oggi e dilla a te stesso come una promessa. Un respiro lento, ed entra nella giornata."
+]
+}
+]
 },
 "kto-sejchas-smotrit": {
 "title": "Chi sta guardando: esaminare l'osservatore",
-"summary": "Sembra ovvio che dietro gli occhi sieda un piccolo «padrone» separato. Qui lo cerchi con attenzione."
+"summary": "Sembra ovvio che dietro gli occhi sieda un piccolo «padrone» separato. Qui lo cerchi con attenzione.",
+"phases": [
+{
+"title": "Fase 1 — sistemarsi e un'ancora viva (3 min)",
+"steps": [
+"Fai tre espirazioni lunghe e calme, sentendo il peso del bacino sull'appoggio e i piedi saldi a terra.",
+"Senti la temperatura viva del corpo: palmi caldi sulle cosce, il movimento delle costole, l'aria alle narici.",
+"Nota una semplice sensazione di fondo: «proprio ora sono seduto in questa stanza e noto con chiarezza ciò che accade»."
+]
+},
+{
+"title": "Fase 2 — verificare il corpo e il tono delle sensazioni (4 min)",
+"steps": [
+"Dirigi l'attenzione alla mano, poi a petto, viso e respiro, ponendo una domanda di verifica quieta: «questa parte del corpo è colui che guarda, o è ciò che l'attenzione sta vedendo ora?».",
+"Nota il fatto evidente: una mano, una spalla tesa o un'inspirazione si osservano esattamente come un suono fuori dalla finestra; quando una sensazione cambia, il notare in sé non va da nessuna parte.",
+"Sposta l'attenzione al tono di fondo «piacevole / spiacevole / neutro» e verificalo allo stesso modo: è un colore del momento che va e viene, non un padrone a sé dentro."
+]
+},
+{
+"title": "Fase 3 — verificare pensieri, giudizi e impulsi della volontà (4 min)",
+"steps": [
+"Aspetta il prossimo pensiero, commento interiore o immagine e guardalo come una didascalia su uno schermo.",
+"Verifica proprio ora: il pensiero conosce se stesso, o compare nel campo dell'attenzione, suona un paio di secondi e si dissolve senza traccia?",
+"Nota l'impulso sottile a controllare («ora provo a capire», «devo concentrarmi»): vedi che anche questa spinta sorge da sola ed è altrettanto visibile da fuori."
+]
+},
+{
+"title": "Fase 4 — volgere l'attenzione verso l'osservatore stesso (6 min)",
+"steps": [
+"Ora smetti di passare in rassegna gli strati e gira il raggio dell'attenzione di 180 gradi, indietro verso dove partiva lo sguardo: «chi sta vedendo tutto questo ora? Dov'è colui che guarda?».",
+"Non rispondere a parole e non costruire un'immagine di una testa da dentro; guarda solo nel punto stesso di presenza, come un occhio che cerca di vedersi senza specchio.",
+"Quando la mente si ferma per un secondo, non trovando lì nessun oggetto solido né confine, non allarmarti e non riempire nulla: resta con calma in questa trasparenza chiara e aperta in cui i suoni della stanza continuano a risuonare e il respiro continua a scorrere.",
+"Se affiora di nuovo il pensiero «ah, ho capito!», nota dolcemente a chi è arrivato questo pensiero, e lascia di nuovo l'appoggio sull'etichetta."
+]
+},
+{
+"title": "Fase 5 — tornare al calore vivo e al contatto con il corpo (5 min)",
+"steps": [
+"Porta lo sguardo su oggetti reali della stanza: nota il colore delle pareti, la luce, i bordi netti del tavolo o della finestra.",
+"Chiudi e apri leggermente le dita, premi i piedi sul pavimento, senti il polso e il calore vivo in palmi e petto.",
+"Unisci entrambi i poli senza separarli: non c'è un «piccolo controllore» chiuso nel cranio, eppure eccolo qui, un corpo pienamente vivo, caldo e stabile, qui e ora."
+]
+}
+]
 },
 "pustota-veschej": {
 "title": "Smontare una cosa fino al vuoto",
-"summary": "Prendi un oggetto comune, una tazza, una pietra, una moneta, e lo esplori con il corpo e l'attenzione finché non si scioglie in parti e relazioni."
+"summary": "Prendi un oggetto comune, una tazza, una pietra, una moneta, e lo esplori con il corpo e l'attenzione finché non si scioglie in parti e relazioni.",
+"phases": [
+{
+"title": "Incontrare l'oggetto (2–3 minuti)",
+"steps": [
+"Prendi un oggetto e guardalo soltanto. Non nominarlo. Sentilo con la mano: peso, temperatura, ruvidità o levigatezza. Nota come la mente gli appende subito un'etichetta: «questa è una tazza», «questa è mia». Nota solo quanto velocemente la cosa diventa solida, finita, «una cosa in sé»."
+]
+},
+{
+"title": "Smontarlo in parti (3 minuti)",
+"steps": [
+"Una tazza è un manico, un corpo, smalto, argilla. Dov'è qui la «tazza»? Nessuna parte da sola è la tazza. Tutte insieme senza nome: solo un insieme di parti. La «tazza» compare solo quando la mente riunisce le parti e mette l'etichetta. Il nome tiene insieme la cosa."
+]
+},
+{
+"title": "Smontarlo in cause (3–4 minuti)",
+"steps": [
+"Da dove viene questa cosa? Argilla dalla terra, le mani del vasaio, il fuoco della fornace, il denaro, il negozio, il tuo lavoro per guadagnare quel denaro. Continua ad andare indietro e indietro. In questa tazza ci sono terra, fuoco, mani altrui, il mercato, le tue ore di lavoro del mattino. Non c'è un solo momento in cui la «tazza» sia nata da sola, dal nulla."
+]
+},
+{
+"title": "Smontarlo nel tempo (3 minuti)",
+"steps": [
+"La tazza sta cambiando proprio ora: si raffredda nella mano, invecchia, si consuma senza che si veda. Quella di un minuto fa e questa non sono più la stessa. Un giorno si incrinerà e tornerà polvere. Non c'è in essa nulla di permanente a cui aggrapparsi."
+]
+},
+{
+"title": "Smontare i confini e il «mio» (5 minuti)",
+"steps": [
+"Dove finisce la tazza? L'aria la tocca, la luce cade su di essa, il calore del palmo vi passa dentro. Non c'è un bordo netto dove la «tazza» si ferma e comincia il «mondo». È intessuta in tutto insieme. Poi senti una leggera stretta nel petto o nelle dita: è «la mia tazza». Trovala con il corpo. Lascia andare dolcemente: la cosa non appartiene a «te» più di quanto appartenga a se stessa."
+]
+},
+{
+"title": "Restare nell'apertura e scendere nel corpo (4–5 minuti)",
+"steps": [
+"Guarda di nuovo la tazza. Non è andata da nessuna parte: è qui, ci puoi bere, è intera. Ma ora si vede come un intreccio di cause e condizioni, luminosa, senza un nucleo solido nascosto. Nota: non è il vuoto come un buco. È proprio l'apertura grazie alla quale la tazza può esistere, riempirsi, rompersi, servire. Il vuoto è la pienezza del possibile. Alla fine senti come la stessa apertura respira nel tuo corpo: anch'esso è fatto di parti, cause, cambiamenti, senza un bordo netto tra te e l'aria. Non smontarti: nota solo che lo stesso tessuto che tiene la tazza tiene anche te."
+]
+}
+]
 },
 "nastavlenie-starshego": {
 "title": "Una lettera dal te più grande",
-"summary": "Ti scrivi una lettera da chi stai diventando: un te più grande che ha già attraversato ciò che ti aspetta."
+"summary": "Ti scrivi una lettera da chi stai diventando: un te più grande che ha già attraversato ciò che ti aspetta.",
+"phases": [
+{
+"title": "Fase 1 — entrata e radicamento (2 min)",
+"steps": [
+"Per un minuto resta solo seduto. Senti i piedi sul pavimento, gli ischi sulla sedia, il respiro basso nella pancia. Non cambiare il respiro, notalo soltanto. Poi nomina la soglia in una frase, tra te o sussurrando: «sono davanti a…». Non spiegare, non giustificarti: nominala e basta."
+]
+},
+{
+"title": "Fase 2 — la posizione del più anziano (3 min)",
+"steps": [
+"Immaginati tra dieci o vent'anni: non ideale, ma reale, lo stesso corpo, la stessa storia, più gli anni vissuti. Non forzare un'immagine; basta una vaga sensazione che questa persona sia da qualche parte vicino, di fronte, accanto o proprio dietro i tuoi occhi. Permettiti di sentire che questo te più anziano ti guarda con cura, non con giudizio."
+]
+},
+{
+"title": "Fase 3 — la lettera (15 min)",
+"steps": [
+"Comincia con un appellativo diretto, quello che senti tuo: «caro mio», «figlio mio», «ascolta». Poi lascia scrivere il più anziano: a cosa tenerti, cosa lasciar andare, cosa non dimenticare. Guidare, non rimproverare. Scrivi a mano finché senti che la lettera è finita, o finché scade il tempo."
+]
+},
+{
+"title": "Fase 4 — leggere ad alta voce e chiudere (5 min)",
+"steps": [
+"Posa la penna, respira. Leggiti la lettera lentamente, con una voce insieme morbida e ferma. Lascia che ogni frase si posi: nel petto, nella gola, nei palmi. Resta con ciò che è arrivato e nota dove nel corpo una frase è atterrata: se c'è stato sollievo, un nodo in gola, calore, la schiena che si raddrizza. Chiudi: ringraziati con una parola o un cenno, un'espirazione. Metti via la lettera o tienila, come preferisci."
+]
+}
+]
 },
 "nepreryvnoe-svyaznoe-dyhanie": {
 "title": "Respiro connesso continuo (ciclo lungo)",
-"summary": "Sdraiato sulla schiena su un tappetino piano, nella fase principale mantieni un'onda continua di respiro connesso."
+"summary": "Sdraiato sulla schiena su un tappetino piano, nella fase principale mantieni un'onda continua di respiro connesso.",
+"phases": [
+{
+"title": "Fase 1 — sdraiato con appoggio e accordarsi sulla soglia (3 min)",
+"steps": [
+"Senti tutta l'area in cui nuca, scapole, sacro e talloni toccano il tappetino, lasciando che il peso del corpo si posi del tutto.",
+"Fai quattro o cinque respiri normali e calmi con un'espirazione morbida allungata, controllando e lasciando andare mandibola, spalle e pancia.",
+"Annota senza giudicare il tuo livello iniziale di tensione muscolare e di rumore mentale."
+]
+},
+{
+"title": "Fase 2 — entrare in un'onda continua senza pause (5 min)",
+"steps": [
+"Comincia a respirare in modo connesso, senza pause in alto e in basso: l'inspirazione che riempie si arrotonda subito in un'espirazione libera, e la fine dell'espirazione scorre senza attesa in una nuova inspirazione.",
+"Respira dal naso o con la bocca morbidamente socchiusa (se il flusso nasale non basta per un'onda uniforme), rendendo l'inspirazione un po' più piena del solito, dalla pancia alle costole inferiori e medie.",
+"Lascia uscire l'espirazione solo per l'elasticità naturale del petto: non spingere fuori l'aria con gli addominali e non stringere la gola."
+]
+},
+{
+"title": "Fase 3 — un ciclo uniforme e lungo in un intervallo moderato (11 min)",
+"steps": [
+"Mantieni il ritmo continuo che hai trovato come il giro uniforme di una ruota: senza strappi, senza pause e senza accelerazioni artificiali.",
+"Osserva con calma le sensazioni corporee che sorgono: un'onda di calore, una lieve vibrazione o formicolio intorno alle labbra e nelle mani, un desiderio spontaneo di sospirare più a fondo o aprire le spalle.",
+"Regola l'intensità secondo il riscontro del corpo: se mani o viso cominciano a contrarsi in modo evidente o la testa diventa troppo leggera, riduci subito la profondità dell'inspirazione di un terzo e rallenta il ritmo, mantenendo il cerchio senza interruzioni.",
+"Se sorgono emozione, tremore o stanchezza, non soffocarli né gonfiarli con storie mentali: continua solo a lasciare andare in modo uniforme ogni espirazione nel peso della schiena sul pavimento."
+]
+},
+{
+"title": "Fase 4 — rallentare fluido e uniformare lo scambio gassoso (3 min)",
+"steps": [
+"Gradualmente, in 8–10 cicli, riduci profondità e velocità dell'inspirazione, riportando il respiro del tutto a un flusso nasale quieto.",
+"Lascia che le pause naturali dopo l'espirazione tornino da sole: per qualche secondo il corpo può respirare molto poco e di rado, ristabilendo il suo equilibrio abituale di anidride carbonica.",
+"Copriti con una coperta se un brivido attraversa il corpo, e lascia del tutto il controllo del respiro."
+]
+},
+{
+"title": "Fase 5 — riposo immobile e integrazione corporea (3 min)",
+"steps": [
+"Resta sdraiato tranquillo a occhi chiusi, ascoltando la quiete nel corpo, la morbidezza nel petto e il peso posato degli arti.",
+"Muovi lentamente le dita di mani e piedi, stirati dolcemente, apri gli occhi e girati su un fianco.",
+"Resta sul fianco ancora qualche respiro e solo allora mettiti seduto lentamente, senza saltare in piedi."
+]
+}
+]
 },
 "peshij-vyhod-bez-svyazi": {
 "title": "Un'uscita a piedi senza connessione",
-"summary": "Di giorno parti per un percorso naturale scelto e chiaro di 10–15 km, senza le notifiche del telefono."
+"summary": "Di giorno parti per un percorso naturale scelto e chiaro di 10–15 km, senza le notifiche del telefono.",
+"phases": [
+{
+"title": "Fase 1 — partenza del percorso: controllare l'attrezzatura e fissare l'intenzione per la distanza (5 min)",
+"steps": [
+"Mettiti all'inizio del sentiero, controlla acqua e mappa, manda a una persona cara un breve messaggio che stai partendo e subito dopo metti il telefono in modalità aereo e riponilo in una tasca interna dello zaino.",
+"Resta fermo in silenzio due minuti: senti il peso dello zaino sulle spalle, le piante sul terreno, la temperatura del vento sul viso e l'ampiezza dello spazio visibile davanti.",
+"Fissa una regola semplice e chiara per tutti i 10–15 chilometri: niente foto, niente registrazioni, niente discussioni immaginarie nella testa, e ogni volta che scivoli nei pensieri torna dolcemente al ritmo dei passi, al respiro e alla vista ampia del sentiero; chiudi la fase iniziale del timer e parti con un passo calmo e uniforme."
+]
+},
+{
+"title": "Fase 2 — una sosta quieta a metà strada (15 min)",
+"steps": [
+"Percorsa metà della distanza prevista (dopo circa un'ora e mezza o due di cammino costante), scegli un posto asciutto e sicuro con vista aperta (un tronco, una panchina, una roccia o un poggio lontano dai passanti), togli lo zaino, bevi acqua, mangia qualcosa con calma senza leggere né controllare notifiche, e avvia la seconda fase del timer.",
+"Siediti comodo, con appoggio o libero, e per quindici minuti guarda solo il paesaggio vivo con uno sguardo ampio e panoramico: nota il movimento di foglie, nuvole, acqua, i richiami degli uccelli e il silenzio tra i suoni.",
+"Nota il contrasto tipico dopo diversi chilometri di cammino: le gambe ronzano piacevolmente di calore vivo, e la fretta cittadina abituale nel petto e nella testa si è posata in modo evidente; non scrivere conclusioni brillanti: sii solo parte del luogo aperto per un po', poi rimetti il telefono in modalità aereo e parti per la seconda metà del percorso."
+]
+},
+{
+"title": "Fase 3 — fissare il tuo stato alla fine del percorso (5 min)",
+"steps": [
+"Arrivato al punto finale, non riattivare la rete mobile nel primo secondo ancora in movimento: fermati in un posto tranquillo, bevi acqua e avvia la fase finale di cinque minuti del timer.",
+"Passa con calma l'attenzione per tutto il corpo, dai piedi e cosce caldi alle spalle, al viso e agli occhi, memorizzando l'impronta corporea del lungo silenzio, l'ampiezza dello sguardo e la velocità del parlato interiore prima che i messaggi tornino a inondarlo.",
+"Fai tre respiri uniformi e profondi, scrivi due o tre brevi righe d'osservazione nelle note, poi togli la modalità aereo e manda a una persona cara un messaggio che il percorso è finito bene."
+]
+}
+]
 },
 "slovo-na-dyhanii": {
 "title": "Una parola sul respiro",
-"summary": "Una parola di due sillabe e il respiro: una sillaba sull'inspirazione, l'altra sull'espirazione, nient'altro."
+"summary": "Una parola di due sillabe e il respiro: una sillaba sull'inspirazione, l'altra sull'espirazione, nient'altro.",
+"phases": [
+{
+"title": "La parola e il respiro separati (7 min)",
+"steps": [
+"Lascia il respiro com'è. Non allungarlo, non approfondirlo, non uniformarlo. Notalo soltanto: l'aria entra, l'aria esce, petto o pancia salgono e scendono un poco.",
+"Inspirando di' tra te «bud». Espirando, «dho». La parola viaggia sul respiro: né davanti né dietro. Inspirazione, «bud». Espirazione, «dho».",
+"La parola è quieta, come un sussurro dentro. Non serve pronunciarla con labbra o gola. È solo un suono interiore morbido che accompagna il respiro.",
+"In questa fase la mente vaga più spesso. Quando noti che se n'è andata (in un ricordo, un piano, un giudizio), non è un fallimento. È proprio il lavoro della pratica. Torna: «bud», inspirazione; «dho», espirazione. Senza rimprovero, torna e basta."
+]
+},
+{
+"title": "La parola e il respiro si fondono (10 min)",
+"steps": [
+"Continua a tenere la parola sul respiro. Poco a poco parola e respiro cominciano a muoversi insieme, come un'onda: la parola è la schiuma sull'onda del respiro.",
+"La parola diventa più quieta da sola, e il respiro più chiaro, più vivo. Non sei tu a far tacere la parola: si quieta da sola.",
+"La mente vaga ancora, ma te ne accorgi prima, e tornare diventa più morbido.",
+"Il corpo si posa, il respiro si uniforma senza il tuo controllo."
+]
+},
+{
+"title": "Lasciare la parola (8 min)",
+"steps": [
+"A volte la parola cade da sola: resta solo respirare, solo stare seduti, solo sapere. È normale: resta con il respiro.",
+"Sotto tutto questo c'è un sapere: ciò che sa «respiro», sa «il corpo è seduto», sa «è appena passato un pensiero». Non crei tu questo sapere: è già qui. Notalo.",
+"Se la mente vaga di nuovo, riprendi «bud-dho». La parola si può sempre riportare, e non è un passo indietro.",
+"Quando suona il timer, ferma la parola, fai qualche respiro pieno, apri lentamente gli occhi, muovi le dita di mani e piedi."
+]
+}
+]
 },
 "sozercanie-tela-i-brennosti": {
 "title": "Il corpo così com'è: contemplare l'impermanenza",
-"summary": "Guardi il corpo direttamente, com'è e non come sei abituato a immaginarlo, e vedi il suo continuo cambiare."
+"summary": "Guardi il corpo direttamente, com'è e non come sei abituato a immaginarlo, e vedi il suo continuo cambiare.",
+"phases": [
+{
+"title": "Fase 1 — ancora (3 min)",
+"steps": [
+"Qualche minuto di respiro. Senti tutto il corpo insieme: peso, calore, contatto con l'appoggio."
+]
+},
+{
+"title": "Fase 2 — quattro qualità del corpo (6 min)",
+"steps": [
+"Percorri le quattro qualità, sentendo ciascuna nel corpo vivo, non nell'immaginazione. Solido: premi la lingua contro i denti, senti la loro densità; senti le ossa delle mani, il cranio, gli ischi sulla sedia. Liquido: la saliva in bocca, l'umidità degli occhi, il sudore, il calore liquido del sangue. Caldo: il calore nel petto, nei palmi, il calore della digestione nella pancia. Movimento: il respiro, il polso, i movimenti appena percettibili dentro. Guardalo in modo neutro, come parti, non come «me». Se affiora l'immagine di un macellaio che divide una carcassa in parti, usala: la stessa neutralità, senza disgusto."
+]
+},
+{
+"title": "Fase 3 — il fatto dell'impermanenza (3 min)",
+"steps": [
+"Tieni davanti a te un pensiero semplice: questo corpo è fatto dello stesso materiale di tutto ciò che cresce e si decompone. Invecchierà, si guasterà, morirà e si decomporrà. Non spaventarti: lascia solo che il fatto si veda."
+]
+},
+{
+"title": "Fase 4 — l'immagine della decomposizione (5 min)",
+"steps": [
+"Evoca un'immagine concreta di un corpo morto in una fase precoce di decomposizione, cominciando dalla più mite (un corpo morto da poco, ancora intero ma immobile). Confrontalo con te: «questo corpo è della stessa natura, diventerà così, non è andato oltre questo». Percorri le fasi solo fin dove oggi è sopportabile. L'ordine, crescente: (1) appena morto, intero; (2) gonfio; (3) scolorito; (4) in decomposizione; (5) in parte mangiato / sparso; (6) uno scheletro con resti di carne; (7) ossa nude; (8) ossa sparse; (9) polvere. Comincia con una o due fasi; non andare a quelle intense finché le prime non sono diventate stabili in molte sessioni."
+]
+},
+{
+"title": "Fase 5 — ritornello (4 min)",
+"steps": [
+"A ogni fase, piano dentro di te: «questo corpo è di questa natura, diventerà questo, non è andato oltre questo». Poi senti il tuo corpo vivo accanto all'immagine: respiro, polso, calore. Tieni entrambi: il corpo vivo e il suo destino, senza preferenza."
+]
+},
+{
+"title": "Fase 6 — ritorno (4 min)",
+"steps": [
+"Metti da parte l'immagine. Torna al corpo vivo, al respiro, al contatto con il pavimento o la sedia. Lascia che calore e vitalità riempiano l'attenzione. Nota il fatto semplice: sei vivo, qui, ora. Riposa qui un minuto o due."
+]
+}
+]
 },
 "svecha-i-vnutrennij-otpechatok": {
 "title": "Fiamma di candela e impronta di luce interiore",
-"summary": "In una stanza in penombra e quieta metti una candela accesa all'altezza degli occhi, la guardi, poi ne tieni l'impronta interiore a occhi chiusi."
+"summary": "In una stanza in penombra e quieta metti una candela accesa all'altezza degli occhi, la guardi, poi ne tieni l'impronta interiore a occhi chiusi.",
+"phases": [
+{
+"title": "Fase 1 — impostare postura e sguardo in una stanza in penombra e senza correnti (3 min)",
+"steps": [
+"Accendi la candela, siediti con la schiena dritta e le spalle basse, verifica che il collo non sia inclinato né in su né in giù, e chiudi gli occhi per un minuto, lasciando andare la fretta della giornata.",
+"Fai qualche movimento morbido con gli occhi chiusi a sinistra, a destra e in cerchio, poi sbatti liberamente le palpebre, inumidendo la superficie degli occhi.",
+"Abbassa uno sguardo morbido e sfocato alla base del candeliere, verifica che la fiamma sia ferma e sistemati in un respiro nasale calmo."
+]
+},
+{
+"title": "Fase 2 — primo ciclo: uno sguardo calmo alla fiamma e la prima immagine residua (6 min)",
+"steps": [
+"Per circa due minuti e mezzo guarda con calma la parte centrale, più uniforme e luminosa della fiamma, appena sopra la punta dello stoppino: non spalancare gli occhi, non aggrottare la fronte, e lascia che le palpebre si chiudano morbide ogni tanto se gli occhi si seccano, ma non spostare lo sguardo di lato.",
+"Nota come i bordi della stanza si scuriscono un poco e si calmano, mentre la linea dello sguardo si ferma sulla calda lingua di fuoco.",
+"Abbassa fluide le palpebre senza stringerle per i restanti tre minuti e mezzo del ciclo: trova nel buio davanti agli occhi l'impronta luminosa della fiamma e tienila semplicemente al centro dell'attenzione.",
+"Se l'impronta comincia a scivolare in su, in giù o di lato, non inseguirla tendendo i muscoli degli occhi: riporta dolcemente l'attenzione al centro, osservando come la macchia dorata cambia tinta in porpora, blu o verdastra e si scioglie poco a poco."
+]
+},
+{
+"title": "Fase 3 — secondo ciclo: il cuore della fiamma e un'impronta più stabile (6 min)",
+"steps": [
+"Apri dolcemente le palpebre, lascia che gli occhi sbattano liberi un paio di volte e posa di nuovo uno sguardo calmo e senza sforzo sulla punta dello stoppino incandescente dentro la fiamma per due o tre minuti.",
+"Bada che mandibola, lingua e nuca restino del tutto rilassate: non guardi con lo sforzo muscolare della fronte, ma come se accogliessi semplicemente la luce negli occhi.",
+"Richiudi fluide le palpebre per tre o quattro minuti e osserva la seconda immagine residua: di solito diventa più netta nella forma, resta più a lungo al centro ed è circondata da un sottile bordo contrastato.",
+"Quando la luminosità della macchia comincia a spegnersi, tieni l'attenzione nel punto preciso dello spazio dove brillava poco fa, mantenendo il silenzio del parlato interiore."
+]
+},
+{
+"title": "Fase 4 — terzo ciclo: tenere sottilmente il punto di luce nel buio delle palpebre (6 min)",
+"steps": [
+"Apri gli occhi per un'ultima contemplazione esterna di due minuti (o un po' meno se gli occhi chiedono riposo prima): lo sguardo uniforme e quieto, il respiro quasi impercettibile.",
+"Abbassa le palpebre per quattro minuti e accompagna la terza impronta interiore dal primo lampo luminoso alla traccia più sottile che resta.",
+"Quando la traccia colorata si è dissolta del tutto nello sfondo scuro vellutato, non cercarla di nuovo: resta in questo silenzio interiore raccolto e chiaro fino al segnale per passare alla chiusura."
+]
+},
+{
+"title": "Fase 5 — posare i palmi caldi sulle palpebre e uscita morbida (4 min)",
+"steps": [
+"Senza aprire di colpo gli occhi a una luce forte, aprili solo per un secondo guardando in basso e spegni con calma la candela con uno spegnimoccolo o un soffio (non lasciare uno stoppino che fuma vicino al viso).",
+"Strofina con energia i palmi asciutti finché sono caldi e posali morbidi a coppa sugli occhi chiusi, in modo che la base delle mani poggi sugli zigomi, le dita si incrocino sulla fronte e non ci sia alcuna pressione sui bulbi oculari.",
+"Per due o tre minuti inspira ed espira con calma, lasciando che il calore dei palmi e il buio completo rilassino del tutto i muscoli degli occhi e il nervo ottico.",
+"Abbassa le mani, sbatti dolcemente le palpebre qualche volta nella penombra, porta lo sguardo ai contorni lontani della stanza e solo allora accendi una normale luce morbida."
+]
+}
+]
 },
 "nochnoe-bdenie": {
 "title": "Veglia notturna in silenzio",
-"summary": "Di notte, quando casa e città tacciono, ti alzi e resti in piedi al buio e in silenzio per 20–40 minuti."
+"summary": "Di notte, quando casa e città tacciono, ti alzi e resti in piedi al buio e in silenzio per 20–40 minuti.",
+"phases": [
+{
+"title": "Fase 1 — svegliarsi e alzarsi (2–3 minuti)",
+"steps": [
+"Ti sei svegliato con la sveglia. Non guardare il telefono, non accendere la luce. Siediti sul bordo del letto e senti: ecco il corpo che dormiva poco fa, pesante, caldo, che non vuole alzarsi. Nota questo «non vuole» come una sensazione, non come un ordine. Poi alzati del tutto, su entrambi i piedi. Metti calzini, una vestaglia se fa freddo. Stai in piedi, o siediti su una sedia con la schiena dritta, ma non sdraiarti e non appoggiarti allo schienale. Sei in piedi: questa è la veglia."
+]
+},
+{
+"title": "Fase 2 — restare svegli (almeno 20 minuti)",
+"steps": [
+"Non fare nulla di speciale: resta solo sveglio. Il corpo vorrà tornare a letto: senti questo come una spinta nel petto e pesantezza nelle palpebre. La mente comincerà a suggerire: «a che serve», «sdraiati», «ricorda ieri». Nulla di tutto questo è un ostacolo; è il soggetto stesso della pratica.",
+"Osserva la catena. Quattro fasi attraverso cui un impulso diventa azione:",
+"Sorge un pensiero o un impulso (sdraiarsi, mollare, addormentarsi in piedi).",
+"La volontà si inclina verso di esso: qualcosa dentro acconsente: «be', forse».",
+"La volontà è quasi pronta ad agire: il corpo si piega un poco verso il letto, una mano si allunga.",
+"L'azione è compiuta: sei di nuovo a letto.",
+"Il tuo compito è notare l'impulso alla prima o seconda fase, finché è ancora un pensiero e un'inclinazione, non un movimento. Non soffocarlo con la forza, ma vedere: «proprio ora ho voluto sdraiarmi, ed ecco come si sente nel corpo». Vederlo basta; non serve fare altro."
+]
+},
+{
+"title": "Fase 3 — chiudere e tornare a dormire (2–3 minuti)",
+"steps": [
+"Quando il tempo è finito, torna con calma a letto e sdraiati. Non ripassare nella testa se «è riuscito o no». Dormi fino al mattino come al solito."
+]
+}
+]
 },
 "den-tishiny-i-posta": {
 "title": "Un giorno di silenzio e digiuno leggero",
-"summary": "Un giorno, dal risveglio al sonno, lo passi in silenzio e con cibo leggero: niente parole, messaggi né scorrimento."
+"summary": "Un giorno, dal risveglio al sonno, lo passi in silenzio e con cibo leggero: niente parole, messaggi né scorrimento.",
+"phases": [
+{
+"title": "Mattina: dal risveglio a mezzogiorno (entrata 3 min)",
+"steps": [
+"Ti sei svegliato: non dire una parola; non commentare nemmeno tra te («dai, mi alzo» è già parlare). Bevi lentamente il primo bicchiere d'acqua, senti il freddo sulla lingua e come scende. Nota la spinta a prendere il telefono, e non prenderlo. Passa la mattina come al solito, solo in silenzio: lavarti, il tè, faccende senza fretta. Ogni impulso a parlare o scrivere: una pausa, e attenzione a dove vive questo impulso nel corpo (una stretta in gola, una mano che già si allunga)."
+]
+},
+{
+"title": "Giorno: da mezzogiorno a sera (nucleo di silenzio, 20 min)",
+"steps": [
+"A metà giornata, un pasto. Mangia senza telefono, senza libro, senza suoni: solo tu e il cibo. Mastica ogni boccone, nota il sapore: durante un digiuno leggero un semplice porridge sembra sorprendentemente vivo. Dopo mangiato, nulla fino a sera, niente spuntini automatici.",
+"I venti minuti formali (il nucleo della giornata). Siediti venti minuti: schiena dritta, occhi chiusi o socchiusi, attenzione al respiro. Arriveranno pensieri e impulsi a parlare: notali e torna al respiro. È la stessa abilità che alleni da mesi, solo che oggi intorno c'è più silenzio.",
+"Una passeggiata. Cammina lentamente, senza cuffie. Ascolta ciò che risuona davvero: passi, vento, uccelli, respiro. Un impulso a parlare, scrivere o controllare il telefono: una pausa; guardalo come un'onda, lascialo passare."
+]
+},
+{
+"title": "Sera: dalla sera al sonno (scrittura e uscita, 5 min)",
+"steps": [
+"Un pasto leggero: frutta, pane, tè. Prima di dormire scrivi qualche riga sulla giornata (scrivere non è «parlare», è permesso): cosa ti ha sorpreso, quando è stato più difficile, quale suono ricordi. Addormentati come al solito: questa giornata non riguarda il togliersi il sonno.",
+"Per tutta la giornata ricorda la cosa principale: se ti senti male, mangia, bevi, parla. Non è un cedimento, è normale."
+]
+}
+]
 },
 "predelnoe-zatihanie-vospriyatiya": {
 "title": "Quiete estrema della percezione (appoggi sottili)",
-"summary": "Quando l'attenzione sa già riposare a lungo in un raccoglimento quieto, passi ad appoggi sempre più sottili."
+"summary": "Quando l'attenzione sa già riposare a lungo in un raccoglimento quieto, passi ad appoggi sempre più sottili.",
+"phases": [
+{
+"title": "Fase 1 — equanimità stabile e l'intenzione per l'ora d'uscita (4 min)",
+"steps": [
+"Chiudi gli occhi, lascia che il peso del corpo vada nell'appoggio e raccogli l'attenzione sul respiro calmo, senza controllarne la profondità.",
+"Lascia che la conversazione interiore si posi in una compostezza quieta e uniforme, dove inspirazione ed espirazione vanno quasi senza peso e il corpo si sente come un unico contorno stabile.",
+"Confermati ancora una volta piano l'intenzione: al segnale sonoro l'uscita sarà fluida, attenta e chiara."
+]
+},
+{
+"title": "Fase 2 — il primo appoggio sottile: spazio aperto senza confini (6 min)",
+"steps": [
+"Nota che sentire i contorni della pelle e le pareti della stanza richiede uno sforzo sottile di separare «dentro e fuori».",
+"Lascia dolcemente l'attenzione ai confini del corpo e spostala sul volume aperto dello spazio stesso, calmo, trasparente e che non incontra bordi in nessuna direzione.",
+"Se affiora un'immagine visiva dello spazio cosmico o di una sala buia, lascia andare anche l'immagine: resta con la semplice ampiezza senza confini."
+]
+},
+{
+"title": "Fase 3 — il secondo appoggio sottile: il campo stesso del sapere (6 min)",
+"steps": [
+"Nota il fatto semplice: lo spazio senza confini è conosciuto proprio ora ed è presente nel campo dell'attenzione.",
+"Lascia l'interesse per la «larghezza» dello spazio e sposta l'appoggio sul sapere trasparente stesso, sulla chiarezza quieta a cui questo spazio è aperto.",
+"Non pensare alla coscienza a parole; riposa solo nella presenza uniforme e incolore del sapere stesso."
+]
+},
+{
+"title": "Fase 4 — il terzo appoggio sottile: l'assenza di oggetti distinti (6 min)",
+"steps": [
+"Nota che persino appoggiarsi al «campo ampio del sapere» porta ancora una leggera pienezza e una tensione sottile del tenere.",
+"Sposta l'attenzione sull'assenza calma di cose, forme ed eventi separati: in questo campo nulla spicca, nulla va afferrato.",
+"Lascia che la mente riposi in questo silenzio senza peso del non occuparsi, dove non serve tenersi a nulla."
+]
+},
+{
+"title": "Fase 5 — la quarta soglia: il quietarsi più sottile del distinguere (4 min)",
+"steps": [
+"Lascia andare persino l'etichetta «assenza di oggetti»: non chiamare lo stato silenzio, vuoto o pratica.",
+"Lascia l'attenzione sulla soglia più quieta, dove il nominare attivo tace ma non c'è nemmeno un vuoto assonnato: una calma estremamente sottile, appena distinguibile, senza la minima spinta della volontà.",
+"Se sorge una pausa naturale di completa immobilità silenziosa, non verificarla con il pensiero «dove sono ora»: lascia che duri esattamente quanto dura da sola, fino al segnale."
+]
+},
+{
+"title": "Fase 6 — un ritorno fluido al respiro, al peso e alla stanza (4 min)",
+"steps": [
+"Al primo segnale morbido non aprire gli occhi di scatto e non saltare su: prima nota il ritorno della sensazione più semplice, «sono qui, il corpo respira».",
+"Senti il peso del bacino sul cuscino o sulla sedia, la solidità del pavimento sotto i piedi, il calore sotto la coperta e il movimento delle costole inspirando.",
+"Muovi lentamente le dita di mani e piedi, strofina i palmi, apri gli occhi verso il pavimento, lascia che lo sguardo si abitui alla luce e guarda con calma la stanza."
+]
+}
+]
 },
 "pyat-sloev-vnimaniya-lyozha": {
 "title": "Disidentificazione da sdraiati: cinque strati dell'esperienza",
-"summary": "Sdraiato in completa immobilità, guidi l'attenzione attraverso cinque strati successivi dell'esperienza."
+"summary": "Sdraiato in completa immobilità, guidi l'attenzione attraverso cinque strati successivi dell'esperienza.",
+"phases": [
+{
+"title": "Fase 1 — sdraiato immobile e il primo strato: la mappa del corpo (7 min)",
+"steps": [
+"Chiudi gli occhi, fai tre espirazioni piene e calme, lasciando che nuca, scapole, bacino e talloni diano tutto il loro peso al pavimento, e fissa l'intenzione calma di restare un osservatore sveglio fino al segnale d'uscita.",
+"Comincia un giro ordinato del lato destro del corpo senza un solo movimento muscolare: il pollice della mano destra, il secondo dito, il terzo, il quarto, il mignolo, il palmo, il polso, l'avambraccio, il gomito, la spalla, il fianco destro, la coscia, il ginocchio, lo stinco, il piede e le cinque dita del piede.",
+"Allo stesso modo sposta fluido il raggio dell'attenzione lungo il braccio sinistro, il fianco sinistro e la gamba sinistra, poi lungo la schiena dai talloni alla nuca, e lungo il davanti dal viso alla pancia.",
+"Abbraccia tutto il corpo fisico come un unico campo immobile di sensazioni sull'appoggio, e nota: la mappa del corpo si sente chiaramente, quindi ciò che la nota è più ampio dei singoli muscoli."
+]
+},
+{
+"title": "Fase 2 — il secondo strato: l'onda viva del respiro (5 min)",
+"steps": [
+"Sposta l'attenzione dalla pesantezza statica del corpo al movimento naturale del respiro, senza allungare né uniformare nulla.",
+"Segui l'onda continua d'aria dalla freschezza nelle narici al morbido salire e scendere della parte anteriore di pancia e petto.",
+"Conta i cicli del respiro all'indietro da ventisette a uno: inspirazione ed espirazione, ventisette; inspirazione ed espirazione, ventisei; se perdi il conto, ricomincia con calma da ventisette.",
+"Nota questo secondo strato come il ritmo spontaneo della vita in un corpo immobile: il respiro scorre da solo, e la presenza lo accompagna in modo uniforme."
+]
+},
+{
+"title": "Fase 3 — il terzo strato: coppie di sensazioni opposte (6 min)",
+"steps": [
+"Raccogli l'attenzione sulla qualità della pesantezza completa: senti tutto il corpo riempirsi di una densità di piombo e premere a fondo nel tappetino, resta in questa sensazione circa un minuto, poi lasciala andare del tutto.",
+"Evoca la qualità opposta di assenza di peso e leggerezza, come se busto, braccia e gambe fossero diventati d'aria e sfiorassero appena il tessuto della coperta; vivila e lasciala di nuovo andare nel neutro.",
+"Passa alla seconda coppia: ricorda una freschezza mattutina viva sulla pelle e nel respiro, tienila un minuto, lasciala, poi senti un calore morbido che si diffonde nel plesso solare, nei palmi e nei piedi, e poi lascia andare anche il calore.",
+"Nota lo spostamento principale del terzo strato: gli stati opposti cambiano nel corpo al tuo invito, mentre il campo dell'attenzione stesso non si irrigidisce né si appesantisce e resta uniforme."
+]
+},
+{
+"title": "Fase 4 — il quarto strato: lo schermo delle immagini spontanee (6 min)",
+"steps": [
+"Dirigi uno sguardo interiore calmo nello spazio buio davanti agli occhi chiusi, come guardando un ampio schermo notturno senza aspettarti alcuna immagine.",
+"Osserva tutto ciò che affiora da solo al bordo del riposo: macchie di luce, disegni geometrici, frammenti di ricordi del giorno, volti o paesaggi casuali.",
+"Non costruire una storia e non scacciare le immagini sgradevoli o strane: lascia che ogni fotogramma compaia dal buio e si dissolva da solo, come una nuvola nel finestrino di un treno.",
+"Nota la disidentificazione con il quarto strato: immagini e pensieri sono un film sullo schermo interiore, non lo spettatore."
+]
+},
+{
+"title": "Fase 5 — il quinto strato: il testimone sveglio e un ritorno fluido (6 min)",
+"steps": [
+"Lascia andare persino l'interesse per lo schermo dietro le palpebre e volgi l'attenzione alla chiarezza quieta stessa, che è stata sveglia per tutto questo tempo attraverso corpo, respiro, sensazioni e immagini.",
+"Resta tre minuti in questa presenza semplice e senza parole, senza alcun compito: non c'è nulla da evocare, tenere o verificare.",
+"Comincia un ritorno strato per strato in ordine inverso: senti di nuovo i suoni della stanza, avverti il movimento del respiro nella pancia, senti il peso reale di talloni, bacino e testa sul pavimento solido.",
+"Fai due respiri più profondi, muovi dolcemente le dita di mani e piedi, stira tutto il corpo, girati su un fianco e solo dopo mezzo minuto apri con calma gli occhi."
+]
+}
+]
 },
 "zhar-i-ochischenie": {
 "title": "Calore e purificazione: una seduta di calore",
-"summary": "Lasci volutamente che il corpo si scaldi a fondo, in un bagno caldo, una sauna o un bagno turco che già conosci."
+"summary": "Lasci volutamente che il corpo si scaldi a fondo, in un bagno caldo, una sauna o un bagno turco che già conosci.",
+"phases": [
+{
+"title": "Fase 1. Entrata e riscaldamento (10 min)",
+"steps": [
+"Entra nel calore e sistemati comodo. Respira dal naso, lascia che il respiro rallenti e si approfondisca da solo: il calore approfondisce il respiro da sé; non forzarlo.",
+"Lascia che il calore ti impregni per 5–10 minuti. Nota dove arriva per primo: spalle, nuca, zona lombare, retro delle cosce. Prima la pelle, poi un calore più profondo che si diffonde verso l'interno."
+]
+},
+{
+"title": "Fase 2. Movimento e allungamento dolce (10 min)",
+"steps": [
+"Quando ti senti caldo fino in fondo (la pelle calda, compare il sudore, morbidezza nei muscoli), comincia a muoverti e ad allungarti lentamente e con dolcezza nei punti che di solito trattengono tensione: rotazioni e inclinazioni della testa, cerchi con le spalle, un lento piegamento in avanti verso le dita dei piedi, torsioni morbide, rotazioni delle caviglie. Lo scopo non è un allungamento profondo, ma lasciare che il tessuto caldo si allunghi con facilità. Muoviti senza fretta, con un'espirazione lunga a ogni allungamento.",
+"Resta con un punto alla volta. Se un punto ti sembra particolarmente rigido, tienici sopra un'attenzione calda e morbida, respira, lascia che si ammorbidisca."
+]
+},
+{
+"title": "Fase 3. Raffreddarsi (8 min)",
+"steps": [
+"Quando senti che basta (o il tempo è finito, o compare un qualsiasi segnale per fermarti), esci lentamente. Raffreddati gradualmente: siediti avvolto in un asciugamano o passa in un ambiente più fresco. Non buttare un freddo brusco su un corpo riscaldato se non ci sei abituato."
+]
+},
+{
+"title": "Fase 4. Automassaggio e chiusura (7 min)",
+"steps": [
+"Sdraiato o seduto, ungi lentamente o massaggia braccia e gambe con passate lunghe verso il cuore. È lo stesso massaggio dopo il bagno della fonte, ora semplicemente un tocco gentile verso te stesso.",
+"Bevi acqua tiepida a piccoli sorsi. Resta sdraiato o seduto qualche minuto prima di alzarti."
+]
+}
+]
 },
 "chas-polnoj-temnoty": {
 "title": "Un'ora di buio e silenzio totali",
-"summary": "Passi esattamente sessanta minuti sveglio a occhi aperti in una stanza completamente buia e silenziosa."
+"summary": "Passi esattamente sessanta minuti sveglio a occhi aperti in una stanza completamente buia e silenziosa.",
+"phases": [
+{
+"title": "Fase 1 — entrare nel buio e adattamento sensoriale (10 min)",
+"steps": [
+"Siediti stabile, raddrizza la colonna, posa i palmi sulle cosce, spegni l'ultima fonte di luce e lascia gli occhi aperti con calma, lasciando che le palpebre sbattano in modo naturale e di rado.",
+"Per i primi minuti ascolta solo l'inerzia della giornata che si posa: nota il contatto di piedi o bacino con l'appoggio, la freschezza dell'aria nelle narici e lo spegnersi graduale delle macchie di luce residue della lampada appena spenta.",
+"Non cercare di distinguere nulla nel buio: lascia la tensione di messa a fuoco del cristallino, come se guardassi un cielo notturno senza fondo a una distanza media, infinita."
+]
+},
+{
+"title": "Fase 2 — osservare il rumore visivo della retina e le immagini della mente (30 min)",
+"steps": [
+"Tieni gli occhi aperti e rilassati; nota che il campo davanti a te non è nero assoluto ma pieno di uno sfondo scuro vivo (la «luce grigia propria» della retina): un fine increspamento, onde nebbiose o scintille minuscole.",
+"Nota come la corteccia visiva cerca per abitudine di indovinare in questo increspamento i contorni delle pareti, delle tue mani, ombre in movimento o immagini fugaci della memoria.",
+"Ogni volta che dal buio granuloso si forma un'immagine, riconosci con calma il meccanismo stesso del completare: non soffocare l'immagine e non seguirla con gli occhi, guarda attraverso di essa, e in pochi secondi si dissolverà da sola di nuovo nello sfondo scuro uniforme.",
+"Se gli occhi si sono chiusi senza volere o la testa comincia a ciondolare nel dormiveglia, solleva dolcemente la sommità del capo inspirando e riapri le palpebre senza sforzo nella fronte."
+]
+},
+{
+"title": "Fase 3 — riposo aperto senza appoggiarsi ai contorni (15 min)",
+"steps": [
+"Smetti di seguire persino il fine increspamento del campo visivo e allarga l'attenzione a tutto il volume di buio e silenzio insieme: davanti, ai lati e dietro di te.",
+"Nota una sensazione corporea insolita: senza pareti visibili il confine tra «dentro il corpo» e «fuori nella stanza» diventa morbido, e il commentatore verbale interiore resta senza combustibile e si quieta in modo evidente.",
+"Riposa in questa presenza semplice e sveglia, appoggiandoti, quando qualcosa non è chiaro, al calore vivo dei palmi e al quieto movimento del respiro nella pancia."
+]
+},
+{
+"title": "Fase 4 — un'uscita fluida verso una luce morbida (5 min)",
+"steps": [
+"Quando senti il segnale di fine della parte principale (o cinque minuti prima della fine dell'ora), prima chiudi dolcemente le palpebre, respira a fondo e strofina i palmi finché sono decisamente caldi.",
+"Posa le coppe calde dei palmi sugli occhi chiusi senza premere sui bulbi oculari, muovi le dita dei piedi, sciogli fluide spalle e collo, ritrovando una sensazione solida del corpo.",
+"Con i palmi lì o gli occhi chiusi, accendi la luce calda più fioca, lontana dal viso; solo dopo un minuto apri lentamente le palpebre nella penombra, lascia che le pupille si restringano con calma, e solo allora torna all'illuminazione normale."
+]
+}
+]
 }
 },
 "programs": {
