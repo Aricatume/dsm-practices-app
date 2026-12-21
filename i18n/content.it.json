@@ -1,0 +1,948 @@
+{
+"practices": {
+"fiziologicheskij-vzdoh": {
+"title": "Sospiro fisiologico",
+"summary": "Il modo più rapido per far scendere l'attivazione. Due inspirazioni di fila, senza espirare tra l'una e l'altra, aprono del tutto i polmoni, e una lunga espirazione lenta aziona il freno del sistema nervoso. Un ciclo dura meno di un minuto: puoi farlo proprio quando arriva lo stress."
+},
+"krest-razvyazki": {
+"title": "Separare sguardo e attenzione",
+"summary": "Una separazione graduale di due canali: il movimento degli occhi e il fascio dell'attenzione. Quando l'attenzione impara a muoversi indipendente dallo sguardo, il chiacchiericcio interiore si calma in fretta e la guida del focus diventa tranquilla e precisa."
+},
+"tryaska": {
+"title": "Scuotersi",
+"summary": "Scuotere con forza tutto il corpo scioglie la tensione muscolare e scrolla via l'attivazione accumulata, proprio come gli animali si scuotono tutti dopo uno spavento o una lotta."
+},
+"kategorii": {
+"title": "Categorie",
+"summary": "Cerchi intorno a te oggetti di categorie date, e il cervello passa dagli scenari e dal dialogo interiore a ciò che hai davvero davanti. Non è una meditazione a occhi chiusi: gli occhi sono aperti, ti guardi intorno e nomini cose precise con un dettaglio. Tre minuti di attenzione rivolta all'esterno."
+},
+"nazyvanie-emocij": {
+"title": "Dare un nome alle emozioni",
+"summary": "Quando dai un nome preciso a ciò che senti, cala l'attività dell'amigdala, la zona che fa scattare l'ansia e la risposta attacco-fuga. Un'emozione nominata smette di guidarti dall'ombra: finché non ha nome, agisce come uno sfondo che tira le decisioni e l'umore. Dalle un nome e diventa semplicemente un'esperienza accanto a cui puoi restare, senza fuggire né affondarci.\n\nNon è una tecnica per reprimere né un modo per «liberarsi» di un sentimento. Non cambi nulla dell'emozione: la nomini con precisione, e questo basta ad allentarne la presa."
+},
+"kvadratnoe-dyhanie": {
+"title": "Respirazione quadrata",
+"summary": "Respiri con un ritmo regolare «quattro, quattro, quattro, quattro»: quattro tempi inspirando, quattro trattenendo a pieno, quattro espirando, quattro trattenendo a vuoto. Contare tiene occupata la mente, e l'espirazione lenta e uniforme attiva il ramo calmante del sistema nervoso. Un gesto semplice fa due cose insieme: dà un'àncora alla mente e rallenta il respiro."
+},
+"panorama": {
+"title": "Panorama",
+"summary": "Tieni lo sguardo su un punto e intanto allarghi la percezione fino ai bordi del campo visivo. L'attenzione riempie tutto il campo, e il monologo interiore tace da sé."
+},
+"lokalizaciya-zvuka": {
+"title": "Localizzare un suono",
+"summary": "Tieni l'attenzione su una fonte sonora tenue. È il gemello uditivo della fissazione dello sguardo: come l'occhio impara a non saltare su tutto ciò che incontra, l'orecchio impara a non afferrare ogni suono ma a tenere quello scelto. Nessuno stato speciale: nota solo dove è andata l'attenzione e riportala."
+},
+"dyhanie-4-7-8": {
+"title": "Respirazione 4-7-8",
+"summary": "Una lunga espirazione con una pausa dopo l'inspirazione: un rilassamento profondo per il corpo. Un classico per staccare prima di dormire e alleviare l'ansia: inspira in 4 tempi, trattieni 7, espira 8. L'espirazione dura quasi il doppio dell'inspirazione, ed è questo che calma."
+},
+"skanirovanie-tela": {
+"title": "Body scan",
+"summary": "L'attenzione scende dalla sommità del capo ai piedi, zona per zona. In ogni zona noti soltanto ciò che si sente lì, senza giudicare e senza cercare di correggere. Radica, abbassa l'attivazione e insegna ad ascoltare il corpo com'è, non come lo pensi."
+},
+"gudenie": {
+"title": "Ronzio",
+"summary": "Sull'espirazione, a labbra chiuse, prolunghi un «mmm» basso. Il ronzio vibra nelle labbra, nella laringe e nel petto, e l'espirazione si allunga da sola a ogni ripetizione, senza sforzo, solo grazie alla vibrazione. Il respiro rallenta e il corpo si calma."
+},
+"holod": {
+"title": "Freddo",
+"summary": "L'acqua fredda sul viso o sui polsi attiva il riflesso di immersione già presente nel corpo: il cuore rallenta per qualche secondo e il respiro si calma da solo. È la via corporea più rapida per spegnere il sovraccarico: niente farmaci né lunghe preparazioni, solo acqua e pelle."
+},
+"progressivnaya-relaksaciya": {
+"title": "Rilassamento progressivo",
+"summary": "Contrai uno alla volta gruppi muscolari per 5–7 secondi e poi li lasci andare di colpo. Il contrasto tra tensione e rilascio insegna al corpo a notare dove trattiene e a lasciar andare. La pratica dura 8 minuti, sdraiati o seduti."
+},
+"5-4-3-2-1": {
+"title": "5-4-3-2-1: radicarsi con i cinque sensi",
+"summary": "Ancorarsi attraverso cinque canali sensoriali porta l'attenzione fuori dalla tempesta interiore, nel qui e ora. Lo strumento standard per panico, flashback e pensieri intrusivi, quando senti che qualcosa ti trascina dentro. Non cambi la situazione: riporti l'attenzione a ciò che il corpo percepisce davvero adesso."
+},
+"vrashchenie-vnimaniya": {
+"title": "Far girare l'attenzione",
+"summary": "Guardi un punto fermo mentre l'attenzione fa il giro della stanza e nomina ciò che incontra: il colore della parete, la forma della finestra, la luce sul pavimento. Gli occhi non si muovono, si muove solo l'attenzione. Allena a guidare l'attenzione separata dallo sguardo, in una versione dolce che non affatica gli occhi."
+},
+"rasfokus": {
+"title": "Sfocare",
+"summary": "Quando guardi a lungo uno sfondo liscio e uniforme, la corteccia visiva non riceve più i suoi soliti «agganci» e comincia a completare l'immagine da sé: una leggera foschia, «rumore», macchie di luce, movimento. È attività normale del sistema visivo (effetto Ganzfeld). La pratica allena il «guardare senza afferrare»: tenere uno sguardo morbido, notare ciò che appare e non aggrapparsi."
+},
+"pole-zvuka": {
+"title": "Campo sonoro",
+"summary": "Un ascolto aperto di tutto il campo sonoro insieme, senza aggrapparsi a singole fonti. Il gemello uditivo dell'attenzione ampia («panorama»): non scegli cosa ascoltare, senti tutto come un insieme. Ti porta fuori in fretta dal dialogo interiore, perché anche la voce interiore è «un suono nella testa», e smetti di sintonizzarti su di essa."
+},
+"vydoh-dlinnee": {
+"title": "Espirare più a lungo che inspirare",
+"summary": "Respiri in modo che l'espirazione sia chiaramente più lunga dell'inspirazione: 4 tempi per inspirare, 6–8 per espirare, senza pause. Questo ritmo frena dolcemente l'attivazione di corpo e mente, funziona quasi ovunque e non richiede silenzio né occhi chiusi."
+},
+"zazemlenie-stopy": {
+"title": "Radicarsi attraverso i piedi",
+"summary": "Porti l'attenzione nei piedi e nel loro contatto con il suolo, e in un paio di minuti torni dai pensieri che girano al corpo. Una tecnica di base per l'ansia, quando l'attenzione è sparsa e «è tutto nella testa»."
+},
+"blizhnij-dalnij": {
+"title": "Vicino e lontano",
+"summary": "Metti a fuoco alternando un oggetto vicino (20–30 cm) e uno lontano fuori dalla finestra. Allena la flessibilità della messa a fuoco, la capacità dell'occhio di passare in fretta dal vicino al lontano, e azzera l'attenzione visiva dopo tanto lavoro allo schermo. Senza sforzo: non «tiri» l'immagine, dai all'occhio il tempo di completare la nitidezza."
+},
+"otslezhivanie": {
+"title": "Inseguimento con lo sguardo",
+"summary": "Insegni agli occhi a muoversi in modo fluido e uniforme seguendo un dito che scivola lento. La testa resta ferma, lavora solo lo sguardo. Quando gli occhi accompagnano un bersaglio senza scatti né scivoloni, l'attenzione diventa calma e stabile: la base dell'«occhio quieto», la presa serena dello sguardo che gli atleti usano prima di un gesto preciso."
+},
+"trataka": {
+"title": "Fissazione morbida dello sguardo",
+"summary": "Un allenamento graduale dell'attenzione visiva: un leggero riscaldamento degli occhi → una fissazione calma su una fonte di luce calda → tenere l'immagine residua a occhi chiusi → un'ampia sfocatura. Rafforza la stabilità dello sguardo e la memoria di lavoro visiva."
+},
+"tri-kruga-zvuka": {
+"title": "Tre cerchi di suono",
+"summary": "L'ascolto si allarga passo dopo passo in tre cerchi: vicino (il corpo e la stanza), medio (la casa e la strada), lontano (la città e la natura). Prima ascolti ogni cerchio da solo; alla fine li tieni tutti e tre insieme come un unico campo. Allena a cambiare la scala dell'attenzione e a sentire tutto lo sfondo, non suoni isolati."
+},
+"serijnye-semyorki": {
+"title": "Sottrarre sette alla volta",
+"summary": "La sottrazione mentale in serie è un carico cognitivo che occupa interamente la memoria di lavoro. Mentre tieni un numero e calcoli il passo successivo, non resta spazio per riavvolgere scenari ansiosi. Non è «svuotare la mente» né calmarsi di per sé: è scacciare per un po' il rimuginio con il calcolo."
+},
+"drop-anchor": {
+"title": "Gettare l'àncora",
+"summary": "La tecnica del «gettare l'àncora»: riconoscere che adesso dentro c'è una tempesta, ansia, pensieri che girano, tensione nel corpo, poi tornare nel corpo e impegnarti in ciò che accade intorno. I pensieri non vengono zittiti: passano sullo sfondo mentre agisci. Tre brevi passi di fila: riconoscere la tempesta → tornare nel corpo → impegnarti con il mondo."
+},
+"krest-ruk": {
+"title": "Cerchi incrociati delle braccia",
+"summary": "Le braccia girano in direzioni opposte mentre tieni insieme entrambi i movimenti. Un breve esercizio di coordinazione: risveglia l'attenzione attraverso il corpo e aiuta a cambiare marcia quando la testa è bloccata o dispersa."
+},
+"palcevaya-gimnastika": {
+"title": "Ginnastica delle dita",
+"summary": "Sequenze asincrone di dita con le due mani: sollevi le dita una alla volta, a volte insieme, a volte come due onde che vanno l'una verso l'altra. Coordinazione fine in cui mano destra e sinistra imparano a fare cose diverse nello stesso momento: un breve riscaldamento di due minuti, alla scrivania o con i palmi sulle ginocchia."
+},
+"perekryostnye-shagi": {
+"title": "Passi incrociati",
+"summary": "Marci sul posto toccando con il gomito il ginocchio opposto: braccio destro verso gamba sinistra, sinistro verso destra. È un'ampia coordinazione incrociata di braccia e gambe. Risveglia il corpo, raccoglie l'attenzione e aiuta a entrare dolcemente nel lavoro. La pratica dura tre minuti."
+},
+"lenivye-vosmyorki": {
+"title": "Otto pigri",
+"summary": "Gli occhi seguono il pollice che disegna un otto sdraiato davanti al viso. Distende dolcemente i muscoli degli occhi, collega lo sguardo al movimento della mano e scioglie la fatica di fissare a lungo un punto, uno schermo o un libro. Non servono forza né velocità, solo un inseguimento fluido."
+},
+"dvuruchnoe-risovanie": {
+"title": "Disegno a due mani",
+"summary": "Le due mani disegnano forme sul foglio nello stesso momento, prima a specchio, poi uguali nella stessa direzione. Lo scopo non è un bel risultato ma che il corpo tenga due tracciati insieme mentre lo osservi. In 3 minuti impegna dolcemente la coordinazione occhio-mano e la collaborazione delle due mani."
+},
+"kasina-prostranstva": {
+"title": "Spazio aperto (sfondo senza confini)",
+"summary": "L'oggetto dell'attenzione è il volume di spazio tra le cose, non le cose. Sposta la percezione dal focus stretto sull'oggetto a una presenza calma e ampia."
+},
+"tishina-bez-obekta": {
+"title": "Silenzio senza oggetto",
+"summary": "Attenzione senza appoggio, che riposa sul semplice fatto di essere consapevoli. Gli appoggi si tolgono strato dopo strato: respiro → corpo → spazio."
+},
+"kasina-sveta": {
+"title": "Macchia di luce (tenere un'immagine)",
+"summary": "Lavoro graduale con un'immagine visiva: sguardo morbido su una fonte di luce calda → osservazione calma dell'immagine residua a occhi chiusi."
+},
+"sozercanie-neba": {
+"title": "Contemplare il cielo",
+"summary": "Occhi fermi riposano sul cielo aperto: il campo chiaro e uniforme scarica il sistema visivo, e i pensieri si depositano da soli."
+},
+"zevok": {
+"title": "Sbadiglio",
+"summary": "Lo sbadiglio è un'inspirazione profonda riflessa con allungamento e rilascio. La pratica: invitare uno sbadiglio e notare cosa fa al corpo."
+},
+"myagkoe-dyhanie": {
+"title": "Respiro morbido",
+"summary": "Respirare come chi dorme: quieto, leggero, prendendo meno aria del solito e senza sforzo. Funziona non il volume ma la leggerezza."
+},
+"dyhanie-volna": {
+"title": "Respiro a onda",
+"summary": "Il respiro attraversa il corpo come un'onda: inspirazione dal basso in alto, espirazione dall'alto in basso. L'attenzione viaggia con il respiro."
+},
+"kogerentnoe-dyhanie": {
+"title": "Respirazione coerente",
+"summary": "Respirazione regolare e lenta contando: inspirazione ed espirazione della stessa durata, circa 5–6 secondi ciascuna, più o meno cinque respiri al minuto."
+},
+"nablyudenie-dyhaniya": {
+"title": "Osservare il respiro",
+"summary": "Notare l'inspirazione e l'espirazione senza cambiare nulla. Non è controllo del respiro, ma allenamento dell'attenzione."
+},
+"nadi-shodhana": {
+"title": "Respirazione a narici alterne (sinistra ↔ destra)",
+"summary": "Respirare alternando narice sinistra e destra con un ritmo lento e regolare (inspiro = espiro). Un passaggio e un equilibrio delicati."
+},
+"pauza-posle-vydoha": {
+"title": "La pausa dopo l'espirazione",
+"summary": "Noti soltanto il breve silenzio che arriva da sé dopo l'espirazione, quando l'aria è uscita e la nuova inspirazione non è ancora cominciata."
+},
+"svyaznoe-dyhanie": {
+"title": "Respiro connesso",
+"summary": "Un respiro continuo senza pause: l'inspirazione diventa subito espirazione e l'espirazione inspirazione, come un cerchio."
+},
+"sakkady": {
+"title": "Saccadi",
+"summary": "Salti rapidi e precisi degli occhi tra due punti. Allena il sistema saccadico, la base dell'esplorazione visiva."
+},
+"vizualnaya-fiksaciya": {
+"title": "Fissazione visiva",
+"summary": "Tenere lo sguardo su un piccolo punto a serie: allenare il «fascio» stretto dell'attenzione, l'altra faccia del panorama."
+},
+"utrennij-svet": {
+"title": "Luce del mattino",
+"summary": "10 minuti di luce all'aperto nelle prime ore dopo il risveglio. Resti semplicemente in un luogo luminoso a occhi aperti."
+},
+"uderzhanie-zvuka": {
+"title": "Tenere un suono",
+"summary": "Tieni l'attenzione su una fonte sonora come tieni lo sguardo su un punto. Il suono è un'àncora, non un oggetto da analizzare."
+},
+"medlennoe-dvizhenie": {
+"title": "Movimento lento",
+"summary": "Un gesto comune, alzare una mano, alzarsi da una sedia, allungato fino a durare un minuto. L'attenzione abita il movimento stesso."
+},
+"glubokij-otdyh": {
+"title": "Riposo profondo (NSDR)",
+"summary": "Riposo profondo senza sonno: sdraiati, un passaggio calmo dell'attenzione nel corpo sciogliendo ogni zona, poi riposo libero."
+},
+"dvojnaya-zadacha": {
+"title": "Doppio compito",
+"summary": "Due compiti insieme: camminare + contare, ascoltare + dita. Non si tratta di farli entrambi alla perfezione, ma di notare come si divide l'attenzione."
+},
+"dekoncentraciya-vnimaniya": {
+"title": "Deconcentrazione dell'attenzione",
+"summary": "Insegni all'attenzione a non incollarsi a un punto ma a distribuirsi in modo uniforme: prima sul piano davanti agli occhi, poi nello spazio."
+},
+"kolca": {
+"title": "Anelli",
+"summary": "Il pollice tocca a turno la punta di ogni dito: avanti, indietro, con le due mani insieme e sfasate."
+},
+"kulak-rebro-ladon": {
+"title": "Pugno – taglio – palmo",
+"summary": "Cambi a turno la posizione della mano: pugno → taglio → palmo → pugno, a ritmo regolare. Prima una mano, poi entrambe."
+},
+"ritm-tepping": {
+"title": "Tapping ritmico",
+"summary": "Battere un ritmo cambiando lo schema. Allena il timing motorio: la capacità del corpo di cadere sul tempo e cambiare."
+},
+"sustavnaya-tochnost": {
+"title": "Precisione articolare",
+"summary": "Impari a sentire dov'è un'articolazione senza guardarla: memorizzare una posizione, uscirne, tornarci a occhi chiusi."
+},
+"nevedushchaya-ruka": {
+"title": "Mano non dominante",
+"summary": "Fare cose quotidiane con la mano non dominante: disegnare, girare il tè, lavarti i denti, chiudere una zip."
+},
+"motornaya-posledovatelnost": {
+"title": "Sequenza motoria",
+"summary": "Impara una catena di cinque movimenti ed eseguila avanti, all'indietro e più veloce. Allena il modo in cui il cervello pianifica il movimento."
+},
+"balans": {
+"title": "Equilibrio",
+"summary": "Stare su una gamba con un appoggio sempre più difficile: prima a occhi aperti, poi chiusi."
+},
+"stabilizaciya-vzglyada": {
+"title": "Stabilizzazione dello sguardo",
+"summary": "Guardi un punto fermo mentre muovi testa e corpo. Un solo compito: il punto deve restare nitido tutto il tempo."
+},
+"zhonglirovanie": {
+"title": "Giocoleria",
+"summary": "Due palline morbide volano ad arco sopra il livello degli occhi mentre lo sguardo resta in avanti: le palline si seguono con la visione periferica."
+},
+"vzglyad-za-celyu": {
+"title": "Seguire il bersaglio",
+"summary": "Guidi un bersaglio con la mano (un dito o una matita), e testa e sguardo lo seguono insieme."
+},
+"dyhanie-mehami": {
+"title": "Respirazione diaframmatica attiva («mantice»)",
+"summary": "Seduto dritto su una base stabile, fai tre brevi serie di 20–25 respiri ritmici, ugualmente attivi."
+},
+"rezkij-vydoh-zhivotom": {
+"title": "Espirazione addominale vivace e ritmica",
+"summary": "Con il petto fermo e tranquillamente aperto, fai tre serie di 30–50 espirazioni brevi e vivaci spinte dalla pancia."
+},
+"levostoronnee-dyhanie": {
+"title": "Inspirazione rinfrescante dal lato sinistro",
+"summary": "Nella quiete della sera guidi il respiro lungo un percorso fisso da un solo lato, che aiuta a rallentare."
+},
+"pauza-na-pustom-vydohe": {
+"title": "Pausa a polmoni vuoti",
+"summary": "Un'inspirazione calma e senza sforzo dal naso, un'espirazione morbida e completa, e resti in una pausa ferma a polmoni vuoti."
+},
+"pravostoronnee-dyhanie": {
+"title": "Inspirazione riscaldante dal lato destro",
+"summary": "Il respiro scorre rigorosamente in un'unica direzione costante, senza cambiare percorso da un ciclo all'altro."
+},
+"zvukovoj-rezonans-v-tishine": {
+"title": "Risonanza sonora a sensi chiusi",
+"summary": "Seduto dritto, chiudi delicatamente i condotti uditivi con i pollici e ronzi, ascoltando la risonanza interna."
+},
+"dyhanie-s-zaderzhkami": {
+"title": "Respiro con pause",
+"summary": "Siedi fermo e respiri contando: inspiro, pausa, espiro. Tutta la pratica è nella pausa."
+},
+"stupenchatoe-dyhanie": {
+"title": "Respiro a gradini",
+"summary": "Invece di un'unica inspirazione o espirazione continua, dividi il respiro in tre o quattro gradini uguali con pause minime."
+},
+"ciklicheskoe-dyhanie-s-pauzoj": {
+"title": "Respirazione profonda ciclica con pausa espiratoria",
+"summary": "Sdraiato su un tappetino o un letto asciutti, attraversi tre giri chiari di respiri profondi che finiscono con una pausa sull'espirazione."
+},
+"poperechnoe-dyhanie-s-pauzoj": {
+"title": "Respirazione alternata con pausa (1:2:2)",
+"summary": "Seduto dritto, chiudi delicatamente le narici con le dita della mano destra e respiri alternando sinistra e destra."
+},
+"shipyaschee-dyhanie": {
+"title": "Respiro sibilante a gola ristretta",
+"summary": "Respiri solo dal naso a labbra chiuse, restringendo appena la glottide per creare un suono morbido come il mare."
+},
+"umenshennoe-tihoe-dyhanie": {
+"title": "Respiro ridotto e pausa di controllo",
+"summary": "Siedi dritto e respiri rigorosamente dal naso, nel massimo silenzio e risparmio d'aria."
+},
+"dvizhenie-na-fazah-dyhaniya": {
+"title": "Movimento sincronizzato con il respiro",
+"summary": "Da seduto fai tre semplici sequenze simmetriche di braccia e petto, accordando ogni traiettoria a una fase del respiro."
+},
+"pauza-mezhdu-vdohom-i-vydohom": {
+"title": "Il punto di svolta tra inspirazione ed espirazione",
+"summary": "Ogni respiro naturale è come un pendolo libero: prima che un movimento diventi l'altro c'è un istante di quiete."
+},
+"teplo-v-centre-zhivota": {
+"title": "Tenere il calore al centro della pancia",
+"summary": "Dopo un'espirazione calma che scioglie, fai un'inspirazione morbida e piena nel basso ventre e lasci riposare lì l'attenzione come calore."
+},
+"vertikal-vnimaniya-k-makushke": {
+"title": "Attenzione lungo la verticale fino alla sommità del capo",
+"summary": "Da seduto costruisci una chiara verticale interiore del corpo, dal centro caldo del basso ventre fino alla sommità del capo."
+},
+"chetyre-stupeni-sobrannosti": {
+"title": "Quattro gradini di raccoglimento",
+"summary": "Una pratica seduta in cui lasci che la mente si raccolga da sola, passo dopo passo, dalla dispersione comune alla quiete."
+},
+"dyhanie-po-osi-pozvonochnika": {
+"title": "Respirare lungo la colonna",
+"summary": "Seduto con la colonna stabile e liberamente allineata, unisci un respiro calmo e allungato all'attenzione che si muove lungo di essa."
+},
+"holodnaya-voda": {
+"title": "Acqua fredda e chiarezza",
+"summary": "L'acqua fredda non è questione di resistere, ma di ciò che accade quando il corpo deve raccogliersi tutto in un istante."
+},
+"malyj-krug-vnimaniya": {
+"title": "Piccolo cerchio dell'attenzione su schiena e petto",
+"summary": "Per chi pratica da tempo: l'attenzione circola lenta salendo lungo la schiena e scendendo sul davanti del corpo, con il respiro."
+},
+"molitva-serdca-na-dyhanii": {
+"title": "Una frase silenziosa al ritmo di cuore e respiro",
+"summary": "Ripeti dentro di te una frase breve e la appoggi sul respiro, come una melodia si appoggia su un ritmo."
+},
+"obraznaya-peresborka-na-dyhanii": {
+"title": "Immaginazione guidata dal respiro per rifare un'abitudine",
+"summary": "Un respiro calmo e immagini vivide aiutano a provare una risposta nuova al posto di un'abitudine automatica."
+},
+"odnorodnoe-pole-vospriyatiya": {
+"title": "Campo uniforme di luce e suono",
+"summary": "Per venti minuti crei per gli occhi aperti e le orecchie un campo del tutto uniforme: senza bordi, ombre né eventi."
+},
+"osoznannoe-snovidenie-vhod": {
+"title": "Svegliarsi con l'intenzione di riconoscere il sogno",
+"summary": "Ti svegli dopo 4,5–6 ore di sonno, resti sveglio con calma 15–20 minuti in luce soffusa, poi torni a dormire con un'intenzione."
+},
+"otmechanie": {
+"title": "Annotare: vedere tutto sorgere e passare",
+"summary": "Tutto ciò che noti appare e scompare. Annoti leggermente ogni esperienza e la guardi passare."
+},
+"ritmicheskoe-dyhanie-so-slovom": {
+"title": "Respiro ritmico con una parola àncora",
+"summary": "Unisci tre elementi semplici in un solo pendolo: un respiro calmo e connesso, un ritmo stabile e una parola àncora."
+},
+"shag-navstrechu-strahu": {
+"title": "Un passo verso la paura: allentare la difesa",
+"summary": "Quando sorgono ansia, vergogna o paura, il corpo alza una difesa in un istante. Qui la ammorbidisci con delicatezza e resti presente."
+},
+"stoyanie-stolbom": {
+"title": "In piedi come un albero",
+"summary": "Stai fermo come un albero e non fare nulla, ma fallo per intero, con il corpo e l'attenzione. Le gambe come radici, la sommità del capo verso l'alto."
+},
+"svyaznoe-dyhanie-otpuskanie": {
+"title": "Respiro connesso e rilascio della tensione",
+"summary": "Sdraiato sulla schiena costruisci un cerchio di respiro continuo e morbido dal naso e lasci sciogliere la tensione."
+},
+"vzglyad-sverhu": {
+"title": "Sguardo dall'alto",
+"summary": "Quando una cosa piccola ti prende alla gola, cresce fino a riempire tutto. Ti innalzi con l'immaginazione finché non ritrova la sua vera misura."
+},
+"yasnost-na-poroge-sna": {
+"title": "Chiarezza sulla soglia del sonno",
+"summary": "A letto, luce spenta, lasci andare tutto il peso dei muscoli e osservi con morbida chiarezza la veglia che diventa sonno."
+},
+"pamyat-o-smerti": {
+"title": "Mattino con il ricordo della finitudine",
+"summary": "Una breve pratica del mattino: prima che la giornata ti porti via, ti fermi e lasci che il corpo senta che il tempo è limitato."
+},
+"kto-sejchas-smotrit": {
+"title": "Chi sta guardando: esaminare l'osservatore",
+"summary": "Sembra ovvio che dietro gli occhi sieda un piccolo «padrone» separato. Qui lo cerchi con attenzione."
+},
+"pustota-veschej": {
+"title": "Smontare una cosa fino al vuoto",
+"summary": "Prendi un oggetto comune, una tazza, una pietra, una moneta, e lo esplori con il corpo e l'attenzione finché non si scioglie in parti e relazioni."
+},
+"nastavlenie-starshego": {
+"title": "Una lettera dal te più grande",
+"summary": "Ti scrivi una lettera da chi stai diventando: un te più grande che ha già attraversato ciò che ti aspetta."
+},
+"nepreryvnoe-svyaznoe-dyhanie": {
+"title": "Respiro connesso continuo (ciclo lungo)",
+"summary": "Sdraiato sulla schiena su un tappetino piano, nella fase principale mantieni un'onda continua di respiro connesso."
+},
+"peshij-vyhod-bez-svyazi": {
+"title": "Un'uscita a piedi senza connessione",
+"summary": "Di giorno parti per un percorso naturale scelto e chiaro di 10–15 km, senza le notifiche del telefono."
+},
+"slovo-na-dyhanii": {
+"title": "Una parola sul respiro",
+"summary": "Una parola di due sillabe e il respiro: una sillaba sull'inspirazione, l'altra sull'espirazione, nient'altro."
+},
+"sozercanie-tela-i-brennosti": {
+"title": "Il corpo così com'è: contemplare l'impermanenza",
+"summary": "Guardi il corpo direttamente, com'è e non come sei abituato a immaginarlo, e vedi il suo continuo cambiare."
+},
+"svecha-i-vnutrennij-otpechatok": {
+"title": "Fiamma di candela e impronta di luce interiore",
+"summary": "In una stanza in penombra e quieta metti una candela accesa all'altezza degli occhi, la guardi, poi ne tieni l'impronta interiore a occhi chiusi."
+},
+"nochnoe-bdenie": {
+"title": "Veglia notturna in silenzio",
+"summary": "Di notte, quando casa e città tacciono, ti alzi e resti in piedi al buio e in silenzio per 20–40 minuti."
+},
+"den-tishiny-i-posta": {
+"title": "Un giorno di silenzio e digiuno leggero",
+"summary": "Un giorno, dal risveglio al sonno, lo passi in silenzio e con cibo leggero: niente parole, messaggi né scorrimento."
+},
+"predelnoe-zatihanie-vospriyatiya": {
+"title": "Quiete estrema della percezione (appoggi sottili)",
+"summary": "Quando l'attenzione sa già riposare a lungo in un raccoglimento quieto, passi ad appoggi sempre più sottili."
+},
+"pyat-sloev-vnimaniya-lyozha": {
+"title": "Disidentificazione da sdraiati: cinque strati dell'esperienza",
+"summary": "Sdraiato in completa immobilità, guidi l'attenzione attraverso cinque strati successivi dell'esperienza."
+},
+"zhar-i-ochischenie": {
+"title": "Calore e purificazione: una seduta di calore",
+"summary": "Lasci volutamente che il corpo si scaldi a fondo, in un bagno caldo, una sauna o un bagno turco che già conosci."
+},
+"chas-polnoj-temnoty": {
+"title": "Un'ora di buio e silenzio totali",
+"summary": "Passi esattamente sessanta minuti sveglio a occhi aperti in una stanza completamente buia e silenziosa."
+}
+},
+"programs": {
+"утро": {
+"title": "Mattino limpido",
+"goal": "Risvegliare corpo e occhi, diradare la nebbia del mattino e fissare un focus calmo per la giornata.",
+"custom": {
+"5": "Silenzio + intenzione per la giornata"
+}
+},
+"день": {
+"title": "Ripartenza di mezzogiorno",
+"goal": "Spegnere la corsa del lavoro in 10 minuti e ritrovare la testa fresca, senza caffè."
+},
+"вечер": {
+"title": "Chiudere la giornata",
+"goal": "Sciogliere la tensione accumulata e lasciar andare i pensieri in sospeso prima della notte.",
+"custom": {
+"3": "«Ciò che lascio andare oggi»"
+}
+},
+"перед-сном": {
+"title": "Scivolare dolcemente nel sonno",
+"goal": "Portare il sistema nervoso in modalità riposo per addormentarti senza rimuginare."
+},
+"тяжёлый-день": {
+"title": "Reset antistress",
+"goal": "Far scendere in fretta l'attivazione del corpo, il sovraccarico e il rimuginio."
+},
+"дистальный-ум": {
+"title": "Sguardo ampio",
+"goal": "Uscire dal tunnel dello stress verso una visione ampia e calma della situazione."
+},
+"глубокая-суббота": {
+"title": "Respiro profondo e quiete",
+"goal": "Regolarizzare il polso, approfondire l'espirazione e costruire una riserva stabile di calma.",
+"custom": {
+"6": "Silenzio"
+}
+},
+"глубокая-вторник": {
+"title": "Sciogliere le tensioni del corpo",
+"goal": "Lasciar andare la tensione cronica di spalle, mascella e schiena, e sentire di nuovo il tuo appoggio.",
+"custom": {
+"5": "Silenzio"
+}
+},
+"глубокая-воскресенье": {
+"title": "Riposo per occhi e mente",
+"goal": "Alleviare la stanchezza da schermo, allargare la visione periferica e fermare la frenesia.",
+"custom": {
+"6": "Silenzio a occhi chiusi"
+}
+},
+"глубокая-среда": {
+"title": "Silenzio attraverso l'ascolto",
+"goal": "Spegnere il dialogo interiore con un ascolto aperto e spazioso.",
+"custom": {
+"4": "Silenzio"
+}
+},
+"глубокая-понедельник": {
+"title": "Raccolto e lucido",
+"goal": "Ritrovare un'attenzione stabile senza combattere i pensieri né saltare da un compito all'altro.",
+"custom": {
+"6": "Silenzio"
+}
+},
+"глубокая-четверг": {
+"title": "Reset neuro e coordinazione",
+"goal": "Uscire da un pensiero bloccato con movimenti precisi e coordinati.",
+"custom": {
+"6": "Silenzio"
+}
+},
+"глубокая-пятница": {
+"title": "Ricomposizione completa",
+"goal": "Unire dolcemente respiro, corpo, sensi e attenzione in un unico stato intero e stabile.",
+"custom": {
+"1": "Una pratica a scelta per ogni categoria (respiro, vista, udito, corpo, attenzione, neuro)",
+"3": "Revisione scritta della settimana"
+}
+}
+},
+"ui": {
+"need.q": "Come stai adesso?",
+"need.calm": "Calmarsi",
+"need.energy": "Svegliarsi",
+"need.focus": "Raccogliere il focus",
+"need.ground": "Tornare nel corpo",
+"need.release": "Sciogliere la tensione",
+"need.sleep": "Addormentarsi",
+"need.eyes": "Riposare gli occhi",
+"need.deep": "Silenzio",
+"home.now": "per te adesso",
+"home.path": "Sentiero del giorno",
+"home.shore": "La riva",
+"home.shoreSub": "{n} pietre · {k} tue",
+"plane.need": "Stato",
+"plane.element": "Elemento",
+"plane.depth": "Profondità",
+"plane.mine": "Mie",
+"el.air": "Vento · respiro",
+"el.light": "Luce · vista",
+"el.echo": "Eco · udito",
+"el.earth": "Terra · corpo",
+"el.water": "Acqua · attenzione",
+"el.grove": "Bosco · movimento",
+"depth.1": "Sorgente",
+"depth.2": "Ruscello",
+"depth.3": "Fiume",
+"depth.4": "Profondo",
+"shore.rites": "Storie vive",
+"shore.rite": "storia viva",
+"shore.locked": "Ancora sott'acqua · {s} pratiche · {d} giorni",
+"shore.mineEmpty": "Le tue pietre si raccoglieranno qui dopo la prima pratica.",
+"lock.title": "Questa pietra è ancora sott'acqua",
+"lock.text": "Di solito emerge dopo altre {s} pratiche e altri {d} giorni di pratica regolare.",
+"lock.why": "Le pratiche profonde e intense rendono meglio su una base allenata. Se hai già esperienza, puoi sollevarla consapevolmente.",
+"lock.open": "Sollevarla consapevolmente",
+"set.legacy": "Interfaccia classica",
+"rite.ciklicheskoe-dyhanie-s-pauzoj": "Respirazione stile Wim Hof",
+"whm.kicker": "Respiro · un anno del lago in un giro",
+"whm.setupTitle": "Prima di cominciare",
+"whm.safetyTitle": "Sicurezza, sempre",
+"whm.safe1": "Sdraiati all'asciutto: un letto o un tappetino. Mai in acqua, nella vasca, sotto la doccia, alla guida o in piedi.",
+"whm.safe2": "Formicolio e testa leggera sono normali; vista che si oscura, crampi o paura: fermati e respira piano dal naso.",
+"whm.safe3": "Non in gravidanza, epilessia, malattie cardiache, tendenza a svenire o disturbo di panico.",
+"whm.safe4": "La ritenzione finisce quando il corpo chiede aria, mai per un numero.",
+"whm.breaths": "Respiri",
+"whm.rounds": "Giri",
+"whm.pace": "Ritmo",
+"whm.calm": "calmo",
+"whm.std": "regolare",
+"whm.fast": "veloce",
+"whm.voice": "Voce",
+"whm.eyes": "Occhi chiusi",
+"whm.last": "L'ultima volta",
+"whm.rule": "Inspira a fondo, pancia poi petto; l'espirazione lasciala semplicemente andare.",
+"whm.agree": "Sono all'asciutto, comincia",
+"whm.start": "Comincia",
+"whm.round": "Giro {n} di {m}",
+"whm.roundShort": "giro {n}",
+"whm.breatheHint": "Dentro: a fondo, pancia poi petto. Fuori: lascia andare, non fino in fondo.",
+"whm.lastOut": "Ultima espirazione: lascia andare l'aria… e non inspirare",
+"whm.hold": "Quiete",
+"whm.holdHint": "Non respirare. Quando il corpo chiede aria da solo, tocca l'acqua.",
+"whm.recover": "Inspira a fondo e trattieni",
+"whm.recoverHint": "{n} secondi. Una leggera spinta verso l'alto, viso morbido, senza sforzo.",
+"whm.rest": "Due respiri facili",
+"whm.after": "Lascia andare il respiro",
+"whm.afterHint": "Resta sdraiato un minuto o due. Il respiro arriva da sé. Nota il calore, la quiete, la chiarezza.",
+"whm.noRace": "Le ritenzioni di solito si allungano di giro in giro. Non è una gara, nemmeno con te stesso.",
+"whm.done": "Fatto",
+"whm.v.begin": "Respira a fondo. Inspira pienamente, e lascia andare.",
+"whm.v.again": "Ancora. Inspira a fondo, lascia andare.",
+"whm.v.last": "Ultima espirazione. Lascia andare tutto, e non inspirare.",
+"whm.v.hold": "Quiete.",
+"whm.v.minutes": "Minuto {m}.",
+"whm.v.free": "Se ti serve aria, inspira.",
+"whm.v.recover": "Inspira a fondo, e trattieni.",
+"whm.v.release": "Lascia andare.",
+"whm.v.rest": "Due respiri facili.",
+"whm.v.after": "Lascia andare il respiro. Resta solo sdraiato.",
+"whm.vs.sub": "Tre giri · circa 12 minuti · sdraiati",
+"whm.vs.tide": "Prima, l'alta marea. Trenta respiri profondi: inspira a fondo, pancia poi petto. Espiri: lasci semplicemente andare.",
+"whm.vs.still": "Poi la bassa marea. Un'ultima espirazione, e quiete. Il lago gela. Non respiri finché il corpo non chiede aria da solo.",
+"whm.vs.spring": "Poi tocca l'acqua. Un'inspirazione piena: tienila mentre il ghiaccio si scioglie.",
+"whm.vs.ring": "Lascia andare. Un cerchio si allarga sull'acqua. Tre volte così.",
+"whm.vs.land": "Solo all'asciutto: sdraiato su un letto o un tappetino.",
+"whm.vs.never": "Mai in acqua, nella vasca o sotto la doccia, mai alla guida o in piedi: qui puoi svenire senza alcun preavviso.",
+"whm.vs.notfor": "Non in gravidanza, epilessia, malattie cardiache, tendenza a svenire o disturbo di panico.",
+"whm.vs.signs": "Formicolio e testa leggera sono normali. Se la vista si oscura, qualcosa si contrae o arriva la paura, fermati e respira piano dal naso.",
+"whm.vs.noise": "Quanto rumore c'è adesso nella tua testa?",
+"whm.vs.readyFirst": "Se sei sdraiato all'asciutto e tutto questo vale per te, tocca la pietra.",
+"whm.vs.ready": "Quando sei pronto, tocca la pietra.",
+"whm.o.breaths": "{n} respiri",
+"whm.o.rounds": "{n} giri",
+"whm.o.paceLead": "ritmo",
+"whm.o.pace.calm": "pacato",
+"whm.o.pace.std": "regolare",
+"whm.o.pace.fast": "vivace",
+"whm.o.guideLead": "guidato da",
+"whm.o.guide.sound": "respiro e una campana",
+"whm.o.guide.voice": "una voce",
+"whm.o.eyesOpen": "occhi aperti",
+"whm.o.eyesClosed": "occhi chiusi",
+"whm.o.tapHint": "La tua sessione. Tocca una parola evidenziata per cambiarla.",
+"whm.vs.scroll": "Scorri giù: preparazione e impostazioni della sessione sono più sotto",
+"whm.o.lastLead": "ultimo respiro:",
+"whm.o.fullPreOff": "subito in ritenzione",
+"whm.o.fullPreOn": "prima 10 s a polmoni pieni",
+"whm.o.recoveryLead": "respiro di recupero tenuto per",
+"whm.o.recovery": "{n} s",
+"whm.fullIn": "Ultima inspirazione: a fondo, e trattieni",
+"whm.o.voiceWeak": "Questo dispositivo ha solo una voce meccanica, quindi ti guideranno il respiro e la campana. Per una voce viva su iPhone: Impostazioni → Accessibilità → Contenuto letto → Voci → scegli una voce Migliorata o Premium.",
+"rite.fiziologicheskij-vzdoh": "Sospiro fisiologico",
+"sigh.kicker": "Respiro · nebbia sull'acqua",
+"sigh.vs.sub": "un minuto · cinque sospiri",
+"sigh.vs.how": "Inspira dal naso. Senza espirare, prendi un altro breve sorso d'aria, fino in cima. Poi espira piano dalla bocca, fino in fondo.",
+"sigh.vs.touch": "Un dito sull'acqua è l'inspirazione. Sollevalo e premi di nuovo: il sorso in più. Lascia: la lunga espirazione. Oppure non toccare nulla: ti guideranno il suono e l'acqua.",
+"sigh.vs.safe": "Seduto o in piedi, niente che stringa la pancia. Capogiro o fiato corto: respira normalmente un minuto, poi continua senza il sorso in più.",
+"sigh.vs.noise": "Quanto sei teso adesso, da 0 a 10? L'acqua lo mostrerà.",
+"sigh.o.min": "{n} min",
+"sigh.o.micOff": "non ascoltare",
+"sigh.o.micOn": "ascolta la mia espirazione",
+"sigh.last": "l'ultima volta la tua espirazione è arrivata a {s} s",
+"sigh.hint1": "dito sull'acqua: inspira",
+"sigh.in": "inspira dal naso",
+"sigh.sip": "ancora un po'",
+"sigh.out": "espira piano dalla bocca",
+"sigh.longer": "l'espirazione può allungarsi da sola",
+"sigh.after": "acqua limpida",
+"sigh.outs": "espirazione: {a} s → {b} s",
+"scan.breath": "Respiro: {a} → {b} al minuto",
+"scan.title": "Body scan",
+"scan.kicker": "Corpo · la luce attraversa l'acqua da te all'orizzonte",
+"scan.v1": "Sdraiati sulla schiena, braccia lungo il corpo.",
+"scan.v2": "Il lago sei tu: la sommità del capo sulla riva, le piante dei piedi all'orizzonte.",
+"scan.v3": "Una luce calda attraverserà l'acqua zona per zona. Nota solo cosa c'è lì.",
+"scan.v4": "Senti qualcosa: tocca l'acqua. Niente è anche una risposta.",
+"scan.v5": "Lascia un dito sull'acqua e la luce aspetterà.",
+"scan.v6": "Puoi appoggiare il telefono sul petto: sentirà il tuo respiro.",
+"scan.go": "sdraiarsi",
+"scan.len3": "3 minuti",
+"scan.len5": "5 minuti",
+"scan.len10": "10 minuti",
+"scan.arrive": "Il corpo sul suo appoggio",
+"scan.arriveHint": "Un paio di espirazioni normali. Chiudi gli occhi se vuoi.",
+"scan.all": "Tutto il corpo, un solo campo",
+"scan.allHint": "Sommità del capo, piedi e tutto ciò che sta in mezzo, insieme.",
+"scan.out": "Apri gli occhi quando vuoi",
+"scan.stay": "La luce aspetta. Premi la zona sull'appoggio o muovila appena.",
+"scan.done": "fatto",
+"scan.back": "Continuiamo: {z}",
+"scan.z.crown": "Sommità del capo",
+"scan.z.skull": "La volta cranica",
+"scan.z.brow": "Fronte",
+"scan.z.lids": "Palpebre",
+"scan.z.eyes": "Occhi",
+"scan.z.temples": "Tempie",
+"scan.z.ears": "Orecchie",
+"scan.z.nose": "L'aria alle narici",
+"scan.z.jaw": "Mascella",
+"scan.z.mouth": "Lingua, labbra",
+"scan.z.nape": "Nuca e collo",
+"scan.z.throat": "Gola",
+"scan.z.shoulders": "Spalle. Confrontale",
+"scan.z.armR": "Braccio destro",
+"scan.z.handR": "Mano destra",
+"scan.z.fingersR": "Le dita, una per una",
+"scan.z.armL": "Braccio sinistro",
+"scan.z.handL": "Mano sinistra",
+"scan.z.fingersL": "Le dita. Quale mano è più calda?",
+"scan.z.chest": "Il petto si solleva da solo",
+"scan.z.ribs": "Costole, a destra e a sinistra",
+"scan.z.belly": "Pancia",
+"scan.z.lowback": "Zona lombare sull'appoggio",
+"scan.z.upperback": "Tra le scapole",
+"scan.z.spine": "La colonna come una sola linea",
+"scan.z.pelvis": "Bacino sull'appoggio",
+"scan.z.legR": "Gamba destra",
+"scan.z.footR": "Piede destro: tallone, arco, dita",
+"scan.z.legL": "Gamba sinistra",
+"scan.z.footL": "Piede sinistro",
+"scan.z.head": "Testa",
+"scan.z.arms": "Spalle e braccia",
+"scan.z.torso": "Tronco",
+"scan.z.legs": "Gambe e piedi",
+"rite.skanirovanie-tela": "Body scan",
+"rite.gudenie": "Respiro con ronzio",
+"hum.kicker": "Respiro · una voce sull'acqua di notte",
+"hum.sub": "5 minuti · seduti · meglio di sera",
+"hum.scroll": "Scorri giù: come ronzare e le tue impostazioni",
+"hum.vs.how": "Inspira dal naso. Espirando, labbra chiuse, denti appena separati, prolunga un «mmm» basso.",
+"hum.vs.water": "L'acqua ti sentirà. Sottili cerchi la percorreranno al suono del ronzio, e la luce scende quando il tuo tono è più basso.",
+"hum.vs.rings": "Ogni espirazione lascia il suo cerchio sull'acqua. Non cercare di allungarli: lasciali crescere da soli.",
+"hum.vs.ears": "Se vuoi, copri le orecchie con i palmi: dita sulla nuca, gomiti in basso. Il ronzio si sposta dentro.",
+"hum.vs.safe": "Un leggero solletico alle labbra è normale. Dolore o raschio in gola, capogiro, fame d'aria: fermati e respira normalmente.",
+"hum.o.tapHint": "Tocca una parola evidenziata per cambiarla.",
+"hum.o.listenLead": "il ronzio lo ascolta:",
+"hum.o.listen.mic": "il microfono",
+"hum.o.listen.touch": "un dito sull'acqua",
+"hum.o.eyesOpen": "occhi aperti",
+"hum.o.eyesClosed": "occhi chiusi",
+"hum.o.micNote": "Il microfono ascolta solo qui e ora. Nulla viene registrato o inviato.",
+"hum.o.touchNote": "Tieni un dito sull'acqua mentre ronzi, sollevalo quando l'espirazione finisce.",
+"hum.vs.last": "L'ultima volta la tua espirazione più lunga è stata di {s} s.",
+"hum.vs.ready": "Quando sei seduto comodo, tocca la pietra.",
+"hum.start": "Comincia",
+"hum.p.arrive": "Arrivare",
+"hum.p.tune": "Trovare il tono",
+"hum.p.series": "Serie di espirazioni",
+"hum.p.last": "Ultima espirazione",
+"hum.p.silence": "Silenzio",
+"hum.arrive": "Inspira dal naso… e un'espirazione leggera, senza suono",
+"hum.arriveHint": "Nota solo come respiri adesso.",
+"hum.in": "Inspira dal naso",
+"hum.mmm": "mmm…",
+"hum.tuneHint": "Scendi finché la voce comincia a tremare, poi risali di un gradino.",
+"hum.tuneFound": "Questo è il tuo tono. Scorre senza sforzo.",
+"hum.shaky": "La voce trema: un gradino più su.",
+"hum.where": "Dove risuona il ronzio: labbra, palato, gola, petto?",
+"hum.a.lips": "Ascolta le labbra: un solletico, un tremore sottile.",
+"hum.a.chest": "Ora il petto: il ronzio sotto il palmo, se lo appoggi lì.",
+"hum.a.head": "Ora la testa: il ronzio dentro, non fuori.",
+"hum.a.fade": "Ascolta il ronzio che si spegne alla fine dell'espirazione.",
+"hum.a.nopush": "Non spingere fuori l'aria. L'espirazione si allunga da sola.",
+"hum.a.miss": "Perso il filo o respirato con la bocca: nessun errore. La prossima espirazione è di nuovo «mmm».",
+"hum.lastWord": "L'ultima, la più lunga",
+"hum.lastHint": "Quanto viene senza sforzo.",
+"hum.silence": "Silenzio",
+"hum.silenceHint": "Ascolta ciò che resta nelle labbra e nel petto dopo il suono.",
+"hum.after": "L'espirazione si è allungata",
+"hum.afterEven": "Il respiro si è fatto regolare",
+"hum.afterHint": "Prima espirazione {a} s, la più lunga {b} s. Non è una gara: è così che il corpo rallenta da sé.",
+"hum.n": "espirazione {n}",
+"hum.sec": "{s} s",
+"hum.noMic": "Niente microfono: tieni un dito sull'acqua mentre ronzi.",
+"hum.notHeard": "Non sento il ronzio. Puoi tenere un dito sull'acqua mentre ronzi.",
+"hum.done": "Fatto"
+},
+"rites": {
+"dyhanie-4-7-8": {
+"kicker": "respiro · sera e sonno",
+"title": "Respirazione 4-7-8",
+"sub": "l'acqua diventa vetro, il cielo va verso la notte",
+"scroll": "scorri giù",
+"v1": "Sdraiati o siediti come prima di dormire. La punta della lingua appoggia subito dietro i denti superiori, e resta lì.",
+"v2": "Inspira dal naso in quattro. Trattieni in sette. Espira dalla bocca con un morbido «sss» in otto.",
+"v3": "Appoggia un dito sull'acqua: è l'inspirazione. Tienilo lì: l'acqua diventa vetro. Lascia: l'espirazione, e un cerchio viaggia verso l'orizzonte.",
+"v4": "Non serve toccare: il suono e una leggera vibrazione portano il ritmo. Puoi chiudere gli occhi.",
+"safe": "Se ti gira la testa, respira normalmente o scegli il ritmo più morbido: 4-4-6.",
+"tap": "La tua sera. Tocca una parola evidenziata per cambiarla.",
+"rounds": "{n} giri",
+"rounds5": "{n} giri",
+"roundsLocked": "6 e 8 giri si aprono dopo {n} sere",
+"tempoLead": "conteggio",
+"tempo_calm": "calmo",
+"tempo_std": "regolare",
+"tempo_quick": "un po' più svelto",
+"rhythmLead": "ritmo",
+"rhythm_full": "4-7-8",
+"rhythm_soft": "più morbido · 4-4-6",
+"eyesLead": "occhi",
+"eyes_open": "aperti",
+"eyes_closed": "chiusi",
+"last": "l'ultima volta: {when} · {n}",
+"noise": "Quanto è agitata adesso l'acqua dentro?",
+"ready": "Quando sei pronto, tocca la pietra.",
+"start": "Comincia",
+"enter1": "lingua dietro i denti superiori",
+"enter2": "chiudi gli occhi se vuoi",
+"enter3": "butta fuori tutta l'aria dalla bocca: sss",
+"round": "giro {n} di {m}",
+"inhale": "inspira",
+"hold": "trattieni",
+"exhale": "espira · sss",
+"hintTouch": "dito sull'acqua: inspira · lascia: espira",
+"hintNoTouch": "non serve il dito: segui il suono",
+"notice1": "gola e petto: calmi o premono?",
+"notice4": "palpebre, spalle: cosa pesa di più?",
+"release": "lascia",
+"resume": "riprendiamo dall'inspirazione",
+"soft": "più morbido",
+"full": "4-7-8",
+"free1": "lascia il conteggio",
+"free2": "respira come viene",
+"free3": "l'espirazione ora va da sola",
+"free4": "il corpo si posa a ogni espirazione",
+"exit1": "un'espirazione lenta dalla bocca",
+"exit2": "apri gli occhi quando vuoi",
+"mirror": "l'acqua è diventata specchio",
+"done": "fatto",
+"today": "oggi, {t}",
+"yesterday": "ieri, {t}"
+},
+"nazyvanie-emocij": {
+"kicker": "due minuti · parole sull'acqua",
+"o1": "Le parole galleggeranno sull'acqua, come foglie.",
+"o2": "Tocca quelle che risuonano in te. Più preciso di «male» o «tutto bene».",
+"o3": "Poi troverai dove vive la sensazione nel corpo, e quanto è forte.",
+"begin": "Comincia",
+"last": "L'ultima volta",
+"stop": "Fermati.",
+"stopHint": "Un'espirazione lenta. Senti ciò che ti sostiene.",
+"ask": "Cosa sento proprio adesso?",
+"askHint": "Non rispondere subito. Ascolta cosa affiora per primo.",
+"pick": "Tocca le parole che rispondono",
+"pickHint": "Fino a tre. Una basta.",
+"more": "Altre, se ci sono",
+"back": "Tocca una parola nell'aria per restituirla all'acqua",
+"stuck": "Non vengono parole? Fai il giro: rabbia? tristezza? paura? vergogna? gioia?",
+"stuck2": "«Vuoto», «piatto», «quieto» sono anche stati, e hanno un nome.",
+"next": "Avanti",
+"quiet": "Ora è quieto",
+"where": "Dove vive nel corpo?",
+"whereHint": "Tocca il punto. Il viso all'orizzonte, i piedi vicino a te.",
+"what": "Com'è?",
+"whatHint": "Nota soltanto. Non cambiare nulla.",
+"how": "Quanto è forte?",
+"howHint": "Fai scorrere un dito sull'acqua verso l'alto o il basso",
+"dunno": "Non so",
+"let": "Non fare nulla con la sensazione.",
+"letHint": "È semplicemente nominata. Un'inspirazione e un'espirazione calme.",
+"quietLet": "Ora è quieto.",
+"quietLetHint": "Anche questo è uno stato. Non c'è niente da spremere.",
+"done": "Fatto",
+"of10": "su 10"
+},
+"nazyvanie-emocij.lex": {
+"fam": [
+[
+"rabbia",
+"irritazione",
+"fastidio",
+"risentimento",
+"impazienza",
+"indignazione"
+],
+[
+"tristezza",
+"malinconia",
+"nostalgia",
+"delusione",
+"solitudine",
+"rimpianto"
+],
+[
+"paura",
+"ansia",
+"preoccupazione",
+"smarrimento",
+"tensione",
+"insicurezza"
+],
+[
+"vergogna",
+"imbarazzo",
+"colpa",
+"disagio"
+],
+[
+"gioia",
+"sollievo",
+"gratitudine",
+"tenerezza",
+"leggerezza",
+"entusiasmo"
+],
+[
+"interesse",
+"curiosità",
+"attesa",
+"slancio"
+],
+[
+"stanchezza",
+"vuoto",
+"fiacchezza",
+"sovraccarico"
+],
+[
+"calma",
+"quieto",
+"piatto",
+"vuoto",
+"noia"
+]
+],
+"zones": [
+[
+"viso",
+"nel viso"
+],
+[
+"mascella",
+"nella mascella"
+],
+[
+"gola",
+"nella gola"
+],
+[
+"spalle",
+"nelle spalle"
+],
+[
+"petto",
+"nel petto"
+],
+[
+"pancia",
+"nella pancia"
+],
+[
+"mani",
+"nelle mani"
+],
+[
+"gambe",
+"nelle gambe"
+],
+[
+"tutto il corpo",
+"in tutto il corpo"
+]
+],
+"qual": [
+"stretta",
+"pressione",
+"calore",
+"freddo",
+"pesantezza",
+"tremore",
+"nodo",
+"vuoto",
+"formicolio",
+"bruciore"
+]
+}
+}
+}
