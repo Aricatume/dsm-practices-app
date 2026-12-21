@@ -7,15 +7,31 @@
   const gSeg = SEG ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
   const wSeg = SEG ? new Intl.Segmenter(document.documentElement.lang || undefined, { granularity: "word" }) : null;
   const graphemes = (t) => (gSeg ? Array.from(gSeg.segment(t), (x) => x.segment) : Array.from(t));
+  // closing marks never start a line on their own: "?" after a Thai/Chinese word, or French "maintenant ?"
+  const CLOSER = /^[?!.,:;…»)\]}\u3001\u3002\uFF01\uFF1F\uFF0C\uFF1A\uFF1B\u300D\u300F\u3009]+$/;
+  function glueClosers(parts) {
+    const out = [];
+    for (const p of parts) {
+      if (p && CLOSER.test(p)) {
+        let i = out.length - 1;
+        let sp = "";
+        if (i >= 0 && /^\s+$/.test(out[i]) && out[i].length < 3) { sp = "\u00A0"; out.pop(); i -= 1; }
+        if (i >= 0 && out[i] && !/^\s+$/.test(out[i])) { out[i] += sp + p; continue; }
+        if (sp) out.push(" ");
+      }
+      out.push(p);
+    }
+    return out;
+  }
   function wordsOf(t) {
     const parts = t.split(/(\s+)/);
-    if (!wSeg || !/[\u0E00-\u0EFF\u1000-\u109F\u3040-\u30FF\u3400-\u9FFF]/.test(t)) return parts;
+    if (!wSeg || !/[\u0E00-\u0EFF\u1000-\u109F\u3040-\u30FF\u3400-\u9FFF]/.test(t)) return glueClosers(parts);
     const out = [];
     for (const p of parts) {
       if (!p || /^\s+$/.test(p)) { out.push(p); continue; }
       for (const x of wSeg.segment(p)) out.push(x.segment);
     }
-    return out;
+    return glueClosers(out);
   }
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
