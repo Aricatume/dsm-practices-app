@@ -41,8 +41,16 @@
     breath: { idx: -1 }, fx: {},
   };
 
-  const track = (g, p) => { try { window.DSMAnalytics && window.DSMAnalytics.track(g, p); } catch (_) {} };
+  // every event carries the source of the person's first launch: a channel is judged by who stays, not by who opens
+  const track = (g, p) => { try { DA && DA.track(g, { ...p, from: funnel ? funnel.from() : "web" }); } catch (_) {} };
   const trackScreen = (h, title) => { try { window.DSMAnalytics && window.DSMAnalytics.screen(h, title); } catch (_) {} };
+  // the path of a new person (analytics.js): each step is sent once in a lifetime
+  const DA = window.DSMAnalytics;
+  const funnel = DA && DA.createFunnel ? DA.createFunnel({
+    src: DA.source(),
+    cloud: tg && tg.initData && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") ? tg.CloudStorage : null,
+  }) : null;
+  const newStep = (g, p) => { try { funnel && funnel.step(g, p); } catch (_) {} };
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (_) { return d; } };
@@ -522,7 +530,7 @@
     legacy.className = "legacy-link home-legacy";
     legacy.href = "./legacy/";
     legacy.textContent = t("set.legacy");
-    legacy.addEventListener("click", () => track("legacy_open", { from: "home" }));
+    legacy.addEventListener("click", () => track("legacy_open", { at: "home" }));
     scr.appendChild(legacy);
     lsSet("dsm_home_visits", String(Number(lsGet("dsm_home_visits", "0")) + 1));
   };
@@ -844,6 +852,7 @@
     state.focusReturns = 0;
     state.completed = true;
     state.totalElapsed = 0;
+    state.stepElapsed = 0;
     track("practice_start", { practice_id: p.id, noise_before: state.noiseBefore, lang: I.lang });
   }
   async function startProgram(pr) {
@@ -857,6 +866,7 @@
       const data = await state.client.startProgram({ program_id: pr.id, noise_before: state.noiseBefore, trigger_source: "living_world" });
       state.programRunId = data.run_id;
     } catch (_) { state.programRunId = null; }
+    state.stepElapsed = 0;
     track("program_start", { program_id: pr.id, noise_before: state.noiseBefore });
     launchProgramStep(0);
     bringScenes(pr);
@@ -868,6 +878,7 @@
     state.noiseBefore = Number(run.noise_before ?? 5);
     state.focusReturns = 0;
     state.completed = true;
+    state.stepElapsed = 0;
     launchProgramStep(clamp(Number(run.current_step_idx || 0), 0, pr.steps.length - 1));
     bringScenes(pr);
   }
@@ -900,8 +911,11 @@
   SCREENS.run = (scr) => {
     flora.setMode("practice");
     const p = state.practice;
+    state.runFrom = state.stepElapsed || 0;
+    state.beganRun = false;
     if (state.runMode === "program") scr.classList.add("in-prog");
     const scene = riteForRun();
+    state.riteRun = false;
     if (scene && window.DSMRites.ready(scene.id)) {
       const quiet = scene.id === TISHINA ? window.DSMRites.tishinaFor(state.program.steps[state.programStep]) : null;
       if (scene.id !== TISHINA) return mountRite(scr, p, scene.id);
@@ -1039,6 +1053,7 @@
     d.setAttribute("aria-label", `${state.focusReturns} ${t("run.returns")}`);
   }
   function mountRite(scr, p, riteId, extra = {}) {
+    state.riteRun = true;
     W.resetPractice();
     AMB.duck(0.3);
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
@@ -1060,7 +1075,7 @@
       // a program measured the water once, before its first step: a step inside it does not overwrite that
       setNoiseBefore: (v) => { if (inProg) return; state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
       soundOn: () => lsGet("dsm_snd", "1") === "1",
-      setEyes, addTime: (dt) => { state.totalElapsed += dt; state.stepElapsed = (state.stepElapsed || 0) + dt; },
+      setEyes, addTime: (dt) => { state.totalElapsed += dt; state.stepElapsed = (state.stepElapsed || 0) + dt; noteLived(); },
       restoreWeather: () => { applyWeather(); },
       finish: (completed) => {
         state.completed = Boolean(completed);
@@ -1314,9 +1329,29 @@
     if (state.phaseIdx + 1 >= state.phases.length) return finishPracticeOrStep(skipped);
     preparePhase(state.phaseIdx + 1, false);
   }
+  // "started" is ten seconds lived in it: a link or a touch may open a practice that is never begun
+  function noteLived() {
+    if (state.beganRun || !state.practice || !state.practice.id) return;
+    if ((state.stepElapsed || 0) - (state.runFrom || 0) < 10) return;
+    state.beganRun = true;
+    newStep("new_start", { practice_id: state.practice.id });
+  }
+  // the practice itself has ended, before any measuring: lived through to the end, or left on the way.
+  // Without a scene, stones can carry a person through the phases early: most of the time must have been lived
+  function noteRunEnd(full) {
+    const p = state.practice;
+    if (state.screen !== "run" || !p || !p.id) return;
+    const sec = Math.max(0, Math.round((state.stepElapsed || 0) - (state.runFrom || 0)));
+    const plan = state.riteRun ? 0 : state.phases.reduce((a, ph) => a + (ph.duration_sec || 0), 0);
+    const done = full || (plan > 0 && sec >= plan * 0.6);
+    const pr = state.runMode === "program" && state.program;
+    track(done ? "practice_done" : "practice_left", { practice_id: p.id, sec, program_id: pr ? pr.id : "" });
+    if (done) { newStep("new_start", { practice_id: p.id }); newStep("new_finish", { practice_id: p.id }); }
+  }
   async function finishPracticeOrStep(skipped) {
     if (state.finishing) return;
     state.finishing = true;
+    noteRunEnd(!skipped);
     state.phaseStarted = false;
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     if (state.runMode === "program" && state.pick && state.pick.running && state.pick.step === state.programStep) {
@@ -1342,6 +1377,7 @@
   function endRun() {
     if (state.finishing) return;
     state.finishing = true;
+    noteRunEnd(false);
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     state.phaseStarted = false;
     if (state.runMode === "program" && state.programStep < state.program.steps.length - 1) state.completed = false;
@@ -1379,6 +1415,7 @@
     state.phaseElapsed += dt;
     state.totalElapsed += dt;
     state.stepElapsed = (state.stepElapsed || 0) + dt;
+    noteLived();
     const u = state.ui;
     const left = ph.duration_sec - state.phaseElapsed, prog = clamp(state.phaseElapsed / ph.duration_sec, 0, 1);
     const cur = u.path.children[state.phaseIdx];
@@ -1769,8 +1806,8 @@
       ev = ["practice_finish", { practice_id: state.practice.id, noise_before: nb, noise_after: after, focus_returns: state.focusReturns }];
     }
     if (job) {
+      track(ev[0], { ...ev[1], completed: state.completed ? 1 : 0, delta_noise: state.lastDelta });   // at once: the person may leave before the storage answers
       persist(job).then((data) => {
-        if (ev) track(ev[0], { ...ev[1], delta_noise: data && data.delta_noise });
         if (state.resultToken !== token || !data) return;
         state.lastResult = data;
         if (typeof data.delta_noise === "number") state.lastDelta = data.delta_noise;
@@ -1915,6 +1952,7 @@
       track("moment_guest_open", { kind: m.kind, id: m.id || "", place: m.place, wx: m.wx });
       return;
     }
+    track("moment_open", { kind: m.kind, id: m.id || "" });
     // the picture is made ahead, so the share sheet opens within the touch (Safari needs that)
     let ready = null;
     const prepare = () => {
@@ -1937,7 +1975,7 @@
       const url = momentLink(code, m);
       const blob = await prepare();
       const res = await MO.share({ blob, url, text: t("mo.text", { title: words.title }), title: words.title, tg: isInsideTelegram() ? tg : null });
-      track("moment_share", { kind: m.kind, id: m.id || "", via: res });
+      track(res === "cancel" || res === "none" ? "moment_cancel" : "moment_share", { kind: m.kind, id: m.id || "", via: res });
       const say = { copied: "mo.copied", saved: "mo.saved", "saved+copied": "mo.savedCopied" }[res];
       if (say) airLine(share, t(say));
     }, { delay: 0.7, repeatMs: 1500 });
@@ -2409,6 +2447,7 @@
     setTimeout(() => ui.classList.add("hidden"), 1500);
     lsSet("dsm_intro_seen", "1");
     track("intro_done", { approx: Boolean(state.geo && state.geo.approx), full: full ? 1 : 0 });
+    newStep("new_intro");
   }
 
   /* ------------------------------------------------------------------ the next launch, and no network */
@@ -2452,6 +2491,14 @@
     const first = lsGet("dsm_intro_seen", "0") !== "1";
     // a guest who follows a shared moment gets the short flight: the moment is what they came for
     const dl0 = window.DSMAnalytics && window.DSMAnalytics.parseDeepLink ? window.DSMAnalytics.parseDeepLink(window.location.search, tg) : {};
+    // seen before this count began, or known by the sessions kept in Telegram's cloud
+    const sortOut = (sessions) => { if (funnel) funnel.open(!first || sessions > 0).catch(() => {}); };
+    let away = 0;
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { away = Date.now(); return; }
+      if (away && Date.now() - away > 30 * 60000 && DA && DA.resumed) DA.resumed();
+      if (funnel) funnel.visit();
+    });
     let markReady;
     const appReady = new Promise((r) => { markReady = r; });
     const arrival = playArrival(first && !dl0.moment, appReady);
@@ -2461,6 +2508,7 @@
       await words;
       state.atlas = new window.DSMAtlas.Atlas(state.catalog);
       await refreshUserState();
+      sortOut(Number((state.userState && state.userState.hud && state.userState.hud.completed_practices) || 0));
       const prefs = (state.userState && state.userState.prefs) || {};
       if (prefs.sound_enabled === false && lsGet("dsm_snd", null) == null) lsSet("dsm_snd", "0");
       if (AC && AC.setEnabled) AC.setEnabled(lsGet("dsm_snd", "1") === "1");
@@ -2477,7 +2525,7 @@
     updateSkyBodies();
     applyWeather();
     syncChrome();
-    track("app_open", { lang: I.lang, first: first ? 1 : 0, tg: isInsideTelegram() ? 1 : 0 });
+    track("app_open", { src: DA && DA.source ? DA.source() : "web", lang: I.lang, first: first ? 1 : 0, tg: isInsideTelegram() ? 1 : 0 });
     // deep links
     const dl = window.DSMAnalytics && window.DSMAnalytics.parseDeepLink ? window.DSMAnalytics.parseDeepLink(window.location.search, tg) : {};
     if (dl && /^call-/.test(dl.src || "")) track("call_open", { slot: dl.src.slice(5) });
