@@ -1653,6 +1653,8 @@ void main(){
       } catch (_) { cv = null; }
       list.forEach((r) => r(cv));
     }
+    // an eyes-closed practice under a fully black screen: the frame clock runs, the GPU rests
+    sleep(on) { this._asleep = Boolean(on); }
     offFrame(fn) { this.listeners = this.listeners.filter((f) => f !== fn); }
 
     // --- intro: the field → the universe → the Earth → here ------------------
@@ -2084,7 +2086,7 @@ void main(){
       }
       for (const fn of this.listeners) { try { fn(dt, this.time); } catch (e) { console.warn(e); } }
       if (this.ok && this.uploads.length) { try { this.uploads.shift()(); } catch (e) { console.warn(e); } }
-      if (this.ok) {
+      if (this.ok && !this._asleep) {
         const gl = this.gl;
         const globe = this.mode === "globe" && this.intro;
         if (this._lastMode !== this.mode) { this._lastMode = this.mode; this.resize(); }
