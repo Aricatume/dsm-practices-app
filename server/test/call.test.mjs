@@ -165,4 +165,9 @@ test("another server's webhook is never replaced", async () => {
   assert.match(page, /Бот подключён/);
   assert.ok(!page.includes(TOKEN));
   assert.equal(sentTo.find((x) => x.method === "setWebhook").url, "https://w.test/tg");
+  // a new token: the same button renews our own webhook
+  sentTo.length = 0;
+  answer = (m) => ({ ok: true, result: m === "getMe" ? { username: "b" } : m === "getWebhookInfo" ? { url: "https://w.test/tg" } : true });
+  await press();
+  assert.ok(sentTo.some((x) => x.method === "setWebhook"));
 });

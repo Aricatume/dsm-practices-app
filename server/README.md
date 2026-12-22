@@ -12,7 +12,7 @@
 
 Потом включить в приложении: этот адрес в `SERVER` в `js/remind.js`, в `connect-src` в `index.html`, и поднять `?v=`. Пока `SERVER` пуст, в приложении напоминаний не видно.
 
-Токен утёк или сменился: @BotFather → Revoke, затем Cloudflare → Workers → keepandcalm-call → Settings → Variables and Secrets → `BOT_TOKEN`, и снова «Подключить бота».
+Токен утёк или сменился: @BotFather → Revoke, затем Cloudflare → Workers → keepandcalm-call → Settings → Variables and Secrets → `BOT_TOKEN`, и на странице сервера «Подключить заново».
 
 ## Правила зова
 
