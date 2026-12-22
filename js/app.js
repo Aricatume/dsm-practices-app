@@ -21,6 +21,9 @@
   const TRIBUTE_TG_URL = "https://t.me/tribute/app?startapp=dUHt";
   const TRIBUTE_WEB_URL = "https://web.tribute.tg/d/UHt";
 
+  // what this interface reads of the catalogue (tools/build-core.py makes it from catalog.json)
+  const CATALOG_CORE = "./catalog.core.json?v=700";
+
   const W = new window.DSMWorld.LivingWorld($("world"));
   const flora = new window.DSMFlora.Flora($("flora"), W);
   const stage = $("stage");
@@ -264,6 +267,8 @@
     if (state.rite && name !== "run") { try { state.rite.destroy(); } catch (_) {} state.rite = null; }
     state.screen = name;
     state.params = params;
+    const scene = name === "run" ? riteForRun() : null;
+    const sceneReady = scene ? window.DSMRites.load(scene.id) : null;   // comes while the wind carries the old screen away
     if (old) {
       old.classList.add("leaving");
       SN.haptic("soft");
@@ -271,6 +276,8 @@
       blow.then(() => { ST.clearAll(old); old.remove(); });
       await new Promise((r) => setTimeout(r, 380));
     }
+    // a scene that never answers must not leave the person before empty water: the general engine leads then
+    if (sceneReady) await Promise.race([sceneReady, new Promise((r) => setTimeout(r, 15000))]);
     const scr = document.createElement("section");
     scr.className = "screen";
     scr.dataset.name = name;
@@ -849,6 +856,7 @@
     } catch (_) { state.programRunId = null; }
     track("program_start", { program_id: pr.id, noise_before: state.noiseBefore });
     launchProgramStep(0);
+    bringScenes(pr);
   }
   function resumeProgram(run, pr) {
     state.runMode = "program";
@@ -858,6 +866,7 @@
     state.focusReturns = 0;
     state.completed = true;
     launchProgramStep(clamp(Number(run.current_step_idx || 0), 0, pr.steps.length - 1));
+    bringScenes(pr);
   }
   function launchProgramStep(i) {
     const pr = state.program;
@@ -889,10 +898,12 @@
     flora.setMode("practice");
     const p = state.practice;
     if (state.runMode === "program") scr.classList.add("in-prog");
-    if (p && p.id && !p.custom && window.DSMRites && window.DSMRites.has(p.id)) return mountRite(scr, p, p.id);
-    // the program's own quiet steps (silence, the day's intention, letting go) have their own small story
-    const quiet = p && p.custom && state.program && window.DSMRites && window.DSMRites.tishinaFor ? window.DSMRites.tishinaFor(state.program.steps[state.programStep]) : null;
-    if (quiet && window.DSMRites.has("__tishina")) return mountRite(scr, p, "__tishina", { variant: quiet });
+    const scene = riteForRun();
+    if (scene && window.DSMRites.ready(scene.id)) {
+      const quiet = scene.id === TISHINA ? window.DSMRites.tishinaFor(state.program.steps[state.programStep]) : null;
+      if (scene.id !== TISHINA) return mountRite(scr, p, scene.id);
+      if (quiet) return mountRite(scr, p, TISHINA, { variant: quiet });
+    }
     const ph = p.custom ? { phases: p.phases, lang: I.lang } : pPhases(p);
     state.phases = ph.phases;
     state.phaseIdx = 0;
@@ -960,6 +971,24 @@
     AMB.duck(0.45);
     preparePhase(0, true);
   };
+  // which scene the run screen will need. The program's own quiet steps (silence, the day's intention,
+  // letting go) have their own small story
+  const TISHINA = "__tishina";
+  function riteForRun() {
+    const p = state.practice, R = window.DSMRites;
+    if (!p || !R) return null;
+    if (p.id && !p.custom) return R.has(p.id) ? { id: p.id } : null;
+    return p.custom && state.program && R.has(TISHINA) ? { id: TISHINA } : null;
+  }
+  // a program walks without stops: the scenes of its steps are brought ahead, one after another
+  async function bringScenes(pr) {
+    const R = window.DSMRites;
+    if (!R || !pr) return;
+    for (const s of pr.steps) {
+      if (state.program !== pr) return;
+      await R.load(s.kind === "practice" && s.practice_id ? s.practice_id : TISHINA);
+    }
+  }
   function mountRite(scr, p, riteId, extra = {}) {
     W.resetPractice();
     AMB.duck(0.3);
@@ -1278,6 +1307,7 @@
     document.documentElement.dataset.blackout = on ? "true" : "false";
     $("eyes-veil-text").textContent = on ? t("run.eyesHint") : "";
     W.set("dim", on ? 0.85 : 0);
+    W.veiled = Boolean(on);   // behind the closed-eyes veil the water is drawn rarely: the phone rests too
     if (on) {
       lsSet("dsm_snd", "1");
       if (AC && AC.setEnabled) AC.setEnabled(true);
@@ -2242,10 +2272,41 @@
     track("intro_done", { approx: Boolean(state.geo && state.geo.approx), full: full ? 1 : 0 });
   }
 
+  /* ------------------------------------------------------------------ the next launch, and no network */
+  // Once the shore is calm: the app is kept on the phone (sw.js), so the next launch does not wait for the
+  // network, and the scenes come one by one, so a practice opens at once, on a plane too. Where there are no
+  // service workers (Telegram on iPhone) the browser's own cache gets the scenes, once per version.
+  function keepForLater() {
+    const c = navigator.connection || {};
+    if (c.saveData || /(^|-)2g/.test(c.effectiveType || "")) return;
+    const R = window.DSMRites;
+    const scenes = R ? Object.keys(R.list).flatMap((id) => R.urls(id)) : [];
+    setTimeout(async () => {
+      try {
+        if ("serviceWorker" in navigator && window.isSecureContext) {
+          const reg = await navigator.serviceWorker.register("./sw.js");
+          await navigator.serviceWorker.ready;
+          const used = performance.getEntriesByType("resource").map((e) => e.name)
+            .filter((u) => u.startsWith(location.origin + "/") && !/4k\.jpg/.test(u));
+          if (reg.active) reg.active.postMessage({ keep: [location.href.split(/[?#]/)[0], ...used, ...scenes] });
+          return;
+        }
+      } catch (_) {}
+      const mark = scenes.join("|").length + ":" + (scenes.join("").match(/v=\d+/g) || []).reduce((a, v) => a + Number(v.slice(2)), 0);
+      if (lsGet("dsm_scenes_kept", "") === mark) return;
+      for (const u of scenes) {
+        while (document.hidden || state.screen === "run") await new Promise((r) => setTimeout(r, 4000));
+        try { await (await fetch(u)).text(); } catch (_) { return; }
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      lsSet("dsm_scenes_kept", mark);
+    }, 5000);
+  }
+
   /* ------------------------------------------------------------------ boot */
   async function boot() {
     const lang = I.detect(tg);
-    await I.setLang(lang);
+    const words = I.setLang(lang);   // the interface's own words are here at once; the practices' come behind the intro
     state.geo = PL.cached();
     if (state.geo) W.setGeo(state.geo);
     resolvePlace().then(applyPlace);
@@ -2256,8 +2317,9 @@
     const appReady = new Promise((r) => { markReady = r; });
     const arrival = playArrival(first && !dl0.moment, appReady);
     try {
-      state.client = await window.DSMStorage.createClient({ tg, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
+      state.client = await window.DSMStorage.createClient({ tg, catalogUrl: CATALOG_CORE, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
       state.catalog = state.client.catalog;
+      await words;
       state.atlas = new window.DSMAtlas.Atlas(state.catalog);
       await refreshUserState();
       const prefs = (state.userState && state.userState.prefs) || {};
@@ -2295,6 +2357,7 @@
       await new Promise((r) => setTimeout(r, 2600));
     }
     await go("home", {}, { clearHistory: true, force: true });
+    keepForLater();
     if (dl && dl.practiceId && findPractice(dl.practiceId)) go("arrive", { practiceId: dl.practiceId });
     else if (dl && dl.programId && findProgram(dl.programId)) go("arrive", { programId: dl.programId });
     else if (dl && dl.tab === "rhythm") go("rhythm");
