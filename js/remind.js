@@ -21,7 +21,7 @@
       // plain text on purpose: the browser then needs no second, "may I?" request
       const res = await fetch(`${SERVER}/api`, { method: "POST", signal: ctl.signal, body: JSON.stringify({ do: what, initData: tg.initData, tz: zone(), lang: I.lang, ...more }) });
       const r = await res.json();
-      if (r.ok) keep(r);
+      if (r.ok && !/^c_/.test(what)) keep(r);
       return r;
     } catch (_) {
       return { ok: false, why: "later" };
@@ -36,6 +36,8 @@
   window.DSMRemind = {
     can, mine,
     load: () => ask("get"),
+    /** a minute for a whole chat (js/rites/lake.js): c_in, c_see, c_done, c_get, c_set, c_off */
+    chat: (what, more) => (can() ? ask(what, more) : Promise.resolve({ ok: false, why: "later" })),
     /** asks Telegram's permission when it is needed; {ok, on, …} or {ok:false, why:"write"|"later"} */
     async set(morning, evening) {
       if (morning == null && evening == null) return ask("off");
@@ -67,5 +69,8 @@
     ja: L("お呼びしましょうか？", "ボットが音を立てずにそっと書きます。石に触れて時間を選んでください。", "朝", "夜", "呼ばない", "そのためにサーバーは、Telegram ID、言語、タイムゾーン、選んだ時刻、訪れた時を保存します。石を両方オフにすると、すべて消去されます。", "Telegram がボットの送信を許可していません。もう一度石に触れて「許可」を選んでください。", "うまくいきませんでした。少し後でもう一度どうぞ。", "静かな呼び声", "明日、お呼びしましょうか？"),
     ko: L("불러 드릴까요?", "봇이 소리 없이 조용히 메시지를 보내요. 돌을 만져 시간을 고르세요.", "아침", "저녁", "부르지 않기", "이를 위해 서버는 Telegram ID, 언어, 시간대, 고른 시간, 방문한 때를 보관해요. 두 돌을 모두 끄면 전부 지워져요.", "Telegram이 봇의 메시지를 허용하지 않았어요. 돌을 다시 만지고 ‘허용’을 선택하세요.", "지금은 되지 않았어요. 잠시 후 다시 해 보세요.", "조용한 부름", "내일 불러 드릴까요?"),
   };
-  for (const k of Object.keys(X)) I.extend(k, X[k]);
+  const CHAT = {
+    ru: "Позвать в свой чат", en: "Invite to a chat", uk: "Покликати у свій чат", es: "Llevar a un chat", fr: "Inviter dans un chat", de: "In einen Chat holen", it: "Porta in una chat", pt: "Levar para um chat", tr: "Bir sohbete çağır", th: "ชวนเข้าแชต", vi: "Mời vào nhóm chat", id: "Ajak ke obrolan", zh: "邀请到群聊", ja: "チャットに招く", ko: "채팅방에 초대",
+  };
+  for (const k of Object.keys(X)) I.extend(k, { ...X[k], "call.chat": CHAT[k] });
 })();

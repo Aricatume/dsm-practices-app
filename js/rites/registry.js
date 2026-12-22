@@ -56,6 +56,9 @@
     "stabilizaciya-vzglyada": ["shell-text.js?v=730", "shell.js?v=730"],
     "dekoncentraciya-vnimaniya": ["rain-text.js?v=730", "rain.js?v=730"],
     "__tishina": "tishina.js?v=610",
+    // a minute for a whole chat, and its hour: not practices, opened by the bot's links
+    "__lake": ["lake-text.js?v=790", "lake.js?v=790"],
+    "__hour": ["lake-text.js?v=790", "lake.js?v=790"],
   };
   const here = (document.currentScript && document.currentScript.src || "").replace(/registry\.js.*$/, "") || "./js/rites/";
   const list = Object.assign({}, FILES);   // which practices have a rite

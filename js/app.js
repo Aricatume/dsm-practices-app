@@ -2200,7 +2200,8 @@
       <button class="opt" data-a="amb"><span class="l">${esc(t("set.ambience"))}</span><span class="v">${esc(onoff(lsGet("dsm_amb", "1") === "1"))}</span></button>
       <div class="opt" style="display:block">${esc(t("set.weather"))}
         <div class="wxs">${["auto", "clear", "partly", "fog", "rain", "storm", "snow"].map((k) => `<button data-wx="${k}" class="${wxMode === k ? "on" : ""}">${esc(k === "auto" ? t("set.wx.auto") : t(`wx.${k}`))}</button>`).join("")}</div></div>
-      ${RM && RM.can() ? `<button class="opt" data-a="call"><span class="l">${esc(t("call.set"))}</span><span class="v">${esc(callNow())}</span></button>` : ""}
+      ${RM && RM.can() ? `<button class="opt" data-a="call"><span class="l">${esc(t("call.set"))}</span><span class="v">${esc(callNow())}</span></button>
+      <button class="opt" data-a="chat"><span class="l">${esc(t("call.chat"))}</span><span class="v">↗</span></button>` : ""}
       <button class="opt" data-a="intro"><span class="l">${esc(t("set.intro"))}</span><span class="v">🌍</span></button>
       <button class="opt" data-a="locate"><span class="l">${esc(t("set.locate"))}</span><span class="v">↻</span></button>
       <button class="opt" data-a="export"><span class="l">${esc(t("set.export"))}</span><span class="v">JSON</span></button>
@@ -2228,6 +2229,10 @@
         if (window.DSMVoice) window.DSMVoice.setEnabled(!window.DSMVoice.enabled());
       } else if (a === "call") {
         return go("call");
+      } else if (a === "chat") {
+        track("chat_invite", { place: "settings" });
+        inviteChat();
+        return;
       } else if (a === "legacy") {
         track("legacy_open", {});
         window.location.href = "./legacy/";
@@ -2340,6 +2345,34 @@
       drawAll();
     });
   };
+
+  // ---- A MINUTE FOR A CHAT (js/rites/lake.js): the bot's button in a group leads here
+  const inviteChat = () => { try { tg.openTelegramLink(`${TG_APP_LINK.replace(/\/[^/]*$/, "")}?startgroup=minute`); } catch (_) {} };
+  function chatScreen(id) {
+    return (scr, params) => {
+      flora.setMode(id === "__lake" ? "soft" : "full");
+      W.resetPractice();
+      navRow(scr, { backBtn: false });
+      state.rite = window.DSMRites.mount(id, scr, {
+        W, SN, AC, AMB, t, esc, lang: I.lang, stoneEl, liveStone, track, code: params.code,
+        soundOn: () => lsGet("dsm_snd", "1") === "1",
+        server: RM.chat,
+        home: () => go("home", {}, { clearHistory: true, replace: true, dir: -1 }),
+        lake: () => go("lake", params, { clearHistory: true }),
+        hour: () => go("hour", params),
+        invite: RM.can() ? inviteChat : null,
+        // for someone who came from a chat this was the first minute: the rest of the shore opens after it
+        finished: () => {
+          newStep("new_start", { practice_id: "chat-minute" });
+          newStep("new_finish", { practice_id: "chat-minute" });
+          lsSet("dsm_first_done", "1");
+          RM.here(true);
+        },
+      });
+    };
+  }
+  SCREENS.lake = chatScreen("__lake");
+  SCREENS.hour = chatScreen("__hour");
 
   // ---- SUPPORT
   SCREENS.support = (scr) => {
@@ -2572,7 +2605,7 @@
     let markReady;
     const appReady = new Promise((r) => { markReady = r; });
     // the same for a link to one practice: the long flight can be seen from the settings
-    const forOne = Boolean(dl0.moment || dl0.practiceId || dl0.programId);
+    const forOne = Boolean(dl0.moment || dl0.practiceId || dl0.programId || dl0.lake || dl0.hour);
     const arrival = playArrival(first && !forOne, appReady);
     try {
       state.client = await window.DSMStorage.createClient({ tg, catalogUrl: CATALOG_CORE, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
@@ -2607,6 +2640,11 @@
       // the address bar keeps no moment: a reload is the person's own shore again
       try { history.replaceState(null, "", location.pathname + location.hash); } catch (_) {}
       await go("moment", { m: guestMoment, guest: true }, { clearHistory: true, force: true });
+      return;
+    }
+    if (dl && (dl.lake || dl.hour) && RM && await window.DSMRites.load("__lake")) {
+      await go(dl.lake ? "lake" : "hour", { code: dl.lake || dl.hour }, { clearHistory: true, force: true });
+      keepForLater();
       return;
     }
     // a link to a practice leads straight to it, the shore is where one comes out

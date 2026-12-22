@@ -165,6 +165,8 @@
       abOverride: qs.get("ab") ? String(qs.get("ab")).toUpperCase() : null,
       unlockAll: qs.get("unlock") === "all",
       moment: qs.get("m") || null,
+      lake: null, // the minute of a chat, and choosing its hour (Telegram only)
+      hour: null,
     };
 
     const startParam =
@@ -181,6 +183,8 @@
         else if (tok.startsWith("src_")) out.src = tok.slice(4);
         else if (tok === "unlock_all") out.unlockAll = true;
         else if (tok.startsWith("m_") && !out.moment) out.moment = tok.slice(2);
+        else if (/^g_[0-9a-f]{20}$/.test(tok)) out.lake = tok.slice(2);
+        else if (/^h_[0-9a-f]{20}$/.test(tok)) out.hour = tok.slice(2);
       }
     }
     return out;
