@@ -1,6 +1,6 @@
 /* The bot's quiet call: morning and/or evening, only to those who agreed in the app.
  *   POST /api  — the app (signed by Telegram: initData): get | set | off | here
- *   POST /tg   — Telegram: the "stop calling" button, /stop, a blocked bot
+ *   POST /tg   — Telegram: the "stop calling" button, /start, /stop, a blocked bot
  *   GET  /     — a page for the owner: does everything work; its button connects the bot
  *   every minute — whom to call now
  * Kept about a person: Telegram id, language, time zone, the two times, when they last came. "Off" erases it. */
@@ -122,7 +122,8 @@ async function hook(req, env) {
   const d = await db(env);
   const langOf = async (id, from) => {
     const r = await d.prepare("SELECT lang FROM people WHERE id = ?").bind(id).first();
-    return r ? r.lang : String((from && from.language_code) || "en").slice(0, 2);
+    const l = r ? r.lang : String((from && from.language_code) || "en").slice(0, 2);
+    return /^(be|kk|ky)$/.test(l) ? "ru" : l; // as the app does
   };
   if (u.callback_query && u.callback_query.data === "off") {
     const { id, from, message } = u.callback_query;
@@ -135,6 +136,13 @@ async function hook(req, env) {
     const w = words(await langOf(from.id, from));
     await forget(d, from.id);
     await tell(env, "sendMessage", { chat_id: from.id, text: w.stopped, disable_notification: true });
+  } else if (u.message && u.message.chat.type === "private" && /^\/start\b/.test(u.message.text || "")) {
+    // the mark in t.me/<bot>?start=src_ads1__p_balans goes on into the app; the reminders stay as they are
+    const { from } = u.message;
+    const w = words(await langOf(from.id, from));
+    const mark = (u.message.text.match(/^\/start\s+([\w-]{1,64})$/) || [])[1] || "";
+    const app = /(^|__)src_/.test(mark) ? mark : ["src_bot", mark].filter(Boolean).join("__");
+    await tell(env, "sendMessage", { chat_id: from.id, text: w.start, reply_markup: { inline_keyboard: [[{ text: w.enter, url: `${env.APP_LINK}?startapp=${app}` }]] } });
   } else if (u.my_chat_member && u.my_chat_member.chat.type === "private" && u.my_chat_member.new_chat_member.status === "kicked") {
     await forget(d, u.my_chat_member.chat.id);
   }

@@ -1,8 +1,9 @@
 /* What the bot says. No streaks, no "you missed", no counting: an open door, not a debt.
  * m — morning, e — evening (a different line each day), open / off — the two buttons,
- * hello — right after the person agreed, bye — the last message when they have not come for two weeks. */
+ * start / enter — the answer to /start and its button, hello — right after the person agreed, bye — the last message when they have not come for two weeks. */
 export const WORDS = {
   ru: {
+    start: "Здесь вода с погодой твоего места. Открой, когда захочется тишины, и подыши вместе с ней.", enter: "Открыть",
     m: ["Доброе утро. Вода сегодня тихая.", "Утро. Один долгий выдох, и день начнётся мягче.", "Свет уже на воде. Можно просто подышать минуту."],
     e: ["Вечер. День можно отпустить.", "Озеро темнеет. Побудь у воды, если хочется.", "Тихий вечер. Один медленный выдох перед сном."],
     open: "К воде", off: "Больше не звать",
@@ -11,6 +12,7 @@ export const WORDS = {
     bye: "Не буду больше звать, чтобы не шуметь. Вода здесь, когда захочешь.",
   },
   en: {
+    start: "Here is water under the weather of your own place. Open it when you want some quiet, and breathe along with it.", enter: "Open",
     m: ["Good morning. The water is quiet today.", "Morning. One long breath out, and the day starts softer.", "Light is on the water already. You can just breathe for a minute."],
     e: ["Evening. The day can be let go.", "The lake is getting dark. Stay by the water if you feel like it.", "A quiet evening. One slow breath out before sleep."],
     open: "To the water", off: "Stop calling me",
@@ -19,6 +21,7 @@ export const WORDS = {
     bye: "I'll stop calling now, to keep things quiet. The water is here whenever you like.",
   },
   uk: {
+    start: "Тут вода з погодою твого місця. Відкрий, коли захочеться тиші, і подихай разом із нею.", enter: "Відкрити",
     m: ["Доброго ранку. Вода сьогодні тиха.", "Ранок. Один довгий видих, і день почнеться м'якше.", "Світло вже на воді. Можна просто подихати хвилину."],
     e: ["Вечір. День можна відпустити.", "Озеро темніє. Побудь біля води, якщо хочеться.", "Тихий вечір. Один повільний видих перед сном."],
     open: "До води", off: "Більше не кликати",
@@ -27,6 +30,7 @@ export const WORDS = {
     bye: "Більше не кликатиму, щоб не шуміти. Вода тут, коли захочеш.",
   },
   es: {
+    start: "Aquí hay agua con el tiempo de tu propio lugar. Ábrela cuando quieras silencio y respira con ella.", enter: "Abrir",
     m: ["Buenos días. Hoy el agua está tranquila.", "Es de mañana. Una exhalación larga y el día empieza más suave.", "La luz ya está en el agua. Puedes simplemente respirar un minuto."],
     e: ["Ya es de noche. Puedes soltar el día.", "El lago se oscurece. Quédate junto al agua, si te apetece.", "Una noche tranquila. Una exhalación lenta antes de dormir."],
     open: "Al agua", off: "No llamarme más",
@@ -35,6 +39,7 @@ export const WORDS = {
     bye: "Dejo de llamarte, para no hacer ruido. El agua está aquí cuando quieras.",
   },
   fr: {
+    start: "Voici une eau qui suit la météo de chez toi. Ouvre-la quand tu as envie de calme, et respire avec elle.", enter: "Ouvrir",
     m: ["Bonjour. L'eau est calme aujourd'hui.", "C'est le matin. Une longue expiration, et la journée commence plus doucement.", "La lumière est déjà sur l'eau. Tu peux simplement respirer une minute."],
     e: ["C'est le soir. Tu peux laisser partir la journée.", "Le lac s'assombrit. Reste près de l'eau, si tu en as envie.", "Un soir calme. Une expiration lente avant de dormir."],
     open: "Vers l'eau", off: "Ne plus m'appeler",
@@ -43,6 +48,7 @@ export const WORDS = {
     bye: "Je n'appellerai plus, pour ne pas faire de bruit. L'eau est là quand tu veux.",
   },
   de: {
+    start: "Hier ist Wasser mit dem Wetter deines Ortes. Öffne es, wenn du Stille möchtest, und atme mit ihm.", enter: "Öffnen",
     m: ["Guten Morgen. Das Wasser ist heute still.", "Es ist Morgen. Einmal lang ausatmen, und der Tag beginnt sanfter.", "Das Licht liegt schon auf dem Wasser. Du kannst einfach eine Minute atmen."],
     e: ["Es ist Abend. Du kannst den Tag loslassen.", "Der See wird dunkel. Bleib am Wasser, wenn du magst.", "Ein stiller Abend. Einmal langsam ausatmen vor dem Schlafen."],
     open: "Zum Wasser", off: "Nicht mehr rufen",
@@ -51,6 +57,7 @@ export const WORDS = {
     bye: "Ich rufe jetzt nicht mehr, damit es still bleibt. Das Wasser ist da, wann du willst.",
   },
   it: {
+    start: "Qui c'è acqua con il tempo del luogo in cui sei. Aprila quando hai voglia di silenzio e respira con lei.", enter: "Apri",
     m: ["Buongiorno. Oggi l'acqua è calma.", "È mattina. Un'espirazione lunga e il giorno comincia più dolce.", "La luce è già sull'acqua. Puoi semplicemente respirare un minuto."],
     e: ["È sera. Puoi lasciar andare la giornata.", "Il lago si fa scuro. Resta vicino all'acqua, se ti va.", "Una sera tranquilla. Un'espirazione lenta prima di dormire."],
     open: "All'acqua", off: "Non chiamarmi più",
@@ -59,6 +66,7 @@ export const WORDS = {
     bye: "Smetto di chiamarti, per non fare rumore. L'acqua è qui quando vuoi.",
   },
   pt: {
+    start: "Aqui há água com o tempo do lugar onde você está. Abra quando quiser silêncio e respire com ela.", enter: "Abrir",
     m: ["Bom dia. A água está calma hoje.", "É de manhã. Uma expiração longa e o dia começa mais suave.", "A luz já está na água. Você pode só respirar por um minuto."],
     e: ["É noite. Você pode soltar o dia.", "O lago está escurecendo. Fique perto da água, se quiser.", "Uma noite tranquila. Uma expiração lenta antes de dormir."],
     open: "Para a água", off: "Não me chamar mais",
@@ -67,6 +75,7 @@ export const WORDS = {
     bye: "Vou parar de chamar, para não fazer barulho. A água está aqui quando você quiser.",
   },
   tr: {
+    start: "Burada, bulunduğun yerin havasını taşıyan su var. Sessizlik istediğinde aç ve onunla nefes al.", enter: "Aç",
     m: ["Günaydın. Su bugün sakin.", "Sabah oldu. Uzun bir nefes ver, gün daha yumuşak başlasın.", "Işık suya vurdu bile. Bir dakika sadece nefes alabilirsin."],
     e: ["Akşam oldu. Günü bırakabilirsin.", "Göl kararıyor. İstersen suyun yanında kal.", "Sessiz bir akşam. Uykudan önce yavaş bir nefes ver."],
     open: "Suya", off: "Artık çağırma",
@@ -75,6 +84,7 @@ export const WORDS = {
     bye: "Gürültü olmasın diye artık çağırmayacağım. Su burada, ne zaman istersen.",
   },
   th: {
+    start: "ที่นี่คือผืนน้ำที่มีสภาพอากาศเดียวกับที่ที่คุณอยู่ เปิดเมื่ออยากได้ความเงียบ แล้วหายใจไปด้วยกัน", enter: "เปิด",
     m: ["อรุณสวัสดิ์ วันนี้ผืนน้ำเงียบสงบ", "เช้าแล้ว หายใจออกยาวๆ สักครั้ง แล้ววันนี้จะเริ่มอย่างนุ่มนวล", "แสงแตะผิวน้ำแล้ว แค่หายใจสักหนึ่งนาทีก็พอ"],
     e: ["ค่ำแล้ว ปล่อยวันนี้ให้ผ่านไปได้", "ทะเลสาบเริ่มมืด อยู่ข้างน้ำสักครู่ได้ถ้าคุณอยาก", "ค่ำคืนที่เงียบสงบ หายใจออกช้าๆ สักครั้งก่อนนอน"],
     open: "ไปที่ผืนน้ำ", off: "ไม่ต้องเรียกแล้ว",
@@ -83,6 +93,7 @@ export const WORDS = {
     bye: "จะหยุดเรียกแล้ว เพื่อไม่ให้รบกวน ผืนน้ำอยู่ตรงนี้เสมอเมื่อคุณต้องการ",
   },
   vi: {
+    start: "Đây là mặt nước mang thời tiết nơi bạn đang ở. Mở ra khi bạn muốn yên tĩnh, và thở cùng nước.", enter: "Mở",
     m: ["Chào buổi sáng. Hôm nay mặt nước yên.", "Sáng rồi. Một hơi thở ra thật dài, và ngày bắt đầu nhẹ hơn.", "Nắng đã chạm mặt nước. Bạn có thể chỉ thở một phút thôi."],
     e: ["Tối rồi. Có thể buông ngày hôm nay xuống.", "Mặt hồ đang tối dần. Ở lại bên nước một lúc, nếu bạn muốn.", "Một buổi tối yên. Một hơi thở ra chậm trước khi ngủ."],
     open: "Ra mặt nước", off: "Đừng gọi nữa",
@@ -91,6 +102,7 @@ export const WORDS = {
     bye: "Mình sẽ thôi gọi để giữ yên tĩnh. Mặt nước vẫn ở đây khi bạn muốn.",
   },
   id: {
+    start: "Di sini ada air dengan cuaca tempatmu berada. Buka saat kamu ingin hening, dan bernapaslah bersamanya.", enter: "Buka",
     m: ["Selamat pagi. Airnya tenang hari ini.", "Sudah pagi. Satu embusan napas panjang, dan hari dimulai lebih lembut.", "Cahaya sudah ada di atas air. Kamu bisa sekadar bernapas semenit."],
     e: ["Sudah malam. Hari ini boleh dilepas.", "Danau mulai gelap. Tinggallah di dekat air, kalau mau.", "Malam yang tenang. Satu embusan napas pelan sebelum tidur."],
     open: "Ke air", off: "Jangan panggil lagi",
@@ -99,6 +111,7 @@ export const WORDS = {
     bye: "Aku berhenti memanggil supaya tetap tenang. Airnya ada di sini kapan pun kamu mau.",
   },
   zh: {
+    start: "这里的水面映着你所在之处的天气。想要安静时就打开它，和水一起呼吸。", enter: "打开",
     m: ["早上好。今天的水面很安静。", "早晨了。长长地呼一口气，这一天会开始得更柔和。", "光已经落在水面上。只呼吸一分钟也好。"],
     e: ["傍晚了。可以把这一天放下。", "湖面渐渐暗了。想的话，在水边待一会儿。", "安静的夜晚。睡前慢慢呼一口气。"],
     open: "去水边", off: "不用再叫我",
@@ -107,6 +120,7 @@ export const WORDS = {
     bye: "为了不打扰你，我不再叫了。水一直在这里，想来就来。",
   },
   ja: {
+    start: "ここには、あなたのいる場所の天気を映す水があります。静けさがほしいときに開いて、水と一緒に呼吸してください。", enter: "開く",
     m: ["おはようございます。今日の水面は静かです。", "朝です。長く息を吐くと、一日がやわらかく始まります。", "光がもう水面に届いています。一分だけ、ただ呼吸してみませんか。"],
     e: ["夜になりました。今日を手放して大丈夫です。", "湖が暗くなってきました。よければ、水辺で少し過ごしてください。", "静かな夜です。眠る前に、ゆっくり息をひとつ。"],
     open: "水辺へ", off: "もう呼ばないで",
@@ -115,6 +129,7 @@ export const WORDS = {
     bye: "静けさのために、呼ぶのをやめますね。水辺はいつでもここにあります。",
   },
   ko: {
+    start: "여기에는 지금 있는 곳의 날씨를 담은 물이 있어요. 고요함이 필요할 때 열고, 물과 함께 숨 쉬어 보세요.", enter: "열기",
     m: ["좋은 아침이에요. 오늘은 물결이 잔잔해요.", "아침이에요. 길게 한 번 내쉬면 하루가 더 부드럽게 시작돼요.", "빛이 벌써 물 위에 닿았어요. 1분만 그냥 숨 쉬어도 좋아요."],
     e: ["저녁이에요. 오늘을 내려놓아도 괜찮아요.", "호수가 어두워지고 있어요. 원한다면 물가에 머물러 보세요.", "고요한 저녁이에요. 잠들기 전에 천천히 한 번 내쉬어요."],
     open: "물가로", off: "이제 부르지 않기",
