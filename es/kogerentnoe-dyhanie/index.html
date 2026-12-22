@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Respiración coherente · Agua en calma</title>
-<meta name="description" content="Pruébalo junto al agua viva, en el navegador. Gratis. Respiración pareja y lenta contando: inhalación y exhalación de igual duración, unos 5–6 segundos cada una…" />
+<title>Respiración coherente: temporizador gratis, 5,5/min</title>
+<meta name="description" content="Respiración pareja, de 5 a 6 veces por minuto. Guía online gratis con sonido: 5, 5,5 o 6 segundos para inhalar y exhalar, 5 o 10 minutos. Sin instalar nada." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Agua en calma" />
 <meta property="og:locale" content="es_ES" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/es/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Respiración coherente · Agua en calma</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">gratis · en el navegador · sin registro</p>
+<h1>Temporizador de respiración coherente</h1>
+<p class="lead">Inhalar y exhalar lo mismo, sin pausas, unas cinco o seis respiraciones por minuto.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">La luz sube: inhala. Baja hasta el agua: exhala.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">5 s</button><button type="button" aria-pressed="true" data-i="1">5,5 s</button><button type="button" aria-pressed="false" data-i="2">6 s</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">5 min</button><button type="button" aria-pressed="false" data-i="1">10 min</button></div>
+<button type="button" class="stone go">Empezar</button>
+<button type="button" class="snd">con sonido</button>
+</div>
+</section>
+<article>
+<h2>Cómo se hace</h2>
+<ol>
+<li>Siéntate derecho y suelta los hombros.</li>
+<li>Inhala por la nariz mientras la luz sube.</li>
+<li>Exhala el mismo tiempo mientras baja.</li>
+<li>No te detengas en los giros: una cosa fluye en la otra.</li>
+<li>Respira ligero, con menos aire del que te apetece.</li>
+</ol>
+<h2>Cuándo viene bien</h2>
+<p>Cuando tienes cinco minutos tranquilos y quieres algo sin esfuerzo: por la mañana, después de comer, en el tren. No hay pausas, por eso es el más suave de estos temporizadores.</p>
+<h2>Qué dicen los estudios</h2>
+<p>En un <a href="https://www.nature.com/articles/s41598-023-49279-8" rel="noopener">ensayo de 2023</a>, 400 personas respiraron con guía unos diez minutos al día durante cuatro semanas: la mitad a 5,5 respiraciones por minuto y la otra mitad a 12. El estrés bajó en los dos grupos más o menos igual. Así que la cifra exacta probablemente no es mágica, y la pausa diaria puede contar tanto como ella.</p>
+<h2>Cuándo tener cuidado</h2>
+<p>El mareo suele venir de tomar demasiado aire: respira más ligero o elige 5 segundos. Si te mareas a menudo o tienes problemas de corazón, pregunta a tu médico si la respiración lenta es para ti.</p>
+<h2>Preguntas</h2>
+<h3>¿5, 5,5 o 6 segundos?</h3>
+<p>Lo que puedas mantener sin ganas de tragar aire. 5,5 segundos para inhalar y para exhalar son unas cinco respiraciones y media por minuto.</p>
+<h3>¿Es lo mismo que la respiración de resonancia?</h3>
+<p>Casi. La de resonancia busca tu propio ritmo, normalmente entre 4,5 y 7 respiraciones por minuto. La coherente usa el mismo para todos.</p>
+<h3>¿Con qué frecuencia?</h3>
+<p>Cinco minutos al día es un buen comienzo. Vale más una práctica corta a la que vuelves que una larga que dejas.</p>
+<h2>Quédate junto al agua</h2>
+<p>Este temporizador es una pequeña parte de Agua en calma. Allí el agua tiene el tiempo de tu propio lugar y hay 106 prácticas para la respiración, la vista, el oído y el cuerpo. Gratis y sin anuncios.</p>
+<p><a class="on" href="./?practice=kogerentnoe-dyhanie&amp;src=page">Abrir esta práctica junto al agua viva</a></p>
+<h2>Otros temporizadores de respiración</h2>
+<ul>
+<li><a href="./es/dyhanie-4-7-8/">Respiración 4-7-8</a></li>
+<li><a href="./es/kvadratnoe-dyhanie/">Respiración cuadrada</a></li>
+<li><a href="./es/fiziologicheskij-vzdoh/">Suspiro fisiológico</a></li>
+</ul>
+<footer>
+<p>Esto es un ejercicio, no un tratamiento, y no sustituye al médico.</p>
+<nav aria-label="En otros idiomas"><a href="./en/kogerentnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./pt/kogerentnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kogerentnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./de/kogerentnoe-dyhanie/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/kogerentnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/kogerentnoe-dyhanie/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/kogerentnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kogerentnoe-dyhanie","lang":"es","beats":[[5,0,5,0],[5.5,0,5.5,0],[6,0,6,0]],"beat":1,"mins":[5,10],"words":{"start":"Empezar","stop":"Parar","again":"Otra vez","in":"inhala","more":"un poco más","hold":"sostén","out":"exhala","rest":"descansa","ready":"La luz sube: inhala. Baja hasta el agua: exhala.","done":"Listo. Nota cómo respiras ahora.","round":"ronda {n} de {m}","soundOn":"con sonido","soundOff":"sin sonido"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

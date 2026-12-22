@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>หายใจแบบสอดประสาน · น้ำนิ่ง</title>
-<meta name="description" content="ลองทำริมน้ำที่มีชีวิต ในเบราว์เซอร์ได้เลย ฟรี หายใจช้าสม่ำเสมอตามการนับ เข้าและออกยาวเท่ากัน ราว 5–6 วินาทีต่อครั้ง ประมาณห้าลมหายใจต่อนาที" />
+<title>หายใจแบบสอดประสาน Coherent breathing ฟรี</title>
+<meta name="description" content="หายใจสม่ำเสมอนาทีละ 5 ถึง 6 ครั้ง ตัวนำจังหวะ coherent breathing ออนไลน์ฟรี มีเสียง เลือก 5, 5.5 หรือ 6 วินาที นาน 5 หรือ 10 นาที" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="น้ำนิ่ง" />
 <meta property="og:locale" content="th_TH" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/th/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">หายใจแบบสอดประสาน · น้ำนิ่ง</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">ฟรี · ใช้ในเบราว์เซอร์ · ไม่ต้องสมัคร</p>
+<h1>ตัวจับเวลาหายใจแบบสอดประสาน</h1>
+<p class="lead">เข้าและออกยาวเท่ากัน ไม่ค้างลม ประมาณห้าถึงหกครั้งต่อนาที</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">แสงลอยขึ้น หายใจเข้า แสงลงแตะน้ำ หายใจออก</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">5 วินาที</button><button type="button" aria-pressed="true" data-i="1">5.5 วินาที</button><button type="button" aria-pressed="false" data-i="2">6 วินาที</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">5 นาที</button><button type="button" aria-pressed="false" data-i="1">10 นาที</button></div>
+<button type="button" class="stone go">เริ่ม</button>
+<button type="button" class="snd">เปิดเสียง</button>
+</div>
+</section>
+<article>
+<h2>วิธีทำ</h2>
+<ol>
+<li>นั่งตัวตรงและปล่อยไหล่ลง</li>
+<li>หายใจเข้าทางจมูกขณะแสงลอยขึ้น</li>
+<li>หายใจออกนานเท่ากันขณะแสงลอยลง</li>
+<li>ไม่ต้องหยุดตรงจุดเปลี่ยน ให้ลมหนึ่งไหลต่อไปอีกลมหนึ่ง</li>
+<li>หายใจเบา ๆ ใช้ลมน้อยกว่าที่อยากสูด</li>
+</ol>
+<h2>เหมาะกับช่วงไหน</h2>
+<p>เมื่อมีเวลาสงบห้านาทีและอยากทำอะไรที่ไม่ต้องออกแรง เช่น ตอนเช้า หลังมื้อเที่ยง หรือบนรถไฟ แบบนี้ไม่มีการค้างลม จึงนุ่มนวลที่สุดในกลุ่มนี้</p>
+<h2>งานวิจัยพบอะไร</h2>
+<p>ใน<a href="https://www.nature.com/articles/s41598-023-49279-8" rel="noopener">การทดลองปี 2023</a> คน 400 คนหายใจตามจังหวะราววันละสิบนาทีเป็นเวลาสี่สัปดาห์ ครึ่งหนึ่งหายใจนาทีละ 5.5 ครั้ง อีกครึ่งนาทีละ 12 ครั้ง ความเครียดลดลงทั้งสองกลุ่มพอ ๆ กัน ตัวเลขที่เป๊ะจึงคงไม่ได้วิเศษอะไร และการได้หยุดพักทุกวันอาจสำคัญไม่แพ้กัน</p>
+<h2>เมื่อไรควรระวัง</h2>
+<p>อาการเวียนหัวมักมาจากการสูดลมมากเกินไป ให้หายใจเบาลงหรือเลือก 5 วินาที ถ้าเวียนหัวบ่อยหรือมีปัญหาหัวใจ ให้ถามแพทย์ว่าการหายใจช้าเหมาะกับคุณไหม</p>
+<h2>คำถามที่พบบ่อย</h2>
+<h3>5, 5.5 หรือ 6 วินาที</h3>
+<p>เลือกเท่าที่ทำได้โดยไม่อยากฮุบลม เข้า 5.5 วินาทีและออก 5.5 วินาทีเท่ากับประมาณห้าครั้งครึ่งต่อนาที</p>
+<h3>เหมือนกับการหายใจแบบเรโซแนนซ์ไหม</h3>
+<p>เกือบเหมือน แบบเรโซแนนซ์จะหาจังหวะเฉพาะของคุณ มักอยู่ระหว่าง 4.5 ถึง 7 ครั้งต่อนาที ส่วนแบบสอดประสานใช้จังหวะเดียวกันทุกคน</p>
+<h3>ควรทำบ่อยแค่ไหน</h3>
+<p>วันละห้านาทีเป็นการเริ่มต้นที่ดี การฝึกสั้น ๆ ที่กลับมาทำเรื่อย ๆ มีค่ากว่าการฝึกยาวที่เลิกไป</p>
+<h2>อยู่ริมน้ำต่อ</h2>
+<p>ตัวจับเวลานี้เป็นส่วนเล็ก ๆ ของ “น้ำนิ่ง” ที่นั่นผืนน้ำมีสภาพอากาศเดียวกับที่ที่คุณอยู่ มีแบบฝึก 106 แบบสำหรับลมหายใจ การมอง การฟัง และร่างกาย ฟรี ไม่มีโฆษณา</p>
+<p><a class="on" href="./?practice=kogerentnoe-dyhanie&amp;src=page">เปิดแบบฝึกนี้ริมน้ำที่มีชีวิต</a></p>
+<h2>ตัวจับเวลาหายใจแบบอื่น</h2>
+<ul>
+<li><a href="./th/dyhanie-4-7-8/">การหายใจ 4-7-8</a></li>
+<li><a href="./th/kvadratnoe-dyhanie/">การหายใจแบบสี่เหลี่ยม</a></li>
+<li><a href="./th/fiziologicheskij-vzdoh/">การถอนหายใจเชิงสรีระ</a></li>
+</ul>
+<footer>
+<p>นี่คือการฝึก ไม่ใช่การรักษา และใช้แทนแพทย์ไม่ได้</p>
+<nav aria-label="ภาษาอื่น"><a href="./en/kogerentnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./es/kogerentnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./pt/kogerentnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kogerentnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./de/kogerentnoe-dyhanie/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/kogerentnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/kogerentnoe-dyhanie/" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kogerentnoe-dyhanie","lang":"th","beats":[[5,0,5,0],[5.5,0,5.5,0],[6,0,6,0]],"beat":1,"mins":[5,10],"words":{"start":"เริ่ม","stop":"หยุด","again":"อีกครั้ง","in":"หายใจเข้า","more":"เพิ่มอีกนิด","hold":"ค้างไว้","out":"หายใจออก","rest":"พัก","ready":"แสงลอยขึ้น หายใจเข้า แสงลงแตะน้ำ หายใจออก","done":"เสร็จแล้ว ลองสังเกตลมหายใจตอนนี้","round":"รอบ {n} จาก {m}","soundOn":"เปิดเสียง","soundOff":"ปิดเสียง"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

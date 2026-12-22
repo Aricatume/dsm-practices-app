@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>4-7-8-Atmung · Stille Wasser</title>
-<meta name="description" content="Probier es am lebendigen Wasser, direkt im Browser. Kostenlos. 4 Takte einatmen, 7 halten, 8 ausatmen." />
+<title>4-7-8-Atmung: Timer online, kostenlos</title>
+<meta name="description" content="4 einatmen, 7 halten, 8 ausatmen. Kostenloser Online-Timer mit einem Licht über dem Wasser und sanftem Atemklang. Ohne App. Anleitung und was Studien zeigen." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Stille Wasser" />
 <meta property="og:locale" content="de_DE" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">4-7-8-Atmung · Stille Wasser</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">kostenlos · im Browser · ohne Anmeldung</p>
+<h1>4-7-8-Atmung: Timer</h1>
+<p class="lead">Vier Takte ein, sieben halten, acht aus. Vier Runden, gut eine Minute.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="true" data-i="0">4-7-8</button><button type="button" aria-pressed="false" data-i="1">4-4-6</button></div>
+
+<button type="button" class="stone go">Beginnen</button>
+<button type="button" class="snd">Ton an</button>
+</div>
+</section>
+<article>
+<h2>So geht es</h2>
+<ol>
+<li>Setz oder leg dich hin. Die Zungenspitze ruht hinter den oberen Schneidezähnen.</li>
+<li>Atme durch den Mund ganz aus.</li>
+<li>Atme leise durch die Nase ein und zähl bis 4.</li>
+<li>Halte und zähl bis 7. Nichts anspannen, die Luft bleibt einfach.</li>
+<li>Atme durch den Mund aus, bis 8, in einem gleichmäßigen Strom. Das ist eine Runde.</li>
+</ol>
+<h2>Wann es passt</h2>
+<p>Meist am Abend, im Bett oder kurz davor. Die Ausatmung ist doppelt so lang wie die Einatmung, dadurch wird der Atem von selbst langsamer, und das Zählen gibt dem Kopf etwas Einfaches zu tun.</p>
+<h2>Was Studien zeigen</h2>
+<p>In einer <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" rel="noopener">Studie von 2022</a> machten 43 gesunde junge Erwachsene die 4-7-8-Atmung im Liegen. Direkt danach waren Puls und oberer Blutdruckwert niedriger. Alle atmeten so, es gab also keine Vergleichsgruppe ohne die Übung, und ob sie schneller einschliefen, wurde nicht geprüft.</p>
+<h2>Wann du vorsichtig sein solltest</h2>
+<p>Wird dir schwindlig oder das Halten zu viel, nimm den Rhythmus 4-4-6 oder hör auf. Bei Herz- oder Lungenkrankheiten und in der Schwangerschaft lass das Halten weg oder frag vorher ärztlich nach. Nie am Steuer oder im Wasser.</p>
+<h2>Fragen</h2>
+<h3>Wie viele Runden?</h3>
+<p>Für den Anfang vier. Andrew Weil, der Arzt, der diesen Rhythmus bekannt gemacht hat, rät zunächst zu nicht mehr.</p>
+<h3>Müssen es genaue Sekunden sein?</h3>
+<p>Nein. Das Verhältnis zählt mehr als die Uhr. Sind 7 zu lang, zähl schneller oder nimm den kürzeren Rhythmus.</p>
+<h3>Schlafe ich damit ein?</h3>
+<p>Das kann niemand versprechen. Du bekommst einen langsamen Atem und etwas Ruhiges zum Folgen. Manche werden müde, manche nur ruhiger, manche merken nichts.</p>
+<h2>Bleib am Wasser</h2>
+<p>Dieser Timer ist ein kleiner Teil von Stille Wasser. Dort hat das Wasser das Wetter deines Ortes, und es gibt 106 Übungen für Atem, Augen, Ohren und Körper. Kostenlos und ohne Werbung.</p>
+<p><a class="on" href="./?practice=dyhanie-4-7-8&amp;src=page">Diese Übung am lebendigen Wasser öffnen</a></p>
+<h2>Weitere Atem-Timer</h2>
+<ul>
+<li><a href="./de/kvadratnoe-dyhanie/">Box-Atmung</a></li>
+<li><a href="./de/fiziologicheskij-vzdoh/">Physiologischer Seufzer</a></li>
+<li><a href="./de/kogerentnoe-dyhanie/">Kohärentes Atmen</a></li>
+</ul>
+<footer>
+<p>Das ist eine Übung, keine Behandlung, und sie ersetzt keinen Arzt.</p>
+<nav aria-label="In anderen Sprachen"><a href="./en/dyhanie-4-7-8/" hreflang="en" lang="en">English</a> <a href="./es/dyhanie-4-7-8/" hreflang="es" lang="es">Español</a> <a href="./pt/dyhanie-4-7-8/" hreflang="pt" lang="pt">Português</a> <a href="./fr/dyhanie-4-7-8/" hreflang="fr" lang="fr">Français</a> <a href="./ru/dyhanie-4-7-8/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/dyhanie-4-7-8/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/dyhanie-4-7-8/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"dyhanie-4-7-8","lang":"de","beats":[[4,7,8,0],[4,4,6,0]],"rounds":4,"words":{"start":"Beginnen","stop":"Anhalten","again":"Noch einmal","in":"einatmen","more":"noch ein wenig","hold":"halten","out":"ausatmen","rest":"ruhen","ready":"Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.","done":"Fertig. Spür nach, wie du jetzt atmest.","round":"Runde {n} von {m}","soundOn":"Ton an","soundOff":"Ton aus"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

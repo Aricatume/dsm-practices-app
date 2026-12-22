@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Respiration 4-7-8 · Eaux calmes</title>
-<meta name="description" content="Essaie au bord de l'eau vivante, dans le navigateur. Gratuit. Inspire sur 4 temps, retiens sur 7, expire sur 8." />
+<title>Respiration 4-7-8 : minuteur en ligne gratuit</title>
+<meta name="description" content="Inspire 4, retiens 7, expire 8. Minuteur en ligne gratuit : une lumière sur l'eau et un souffle doux. Rien à installer. Comment faire et ce que montrent les études." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Eaux calmes" />
 <meta property="og:locale" content="fr_FR" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Respiration 4-7-8 · Eaux calmes</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">gratuit · dans le navigateur · sans inscription</p>
+<h1>Minuteur de respiration 4-7-8</h1>
+<p class="lead">Quatre temps pour inspirer, sept pour retenir, huit pour expirer. Quatre cycles, un peu plus d'une minute.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">La lumière monte : inspire. Elle descend vers l'eau : expire.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="true" data-i="0">4-7-8</button><button type="button" aria-pressed="false" data-i="1">4-4-6</button></div>
+
+<button type="button" class="stone go">Commencer</button>
+<button type="button" class="snd">son activé</button>
+</div>
+</section>
+<article>
+<h2>Comment faire</h2>
+<ol>
+<li>Assieds-toi ou allonge-toi. Pose le bout de la langue derrière les dents du haut.</li>
+<li>Vide tout l'air par la bouche.</li>
+<li>Inspire sans bruit par le nez en comptant jusqu'à 4.</li>
+<li>Retiens en comptant jusqu'à 7. Ne serre rien, l'air reste là, c'est tout.</li>
+<li>Expire par la bouche jusqu'à 8, d'un filet régulier. Voilà un cycle.</li>
+</ol>
+<h2>Quand le faire</h2>
+<p>Plutôt le soir, au lit ou juste avant. L'expiration dure deux fois plus longtemps que l'inspiration, le souffle ralentit donc de lui-même, et compter occupe l'esprit avec quelque chose de simple.</p>
+<h2>Ce que montrent les études</h2>
+<p>Dans une <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" rel="noopener">étude de 2022</a>, 43 jeunes adultes en bonne santé ont fait la respiration 4-7-8 allongés. Juste après, leur pouls et leur tension systolique étaient plus bas. Tous respiraient ainsi, il n'y avait donc personne à qui les comparer, et on n'a pas mesuré s'ils s'endormaient plus vite.</p>
+<h2>Quand faire attention</h2>
+<p>Si la tête tourne ou si la rétention pèse, choisis le rythme 4-4-6 ou arrête. En cas de maladie du cœur ou des poumons, ou pendant une grossesse, fais-le sans rétention ou demande d'abord à ton médecin. Jamais au volant ni dans l'eau.</p>
+<h2>Questions</h2>
+<h3>Combien de cycles ?</h3>
+<p>Quatre pour commencer. Andrew Weil, le médecin qui a fait connaître ce rythme, conseille de ne pas dépasser cela au début.</p>
+<h3>Faut-il compter en secondes exactes ?</h3>
+<p>Non. Le rapport compte plus que la montre. Si 7 est trop long pour toi, compte plus vite ou prends le rythme court.</p>
+<h3>Est-ce que je vais m'endormir ?</h3>
+<p>Personne ne peut le promettre. Tu y trouves un souffle lent et quelque chose de calme à suivre. Certains ont sommeil, d'autres sont juste plus calmes, d'autres ne remarquent rien.</p>
+<h2>Rester au bord de l'eau</h2>
+<p>Ce minuteur est une petite partie d'Eaux calmes. Là-bas, l'eau suit la météo de chez toi, avec 106 pratiques pour le souffle, la vue, l'ouïe et le corps. Gratuit et sans pub.</p>
+<p><a class="on" href="./?practice=dyhanie-4-7-8&amp;src=page">Ouvrir cette pratique au bord de l'eau vivante</a></p>
+<h2>Autres minuteurs de respiration</h2>
+<ul>
+<li><a href="./fr/kvadratnoe-dyhanie/">Respiration carrée</a></li>
+<li><a href="./fr/fiziologicheskij-vzdoh/">Soupir physiologique</a></li>
+<li><a href="./fr/kogerentnoe-dyhanie/">Cohérence cardiaque</a></li>
+</ul>
+<footer>
+<p>C'est un exercice, pas un traitement, et il ne remplace pas un médecin.</p>
+<nav aria-label="Dans d'autres langues"><a href="./en/dyhanie-4-7-8/" hreflang="en" lang="en">English</a> <a href="./es/dyhanie-4-7-8/" hreflang="es" lang="es">Español</a> <a href="./pt/dyhanie-4-7-8/" hreflang="pt" lang="pt">Português</a> <a href="./de/dyhanie-4-7-8/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/dyhanie-4-7-8/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/dyhanie-4-7-8/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/dyhanie-4-7-8/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"dyhanie-4-7-8","lang":"fr","beats":[[4,7,8,0],[4,4,6,0]],"rounds":4,"words":{"start":"Commencer","stop":"Arrêter","again":"Encore une fois","in":"inspire","more":"encore un peu","hold":"retiens","out":"expire","rest":"repos","ready":"La lumière monte : inspire. Elle descend vers l'eau : expire.","done":"C'est fait. Remarque comment tu respires maintenant.","round":"cycle {n} sur {m}","soundOn":"son activé","soundOff":"son coupé"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

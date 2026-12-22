@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Physiologischer Seufzer · Stille Wasser</title>
-<meta name="description" content="Probier es am lebendigen Wasser, direkt im Browser. Kostenlos. Zwei Einatmungen hintereinander, ohne dazwischen auszuatmen: die zweite kurz, bis ganz oben." />
+<title>Physiologischer Seufzer: Timer online, kostenlos</title>
+<meta name="description" content="Zweimal einatmen, lang ausatmen. Kostenloser Online-Timer für den physiologischen Seufzer mit Ton: 1, 3 oder 5 Minuten. Ohne App, ohne Anmeldung." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Stille Wasser" />
 <meta property="og:locale" content="de_DE" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/de/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Physiologischer Seufzer · Stille Wasser</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">kostenlos · im Browser · ohne Anmeldung</p>
+<h1>Physiologischer Seufzer: Timer</h1>
+<p class="lead">Zweimal hintereinander einatmen, einmal lang ausatmen. Zum Probieren reicht eine Minute.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.</p>
+
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">1 Min.</button><button type="button" aria-pressed="false" data-i="1">3 Min.</button><button type="button" aria-pressed="false" data-i="2">5 Min.</button></div>
+<button type="button" class="stone go">Beginnen</button>
+<button type="button" class="snd">Ton an</button>
+</div>
+</section>
+<article>
+<h2>So geht es</h2>
+<ol>
+<li>Sitz oder steh so, dass nichts auf den Bauch drückt.</li>
+<li>Atme wie gewohnt durch die Nase ein.</li>
+<li>Nimm, ohne auszuatmen, noch einen kurzen Schluck Luft bis ganz oben.</li>
+<li>Atme langsam durch den Mund aus, bis die Luft weg ist.</li>
+<li>Ruh kurz und wiederhole.</li>
+</ol>
+<h2>Wann es passt</h2>
+<p>Wenn dich gerade etwas aufgebracht hat und keine Zeit zum Hinsetzen ist. Es braucht keine Stille, und niemand um dich herum muss es merken.</p>
+<h2>Was Studien zeigen</h2>
+<p>In einer <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">Studie von 2023</a> übten 108 Menschen vier Wochen lang 5 Minuten am Tag. Wer so seufzte, gewann mehr gute Stimmung als wer meditierte. Die Anspannung ließ in allen Gruppen etwa gleich stark nach. Geübt wurde zu Hause, wie genau, hat niemand geprüft.</p>
+<h2>Wann du vorsichtig sein solltest</h2>
+<p>Wird dir leicht im Kopf, mach die zweite Einatmung kleiner oder atme wieder normal. Wird Panik durch die Arbeit mit dem Atem stärker, zwing dich nicht. Bei Lungen- oder Herzkrankheiten frag ärztlich nach.</p>
+<h2>Fragen</h2>
+<h3>Wie viele Seufzer brauche ich?</h3>
+<p>Oft reichen einer bis drei, um am Atem einen Unterschied zu merken, falls es einen gibt. In der Studie waren es 5 Minuten am Tag.</p>
+<h3>Ist das dasselbe wie zyklisches Seufzen?</h3>
+<p>Ja. Ein einzelner heißt physiologischer Seufzer, mehrere hintereinander heißen zyklisches Seufzen.</p>
+<h3>Wozu die zweite Einatmung?</h3>
+<p>Sie füllt die Lunge noch etwas weiter, deshalb wird die Ausatmung danach länger.</p>
+<h2>Bleib am Wasser</h2>
+<p>Dieser Timer ist ein kleiner Teil von Stille Wasser. Dort hat das Wasser das Wetter deines Ortes, und es gibt 106 Übungen für Atem, Augen, Ohren und Körper. Kostenlos und ohne Werbung.</p>
+<p><a class="on" href="./?practice=fiziologicheskij-vzdoh&amp;src=page">Diese Übung am lebendigen Wasser öffnen</a></p>
+<h2>Weitere Atem-Timer</h2>
+<ul>
+<li><a href="./de/dyhanie-4-7-8/">4-7-8-Atmung</a></li>
+<li><a href="./de/kvadratnoe-dyhanie/">Box-Atmung</a></li>
+<li><a href="./de/kogerentnoe-dyhanie/">Kohärentes Atmen</a></li>
+</ul>
+<footer>
+<p>Das ist eine Übung, keine Behandlung, und sie ersetzt keinen Arzt.</p>
+<nav aria-label="In anderen Sprachen"><a href="./en/fiziologicheskij-vzdoh/" hreflang="en" lang="en">English</a> <a href="./es/fiziologicheskij-vzdoh/" hreflang="es" lang="es">Español</a> <a href="./pt/fiziologicheskij-vzdoh/" hreflang="pt" lang="pt">Português</a> <a href="./fr/fiziologicheskij-vzdoh/" hreflang="fr" lang="fr">Français</a> <a href="./ru/fiziologicheskij-vzdoh/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/fiziologicheskij-vzdoh/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/fiziologicheskij-vzdoh/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"fiziologicheskij-vzdoh","lang":"de","beats":[[3,1.2,7,2]],"sigh":1,"mins":[1,3,5],"words":{"start":"Beginnen","stop":"Anhalten","again":"Noch einmal","in":"einatmen","more":"noch ein wenig","hold":"halten","out":"ausatmen","rest":"ruhen","ready":"Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.","done":"Fertig. Spür nach, wie du jetzt atmest.","round":"Runde {n} von {m}","soundOn":"Ton an","soundOff":"Ton aus"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

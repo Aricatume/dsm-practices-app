@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Suspiro fisiológico · Águas calmas</title>
-<meta name="description" content="Experimente junto à água viva, no navegador. Grátis. Duas inspirações seguidas, sem expirar entre elas: a segunda curta, até o topo. Depois uma expiração longa e lenta pela boca." />
+<title>Suspiro fisiológico: timer online grátis</title>
+<meta name="description" content="Duas inspirações seguidas e uma expiração longa. Timer online grátis do suspiro fisiológico, com som: 1, 3 ou 5 minutos. Sem instalar nada e sem cadastro." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Águas calmas" />
 <meta property="og:locale" content="pt_BR" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/pt/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Suspiro fisiológico · Águas calmas</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">grátis · no navegador · sem cadastro</p>
+<h1>Timer do suspiro fisiológico</h1>
+<p class="lead">Duas inspirações seguidas e uma expiração longa. Um minuto basta para experimentar.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">A luz sobe: inspire. Ela desce até a água: expire.</p>
+
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">1 min</button><button type="button" aria-pressed="false" data-i="1">3 min</button><button type="button" aria-pressed="false" data-i="2">5 min</button></div>
+<button type="button" class="stone go">Começar</button>
+<button type="button" class="snd">som ligado</button>
+</div>
+</section>
+<article>
+<h2>Como fazer</h2>
+<ol>
+<li>Sente-se ou fique de pé sem nada apertando a barriga.</li>
+<li>Inspire pelo nariz, como de costume.</li>
+<li>Sem soltar o ar, puxe mais um gole curto até o topo.</li>
+<li>Expire devagar pela boca até o ar acabar.</li>
+<li>Descanse um instante e repita.</li>
+</ol>
+<h2>Quando combina</h2>
+<p>Quando algo acabou de mexer com você e não dá tempo de sentar com calma. Não precisa de silêncio, e ninguém em volta precisa notar.</p>
+<h2>O que os estudos mostram</h2>
+<p>Em um <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">estudo de 2023</a>, 108 pessoas praticaram 5 minutos por dia durante quatro semanas. Quem fez os suspiros ganhou mais bom humor do que quem meditou. A ansiedade diminuiu em todos os grupos mais ou menos por igual. As pessoas praticavam em casa, então ninguém conferiu com que precisão.</p>
+<h2>Quando ter cuidado</h2>
+<p>Se a cabeça ficar leve, faça a segunda inspiração menor ou volte a respirar normalmente. Se mexer com a respiração aumentar o pânico, não force. Com doença do pulmão ou do coração, fale com seu médico.</p>
+<h2>Perguntas</h2>
+<h3>De quantos suspiros eu preciso?</h3>
+<p>Muitas vezes de um a três já bastam para notar alguma diferença na respiração, se houver. No estudo eram 5 minutos por dia.</p>
+<h3>É o mesmo que suspiro cíclico?</h3>
+<p>Sim. Um só se chama suspiro fisiológico; vários seguidos, suspiro cíclico.</p>
+<h3>Para que serve a segunda inspiração?</h3>
+<p>Ela enche os pulmões um pouco mais, e por isso a expiração sai mais longa.</p>
+<h2>Fique junto à água</h2>
+<p>Este timer é uma pequena parte do Águas calmas. Lá a água tem o tempo do lugar onde você está, e há 106 práticas para a respiração, a visão, a audição e o corpo. Grátis e sem anúncios.</p>
+<p><a class="on" href="./?practice=fiziologicheskij-vzdoh&amp;src=page">Abrir esta prática junto à água viva</a></p>
+<h2>Outros timers de respiração</h2>
+<ul>
+<li><a href="./pt/dyhanie-4-7-8/">Respiração 4-7-8</a></li>
+<li><a href="./pt/kvadratnoe-dyhanie/">Respiração quadrada</a></li>
+<li><a href="./pt/kogerentnoe-dyhanie/">Respiração coerente</a></li>
+</ul>
+<footer>
+<p>Isto é um exercício, não um tratamento, e não substitui o médico.</p>
+<nav aria-label="Em outros idiomas"><a href="./en/fiziologicheskij-vzdoh/" hreflang="en" lang="en">English</a> <a href="./es/fiziologicheskij-vzdoh/" hreflang="es" lang="es">Español</a> <a href="./fr/fiziologicheskij-vzdoh/" hreflang="fr" lang="fr">Français</a> <a href="./de/fiziologicheskij-vzdoh/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/fiziologicheskij-vzdoh/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/fiziologicheskij-vzdoh/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/fiziologicheskij-vzdoh/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"fiziologicheskij-vzdoh","lang":"pt","beats":[[3,1.2,7,2]],"sigh":1,"mins":[1,3,5],"words":{"start":"Começar","stop":"Parar","again":"Mais uma vez","in":"inspire","more":"mais um pouco","hold":"segure","out":"expire","rest":"descanse","ready":"A luz sobe: inspire. Ela desce até a água: expire.","done":"Pronto. Perceba como você respira agora.","round":"ciclo {n} de {m}","soundOn":"som ligado","soundOff":"som desligado"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

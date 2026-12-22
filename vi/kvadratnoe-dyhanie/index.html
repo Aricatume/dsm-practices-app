@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Thở hình vuông · Nước lặng</title>
-<meta name="description" content="Thử ngay bên mặt nước sống động, trên trình duyệt. Miễn phí. Bạn thở theo nhịp đều “bốn — bốn — bốn — bốn”: bốn nhịp hít vào, bốn nhịp giữ khi đầy, bốn nhịp thở ra, bốn nhịp giữ khi rỗng." />
+<title>Thở hình vuông 4-4-4-4 (box breathing) online</title>
+<meta name="description" content="Hít vào 4, giữ 4, thở ra 4, giữ 4. Đồng hồ box breathing online miễn phí, có tiếng: mỗi cạnh từ 3 đến 6 giây, từ 2 đến 10 phút. Không cần cài đặt." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Nước lặng" />
 <meta property="og:locale" content="vi_VN" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/vi/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Thở hình vuông · Nước lặng</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">miễn phí · trên trình duyệt · không cần đăng ký</p>
+<h1>Thở hình vuông: đồng hồ đếm nhịp</h1>
+<p class="lead">Bốn cạnh bằng nhau: hít vào, giữ, thở ra, giữ. Hãy chọn độ dài mỗi cạnh và thời gian tập.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Đốm sáng dâng lên: hít vào. Hạ xuống mặt nước: thở ra.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">3 giây</button><button type="button" aria-pressed="true" data-i="1">4 giây</button><button type="button" aria-pressed="false" data-i="2">5 giây</button><button type="button" aria-pressed="false" data-i="3">6 giây</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="false" data-i="0">2 phút</button><button type="button" aria-pressed="true" data-i="1">5 phút</button><button type="button" aria-pressed="false" data-i="2">10 phút</button></div>
+<button type="button" class="stone go">Bắt đầu</button>
+<button type="button" class="snd">có tiếng</button>
+</div>
+</section>
+<article>
+<h2>Cách tập</h2>
+<ol>
+<li>Ngồi thẳng lưng, hai bàn chân đặt trên sàn.</li>
+<li>Hít vào bằng mũi, đếm đến 4.</li>
+<li>Giữ khi phổi đầy trong 4 nhịp, không gắng sức.</li>
+<li>Thở ra thật đều, đếm đến 4.</li>
+<li>Giữ khi phổi rỗng trong 4 nhịp rồi bắt đầu lại.</li>
+</ol>
+<h2>Khi nào nên tập</h2>
+<p>Trước khi thuyết trình, thi cử, gọi một cuộc điện thoại khó, hoặc giữa hai công việc. Bạn vẫn tỉnh táo và tập trung: đếm bốn cạnh gần như không còn chỗ cho suy nghĩ khác.</p>
+<h2>Nghiên cứu cho thấy gì</h2>
+<p>Trong một <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">nghiên cứu năm 2023</a>, 108 người dành 5 phút mỗi ngày trong bốn tuần cho một trong ba bài thở hoặc cho thiền chánh niệm. Tâm trạng ở mọi nhóm đều tốt lên. Thở hình vuông, do 21 người tập, không vượt hơn thiền một cách rõ ràng.</p>
+<h2>Khi nào cần cẩn thận</h2>
+<p>Nếu khó chịu khi giữ lúc phổi rỗng, hãy chọn cạnh 3 giây hoặc bỏ phần giữ hơi. Nếu hen suyễn đang tái phát, có vấn đề về tim hoặc đang mang thai, hãy thở không giữ hơi hoặc hỏi bác sĩ. Không tập khi lái xe hay khi ở dưới nước.</p>
+<h2>Câu hỏi thường gặp</h2>
+<h3>Mỗi cạnh nên dài bao nhiêu?</h3>
+<p>Bắt đầu với 4 giây. Nếu sau vài phút thấy dễ, thử 5 hoặc 6. Nếu thấy hụt hơi, giảm xuống 3.</p>
+<h3>Thở bằng mũi hay miệng?</h3>
+<p>Hít vào bằng mũi nếu mũi thông. Thở ra theo cách nào dễ hơn.</p>
+<h3>Khác gì với thở 4-7-8?</h3>
+<p>Ở đây bốn cạnh bằng nhau và bạn vẫn tỉnh táo. Ở 4-7-8 hơi thở ra dài, người ta thường để dành cho buổi tối.</p>
+<h2>Ở lại bên mặt nước</h2>
+<p>Đồng hồ này là một phần nhỏ của Nước lặng. Ở đó mặt nước mang thời tiết nơi bạn đang ở, cùng 106 bài tập cho hơi thở, mắt, tai và cơ thể. Miễn phí, không quảng cáo.</p>
+<p><a class="on" href="./?practice=kvadratnoe-dyhanie&amp;src=page">Mở bài này bên mặt nước sống động</a></p>
+<h2>Các bài thở khác</h2>
+<ul>
+<li><a href="./vi/dyhanie-4-7-8/">Thở 4-7-8</a></li>
+<li><a href="./vi/fiziologicheskij-vzdoh/">Tiếng thở dài sinh lý</a></li>
+<li><a href="./vi/kogerentnoe-dyhanie/">Thở nhịp nhàng</a></li>
+</ul>
+<footer>
+<p>Đây là bài tập, không phải cách chữa bệnh, và không thay thế bác sĩ.</p>
+<nav aria-label="Ngôn ngữ khác"><a href="./en/kvadratnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./es/kvadratnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./pt/kvadratnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kvadratnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./de/kvadratnoe-dyhanie/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/kvadratnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./th/kvadratnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kvadratnoe-dyhanie","lang":"vi","beats":[[3,3,3,3],[4,4,4,4],[5,5,5,5],[6,6,6,6]],"beat":1,"mins":[2,5,10],"min":1,"words":{"start":"Bắt đầu","stop":"Dừng","again":"Thêm lần nữa","in":"hít vào","more":"thêm chút nữa","hold":"giữ","out":"thở ra","rest":"nghỉ","ready":"Đốm sáng dâng lên: hít vào. Hạ xuống mặt nước: thở ra.","done":"Xong rồi. Hãy để ý lúc này bạn thở thế nào.","round":"vòng {n} / {m}","soundOn":"có tiếng","soundOff":"tắt tiếng"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

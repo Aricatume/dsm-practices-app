@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Respiração 4-7-8 · Águas calmas</title>
-<meta name="description" content="Experimente junto à água viva, no navegador. Grátis. Inspire em 4 tempos, segure 7, expire 8. A expiração dura o dobro da inspiração, e a respiração fica mais lenta por si só." />
+<title>Respiração 4-7-8: timer online grátis</title>
+<meta name="description" content="Inspire 4, segure 7, expire 8. Timer online grátis com uma luz sobre a água e som suave de respiração. Sem instalar nada. Como fazer e o que os estudos mostram." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Águas calmas" />
 <meta property="og:locale" content="pt_BR" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Respiração 4-7-8 · Águas calmas</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">grátis · no navegador · sem cadastro</p>
+<h1>Timer de respiração 4-7-8</h1>
+<p class="lead">Quatro tempos inspirando, sete segurando, oito expirando. Quatro ciclos, pouco mais de um minuto.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">A luz sobe: inspire. Ela desce até a água: expire.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="true" data-i="0">4-7-8</button><button type="button" aria-pressed="false" data-i="1">4-4-6</button></div>
+
+<button type="button" class="stone go">Começar</button>
+<button type="button" class="snd">som ligado</button>
+</div>
+</section>
+<article>
+<h2>Como fazer</h2>
+<ol>
+<li>Sente-se ou deite-se. Apoie a ponta da língua atrás dos dentes de cima.</li>
+<li>Solte todo o ar pela boca.</li>
+<li>Inspire em silêncio pelo nariz contando até 4.</li>
+<li>Segure contando até 7. Não aperte nada, o ar apenas fica.</li>
+<li>Expire pela boca contando até 8, num fio uniforme. Isso é um ciclo.</li>
+</ol>
+<h2>Quando combina</h2>
+<p>Mais à noite, na cama ou pouco antes. A expiração dura o dobro da inspiração, então a respiração fica mais lenta sozinha, e contar ocupa a mente com algo simples.</p>
+<h2>O que os estudos mostram</h2>
+<p>Em um <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" rel="noopener">estudo de 2022</a>, 43 adultos jovens e saudáveis fizeram a respiração 4-7-8 deitados. Logo depois, os batimentos e a pressão sistólica estavam mais baixos. Todos respiraram assim, portanto não havia com quem comparar, e não foi testado se adormeciam mais rápido.</p>
+<h2>Quando ter cuidado</h2>
+<p>Se ficar tonto ou a pausa parecer longa demais, escolha o ritmo 4-4-6 ou pare. Com doença do coração ou do pulmão, ou na gravidez, faça sem pausa ou fale antes com seu médico. Nunca ao volante nem dentro da água.</p>
+<h2>Perguntas</h2>
+<h3>Quantos ciclos devo fazer?</h3>
+<p>Quatro para começar. Andrew Weil, o médico que popularizou esse ritmo, sugere não passar disso no início.</p>
+<h3>Precisam ser segundos exatos?</h3>
+<p>Não. A proporção importa mais que o relógio. Se 7 é muito para você, conte mais rápido ou use o ritmo curto.</p>
+<h3>Vou pegar no sono?</h3>
+<p>Ninguém pode prometer isso. Você ganha uma respiração lenta e algo tranquilo para acompanhar. Alguns ficam com sono, outros só mais calmos, outros não notam nada.</p>
+<h2>Fique junto à água</h2>
+<p>Este timer é uma pequena parte do Águas calmas. Lá a água tem o tempo do lugar onde você está, e há 106 práticas para a respiração, a visão, a audição e o corpo. Grátis e sem anúncios.</p>
+<p><a class="on" href="./?practice=dyhanie-4-7-8&amp;src=page">Abrir esta prática junto à água viva</a></p>
+<h2>Outros timers de respiração</h2>
+<ul>
+<li><a href="./pt/kvadratnoe-dyhanie/">Respiração quadrada</a></li>
+<li><a href="./pt/fiziologicheskij-vzdoh/">Suspiro fisiológico</a></li>
+<li><a href="./pt/kogerentnoe-dyhanie/">Respiração coerente</a></li>
+</ul>
+<footer>
+<p>Isto é um exercício, não um tratamento, e não substitui o médico.</p>
+<nav aria-label="Em outros idiomas"><a href="./en/dyhanie-4-7-8/" hreflang="en" lang="en">English</a> <a href="./es/dyhanie-4-7-8/" hreflang="es" lang="es">Español</a> <a href="./fr/dyhanie-4-7-8/" hreflang="fr" lang="fr">Français</a> <a href="./de/dyhanie-4-7-8/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/dyhanie-4-7-8/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/dyhanie-4-7-8/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/dyhanie-4-7-8/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"dyhanie-4-7-8","lang":"pt","beats":[[4,7,8,0],[4,4,6,0]],"rounds":4,"words":{"start":"Começar","stop":"Parar","again":"Mais uma vez","in":"inspire","more":"mais um pouco","hold":"segure","out":"expire","rest":"descanse","ready":"A luz sobe: inspire. Ela desce até a água: expire.","done":"Pronto. Perceba como você respira agora.","round":"ciclo {n} de {m}","soundOn":"som ligado","soundOff":"som desligado"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

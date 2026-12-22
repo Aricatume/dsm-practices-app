@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Физиологический вздох · Тихая вода</title>
-<meta name="description" content="Попробуй у живой воды, прямо в браузере. Бесплатно. Два вдоха подряд, без выдоха между ними: второй короткий, доверху. Потом длинный медленный выдох ртом." />
+<title>Физиологический вздох: таймер онлайн</title>
+<meta name="description" content="Два вдоха подряд и длинный выдох. Бесплатный онлайн-таймер физиологического вздоха со звуком: одна, три или пять минут. Без установки и регистрации." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Тихая вода" />
 <meta property="og:locale" content="ru_RU" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/ru/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Физиологический вздох · Тихая вода</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">бесплатно · в браузере · без регистрации</p>
+<h1>Физиологический вздох: таймер</h1>
+<p class="lead">Два вдоха подряд и один длинный выдох. Чтобы попробовать, хватит минуты.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Огонёк поднимается — вдох. Опускается к воде — выдох.</p>
+
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">1 мин</button><button type="button" aria-pressed="false" data-i="1">3 мин</button><button type="button" aria-pressed="false" data-i="2">5 мин</button></div>
+<button type="button" class="stone go">Начать</button>
+<button type="button" class="snd">звук включён</button>
+</div>
+</section>
+<article>
+<h2>Как делать</h2>
+<ol>
+<li>Сядь или встань так, чтобы ничего не давило на живот.</li>
+<li>Вдохни носом, как обычно.</li>
+<li>Не выдыхая, добери ещё глоток воздуха, до самого верха.</li>
+<li>Медленно выдохни ртом, пока воздух не кончится.</li>
+<li>Немного отдохни и повтори.</li>
+</ol>
+<h2>Когда подходит</h2>
+<p>Когда что-то только что взвинтило, а сесть и посидеть некогда. Тишина не нужна, и вокруг никто не заметит.</p>
+<h2>Что показали исследования</h2>
+<p>В <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">исследовании 2023 года</a> 108 человек занимались по 5 минут в день четыре недели. У тех, кто делал такие вздохи, хорошего настроения прибавилось больше, чем у тех, кто медитировал. Тревога снизилась во всех группах примерно одинаково. Занимались дома, и насколько точно, никто не проверял.</p>
+<h2>Когда быть осторожнее</h2>
+<p>Голова стала лёгкой — делай второй вдох меньше или вернись к обычному дыханию. Если от работы с дыханием паника усиливается, не дави через силу. При болезнях лёгких и сердца спроси врача.</p>
+<h2>Вопросы</h2>
+<h3>Сколько вздохов нужно?</h3>
+<p>Часто хватает одного–трёх, чтобы заметить разницу в дыхании, если она есть. В исследовании делали по 5 минут в день.</p>
+<h3>Это то же, что циклический вздох?</h3>
+<p>Да. Один такой вздох называют физиологическим, несколько подряд — циклическим дыханием со вздохами.</p>
+<h3>Зачем второй вдох?</h3>
+<p>Он ещё немного наполняет лёгкие, и выдох после него выходит длиннее.</p>
+<h2>Остаться у воды</h2>
+<p>Этот таймер — маленькая часть «Тихой воды». Там у воды погода твоего места и 106 практик для дыхания, зрения, слуха и тела. Бесплатно и без рекламы.</p>
+<p><a class="on" href="./?practice=fiziologicheskij-vzdoh&amp;src=page">Открыть эту практику у живой воды</a></p>
+<h2>Другие таймеры дыхания</h2>
+<ul>
+<li><a href="./ru/dyhanie-4-7-8/">Дыхание 4-7-8</a></li>
+<li><a href="./ru/kvadratnoe-dyhanie/">Квадратное дыхание</a></li>
+<li><a href="./ru/kogerentnoe-dyhanie/">Когерентное дыхание</a></li>
+</ul>
+<footer>
+<p>Это упражнение, а не лечение, и врача оно не заменяет.</p>
+<nav aria-label="На других языках"><a href="./en/fiziologicheskij-vzdoh/" hreflang="en" lang="en">English</a> <a href="./es/fiziologicheskij-vzdoh/" hreflang="es" lang="es">Español</a> <a href="./pt/fiziologicheskij-vzdoh/" hreflang="pt" lang="pt">Português</a> <a href="./fr/fiziologicheskij-vzdoh/" hreflang="fr" lang="fr">Français</a> <a href="./de/fiziologicheskij-vzdoh/" hreflang="de" lang="de">Deutsch</a> <a href="./vi/fiziologicheskij-vzdoh/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/fiziologicheskij-vzdoh/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"fiziologicheskij-vzdoh","lang":"ru","beats":[[3,1.2,7,2]],"sigh":1,"mins":[1,3,5],"words":{"start":"Начать","stop":"Остановить","again":"Ещё раз","in":"вдох","more":"ещё чуть-чуть","hold":"пауза","out":"выдох","rest":"отдых","ready":"Огонёк поднимается — вдох. Опускается к воде — выдох.","done":"Всё. Заметь, как дышится сейчас.","round":"круг {n} из {m}","soundOn":"звук включён","soundOff":"звук выключен"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

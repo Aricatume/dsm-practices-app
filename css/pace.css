@@ -1,0 +1,65 @@
+/* The page of one breathing timer, for people who come from search (tools/build-links.js, js/pace.js).
+ * The same water as in the app: words float over it, the button is a stone. */
+:root { --mist: rgba(9, 18, 40, .8); --ink: #f4f8fb; --soft: rgba(244, 248, 251, .84); --faint: rgba(244, 248, 251, .66); --shade: 0 1px 2px rgba(0, 10, 20, .5), 0 0 18px rgba(0, 10, 25, .45);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, "Noto Serif Thai", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif; }
+html[data-sky="day"] { --mist: rgba(214, 226, 234, .78); --ink: #13212c; --soft: rgba(19, 33, 44, .86); --faint: rgba(19, 33, 44, .74); --shade: 0 0 22px rgba(255, 255, 255, .6); }
+* { box-sizing: border-box; }
+html { background: #0b1220; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans); -webkit-tap-highlight-color: transparent; }
+body::before, #world, .light { position: fixed; pointer-events: none; }
+body::before { content: ""; inset: 0; background: url("../assets/link/still-night.jpg") 50% 50% / cover; }
+html[data-sky="day"] body::before { background-image: url("../assets/link/still-day.jpg"); }
+#world { inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s; }
+.live #world { opacity: 1; }
+/* without WebGL a plain light rises over the still */
+.light { left: 50%; top: 56%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; opacity: 0; background: radial-gradient(#fff6e2 8%, rgba(255, 214, 150, .75) 22%, rgba(255, 200, 130, 0) 70%); }
+.running:not(.live) .light { opacity: 1; }
+main { position: relative; }
+.water { position: relative; isolation: isolate; overflow-x: hidden; overflow-x: clip; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: max(26px, env(safe-area-inset-top)) 22px max(26px, env(safe-area-inset-bottom)); text-shadow: var(--shade); }
+/* a breath of mist behind the words: the moon's path would eat them */
+header::before, .set::before, .now::before { content: ""; position: absolute; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, var(--mist), transparent); }
+header, .set { position: relative; }
+header::before { inset: -40px -70px -36px; }
+.set::before { inset: -46px -90px -60px; }
+.now::before { inset: -34px 0; max-width: 340px; margin: 0 auto; }
+header { max-width: 34rem; }
+header, .set > *, .now { transition: opacity .9s, filter .9s; }
+.kick { margin: 0; font-size: 13px; letter-spacing: .04em; color: var(--faint); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(30px, 8vw, 46px); margin: 10px 0 12px; }
+.lead { margin: 0 auto; max-width: 27rem; color: var(--soft); text-wrap: pretty; }
+.now { position: absolute; left: 0; right: 0; top: 60%; opacity: 0; }
+.now b { display: block; font: 500 clamp(30px, 8vw, 42px)/1.2 var(--serif); }
+.now span { display: block; font: 400 26px/1.4 var(--serif); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.now small { font-size: 13px; color: var(--faint); }
+.set { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 30rem; }
+.ready { margin: 0 0 4px; color: var(--soft); font-size: 15px; text-wrap: balance; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; }
+button { font: inherit; color: inherit; text-shadow: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; }
+.row button { padding: 6px 13px; color: var(--faint); position: relative; }
+.row button[aria-pressed="true"] { color: var(--ink); }
+.row button[aria-pressed="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 5px; height: 2px; background: radial-gradient(closest-side, currentColor, transparent); }
+.stone { min-width: 176px; min-height: 84px; padding: 16px 34px 20px; color: #f1ede6; font: 500 22px/1.2 var(--serif); text-shadow: 0 1px 2px rgba(0, 0, 0, .7); border-radius: 58% 42% 47% 53% / 63% 56% 44% 37%;
+  background: radial-gradient(120% 90% at 34% 14%, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0) 46%), radial-gradient(130% 120% at 50% 20%, #6d6a66, #3b3a3a 62%, #242526);
+  box-shadow: 0 14px 22px -8px rgba(0, 8, 18, .6), inset 0 -10px 18px rgba(0, 0, 0, .35), inset 0 1px 1px rgba(255, 255, 255, .25); transition: transform .25s, filter .25s; }
+.stone:active { transform: translateY(3px) scale(.985); filter: brightness(.92); }
+.snd { font-size: 14px; color: var(--faint); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 12px; }
+.running header, .running .ready, .running .row { opacity: 0; filter: blur(5px); pointer-events: none; visibility: hidden; transition: opacity .9s, filter .9s, visibility 0s .9s; }
+.running .now, .over .now { opacity: 1; }
+.running .stone { opacity: .72; }
+/* further down the water darkens and the reading begins */
+article { padding: 72px 22px max(56px, env(safe-area-inset-bottom)); color: #e9f0f5; background: linear-gradient(rgba(8, 18, 28, 0), rgba(8, 18, 28, .86) 150px); }
+article > * { max-width: 36rem; margin-left: auto; margin-right: auto; }
+article h2 { font-size: 27px; margin-top: 52px; margin-bottom: 12px; }
+article h3 { font-size: 20px; margin-top: 26px; margin-bottom: 4px; }
+article p { margin-top: 0; margin-bottom: 14px; text-wrap: pretty; }
+article ol, article ul { padding-left: 1.3em; margin-top: 0; }
+article li { margin-bottom: 8px; padding-left: 4px; }
+article a { color: #ffe2b0; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.on { display: inline-block; padding: 8px 0; font: 500 21px/1.35 var(--serif); }
+article ul a { display: inline-block; padding: 5px 0; }
+footer { margin-top: 56px; font-size: 15px; color: rgba(233, 240, 245, .78); }
+nav a { display: inline-block; padding: 10px 16px 10px 0; }
+@media (max-height: 620px) { .stone { min-height: 66px; padding: 10px 30px 14px; } .set { gap: 4px; } h1 { font-size: 28px; margin: 4px 0 6px; } }

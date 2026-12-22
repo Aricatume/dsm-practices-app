@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>การหายใจ 4-7-8 · น้ำนิ่ง</title>
-<meta name="description" content="ลองทำริมน้ำที่มีชีวิต ในเบราว์เซอร์ได้เลย ฟรี หายใจเข้านับ 4 กลั้นนับ 7 หายใจออกนับ 8 ลมหายใจออกยาวเป็นสองเท่าของลมหายใจเข้า ลมหายใจจึงช้าลงเอง หลายคนหายใจแบบนี้ตอนค่ำก่อนนอน…" />
+<title>หายใจ 4-7-8: ตัวจับเวลาออนไลน์ฟรี</title>
+<meta name="description" content="หายใจเข้า 4 ค้าง 7 หายใจออก 8 ตัวจับเวลาออนไลน์ฟรี มีแสงเหนือผืนน้ำและเสียงลมหายใจเบา ๆ ไม่ต้องติดตั้ง พร้อมวิธีทำและผลวิจัย" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="น้ำนิ่ง" />
 <meta property="og:locale" content="th_TH" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">การหายใจ 4-7-8 · น้ำนิ่ง</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">ฟรี · ใช้ในเบราว์เซอร์ · ไม่ต้องสมัคร</p>
+<h1>ตัวจับเวลาหายใจ 4-7-8</h1>
+<p class="lead">เข้านับสี่ ค้างนับเจ็ด ออกนับแปด ทำสี่รอบ ใช้เวลากว่าหนึ่งนาทีเล็กน้อย</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">แสงลอยขึ้น หายใจเข้า แสงลงแตะน้ำ หายใจออก</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="true" data-i="0">4-7-8</button><button type="button" aria-pressed="false" data-i="1">4-4-6</button></div>
+
+<button type="button" class="stone go">เริ่ม</button>
+<button type="button" class="snd">เปิดเสียง</button>
+</div>
+</section>
+<article>
+<h2>วิธีทำ</h2>
+<ol>
+<li>นั่งหรือนอน วางปลายลิ้นไว้หลังฟันหน้าบน</li>
+<li>หายใจออกทางปากให้หมด</li>
+<li>หายใจเข้าทางจมูกเบา ๆ นับ 1 ถึง 4</li>
+<li>ค้างไว้ นับถึง 7 ไม่ต้องเกร็ง ปล่อยให้ลมอยู่เฉย ๆ</li>
+<li>หายใจออกทางปากให้สม่ำเสมอ นับถึง 8 นี่คือหนึ่งรอบ</li>
+</ol>
+<h2>เหมาะกับช่วงไหน</h2>
+<p>ส่วนใหญ่ทำตอนค่ำ บนเตียงหรือก่อนเข้านอน ลมหายใจออกยาวเป็นสองเท่าของลมหายใจเข้า ลมหายใจจึงช้าลงเอง และการนับทำให้ใจมีอะไรง่าย ๆ ให้ทำ</p>
+<h2>งานวิจัยพบอะไร</h2>
+<p>ใน<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" rel="noopener">งานวิจัยปี 2022</a> คนหนุ่มสาวสุขภาพดี 43 คนนอนหายใจแบบ 4-7-8 ทันทีหลังจากนั้นอัตราการเต้นของหัวใจและความดันตัวบนต่ำลง ทุกคนหายใจแบบนี้เหมือนกัน จึงไม่มีกลุ่มให้เปรียบเทียบ และไม่ได้ทดสอบว่าหลับเร็วขึ้นหรือไม่</p>
+<h2>เมื่อไรควรระวัง</h2>
+<p>ถ้าเวียนหัวหรือรู้สึกว่าค้างนานเกินไป ให้เลือกจังหวะ 4-4-6 หรือหยุด ถ้ามีโรคหัวใจ โรคปอด หรือกำลังตั้งครรภ์ ให้ทำโดยไม่ค้างลมหรือปรึกษาแพทย์ก่อน ห้ามทำขณะขับรถหรืออยู่ในน้ำ</p>
+<h2>คำถามที่พบบ่อย</h2>
+<h3>ควรทำกี่รอบ</h3>
+<p>เริ่มที่สี่รอบ แอนดรูว์ ไวล์ แพทย์ที่ทำให้จังหวะนี้เป็นที่รู้จัก แนะนำว่าช่วงแรกไม่ควรเกินนี้</p>
+<h3>ต้องนับเป็นวินาทีเป๊ะ ๆ ไหม</h3>
+<p>ไม่ต้อง สัดส่วนสำคัญกว่านาฬิกา ถ้า 7 นานไปสำหรับคุณ ให้นับเร็วขึ้นหรือใช้จังหวะที่สั้นกว่า</p>
+<h3>ทำแล้วจะหลับไหม</h3>
+<p>ไม่มีใครรับประกันได้ สิ่งที่ได้คือลมหายใจช้าและสิ่งสงบ ๆ ให้ใจตาม บางคนง่วง บางคนแค่สงบลง บางคนไม่รู้สึกอะไร</p>
+<h2>อยู่ริมน้ำต่อ</h2>
+<p>ตัวจับเวลานี้เป็นส่วนเล็ก ๆ ของ “น้ำนิ่ง” ที่นั่นผืนน้ำมีสภาพอากาศเดียวกับที่ที่คุณอยู่ มีแบบฝึก 106 แบบสำหรับลมหายใจ การมอง การฟัง และร่างกาย ฟรี ไม่มีโฆษณา</p>
+<p><a class="on" href="./?practice=dyhanie-4-7-8&amp;src=page">เปิดแบบฝึกนี้ริมน้ำที่มีชีวิต</a></p>
+<h2>ตัวจับเวลาหายใจแบบอื่น</h2>
+<ul>
+<li><a href="./th/kvadratnoe-dyhanie/">การหายใจแบบสี่เหลี่ยม</a></li>
+<li><a href="./th/fiziologicheskij-vzdoh/">การถอนหายใจเชิงสรีระ</a></li>
+<li><a href="./th/kogerentnoe-dyhanie/">หายใจแบบสอดประสาน</a></li>
+</ul>
+<footer>
+<p>นี่คือการฝึก ไม่ใช่การรักษา และใช้แทนแพทย์ไม่ได้</p>
+<nav aria-label="ภาษาอื่น"><a href="./en/dyhanie-4-7-8/" hreflang="en" lang="en">English</a> <a href="./es/dyhanie-4-7-8/" hreflang="es" lang="es">Español</a> <a href="./pt/dyhanie-4-7-8/" hreflang="pt" lang="pt">Português</a> <a href="./fr/dyhanie-4-7-8/" hreflang="fr" lang="fr">Français</a> <a href="./de/dyhanie-4-7-8/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/dyhanie-4-7-8/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/dyhanie-4-7-8/" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"dyhanie-4-7-8","lang":"th","beats":[[4,7,8,0],[4,4,6,0]],"rounds":4,"words":{"start":"เริ่ม","stop":"หยุด","again":"อีกครั้ง","in":"หายใจเข้า","more":"เพิ่มอีกนิด","hold":"ค้างไว้","out":"หายใจออก","rest":"พัก","ready":"แสงลอยขึ้น หายใจเข้า แสงลงแตะน้ำ หายใจออก","done":"เสร็จแล้ว ลองสังเกตลมหายใจตอนนี้","round":"รอบ {n} จาก {m}","soundOn":"เปิดเสียง","soundOff":"ปิดเสียง"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Respiração quadrada · Águas calmas</title>
-<meta name="description" content="Experimente junto à água viva, no navegador. Grátis. Você respira num ritmo uniforme «quatro — quatro — quatro — quatro»: quatro tempos inspirando, quatro com os pulmões cheios…" />
+<title>Respiração quadrada 4-4-4-4: timer online grátis</title>
+<meta name="description" content="Inspire 4, segure 4, expire 4, segure 4. Timer online grátis de respiração quadrada (box breathing) com som: lados de 3 a 6 segundos, de 2 a 10 minutos." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Águas calmas" />
 <meta property="og:locale" content="pt_BR" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/pt/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Respiração quadrada · Águas calmas</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">grátis · no navegador · sem cadastro</p>
+<h1>Timer de respiração quadrada</h1>
+<p class="lead">Quatro lados iguais: inspire, segure, expire, segure. Escolha a duração do lado e o tempo total.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">A luz sobe: inspire. Ela desce até a água: expire.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">3 s</button><button type="button" aria-pressed="true" data-i="1">4 s</button><button type="button" aria-pressed="false" data-i="2">5 s</button><button type="button" aria-pressed="false" data-i="3">6 s</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="false" data-i="0">2 min</button><button type="button" aria-pressed="true" data-i="1">5 min</button><button type="button" aria-pressed="false" data-i="2">10 min</button></div>
+<button type="button" class="stone go">Começar</button>
+<button type="button" class="snd">som ligado</button>
+</div>
+</section>
+<article>
+<h2>Como fazer</h2>
+<ol>
+<li>Sente-se com as costas retas e os dois pés no chão.</li>
+<li>Inspire pelo nariz contando até 4.</li>
+<li>Fique com os pulmões cheios por 4 tempos, sem forçar.</li>
+<li>Expire de modo uniforme contando até 4.</li>
+<li>Fique sem ar por 4 tempos e recomece.</li>
+</ol>
+<h2>Quando combina</h2>
+<p>Antes de uma apresentação, de uma prova, de uma ligação difícil ou entre duas tarefas. Você continua desperto e centrado: contar quatro lados deixa pouco espaço para outros pensamentos.</p>
+<h2>O que os estudos mostram</h2>
+<p>Em um <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">estudo de 2023</a>, 108 pessoas dedicaram 5 minutos por dia, durante quatro semanas, a um de três exercícios de respiração ou à meditação de atenção plena. O humor melhorou em todos os grupos. A respiração quadrada, feita por 21 delas, não superou claramente a meditação.</p>
+<h2>Quando ter cuidado</h2>
+<p>Se a pausa sem ar for desagradável, use 3 segundos por lado ou tire as pausas. Com asma em crise, problemas de coração ou gravidez, respire sem pausas ou fale com seu médico. Nunca ao volante nem dentro da água.</p>
+<h2>Perguntas</h2>
+<h3>Quanto deve durar cada lado?</h3>
+<p>Comece com 4 segundos. Se depois de alguns minutos estiver fácil, tente 5 ou 6. Se faltar ar, volte para 3.</p>
+<h3>Pelo nariz ou pela boca?</h3>
+<p>Inspire pelo nariz, se ele estiver livre. Expire do jeito mais confortável.</p>
+<h3>Qual é a diferença para a 4-7-8?</h3>
+<p>Aqui todos os lados são iguais e você continua alerta. Na 4-7-8 a expiração é longa, e ela costuma ficar para a noite.</p>
+<h2>Fique junto à água</h2>
+<p>Este timer é uma pequena parte do Águas calmas. Lá a água tem o tempo do lugar onde você está, e há 106 práticas para a respiração, a visão, a audição e o corpo. Grátis e sem anúncios.</p>
+<p><a class="on" href="./?practice=kvadratnoe-dyhanie&amp;src=page">Abrir esta prática junto à água viva</a></p>
+<h2>Outros timers de respiração</h2>
+<ul>
+<li><a href="./pt/dyhanie-4-7-8/">Respiração 4-7-8</a></li>
+<li><a href="./pt/fiziologicheskij-vzdoh/">Suspiro fisiológico</a></li>
+<li><a href="./pt/kogerentnoe-dyhanie/">Respiração coerente</a></li>
+</ul>
+<footer>
+<p>Isto é um exercício, não um tratamento, e não substitui o médico.</p>
+<nav aria-label="Em outros idiomas"><a href="./en/kvadratnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./es/kvadratnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./fr/kvadratnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./de/kvadratnoe-dyhanie/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/kvadratnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/kvadratnoe-dyhanie/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/kvadratnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kvadratnoe-dyhanie","lang":"pt","beats":[[3,3,3,3],[4,4,4,4],[5,5,5,5],[6,6,6,6]],"beat":1,"mins":[2,5,10],"min":1,"words":{"start":"Começar","stop":"Parar","again":"Mais uma vez","in":"inspire","more":"mais um pouco","hold":"segure","out":"expire","rest":"descanse","ready":"A luz sobe: inspire. Ela desce até a água: expire.","done":"Pronto. Perceba como você respira agora.","round":"ciclo {n} de {m}","soundOn":"som ligado","soundOff":"som desligado"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

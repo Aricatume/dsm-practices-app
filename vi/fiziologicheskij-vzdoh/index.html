@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Tiếng thở dài sinh lý · Nước lặng</title>
-<meta name="description" content="Thử ngay bên mặt nước sống động, trên trình duyệt. Miễn phí. Hai hơi hít vào liền nhau, không thở ra ở giữa: hơi thứ hai ngắn, đầy tới đỉnh. Rồi một hơi thở ra dài, chậm bằng miệng." />
+<title>Thở dài sinh lý (physiological sigh) online</title>
+<meta name="description" content="Hai hơi hít vào liền nhau rồi một hơi thở ra dài. Đồng hồ physiological sigh online miễn phí, có tiếng: 1, 3 hoặc 5 phút. Không cần cài đặt hay đăng ký." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Nước lặng" />
 <meta property="og:locale" content="vi_VN" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/vi/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Tiếng thở dài sinh lý · Nước lặng</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">miễn phí · trên trình duyệt · không cần đăng ký</p>
+<h1>Tiếng thở dài sinh lý: đồng hồ đếm nhịp</h1>
+<p class="lead">Hai hơi hít vào liền nhau và một hơi thở ra dài. Chỉ cần một phút để thử.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Đốm sáng dâng lên: hít vào. Hạ xuống mặt nước: thở ra.</p>
+
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">1 phút</button><button type="button" aria-pressed="false" data-i="1">3 phút</button><button type="button" aria-pressed="false" data-i="2">5 phút</button></div>
+<button type="button" class="stone go">Bắt đầu</button>
+<button type="button" class="snd">có tiếng</button>
+</div>
+</section>
+<article>
+<h2>Cách tập</h2>
+<ol>
+<li>Ngồi hoặc đứng sao cho không có gì ép vào bụng.</li>
+<li>Hít vào bằng mũi như bình thường.</li>
+<li>Chưa thở ra, hít thêm một ngụm ngắn cho đầy hẳn.</li>
+<li>Thở ra thật chậm bằng miệng cho đến khi hết hơi.</li>
+<li>Nghỉ một chút rồi lặp lại.</li>
+</ol>
+<h2>Khi nào nên tập</h2>
+<p>Khi vừa có chuyện làm bạn căng lên mà không có thì giờ ngồi xuống. Không cần yên tĩnh, và người xung quanh cũng chẳng để ý.</p>
+<h2>Nghiên cứu cho thấy gì</h2>
+<p>Trong một <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">nghiên cứu năm 2023</a>, 108 người tập 5 phút mỗi ngày trong bốn tuần. Người tập thở dài có tâm trạng vui tăng nhiều hơn người ngồi thiền. Lo âu giảm ở mọi nhóm gần như nhau. Mọi người tập ở nhà nên không ai kiểm tra họ tập chính xác đến đâu.</p>
+<h2>Khi nào cần cẩn thận</h2>
+<p>Nếu thấy đầu lâng lâng, hãy hít hơi thứ hai ít hơn hoặc trở lại nhịp thở thường. Nếu tập thở làm cơn hoảng sợ mạnh thêm, đừng cố. Nếu có bệnh phổi hoặc bệnh tim, hãy hỏi bác sĩ.</p>
+<h2>Câu hỏi thường gặp</h2>
+<h3>Cần bao nhiêu lần thở dài?</h3>
+<p>Thường một đến ba lần là đủ để nhận ra khác biệt trong hơi thở, nếu có. Trong nghiên cứu, mọi người tập 5 phút mỗi ngày.</p>
+<h3>Có giống cyclic sighing không?</h3>
+<p>Có. Một lần gọi là thở dài sinh lý, nhiều lần liên tiếp gọi là cyclic sighing.</p>
+<h3>Hơi hít thứ hai để làm gì?</h3>
+<p>Nó làm phổi đầy thêm một chút, nên hơi thở ra sau đó dài hơn.</p>
+<h2>Ở lại bên mặt nước</h2>
+<p>Đồng hồ này là một phần nhỏ của Nước lặng. Ở đó mặt nước mang thời tiết nơi bạn đang ở, cùng 106 bài tập cho hơi thở, mắt, tai và cơ thể. Miễn phí, không quảng cáo.</p>
+<p><a class="on" href="./?practice=fiziologicheskij-vzdoh&amp;src=page">Mở bài này bên mặt nước sống động</a></p>
+<h2>Các bài thở khác</h2>
+<ul>
+<li><a href="./vi/dyhanie-4-7-8/">Thở 4-7-8</a></li>
+<li><a href="./vi/kvadratnoe-dyhanie/">Thở hình vuông</a></li>
+<li><a href="./vi/kogerentnoe-dyhanie/">Thở nhịp nhàng</a></li>
+</ul>
+<footer>
+<p>Đây là bài tập, không phải cách chữa bệnh, và không thay thế bác sĩ.</p>
+<nav aria-label="Ngôn ngữ khác"><a href="./en/fiziologicheskij-vzdoh/" hreflang="en" lang="en">English</a> <a href="./es/fiziologicheskij-vzdoh/" hreflang="es" lang="es">Español</a> <a href="./pt/fiziologicheskij-vzdoh/" hreflang="pt" lang="pt">Português</a> <a href="./fr/fiziologicheskij-vzdoh/" hreflang="fr" lang="fr">Français</a> <a href="./de/fiziologicheskij-vzdoh/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/fiziologicheskij-vzdoh/" hreflang="ru" lang="ru">Русский</a> <a href="./th/fiziologicheskij-vzdoh/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"fiziologicheskij-vzdoh","lang":"vi","beats":[[3,1.2,7,2]],"sigh":1,"mins":[1,3,5],"words":{"start":"Bắt đầu","stop":"Dừng","again":"Thêm lần nữa","in":"hít vào","more":"thêm chút nữa","hold":"giữ","out":"thở ra","rest":"nghỉ","ready":"Đốm sáng dâng lên: hít vào. Hạ xuống mặt nước: thở ra.","done":"Xong rồi. Hãy để ý lúc này bạn thở thế nào.","round":"vòng {n} / {m}","soundOn":"có tiếng","soundOff":"tắt tiếng"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>
