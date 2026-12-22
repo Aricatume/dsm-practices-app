@@ -1709,9 +1709,8 @@
   /* ---- MOMENT: a picture of this moment (place, weather, hour, the element, the session's trace)
    * that can be shared; a guest who follows the link lands in the same moment (js/moment.js) */
   const MO = window.DSMMoment;
-  // a direct Telegram Mini App link (https://t.me/<bot>/<app>) once the bot's app name is known;
-  // until then the share link opens the web app, in a browser or in Telegram's own viewer
-  const TG_APP_LINK = "";
+  // the Telegram Mini App's direct link: a moment shared from Telegram opens straight in it (startapp=m_<code>)
+  const TG_APP_LINK = "https://t.me/keepandcalm_bot/begin";
   function buildMoment(nb, na) {
     const prog = state.runMode === "program" && state.program;
     const it = prog ? state.program : state.practice;
@@ -1746,7 +1745,8 @@
     };
   }
   function momentLink(code) {
-    if (TG_APP_LINK) return `${TG_APP_LINK}?startapp=m_${code}`;
+    // shared from Telegram: the link opens the Mini App right there; from a browser: the web app
+    if (TG_APP_LINK && isInsideTelegram()) return `${TG_APP_LINK}?startapp=m_${code}`;
     return `${location.origin}${location.pathname}?m=${code}`;
   }
   // a guest's sky takes the sharer's hour, weather and place for as long as the moment is open
