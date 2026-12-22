@@ -205,7 +205,7 @@
     const readLocal = () => { try { return read(ls.getItem(FIRST_KEY)); } catch (_) { return null; } };
     const readCloud = () => new Promise((resolve) => {
       if (!cloud) return resolve({ ok: true, val: null });
-      const timer = setTimeout(() => resolve({ ok: false }), o.timeoutMs || 2500);
+      const timer = setTimeout(() => resolve({ ok: false }), o.timeoutMs || 8000);
       try { cloud.getItem(FIRST_KEY, (err, v) => { clearTimeout(timer); resolve({ ok: !err, val: err ? null : read(v) }); }); }
       catch (_) { clearTimeout(timer); resolve({ ok: false }); }
     });
@@ -233,7 +233,7 @@
       if (!rec) {
         const c = await readCloud();
         if (c.val) { rec = c.val; save(); }
-        else if (!c.ok) { waiting = null; return; } // the cloud was silent: nobody is called new by guess
+        // a silent cloud: what the device itself knows decides (nothing on screen waits for this)
         else {
           rec = { day: dayNum(now()), src: o.src || "web", sent: [] };
           if (known) rec.old = 1;
