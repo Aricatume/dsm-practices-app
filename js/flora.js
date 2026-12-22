@@ -112,7 +112,8 @@
       const k = 1 - Math.exp(-dt * 1.5);
       this.visible += (this.visibleT - this.visible) * k;
       this.reedK += (this.reedKT - this.reedK) * k;
-      this.lilyK += (this.lilyKT - this.lilyK) * k;
+      const L = this.world.params.floraLilies; // a rite can clear the water of them
+      this.lilyK += (this.lilyKT * (L == null ? 1 : L) - this.lilyK) * k;
       // nothing grows in open space: an empty full-screen layer still costs the phone, so it is taken away
       const off = this.visible < 0.01;
       if (off !== this.off) { this.off = off; this.c.style.display = off ? "none" : ""; }
