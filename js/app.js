@@ -1821,10 +1821,12 @@
       foot: `${t("brand")} · ${new Date().toLocaleDateString(I.lang, { day: "numeric", month: "long" })}`,
     };
   }
-  function momentLink(code) {
+  function momentLink(code, m) {
     // shared from Telegram: the link opens the Mini App right there; from a browser: the web app
     if (TG_APP_LINK && isInsideTelegram()) return `${TG_APP_LINK}?startapp=m_${code}`;
-    return `${location.origin}${location.pathname}?m=${code}`;
+    // the page of that practice in the sharer's language: its preview says what this is (tools/build-links.js)
+    const page = m.id && m.kind === "practice" ? `${I.lang}/${m.id}/` : `${I.lang}/`;
+    return `${new URL(page, location.href.split(/[?#]/)[0]).href}?m=${code}`;
   }
   // a guest's sky takes the sharer's hour, weather and place for as long as the moment is open
   let guestSky = null;
@@ -1931,7 +1933,7 @@
     liveStone(home, goHome, { delay: 0.5 });
     liveStone(share, async () => {
       const code = MO.encode(m);
-      const url = momentLink(code);
+      const url = momentLink(code, m);
       const blob = await prepare();
       const res = await MO.share({ blob, url, text: t("mo.text", { title: words.title }), title: words.title, tg: isInsideTelegram() ? tg : null });
       track("moment_share", { kind: m.kind, id: m.id || "", via: res });
