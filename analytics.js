@@ -14,6 +14,40 @@
   const isLocal = host === "127.0.0.1" || host === "localhost" || host === "";
   let lastVirtualUrl = "";
 
+  /* Telegram hands the launch over in the address after "#": the person's name and id are in there. Its script
+   * has read (and kept) them before this file runs, so they leave the address before Metrika can see any of it.
+   */
+  function dropLaunchData() {
+    if (typeof location === "undefined" || typeof history === "undefined") return;
+    if (!/tgWebApp/.test(location.hash)) return;
+    try { history.replaceState(history.state, "", location.pathname + location.search); } catch (_) {}
+  }
+
+  /* Where the person came from, one short word: ?src= / utm_source / startapp=src_…, a shared moment, Telegram itself. */
+  const cleanTag = (v) => String(v || "").replace(/[^\w.-]/g, "").slice(0, 32);
+  function insideTelegram() {
+    const tg = typeof window !== "undefined" && window.Telegram && window.Telegram.WebApp;
+    return Boolean(tg && (tg.initData || (tg.platform && tg.platform !== "unknown")));
+  }
+  function source() {
+    const dl = parseDeepLink();
+    const named = dl.src !== "manual_menu" ? cleanTag(dl.src) : "";
+    return named || (dl.moment ? "moment" : insideTelegram() ? "telegram" : "web");
+  }
+
+  /* The address Metrika gets: only the parameters we know, and the source as utm_source, so that
+   * the standard "UTM tags" report shows it without any setup.
+   */
+  const URL_KEEP = /^(practice|program|category|tab|utm_[a-z]+|yclid|ysclid|gclid|fbclid)$/;
+  function cleanUrl() {
+    const out = new URLSearchParams();
+    new URLSearchParams(location.search || "").forEach((v, k) => { if (URL_KEEP.test(k)) out.set(k, v.slice(0, 120)); });
+    const src = source();
+    if (!out.has("utm_source") && src !== "web") out.set("utm_source", src);
+    const q = out.toString();
+    return `${location.origin}${location.pathname}${q ? `?${q}` : ""}`;
+  }
+
   function initMetrika() {
     if (isLocal || typeof window === "undefined" || typeof document === "undefined") return;
     try {
@@ -44,14 +78,14 @@
 
       w.ym(COUNTER_ID, "init", {
         ssr: true,
+        defer: true, // the first view is sent below, with a cleaned address
         webvisor: false,
         clickmap: true,
         ecommerce: "dataLayer",
-        referrer: document.referrer,
-        url: location.href,
         accurateTrackBounce: true,
         trackLinks: true,
       });
+      w.ym(COUNTER_ID, "hit", cleanUrl(), { title: document.title, referer: document.referrer });
     } catch (_) {}
   }
 
@@ -150,6 +184,80 @@
       }
     }
     return out;
+  }
+
+  /* The path of a new person, each step sent once in a lifetime:
+   *   new_open → new_intro → new_start → new_finish, then back_d1 (the next calendar day) and back_w1 (days 7–13).
+   * What is kept: the day of the first launch, its source and the steps already sent. On the device and, inside
+   * Telegram, in its cloud too, so that a cleared cache does not make an old friend new again.
+   */
+  const FIRST_KEY = "dsm_first_v1";
+  const dayNum = (d) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  function createFunnel(opts) {
+    const o = opts || {};
+    const send = o.send || track;
+    const now = o.now || (() => new Date());
+    const cloud = o.cloud || null; // Telegram CloudStorage
+    let rec = null, waiting = [];
+    let ls = null;
+    try { ls = o.localStorage !== undefined ? o.localStorage : root.localStorage; } catch (_) {}
+    const read = (str) => { try { const v = JSON.parse(str); return v && Number.isFinite(v.day) && Array.isArray(v.sent) ? v : null; } catch (_) { return null; } };
+    const readLocal = () => { try { return read(ls.getItem(FIRST_KEY)); } catch (_) { return null; } };
+    const readCloud = () => new Promise((resolve) => {
+      if (!cloud) return resolve({ ok: true, val: null });
+      const timer = setTimeout(() => resolve({ ok: false }), o.timeoutMs || 2500);
+      try { cloud.getItem(FIRST_KEY, (err, v) => { clearTimeout(timer); resolve({ ok: !err, val: err ? null : read(v) }); }); }
+      catch (_) { clearTimeout(timer); resolve({ ok: false }); }
+    });
+    function save() {
+      const str = JSON.stringify(rec);
+      try { ls.setItem(FIRST_KEY, str); } catch (_) {}
+      if (cloud) { try { cloud.setItem(FIRST_KEY, str, () => {}); } catch (_) {} }
+      return Boolean(cloud || readLocal());
+    }
+    function once(goal, p) {
+      if (!rec || rec.old || rec.sent.includes(goal)) return;
+      rec.sent.push(goal);
+      save();
+      send(goal, { from: rec.src, ...p });
+    }
+    function visit() {
+      if (!rec || rec.old) return;
+      const d = dayNum(now()) - rec.day;
+      if (d === 1) once("back_d1");
+      else if (d >= 7 && d <= 13) once("back_w1");
+    }
+    /* known: this person was here before the count began (has seen the intro or has sessions) */
+    async function open(known) {
+      rec = readLocal();
+      if (!rec) {
+        const c = await readCloud();
+        if (c.val) { rec = c.val; save(); }
+        else if (!c.ok) { waiting = null; return; } // the cloud was silent: nobody is called new by guess
+        else {
+          rec = { day: dayNum(now()), src: o.src || "web", sent: [] };
+          if (known) rec.old = 1;
+          if (!save()) { rec = null; waiting = null; return; } // nothing can be kept here: every launch would look new
+          once("new_open");
+        }
+      }
+      visit();
+      const w = waiting;
+      waiting = null;
+      w.forEach((a) => once(...a));
+    }
+    // a step may come before the first launch is sorted out: it waits its turn
+    const step = (goal, p) => { if (waiting) waiting.push([goal, p]); else once(goal, p); };
+    // the source of this person's very first launch
+    const from = () => (rec && rec.src) || o.src || "web";
+    return { open, step, visit, from };
+  }
+
+  /* Back after a long while in the same open window (Telegram keeps it for days): Metrika needs a view for the new visit. */
+  function resumed() {
+    const url = lastVirtualUrl;
+    lastVirtualUrl = "";
+    if (url) screen(url.split("#")[1]);
   }
 
   /* Zero-Backend A/B Router: sticky localStorage bucket ("A" | "B"), overrideable via ?ab=A|B,
@@ -265,6 +373,7 @@
   }
 
   applyBootAtmosphere();
+  dropLaunchData();
   initMetrika();
-  return { COUNTER_ID, ATMO_STORAGE_KEY, track, params, screen, parseDeepLink, getExperimentVariant, resolveCircadian, applyBootAtmosphere };
+  return { COUNTER_ID, ATMO_STORAGE_KEY, track, params, screen, resumed, source, createFunnel, parseDeepLink, getExperimentVariant, resolveCircadian, applyBootAtmosphere };
 });
