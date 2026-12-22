@@ -705,6 +705,7 @@
       return { s, w, h };
     }
     function mix2(a, b, u) { return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)]; }
+    const painted = { size: null, px: 0, n: 0 };
     function draw() {
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, cv.width, cv.height);
@@ -714,7 +715,10 @@
       const day = W.daylight(), px = (o[1] - t[1]) * dpr;
       if (px < 20) return;
       const Q = dpr > 1.4 ? 0.72 : 1; // painted a touch smaller: the far water is soft, a razor-sharp bird would look cut out
-      const { w, h } = paintHeron(px * Q, day), s = px / 100;
+      // the feathers are the dear part: the bird is repainted every second or third frame, the water under it every frame
+      const busy = (H.lift > 0 && H.lift < 1) || Math.abs(px - painted.px) > 0.5;
+      if (!painted.size || ++painted.n >= (busy ? 2 : 3)) { painted.size = paintHeron(px * Q, day); painted.px = px; painted.n = 0; }
+      const { w } = painted.size, s = painted.px / 100;
       const x = o[0] * dpr - BOX.l * s, y = Math.round(o[1] * dpr), up = BOX.t * s, wd = w / Q;
       // the reflection: the same bird, upside down, in slices that the small waves push apart
       const chop = clamp(W.params.chop, 0.05, 1.2), step = Math.max(2, Math.round(1.2 * dpr)), deep = Math.floor(up * 0.86);
