@@ -860,7 +860,7 @@
 
   // -------- Dual-mode Client (auto-detects Server API vs Static Serverless) --------
 
-  async function createClient({ tg, authHeaders }) {
+  async function createClient({ tg, authHeaders, catalogUrl }) {
     const forceStatic =
       typeof document !== "undefined" &&
       document.documentElement &&
@@ -890,7 +890,7 @@
 
     // 2. Fallback to pure static catalog.json (GitHub Pages / Cloudflare Pages / Telegram Mini App)
     if (mode === "static") {
-      const catRes = await fetch("./catalog.json?v=300", { cache: "no-store" });
+      const catRes = await (catalogUrl ? fetch(catalogUrl) : fetch("./catalog.json?v=300", { cache: "no-store" }));
       if (!catRes.ok) throw new Error(`Не найден catalog.json (HTTP ${catRes.status})`);
       catalog = await catRes.json();
     }

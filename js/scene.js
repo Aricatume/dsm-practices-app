@@ -1189,24 +1189,27 @@ void main(){
 }`;
 
   // ---------------------------------------------------------------- helpers
-  function compile(gl, type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(sh);
-      gl.deleteShader(sh);
-      throw new Error("shader: " + log);
-    }
-    return sh;
-  }
-  function program(gl, fs) {
+  // Hand a program to the driver without asking how it went: drivers compile several at once on their own
+  // threads, and only the question (program() below) makes the page wait.
+  function begin(gl, fs) {
     const p = gl.createProgram();
-    gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, VERT));
-    gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs));
+    const parts = [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, fs]].map(([type, src]) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      gl.attachShader(p, sh);
+      return sh;
+    });
     gl.bindAttribLocation(p, 0, "aPos");
     gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link: " + gl.getProgramInfoLog(p));
+    return { p, parts };
+  }
+  function program(gl, job) {
+    const { p, parts } = job;
+    const linked = gl.getProgramParameter(p, gl.LINK_STATUS);
+    const why = linked ? "" : parts.map((sh) => gl.getShaderInfoLog(sh) || "").join("") + (gl.getProgramInfoLog(p) || "");
+    parts.forEach((sh) => gl.deleteShader(sh));
+    if (!linked) { gl.deleteProgram(p); throw new Error("shader: " + why); }
     const u = {};
     const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
     for (let i = 0; i < n; i++) {
@@ -1289,6 +1292,8 @@ void main(){
   const PLACE_EDGE = [1e5, 175, 26, 26];
   // a city's own light washes out the faint stars
   const STAR_K = [1, 1, 0.72, 0.3];
+  const WORLD_Q = 0.62;
+  const INTRO_Q = () => ((window.devicePixelRatio || 1) >= 2.5 ? 0.6 : 0.72);
   class LivingWorld {
     constructor(canvas) {
       this.canvas = canvas;
@@ -1296,10 +1301,14 @@ void main(){
       this.mode = "world";
       this.t0 = performance.now();
       this.time = 0;
-      this.quality = 0.62;   // soft pass scale (× css px × min(dpr,2))
-      this.introQ = (window.devicePixelRatio || 1) >= 2.5 ? 0.6 : 0.72; // intro scale (× css px × min(dpr,3)), adapts to the device
+      this.quality = WORLD_Q; // soft pass scale (× css px × min(dpr,2))
+      this.introQ = INTRO_Q(); // intro scale (× css px × min(dpr,3)), adapts to the device
       this.uploads = [];     // big textures go to the GPU in strips, one per frame
       this.sharpQ = 1;       // crisp pass scale (× css px × min(dpr,3))
+      try {
+        const [q, s, i] = (localStorage.getItem("dsm_gfx_v1") || "").split(",").map(Number);
+        if (q >= 0.34 && q <= 0.8 && s >= 0.67 && s <= 1 && i >= 0.4 && i <= 0.85) { this.quality = q; this.sharpQ = s; this.introQ = i; }
+      } catch (_) {}
       this.frameMs = 16;
       this.ripples = [];
       this.ripIdx = 0;
@@ -1341,11 +1350,13 @@ void main(){
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0);
         gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-        this.pWorld = program(gl, WORLD_FRAG);
+        const jobs = { world: begin(gl, WORLD_FRAG), sharp: begin(gl, SHARP_FRAG) };
+        this._beginGlobe();   // every launch opens with the flight
+        this.pWorld = program(gl, jobs.world);
         this.ok = true;
         // two-pass: soft world in an offscreen buffer, crisp layer at native resolution
         try {
-          this.pSharp = program(gl, SHARP_FRAG);
+          this.pSharp = program(gl, jobs.sharp);
           this.fbTex = gl.createTexture();
           this.fb = gl.createFramebuffer();
           this.texMoon = loadTex(gl, "./assets/moon.jpg", () => { this.moonReady = 1; }, true);
@@ -1365,34 +1376,48 @@ void main(){
       this._visible = true;
       document.addEventListener("visibilitychange", () => {
         this._visible = !document.hidden;
-        if (this._visible) requestAnimationFrame(this._loop);
+        // one loop only: the frame asked for before hiding is still waiting, a second one beside it would
+        // draw the whole world twice after every return to the app
+        cancelAnimationFrame(this._raf);
+        if (this._visible) this._raf = requestAnimationFrame(this._loop);
       });
-      requestAnimationFrame(this._loop);
+      this._raf = requestAnimationFrame(this._loop);
     }
 
+    _beginGlobe() {
+      if (!this._globeJobs) this._globeJobs = { cosmos: begin(this.gl, COSMOS_FRAG), globe: begin(this.gl, GLOBE_FRAG) };
+      return this._globeJobs;
+    }
     ensureGlobe() {
       if (this.pGlobe || !this.ok) return;
       const gl = this.gl;
+      const jobs = this._beginGlobe();
+      this._globeJobs = null;
       // each part may fail on some GPU alone; the intro plays with whatever compiled
-      try { this.pCosmos = program(gl, COSMOS_FRAG); } catch (err) { console.warn("[world] cosmos shader failed", err); this.pCosmos = null; }
-      try { this.pGlobe = program(gl, GLOBE_FRAG); } catch (err) { console.warn("[world] globe shader failed", err); this.pGlobe = null; }
+      try { this.pCosmos = program(gl, jobs.cosmos); } catch (err) { console.warn("[world] cosmos shader failed", err); this.pCosmos = null; }
+      try { this.pGlobe = program(gl, jobs.globe); } catch (err) { console.warn("[world] globe shader failed", err); this.pGlobe = null; }
       if (!this.pGlobe) { this.pCosmos = null; return; }
       this.texReady = 0;
       let n = 0;
-      const done = () => { n += 1; if (n === 2) { this.texReady = 1; this._loadHiRes(); } };
+      const run = (this._globeRun = (this._globeRun || 0) + 1);
+      const done = () => { n += 1; if (n === 2 && run === this._globeRun) { this.texReady = 1; this._loadHiRes(); } };
       this.texDay = loadTex(gl, "./assets/earth.jpg", done);
       this.texAux = loadTex(gl, "./assets/earth-aux.jpg", done);
+      this._globeTex = [this.texDay, this.texAux];
     }
     // 4K Earth (NASA Blue Marble + Black Marble) streams in while the intro is still in deep space.
+    // It is two megabytes: it lets the app itself through first.
     _loadHiRes() {
-      const gl = this.gl;
+      if (!this.texReady || !this.intro || this.intro.readyAt == null || this._hiAsked) return;
+      this._hiAsked = true;
+      const gl = this.gl, run = this._globeRun;
       const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0;
       const c = navigator.connection || {};
       if (max < 4096 || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || "")) return;
       let n = 0;
       const done = () => {
         n += 1;
-        if (n < 2) return;
+        if (n < 2 || run !== this._globeRun) return;
         const oldD = this.texDay, oldA = this.texAux;
         this.texDay = day; this.texAux = aux; this.hiRes = true;
         gl.deleteTexture(oldD); gl.deleteTexture(oldA);
@@ -1400,12 +1425,25 @@ void main(){
       const day = this.streamTex("./assets/earth-4k.jpg", done);
       const aux = this.streamTex("./assets/earth-aux-4k.jpg", done);
     }
+    // The flight is over: the Earth's textures (up to ~90 MB of graphics memory with the 4K maps) go away.
+    // On a phone that memory is what keeps the page alive; the next flight loads them from the cache.
+    _dropGlobe() {
+      const gl = this.gl;
+      this._globeRun = (this._globeRun || 0) + 1;   // whatever is still on its way is not needed any more
+      this.uploads.length = 0;
+      (this._globeTex || []).forEach((x) => gl.deleteTexture(x));
+      this._globeTex = [];
+      [this.pGlobe, this.pCosmos].forEach((p) => p && gl.deleteProgram(p.p));
+      this.pGlobe = this.pCosmos = this.texDay = this.texAux = this.detail = null;
+      this.texReady = 0; this._hiAsked = false; this.hiRes = false; this._detK = 0;
+    }
 
     // Load a large image without a freeze: decode off the main thread (createImageBitmap),
     // then send it to the GPU in horizontal strips, one strip per frame.
     streamTex(url, onReady) {
-      const gl = this.gl;
+      const gl = this.gl, run = this._globeRun;
       const tex = gl.createTexture();
+      (this._globeTex = this._globeTex || []).push(tex);
       const fallback = () => {
         if (typeof url !== "string") {
           gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -1417,11 +1455,14 @@ void main(){
           setTimeout(() => onReady && onReady(), 0);
           return tex;
         }
-        return loadTex(gl, url, () => { gl.deleteTexture(tex); onReady && onReady(); });
+        const own = loadTex(gl, url, () => { gl.deleteTexture(tex); onReady && onReady(); });
+        this._globeTex.push(own);
+        return own;
       };
       if (!window.createImageBitmap || !window.fetch) return fallback();
       const src = typeof url === "string" ? fetch(url).then((r) => r.blob()) : Promise.resolve(url);
       src.then(async (blob) => {
+        if (run !== this._globeRun) return;
         const full = await createImageBitmap(blob);
         const W = full.width, H = full.height, step = 256;
         this.uploads.push(() => {
@@ -1437,6 +1478,7 @@ void main(){
         });
         for (let y = 0; y < H; y += step) {
           const strip = await createImageBitmap(full, 0, y, W, Math.min(step, H - y));
+          if (run !== this._globeRun) { strip.close && strip.close(); full.close && full.close(); return; }
           this.uploads.push(() => {
             gl.bindTexture(gl.TEXTURE_2D, tex);
             gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, gl.RGB, gl.UNSIGNED_BYTE, strip);
@@ -1451,7 +1493,8 @@ void main(){
 
     resize() {
       const dprRaw = window.devicePixelRatio || 1;
-      const cw = window.innerWidth, ch = window.innerHeight;
+      // remembered, not asked for each point of each frame: the question makes the browser lay the page out
+      const cw = (this.vw = window.innerWidth), ch = (this.vh = window.innerHeight);
       if (!this.pSharp) {
         const dpr = Math.min(dprRaw, 2);
         const w = Math.max(1, Math.round(cw * dpr * this.quality));
@@ -1578,7 +1621,7 @@ void main(){
     }
     // project a screen point (css px) to water plane coordinates; null if above horizon
     screenToWater(cssX, cssY) {
-      const W = window.innerWidth, H = window.innerHeight;
+      const W = this.vw, H = this.vh;
       let ux = (cssX - W / 2) / H;
       let uy = (H / 2 - cssY) / H;
       const t = this.params.tilt + this.params.devTilt;
@@ -1594,7 +1637,7 @@ void main(){
       return [rd[0] * tt, rd[2] * tt];
     }
     waterToScreen(x, y, z) {
-      const W = window.innerWidth, H = window.innerHeight;
+      const W = this.vw, H = this.vh;
       const p = this.params.pitch + this.params.devPitch;
       const cp = Math.cos(p), sp = Math.sin(p);
       const fw = [0, -sp, cp], up = [0, cp, sp];
@@ -1611,7 +1654,7 @@ void main(){
     }
     horizonY() {
       const p = this.params.pitch + this.params.devPitch;
-      return window.innerHeight / 2 - Math.tan(p) * this.params.focal * window.innerHeight;
+      return this.vh / 2 - Math.tan(p) * this.params.focal * this.vh;
     }
     set(key, val) {
       if (!(key + "T" in this.params)) { this.params[key] = val; return; }
@@ -1696,11 +1739,13 @@ void main(){
     // the app behind the intro has loaded: the descent may finish
     introAppReady() {
       if (this.intro && this.intro.readyAt == null) this.intro.readyAt = this.time;
+      this._loadHiRes();
     }
     skipIntro() {
       if (!this.intro) return;
       const r = this.intro.resolve;
       this.intro = null;
+      this._dropGlobe();
       this.mode = "world";
       this.params.reveal = 0;
       this.params.revealT = 1;
@@ -1824,6 +1869,7 @@ void main(){
           I.onStage("arrived");
           const r = I.resolve;
           this.intro = null;
+          this._dropGlobe();
           this.mode = "world";
           this.params.reveal = 0;
           this.params.revealT = 1;
@@ -1850,6 +1896,7 @@ void main(){
           I.onStage("arrived");
           const r = I.resolve;
           this.intro = null;
+          this._dropGlobe();
           this.mode = "world";
           this.params.reveal = 0;
           this.params.revealT = 1;
@@ -2060,33 +2107,73 @@ void main(){
       return clamp((s.elev + 0.12) / 0.34, 0, 1);
     }
 
+    // Adaptive quality: a step every second and a half towards a fluid picture.
+    // A slow frame is not always a heavy one: in Low Power Mode an iPhone gives every page 30 frames a second
+    // however little it draws. So each step down is checked, and if two in a row changed nothing, the
+    // sharpness comes back and 30 is accepted as this device's rhythm for now.
+    _adapt(now, dt) {
+      this.frameMs = lerp(this.frameMs, dt * 1000, 0.05);
+      if (!this._qCheck) this._qCheck = now;
+      if (now - this._qCheck <= 1500) return;
+      this._qCheck = now;
+      const prev = this.quality, prevS = this.sharpQ, prevI = this.introQ;
+      const ms = this.frameMs;
+      const capped = this._cap && ms < this._cap * 1.15;     // the device's own rhythm, nothing to win
+      if (this._cap && ms < this._cap * 0.8) this._cap = 0;  // the limit is gone (charger, mode switched off)
+      if (this.veiled) { /* drawn rarely on purpose */ }
+      else if (this.mode === "globe" && this.intro) {
+        // the intro: keep it fluid first, sharp second
+        if (ms > 21) this.introQ = Math.max(0.4, this.introQ - 0.08);
+        else if (ms < 14.5) this.introQ = Math.min(0.85, this.introQ + 0.04);
+        else if (ms < 18 && this.introQ < INTRO_Q()) this.introQ = Math.min(INTRO_Q(), this.introQ + 0.04);
+      } else if (ms > 24 && !capped) {
+        if (this._upAt && now - this._upAt < 6000) this._upWait = Math.min(80, (this._upWait || 6) * 2); // rose too early
+        this._upAt = 0; this._good = 0;
+        const T = this._try;
+        if (T && ms > T.ms * 0.93 && ms > 30 && ms < 37) T.n += 1;
+        else this._try = { ms, n: 0, q: this.quality, s: this.sharpQ };
+        if (this._try.n >= 2) {
+          this.quality = this._try.q; this.sharpQ = this._try.s;
+          this._cap = ms; this._try = null;
+        } else if (this._try.n === 1) {            // the check itself: for a moment as light as it gets, a busy GPU cannot miss it
+          this.quality = 0.34; this.sharpQ = 0.67;
+        } else if (this.quality > 0.34) this.quality = Math.max(0.34, this.quality - 0.08);
+        else if (this.sharpQ > 0.67) this.sharpQ = Math.max(0.67, this.sharpQ - 0.11);
+      } else if (ms < 15) {
+        this._try = null;
+        if (this.sharpQ < 1) this.sharpQ = Math.min(1, this.sharpQ + 0.11);
+        else if (this.quality < 0.8) this.quality = Math.min(0.8, this.quality + 0.04);
+      } else if (ms < 18) {
+        // a steady 60: what a busy moment (loading, a hot phone) took away comes back, step by step
+        this._try = null;
+        this._good = (this._good || 0) + 1;
+        if (this._good >= (this._upWait || 6) && (this.sharpQ < 1 || this.quality < WORLD_Q)) {
+          if (this.sharpQ < 1) this.sharpQ = Math.min(1, this.sharpQ + 0.11);
+          else this.quality = Math.min(WORLD_Q, this.quality + 0.08);
+          this._good = 0; this._upAt = now;
+        }
+      } else this._try = null;
+      if (prev !== this.quality || prevS !== this.sharpQ || prevI !== this.introQ) {
+        this.resize();
+        // the next launch starts from what this device was fluid at, not from a guess
+        try { localStorage.setItem("dsm_gfx_v1", [this.quality, this.sharpQ, this.introQ].map((x) => x.toFixed(2)).join(",")); } catch (_) {}
+      }
+    }
+
     loop(now) {
       if (!this._visible) return;
+      // 120–144 Hz screens: slow water gains nothing from every second frame, the battery does
+      if (this._last && now - this._last < 10) { this._raf = requestAnimationFrame(this._loop); return; }
       const dt = clamp((now - (this._last || now)) / 1000, 0.001, 0.1);
       this._last = now;
       this.time += dt;
-      // adaptive quality
-      this.frameMs = lerp(this.frameMs, dt * 1000, 0.05);
-      if (!this._qCheck) this._qCheck = now;
-      if (now - this._qCheck > 1500) {
-        this._qCheck = now;
-        const prev = this.quality, prevS = this.sharpQ, prevI = this.introQ;
-        if (this.mode === "globe" && this.intro) {
-          // the intro: keep it fluid first, sharp second
-          if (this.frameMs > 21) this.introQ = Math.max(0.4, this.introQ - 0.08);
-          else if (this.frameMs < 14.5) this.introQ = Math.min(0.85, this.introQ + 0.04);
-        } else if (this.frameMs > 24) {
-          if (this.quality > 0.34) this.quality = Math.max(0.34, this.quality - 0.08);
-          else if (this.sharpQ > 0.67) this.sharpQ = Math.max(0.67, this.sharpQ - 0.11);
-        } else if (this.frameMs < 15) {
-          if (this.sharpQ < 1) this.sharpQ = Math.min(1, this.sharpQ + 0.11);
-          else if (this.quality < 0.8) this.quality = Math.min(0.8, this.quality + 0.04);
-        }
-        if (prev !== this.quality || prevS !== this.sharpQ || prevI !== this.introQ) this.resize();
-      }
+      this._adapt(now, dt);
       for (const fn of this.listeners) { try { fn(dt, this.time); } catch (e) { console.warn(e); } }
       if (this.ok && this.uploads.length) { try { this.uploads.shift()(); } catch (e) { console.warn(e); } }
-      if (this.ok && !this._asleep) {
+      // behind the closed-eyes veil the water barely shows: a few frames a second are enough
+      const rest = this.veiled && !(this._grabs && this._grabs.length) && now - (this._drawn || 0) < 120;
+      if (this.ok && !rest && !this._asleep) {
+        this._drawn = now;
         const gl = this.gl;
         const globe = this.mode === "globe" && this.intro;
         if (this._lastMode !== this.mode) { this._lastMode = this.mode; this.resize(); }
@@ -2100,7 +2187,7 @@ void main(){
         if (this.pSharp) this._sharpFrame();
         if (this._grabs && this._grabs.length) this._flushGrabs();
       }
-      requestAnimationFrame(this._loop);
+      this._raf = requestAnimationFrame(this._loop);
     }
   }
 

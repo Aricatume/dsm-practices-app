@@ -113,9 +113,12 @@
       this.visible += (this.visibleT - this.visible) * k;
       this.reedK += (this.reedKT - this.reedK) * k;
       this.lilyK += (this.lilyKT - this.lilyK) * k;
+      // nothing grows in open space: an empty full-screen layer still costs the phone, so it is taken away
+      const off = this.visible < 0.01;
+      if (off !== this.off) { this.off = off; this.c.style.display = off ? "none" : ""; }
+      if (off) return;
       ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       ctx.clearRect(0, 0, this.W, this.H);
-      if (this.visible < 0.01) return;
       const P = this.world.params;
       const day = this.world.daylight();
       const wind = P.wind + (P.rain || 0) * 0.4;

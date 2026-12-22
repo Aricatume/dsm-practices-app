@@ -12,10 +12,10 @@
   <title>ДСМ-Практики · Living World</title>
   <link rel="manifest" href="./manifest.webmanifest?v=560" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg?v=560" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="./js/tg.js?v=700"></script>
   <link rel="stylesheet" href="./css/app.css?v=640" />
   <link rel="stylesheet" href="./css/legacy-viz.css?v=560" />
-  <script src="./analytics.js?v=602"></script>
+  <script defer src="./analytics.js?v=602"></script>
 </head>
 <body>
   <canvas id="world" aria-hidden="true"></canvas>
@@ -29,71 +29,25 @@
   <div id="eyes-veil"><span id="eyes-veil-text"></span></div>
 
   <noscript><div><img src="https://mc.yandex.ru/watch/114508186" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-  <script src="./audio-cue.js?v=633"></script>
-  <script src="./storage.js?v=600"></script>
-  <script src="./visualizer.js?v=560"></script>
-  <script src="./js/i18n.js?v=653"></script>
-  <script src="./js/moment.js?v=602"></script>
-  <script src="./js/sensors.js?v=560"></script>
-  <script src="./js/scene.js?v=660"></script>
-  <script src="./js/flora.js?v=573"></script>
-  <script src="./js/touch.js?v=560"></script>
-  <script src="./js/stones.js?v=610"></script>
-  <script src="./js/wind.js?v=641"></script>
-  <script src="./js/place.js?v=560"></script>
-  <script src="./js/refuge.js?v=560"></script>
-  <script src="./js/ambience.js?v=560"></script>
-  <script src="./js/voice.js?v=560"></script>
-  <script src="./js/frost.js?v=560"></script>
-  <script src="./js/atlas.js?v=560"></script>
-  <script src="./js/rites/registry.js?v=560"></script>
-  <script src="./js/rites/whm.js?v=563"></script>
-  <script src="./js/rites/sigh.js?v=563"></script>
-  <script src="./js/rites/breath478.js?v=610"></script>
-  <script src="./js/rites/tryaska.js?v=563"></script>
-  <script src="./js/rites/body-scan.js?v=563"></script>
-  <script src="./js/rites/kategorii.js?v=610"></script>
-  <script src="./js/rites/emotions.js?v=610"></script>
-  <script src="./js/rites/gudenie.js?v=563"></script>
-  <script src="./js/rites/grounding.js?v=610"></script>
-  <script src="./js/rites/holod.js?v=610"></script>
-  <script src="./js/rites/pmr.js?v=564"></script>
-  <script src="./js/rites/kvadrat.js?v=610"></script>
-  <script src="./js/rites/panorama.js?v=610"></script>
-  <script src="./js/rites/rasfokus.js?v=610"></script>
-  <script src="./js/rites/vydoh.js?v=610"></script>
-  <script src="./js/rites/feet.js?v=568"></script>
-  <script src="./js/rites/lokalizaciya.js?v=610"></script>
-  <script src="./js/rites/pole-zvuka.js?v=610"></script>
-  <script src="./js/rites/tri-krugi.js?v=610"></script>
-  <script src="./js/rites/sevens.js?v=610"></script>
-  <script src="./js/rites/anchor.js?v=610"></script>
-  <script src="./js/rites/otslezhivanie.js?v=610"></script>
-  <script src="./js/rites/trataka.js?v=610"></script>
-  <script src="./js/rites/blizhnij-dalnij.js?v=610"></script>
-  <script src="./js/rites/palcy.js?v=610"></script>
-  <script src="./js/rites/krest.js?v=610"></script>
-  <script src="./js/rites/vosmyorki.js?v=610"></script>
-  <script src="./js/rites/dvuruchnoe.js?v=610"></script>
-  <script src="./js/rites/perekryostnye.js?v=610"></script>
-  <script src="./js/rites/kogerent.js?v=630"></script>
-  <script src="./js/rites/zevok.js?v=612"></script>
-  <script src="./js/rites/myagkoe-text.js?v=631"></script>
-  <script src="./js/rites/myagkoe.js?v=631"></script>
-  <script src="./js/rites/volna.js?v=632"></script>
-  <script src="./js/rites/nadi-text.js?v=633"></script>
-  <script src="./js/rites/nadi.js?v=633"></script>
-  <script src="./js/rites/nablyudenie-text.js?v=640"></script>
-  <script src="./js/rites/nablyudenie.js?v=640"></script>
-  <script src="./js/rites/pauza-text.js?v=641"></script>
-  <script src="./js/rites/pauza.js?v=641"></script>
-  <script src="./js/rites/svyaznoe-text.js?v=650"></script>
-  <script src="./js/rites/svyaznoe.js?v=650"></script>
-  <script src="./js/rites/sakkady-text.js?v=651"></script>
-  <script src="./js/rites/sakkady.js?v=651"></script>
-  <script src="./js/rites/nsdr-text.js?v=660"></script>
-  <script src="./js/rites/nsdr.js?v=660"></script>
-  <script src="./js/rites/tishina.js?v=610"></script>
-  <script src="./js/app.js?v=641"></script>
+  <!-- defer: with a CSP in a meta tag Chrome does not look ahead for scripts, plain tags would come one by one -->
+  <script defer src="./audio-cue.js?v=633"></script>
+  <script defer src="./storage.js?v=700"></script>
+  <script defer src="./visualizer.js?v=560"></script>
+  <script defer src="./js/i18n.js?v=653"></script>
+  <script defer src="./js/moment.js?v=602"></script>
+  <script defer src="./js/sensors.js?v=560"></script>
+  <script defer src="./js/scene.js?v=701"></script>
+  <script defer src="./js/flora.js?v=700"></script>
+  <script defer src="./js/touch.js?v=560"></script>
+  <script defer src="./js/stones.js?v=700"></script>
+  <script defer src="./js/wind.js?v=641"></script>
+  <script defer src="./js/place.js?v=560"></script>
+  <script defer src="./js/refuge.js?v=560"></script>
+  <script defer src="./js/ambience.js?v=560"></script>
+  <script defer src="./js/voice.js?v=560"></script>
+  <script defer src="./js/frost.js?v=560"></script>
+  <script defer src="./js/atlas.js?v=560"></script>
+  <script defer src="./js/rites/registry.js?v=701"></script>
+  <script defer src="./js/app.js?v=700"></script>
 </body>
 </html>

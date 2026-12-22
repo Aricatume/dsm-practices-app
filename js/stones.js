@@ -23,6 +23,45 @@
     return t;
   }
 
+  // The same noise for a whole picture at once: fbm(xs[x], ys[y], s, oct) for every pixel. Neighbouring
+  // pixels share their lattice corners, so the corners are hashed once per row of cells instead of four
+  // times per pixel. The numbers are exactly those of fbm()/vnoise() above.
+  function noiseField(xs, ys, s, oct, single) {
+    const W = xs.length, H = ys.length;
+    const out = new Float64Array(W * H);
+    const cell = new Int32Array(W), fr = new Float64Array(W), su = new Float64Array(W);
+    let amp = single ? 1 : 0.5, f = 1;
+    for (let o = 0; o < oct; o++) {
+      const so = s + o * 17;
+      let lo = Infinity, hi = -Infinity;
+      for (let x = 0; x < W; x++) {
+        const v = xs[x] * f, c = Math.floor(v), q = v - c;
+        cell[x] = c; fr[x] = q; su[x] = q * q * (3 - 2 * q);
+        if (c < lo) lo = c;
+        if (c > hi) hi = c;
+      }
+      for (let x = 0; x < W; x++) cell[x] -= lo;
+      const n = hi - lo + 2;
+      let top = new Float64Array(n), bot = new Float64Array(n), at = null;
+      const fill = (row, yi) => { for (let i = 0; i < n; i++) row[i] = hash(lo + i, yi, so); };
+      for (let y = 0, i = 0; y < H; y++) {
+        const yv = ys[y] * f, yi = Math.floor(yv), yf = yv - yi, v = yf * yf * (3 - 2 * yf);
+        if (yi !== at) {
+          if (at != null && yi === at + 1) { const tmp = top; top = bot; bot = tmp; } else fill(top, yi);
+          fill(bot, yi + 1);
+          at = yi;
+        }
+        for (let x = 0; x < W; x++, i++) {
+          const k = cell[x], u = su[x], a = top[k], b = top[k + 1], c = bot[k], d = bot[k + 1];
+          out[i] += amp * (a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v);
+        }
+      }
+      f *= 2.03; amp *= 0.5;
+    }
+    return out;
+  }
+  const axis = (n, fn) => { const a = new Float64Array(n); for (let i = 0; i < n; i++) a[i] = fn(i / n); return a; };
+
   const MINERALS = {
     granite:   { base: [150, 146, 140], alt: [96, 92, 90], speck: [40, 38, 38], speck2: [222, 214, 204], speckK: 0.12, veins: 0 },
     basalt:    { base: [62, 66, 70], alt: [44, 47, 52], speck: [26, 28, 30], speck2: [110, 114, 118], speckK: 0.05, veins: 0.0 },
@@ -155,18 +194,32 @@
     const sq = o.sq || 2.2 + hash(7, 8, s) * 1.2; // superellipse exponent
     const height = new Float32Array(W * H);
     const mask = new Float32Array(W * H);
+    const grainN = noiseField(axis(W, (u) => (u - 0.5) * 9), axis(H, (v) => (v - 0.5) * 9), s + 11, 4);
+    const sandN = noiseField(axis(W, (u) => (u - 0.5) * 60), axis(H, (v) => (v - 0.5) * 60), s + 3, 1, true);
+    // the outline by angle, taken from a table (a full turn in 2048 steps)
+    const aN = 2048, aScale = aN / (2 * Math.PI), outline = new Float64Array(aN + 2);
+    for (let i = 0; i < aN + 2; i++) {
+      const a = i / aScale - Math.PI;
+      outline[i] = 1 + k1 * Math.sin(a * 2 + k2) + k3 * Math.sin(a * 3 + k2 * 1.7) + 0.03 * (fbm(Math.cos(a) * 2 + 5, Math.sin(a) * 2 + 5, s, 3) - 0.5);
+    }
+    const rMax = 1 + k1 + Math.abs(k3) + 0.016;   // no outline reaches further: the corners are empty
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const u = x / W - 0.5, v = y / H - 0.5;
+        const eu = Math.abs(u / rx), ev = Math.abs(v / ry);
+        if (eu > rMax || ev > rMax) continue;
+        const r0 = Math.pow(Math.pow(eu, sq) + Math.pow(ev, sq), 1 / sq);
+        if (r0 > rMax) continue;
         const a = Math.atan2(v / ry, u / rx);
-        const R = 1 + k1 * Math.sin(a * 2 + k2) + k3 * Math.sin(a * 3 + k2 * 1.7) + 0.03 * (fbm(Math.cos(a) * 2 + 5, Math.sin(a) * 2 + 5, s, 3) - 0.5);
-        const r = Math.pow(Math.pow(Math.abs(u / rx), sq) + Math.pow(Math.abs(v / ry), sq), 1 / sq) / R;
+        const at = (a + Math.PI) * aScale, ai = at | 0;
+        const R = outline[ai] + (outline[ai + 1] - outline[ai]) * (at - ai);
+        const r = r0 / R;
         const i = y * W + x;
         const edge = 1 - r;
         mask[i] = Math.max(0, Math.min(1, edge * Math.min(W, H) * 0.5 / dpr * 0.9));
         if (r < 1) {
           const dome = Math.pow(Math.max(0, 1 - r * r), 0.5 + flat * 0.9);
-          const grain = (fbm(u * 9, v * 9, s + 11, 4) - 0.5) * 0.06 + (vnoise(u * 60, v * 60, s + 3) - 0.5) * 0.012;
+          const grain = (grainN[i] - 0.5) * 0.06 + (sandN[i] - 0.5) * 0.012;
           height[i] = dome + grain;
         }
       }
@@ -193,58 +246,67 @@
         return relief[sy * W + sx];
       };
     }
+    const tone = noiseField(axis(W, (u) => u * 3.2), axis(H, (v) => v * 3.2), s + 21, 4);
+    const warp = M.bands ? noiseField(axis(W, (u) => u * 2), axis(H, (v) => v * 2), s + 5, 3) : null;
+    const dark = noiseField(axis(W, (u) => u * 70), axis(H, (v) => v * 70), s + 31, 1, true);
+    const pale = noiseField(axis(W, (u) => u * 55 + 7), axis(H, (v) => v * 55 + 3), s + 41, 1, true);
+    const veinN = M.veins ? noiseField(axis(W, (u) => u * 2.2), axis(H, (v) => v * 2.2), s + 51, 4) : null;
+    const [b0, b1, b2] = M.base, [a0, a1, a2] = M.alt, [p0, p1, p2] = M.speck, [q0, q1, q2] = M.speck2;
+    const lum = (b0 + b1 + b2) / 3, polish = lum < 140 ? 1.05 : lum < 170 ? 0.55 : -0.32;
+    const darkWet = 1 - wet * 0.28;
     for (let y = 0; y < H; y++) {
+      const v = y / H;
+      const up = Math.max(0, y - 1) * W, dn = Math.min(H - 1, y + 1) * W;
       for (let x = 0; x < W; x++) {
         const i = y * W + x;
         const m = mask[i];
         if (m <= 0) { d[i * 4 + 3] = 0; continue; }
         const hx = (height[y * W + Math.min(W - 1, x + 1)] - height[y * W + Math.max(0, x - 1)]);
-        const hy = (height[Math.min(H - 1, y + 1) * W + x] - height[Math.max(0, y - 1) * W + x]);
+        const hy = (height[dn + x] - height[up + x]);
         let nx = -hx * sc * 6, ny = -hy * sc * 6, nz = 1;
-        const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
-        const u = x / W, v = y / H;
+        const nl = Math.sqrt(nx * nx + ny * ny + 1); nx /= nl; ny /= nl; nz /= nl;
         // albedo
-        let t = fbm(u * 3.2, v * 3.2, s + 21, 4);
-        let col = [0, 1, 2].map((c) => M.alt[c] + (M.base[c] - M.alt[c]) * t);
-        if (M.bands) {
-          const b = 0.5 + 0.5 * Math.sin((v * 9 + fbm(u * 2, v * 2, s + 5, 3) * 3) * 3.14);
-          col = col.map((c, ci) => c * (0.88 + 0.12 * b * M.bands) + (M.speck2[ci] - c) * 0.06 * b);
+        const t = tone[i];
+        let c0 = a0 + (b0 - a0) * t, c1 = a1 + (b1 - a1) * t, c2 = a2 + (b2 - a2) * t;
+        if (warp) {
+          const b = 0.5 + 0.5 * Math.sin((v * 9 + warp[i] * 3) * 3.14);
+          const k = 0.88 + 0.12 * b * M.bands, g = 0.06 * b;
+          c0 = c0 * k + (q0 - c0) * g; c1 = c1 * k + (q1 - c1) * g; c2 = c2 * k + (q2 - c2) * g;
         }
-        const sp = vnoise(u * 70, v * 70, s + 31);
-        if (sp > 1 - M.speckK) col = col.map((c, ci) => c + (M.speck[ci] - c) * 0.7);
-        const sp2 = vnoise(u * 55 + 7, v * 55 + 3, s + 41);
-        if (sp2 > 1 - M.speckK * 0.7) col = col.map((c, ci) => c + (M.speck2[ci] - c) * 0.6);
-        if (M.veins) {
-          const vv = Math.abs(fbm(u * 2.2, v * 2.2, s + 51, 4) - 0.5);
-          const vein = Math.max(0, 1 - vv * 40) * M.veins;
-          col = col.map((c, ci) => c + (M.speck2[ci] + 20 - c) * vein * 0.8);
+        if (dark[i] > 1 - M.speckK) { c0 += (p0 - c0) * 0.7; c1 += (p1 - c1) * 0.7; c2 += (p2 - c2) * 0.7; }
+        if (pale[i] > 1 - M.speckK * 0.7) { c0 += (q0 - c0) * 0.6; c1 += (q1 - c1) * 0.6; c2 += (q2 - c2) * 0.6; }
+        if (veinN) {
+          const vein = Math.max(0, 1 - Math.abs(veinN[i] - 0.5) * 40) * M.veins * 0.8;
+          c0 += (q0 + 20 - c0) * vein; c1 += (q1 + 20 - c1) * vein; c2 += (q2 + 20 - c2) * vein;
         }
         // lighting
         let ltr = 0, shd = 0;
-        if (relief && (relief[i] > 0.002 || shadowAt(x, y) > 0.002)) {
-          ltr = relief[i];
-          shd = Math.max(0, shadowAt(x, y) - ltr) * 0.5 + Math.max(0, halo[i] - ltr) * 0.5 * (1 - tm.m[i]);
-          // worn letter tops: a touch lighter (dust and polish) on dark minerals, darker on pale ones
-          // polished letter faces lose the speckle and veins of the raw stone
-          col = col.map((cc, ci) => cc * (1 - 0.6 * ltr) + M.base[ci] * 0.6 * ltr);
-          const lum = (M.base[0] + M.base[1] + M.base[2]) / 3;
-          const k = lum < 140 ? 1.05 : lum < 170 ? 0.55 : -0.32;
-          col = col.map((cc) => cc * (1 + k * ltr));
+        if (relief) {
+          const cast = shadowAt(x, y);
+          if (relief[i] > 0.002 || cast > 0.002) {
+            ltr = relief[i];
+            shd = Math.max(0, cast - ltr) * 0.5 + Math.max(0, halo[i] - ltr) * 0.5 * (1 - tm.m[i]);
+            // polished letter faces lose the speckle and veins of the raw stone;
+            // worn letter tops: a touch lighter (dust and polish) on dark minerals, darker on pale ones
+            const k = 1 - 0.6 * ltr, g = 0.6 * ltr, w = 1 + polish * ltr;
+            c0 = (c0 * k + b0 * g) * w; c1 = (c1 * k + b1 * g) * w; c2 = (c2 * k + b2 * g) * w;
+          }
         }
         const ndl = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]) * (1 - shd);
         const ndh = Math.max(0, nx * Hv[0] + ny * Hv[1] + nz * Hv[2]);
-        const h0 = height[i];
-        const ao = (0.55 + 0.45 * Math.min(1, h0 * 1.6)) * (1 - shd * 0.6);
-        const diff = 0.32 + 0.78 * ndl;
-        const darkWet = 1 - wet * 0.28;
+        const ao = (0.55 + 0.45 * Math.min(1, height[i] * 1.6)) * (1 - shd * 0.6);
         const wetL = Math.min(1, wet + ltr * 0.2);
-        const spec = (Math.pow(ndh, 40 + wetL * 120) * (0.08 + wetL * 0.75) + Math.pow(ndh, 8) * 0.05 * wetL) * (1 - shd);
-        const rim = Math.pow(1 - nz, 3) * 0.1;
-        for (let c = 0; c < 3; c++) {
-          let val = col[c] * diff * ao * darkWet + 255 * spec + 120 * rim * (c === 2 ? 1.1 : 1);
-          d[i * 4 + c] = Math.max(0, Math.min(255, val));
-        }
-        d[i * 4 + 3] = Math.round(255 * Math.min(1, m));
+        const h2 = ndh * ndh, h4 = h2 * h2;
+        const glint = ndh > 0.7 ? Math.pow(ndh, 40 + wetL * 120) : 0;   // below that it is under a thousandth of a shade
+        const spec = 255 * ((glint * (0.08 + wetL * 0.75) + h4 * h4 * 0.05 * wetL) * (1 - shd));
+        const e = 1 - nz, rim = 120 * (e * e * e * 0.1);
+        const lit = (0.32 + 0.78 * ndl) * ao * darkWet;
+        // (a clamped byte array rounds and limits by itself)
+        const j = i * 4;
+        d[j] = c0 * lit + spec + rim;
+        d[j + 1] = c1 * lit + spec + rim;
+        d[j + 2] = c2 * lit + spec + rim * 1.1;
+        d[j + 3] = Math.round(255 * Math.min(1, m));
       }
     }
     ctx.putImageData(img, 0, 0);
