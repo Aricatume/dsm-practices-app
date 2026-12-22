@@ -1779,6 +1779,7 @@
         if (scr && state.screen === "done") doneExtra(scr, data, true);
       }).catch((err) => console.warn(err)).then(() => refreshUserState()).catch(() => {});
     }
+    if (RM && state.completed) RM.here(true);
     state.moment = buildMoment(nb, after);
     await go("done", {}, { clearHistory: true, force: true });
   }
@@ -1977,6 +1978,17 @@
     liveStone(rh, () => go("rhythm"), { delay: 0.5 });
     liveStone(sup, () => openTribute("done_card"), { delay: 0.6 });
     if (state.lastResult) doneExtra(scr, state.lastResult, false);
+    // an offer, not a nag: three times at most, and never to those who already have it
+    const offered = Number(lsGet("dsm_call_offered", "0"));
+    if (RM && RM.can() && !RM.mine() && state.completed && offered < 3) {
+      lsSet("dsm_call_offered", String(offered + 1));
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "call-invite layer";
+      b.textContent = t("call.invite");
+      b.addEventListener("click", () => { SN.haptic("light"); track("call_offer_open", {}); go("call"); });
+      scr.querySelector(".done-extra").after(b);
+    }
     SN.haptic("success");
   };
   function doneExtra(scr, data, late) {
@@ -2094,11 +2106,13 @@
     opts.className = "list glass layer";
     opts.style.marginTop = "14px";
     const onoff = (v) => (v ? t("on") : t("off"));
+    const callNow = () => { const c = RM.mine(); return c ? [c.morning, c.evening].filter((x) => x != null).map(callClock).join(" · ") : t("off"); };
     opts.innerHTML = `
       <button class="opt" data-a="snd"><span class="l">${esc(t("set.sound"))}</span><span class="v">${esc(onoff(lsGet("dsm_snd", "1") === "1"))}</span></button>
       <button class="opt" data-a="amb"><span class="l">${esc(t("set.ambience"))}</span><span class="v">${esc(onoff(lsGet("dsm_amb", "1") === "1"))}</span></button>
       <div class="opt" style="display:block">${esc(t("set.weather"))}
         <div class="wxs">${["auto", "clear", "partly", "fog", "rain", "storm", "snow"].map((k) => `<button data-wx="${k}" class="${wxMode === k ? "on" : ""}">${esc(k === "auto" ? t("set.wx.auto") : t(`wx.${k}`))}</button>`).join("")}</div></div>
+      ${RM && RM.can() ? `<button class="opt" data-a="call"><span class="l">${esc(t("call.set"))}</span><span class="v">${esc(callNow())}</span></button>` : ""}
       <button class="opt" data-a="intro"><span class="l">${esc(t("set.intro"))}</span><span class="v">🌍</span></button>
       <button class="opt" data-a="locate"><span class="l">${esc(t("set.locate"))}</span><span class="v">↻</span></button>
       <button class="opt" data-a="export"><span class="l">${esc(t("set.export"))}</span><span class="v">JSON</span></button>
@@ -2124,6 +2138,8 @@
         try { await state.client.updatePrefs({ sound_enabled: v }); } catch (_) {}
       } else if (a === "voice") {
         if (window.DSMVoice) window.DSMVoice.setEnabled(!window.DSMVoice.enabled());
+      } else if (a === "call") {
+        return go("call");
       } else if (a === "legacy") {
         track("legacy_open", {});
         window.location.href = "./legacy/";
@@ -2160,6 +2176,80 @@
         await refreshUserState();
       }
       go("settings", {}, { replace: true });
+    });
+  };
+
+  // ---- THE QUIET CALL (js/remind.js): two stones, morning and evening; the bot writes at that hour
+  const RM = window.DSMRemind;
+  const callClock = (min) => new Date(2020, 0, 1, 0, min).toLocaleTimeString(I.lang, { hour: "numeric", minute: "2-digit" });
+  SCREENS.call = (scr) => {
+    flora.setMode("full");
+    navRow(scr);
+    waterTap(scr);
+    scr.insertAdjacentHTML("beforeend", `
+      <div class="layer call-words"><h1 class="h-air">${esc(t("call.title"))}</h1><p class="p-air">${esc(t("call.sub"))}</p></div>
+      <div class="call-stones layer"></div>
+      <p class="note layer call-note">${esc(t("call.privacy"))}</p>`);
+    const box = scr.querySelector(".call-stones");
+    const say = scr.querySelector(".call-words .p-air");
+    const kept = RM.mine();
+    const on = { m: kept ? kept.morning : null, e: kept ? kept.evening : null };
+    const wish = { m: on.m ?? 8 * 60, e: on.e ?? 21 * 60 + 30 };
+    let busy = false;
+    const spots = [["m", "call.morning", "amber", 1501], ["e", "call.evening", "slate", 1502]].map(([k, name, mineral, seed]) => {
+      const spot = document.createElement("div");
+      spot.className = "call-spot";
+      const el = stoneEl({ seed, w: 148, h: 96, mineral, label: t(name), fs: 17 });
+      // the time is the phone's own time wheel, dressed as a word in the air
+      const time = document.createElement("label");
+      time.className = "call-time";
+      time.innerHTML = `<span></span><input type="time" aria-label="${esc(t(name))}">`;
+      spot.append(el, time);
+      box.appendChild(spot);
+      const inp = time.querySelector("input");
+      const draw = () => {
+        const lit = on[k] != null;
+        el.classList.toggle("on", lit);
+        el.setAttribute("aria-pressed", String(lit));
+        time.classList.toggle("lit", lit);
+        time.querySelector("span").textContent = lit ? callClock(on[k]) : t("call.off");
+        inp.disabled = !lit;
+        inp.value = `${String(Math.floor(wish[k] / 60)).padStart(2, "0")}:${String(wish[k] % 60).padStart(2, "0")}`;
+      };
+      liveStone(el, () => change(k, on[k] == null ? wish[k] : null), { delay: 0.3 });
+      // the wheel reports every turn: wait until it is put away
+      inp.addEventListener("blur", () => {
+        const [h, m] = inp.value.split(":").map(Number);
+        if (!inp.value || h * 60 + m === on[k]) return draw();
+        wish[k] = h * 60 + m;
+        change(k, wish[k]);
+      });
+      inp.addEventListener("click", () => { try { inp.showPicker(); } catch (_) {} });
+      draw();
+      return draw;
+    });
+    const drawAll = () => spots.forEach((d) => d());
+    async function change(k, min) {
+      if (busy) return;
+      busy = true;
+      const was = { ...on }, first = on.m == null && on.e == null;
+      on[k] = min;
+      drawAll();
+      const r = await RM.set(on.m, on.e);
+      busy = false;
+      if (r.ok) { on.m = r.on ? r.morning : null; on.e = r.on ? r.evening : null; } else Object.assign(on, was);
+      if (r.ok) track(r.on ? "call_set" : "call_off", { morning: on.m != null ? 1 : 0, evening: on.e != null ? 1 : 0, first: first ? 1 : 0 });
+      if (!scr.isConnected) return;
+      SN.haptic(r.ok ? "success" : "soft");
+      drawAll();
+      say.textContent = t(r.ok ? "call.sub" : r.why === "write" ? "call.write" : "call.later");
+    }
+    // it may have been switched off in the chat, or set from another phone
+    RM.load().then((r) => {
+      if (!r.ok || busy || !scr.isConnected || box.contains(document.activeElement)) return;
+      on.m = r.on ? r.morning : null; on.e = r.on ? r.evening : null;
+      for (const k of ["m", "e"]) if (on[k] != null) wish[k] = on[k];
+      drawAll();
     });
   };
 
@@ -2390,6 +2480,8 @@
     track("app_open", { lang: I.lang, first: first ? 1 : 0, tg: isInsideTelegram() ? 1 : 0 });
     // deep links
     const dl = window.DSMAnalytics && window.DSMAnalytics.parseDeepLink ? window.DSMAnalytics.parseDeepLink(window.location.search, tg) : {};
+    if (dl && /^call-/.test(dl.src || "")) track("call_open", { slot: dl.src.slice(5) });
+    if (RM) RM.here(false);
     const guestMoment = dl && dl.moment && MO ? MO.decode(dl.moment, state.catalog) : null;
     if (guestMoment) {
       // the address bar keeps no moment: a reload is the person's own shore again

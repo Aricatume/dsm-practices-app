@@ -1,0 +1,22 @@
+{
+  "name": "keepandcalm-call",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.2"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BOT_TOKEN": {
+        "description": "Токен бота @keepandcalm_bot из [@BotFather](https://t.me/BotFather): /mybots → бот → API Token. Хранится у Cloudflare зашифрованным."
+      },
+      "DB": {
+        "description": "Кого и когда позвать. Создаётся сама."
+      }
+    }
+  }
+}
