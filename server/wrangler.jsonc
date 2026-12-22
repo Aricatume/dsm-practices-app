@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keepandcalm-call",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // once a minute: who is to be called now
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "keepandcalm-call" }],
+  "vars": {
+    // the only page allowed to talk to this server
+    "APP_ORIGIN": "https://aricatume.github.io",
+    "APP_LINK": "https://t.me/keepandcalm_bot/begin",
+    // calls per minute. Free plan: 50 outgoing requests per run, so 40. On the $5 plan: up to 1200
+    "PER_MINUTE": "40"
+  }
+}

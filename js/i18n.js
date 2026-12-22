@@ -9,7 +9,7 @@
 
   const D = {};
   D.en = {
-    brand: "DSM Practices",
+    brand: "Quiet Water",
     "intro.locating": "Finding where you are…",
     "intro.here": "You are here",
     "intro.approx": "approximately, by your time zone",
@@ -55,7 +55,7 @@
     "src.lang": "Guidance in this language is being prepared; showing {l}.",
   };
   D.ru = {
-    brand: "ДСМ-Практики",
+    brand: "Тихая вода",
     "intro.locating": "Ищу, где ты…",
     "intro.here": "Ты здесь",
     "intro.approx": "примерно, по часовому поясу",
@@ -101,7 +101,7 @@
     "src.lang": "Инструкции на этом языке готовятся; показываю: {l}.",
   };
   D.uk = {
-    brand: "ДСМ-Практики", "intro.locating": "Шукаю, де ти…", "intro.here": "Ти тут", "intro.approx": "приблизно, за часовим поясом", "intro.skip": "Пропустити", "intro.breathe": "Видихни. Ти на місці.",
+    brand: "Тиха вода", "intro.locating": "Шукаю, де ти…", "intro.here": "Ти тут", "intro.approx": "приблизно, за часовим поясом", "intro.skip": "Пропустити", "intro.breathe": "Видихни. Ти на місці.",
     "greet.morning": "Доброго ранку", "greet.day": "Доброго дня", "greet.evening": "Доброго вечора", "greet.night": "Тихої ночі",
     "wx.clear": "ясно", "wx.partly": "легкі хмари", "wx.cloudy": "похмуро", "wx.fog": "туман", "wx.rain": "дощ", "wx.storm": "гроза", "wx.snow": "сніг",
     "home.quick": "Швидка практика", "home.program": "Програма на зараз", "home.choose": "Обрати практику", "home.hint": "Камені живі — їх можна торкати, штовхати й натискати.",
@@ -129,7 +129,7 @@
     "resume.text": "Продовжити «{t}»?", "resume.go": "Продовжити", "err.load": "Не вдалося завантажити практики. Перевір з'єднання.", "src.lang": "Інструкції цією мовою готуються; показую: {l}.",
   };
   D.es = {
-    brand: "DSM Prácticas", "intro.locating": "Buscando dónde estás…", "intro.here": "Estás aquí", "intro.approx": "aproximadamente, por tu zona horaria", "intro.skip": "Saltar", "intro.breathe": "Exhala. Has llegado.",
+    brand: "Agua en calma", "intro.locating": "Buscando dónde estás…", "intro.here": "Estás aquí", "intro.approx": "aproximadamente, por tu zona horaria", "intro.skip": "Saltar", "intro.breathe": "Exhala. Has llegado.",
     "greet.morning": "Buenos días", "greet.day": "Buen día", "greet.evening": "Buenas tardes", "greet.night": "Noche tranquila",
     "wx.clear": "despejado", "wx.partly": "nubes ligeras", "wx.cloudy": "nublado", "wx.fog": "niebla", "wx.rain": "lluvia", "wx.storm": "tormenta", "wx.snow": "nieve",
     "home.quick": "Práctica rápida", "home.program": "Programa para ahora", "home.choose": "Elegir práctica", "home.hint": "Las piedras están vivas: tócalas, empújalas, púlsalas.",
@@ -157,7 +157,7 @@
     "resume.text": "¿Continuar «{t}»?", "resume.go": "Continuar", "err.load": "No se pudieron cargar las prácticas.", "src.lang": "La guía en este idioma está en preparación; se muestra en {l}.",
   };
   D.fr = {
-    brand: "DSM Pratiques", "intro.locating": "Je cherche où tu es…", "intro.here": "Tu es ici", "intro.approx": "à peu près, d'après ton fuseau horaire", "intro.skip": "Passer", "intro.breathe": "Expire. Tu es arrivé.",
+    brand: "Eaux calmes", "intro.locating": "Je cherche où tu es…", "intro.here": "Tu es ici", "intro.approx": "à peu près, d'après ton fuseau horaire", "intro.skip": "Passer", "intro.breathe": "Expire. Tu es arrivé.",
     "greet.morning": "Bonjour", "greet.day": "Belle journée", "greet.evening": "Bonsoir", "greet.night": "Nuit paisible",
     "wx.clear": "ciel dégagé", "wx.partly": "nuages légers", "wx.cloudy": "couvert", "wx.fog": "brume", "wx.rain": "pluie", "wx.storm": "orage", "wx.snow": "neige",
     "home.quick": "Pratique rapide", "home.program": "Programme du moment", "home.choose": "Choisir une pratique", "home.hint": "Les pierres sont vivantes : touche-les, pousse-les, appuie.",
@@ -185,7 +185,7 @@
     "resume.text": "Reprendre « {t} » ?", "resume.go": "Reprendre", "err.load": "Impossible de charger les pratiques.", "src.lang": "Le guide dans cette langue est en préparation ; affiché en {l}.",
   };
   D.de = {
-    brand: "DSM Praktiken", "intro.locating": "Ich suche, wo du bist…", "intro.here": "Du bist hier", "intro.approx": "ungefähr, nach deiner Zeitzone", "intro.skip": "Überspringen", "intro.breathe": "Atme aus. Du bist angekommen.",
+    brand: "Stille Wasser", "intro.locating": "Ich suche, wo du bist…", "intro.here": "Du bist hier", "intro.approx": "ungefähr, nach deiner Zeitzone", "intro.skip": "Überspringen", "intro.breathe": "Atme aus. Du bist angekommen.",
     "greet.morning": "Guten Morgen", "greet.day": "Guten Tag", "greet.evening": "Guten Abend", "greet.night": "Ruhige Nacht",
     "wx.clear": "klar", "wx.partly": "leichte Wolken", "wx.cloudy": "bedeckt", "wx.fog": "Nebel", "wx.rain": "Regen", "wx.storm": "Gewitter", "wx.snow": "Schnee",
     "home.quick": "Schnelle Übung", "home.program": "Programm für jetzt", "home.choose": "Übung wählen", "home.hint": "Die Steine leben – berühren, schieben, antippen.",
@@ -213,7 +213,7 @@
     "resume.text": "„{t}“ fortsetzen?", "resume.go": "Fortsetzen", "err.load": "Übungen konnten nicht geladen werden.", "src.lang": "Anleitung in dieser Sprache entsteht gerade; angezeigt auf {l}.",
   };
   D.it = {
-    brand: "DSM Pratiche", "intro.locating": "Cerco dove sei…", "intro.here": "Sei qui", "intro.approx": "circa, dal tuo fuso orario", "intro.skip": "Salta", "intro.breathe": "Espira. Sei arrivato.",
+    brand: "Acqua calma", "intro.locating": "Cerco dove sei…", "intro.here": "Sei qui", "intro.approx": "circa, dal tuo fuso orario", "intro.skip": "Salta", "intro.breathe": "Espira. Sei arrivato.",
     "greet.morning": "Buongiorno", "greet.day": "Buona giornata", "greet.evening": "Buonasera", "greet.night": "Notte serena",
     "wx.clear": "sereno", "wx.partly": "nuvole leggere", "wx.cloudy": "coperto", "wx.fog": "nebbia", "wx.rain": "pioggia", "wx.storm": "temporale", "wx.snow": "neve",
     "home.quick": "Pratica veloce", "home.program": "Programma per ora", "home.choose": "Scegli una pratica", "home.hint": "Le pietre sono vive: toccale, spingile, premile.",
@@ -241,7 +241,7 @@
     "resume.text": "Continuare «{t}»?", "resume.go": "Continua", "err.load": "Impossibile caricare le pratiche.", "src.lang": "La guida in questa lingua è in preparazione; mostrata in {l}.",
   };
   D.pt = {
-    brand: "DSM Práticas", "intro.locating": "Procurando onde você está…", "intro.here": "Você está aqui", "intro.approx": "aproximadamente, pelo fuso horário", "intro.skip": "Pular", "intro.breathe": "Expire. Você chegou.",
+    brand: "Águas calmas", "intro.locating": "Procurando onde você está…", "intro.here": "Você está aqui", "intro.approx": "aproximadamente, pelo fuso horário", "intro.skip": "Pular", "intro.breathe": "Expire. Você chegou.",
     "greet.morning": "Bom dia", "greet.day": "Boa tarde", "greet.evening": "Boa noite", "greet.night": "Noite tranquila",
     "wx.clear": "céu limpo", "wx.partly": "nuvens leves", "wx.cloudy": "nublado", "wx.fog": "neblina", "wx.rain": "chuva", "wx.storm": "tempestade", "wx.snow": "neve",
     "home.quick": "Prática rápida", "home.program": "Programa para agora", "home.choose": "Escolher prática", "home.hint": "As pedras estão vivas — toque, empurre, pressione.",
@@ -269,7 +269,7 @@
     "resume.text": "Continuar «{t}»?", "resume.go": "Continuar", "err.load": "Não foi possível carregar as práticas.", "src.lang": "O guia neste idioma está em preparo; exibido em {l}.",
   };
   D.tr = {
-    brand: "DSM Pratikler", "intro.locating": "Nerede olduğunu buluyorum…", "intro.here": "Buradasın", "intro.approx": "yaklaşık, saat dilimine göre", "intro.skip": "Geç", "intro.breathe": "Nefes ver. Vardın.",
+    brand: "Sakin Su", "intro.locating": "Nerede olduğunu buluyorum…", "intro.here": "Buradasın", "intro.approx": "yaklaşık, saat dilimine göre", "intro.skip": "Geç", "intro.breathe": "Nefes ver. Vardın.",
     "greet.morning": "Günaydın", "greet.day": "İyi günler", "greet.evening": "İyi akşamlar", "greet.night": "Sakin bir gece",
     "wx.clear": "açık", "wx.partly": "hafif bulutlu", "wx.cloudy": "kapalı", "wx.fog": "sis", "wx.rain": "yağmur", "wx.storm": "fırtına", "wx.snow": "kar",
     "home.quick": "Hızlı pratik", "home.program": "Şimdi için program", "home.choose": "Pratik seç", "home.hint": "Taşlar canlı — dokun, it, bas.",
@@ -297,7 +297,7 @@
     "resume.text": "«{t}» devam etsin mi?", "resume.go": "Devam", "err.load": "Pratikler yüklenemedi.", "src.lang": "Bu dildeki rehber hazırlanıyor; {l} gösteriliyor.",
   };
   D.th = {
-    brand: "DSM ฝึกจิต", "intro.locating": "กำลังหาว่าคุณอยู่ที่ไหน…", "intro.here": "คุณอยู่ที่นี่", "intro.approx": "โดยประมาณ ตามเขตเวลา", "intro.skip": "ข้าม", "intro.breathe": "หายใจออก คุณมาถึงแล้ว",
+    brand: "น้ำนิ่ง", "intro.locating": "กำลังหาว่าคุณอยู่ที่ไหน…", "intro.here": "คุณอยู่ที่นี่", "intro.approx": "โดยประมาณ ตามเขตเวลา", "intro.skip": "ข้าม", "intro.breathe": "หายใจออก คุณมาถึงแล้ว",
     "greet.morning": "อรุณสวัสดิ์", "greet.day": "สวัสดียามบ่าย", "greet.evening": "สวัสดียามเย็น", "greet.night": "ราตรีสงบ",
     "wx.clear": "ท้องฟ้าแจ่มใส", "wx.partly": "มีเมฆบางส่วน", "wx.cloudy": "เมฆมาก", "wx.fog": "หมอก", "wx.rain": "ฝนตก", "wx.storm": "พายุฝนฟ้าคะนอง", "wx.snow": "หิมะ",
     "home.quick": "ฝึกแบบเร็ว", "home.program": "โปรแกรมสำหรับตอนนี้", "home.choose": "เลือกการฝึก", "home.hint": "ก้อนหินมีชีวิต — แตะ ผลัก หรือกดได้",
@@ -325,7 +325,7 @@
     "resume.text": "ทำต่อ «{t}»?", "resume.go": "ทำต่อ", "err.load": "โหลดการฝึกไม่สำเร็จ", "src.lang": "คำแนะนำภาษานี้กำลังจัดทำ แสดงเป็น{l}",
   };
   D.vi = {
-    brand: "DSM Thực hành", "intro.locating": "Đang tìm nơi bạn ở…", "intro.here": "Bạn ở đây", "intro.approx": "ước lượng theo múi giờ", "intro.skip": "Bỏ qua", "intro.breathe": "Thở ra. Bạn đã đến nơi.",
+    brand: "Nước lặng", "intro.locating": "Đang tìm nơi bạn ở…", "intro.here": "Bạn ở đây", "intro.approx": "ước lượng theo múi giờ", "intro.skip": "Bỏ qua", "intro.breathe": "Thở ra. Bạn đã đến nơi.",
     "greet.morning": "Chào buổi sáng", "greet.day": "Chào buổi chiều", "greet.evening": "Chào buổi tối", "greet.night": "Đêm yên bình",
     "wx.clear": "trời quang", "wx.partly": "mây nhẹ", "wx.cloudy": "u ám", "wx.fog": "sương mù", "wx.rain": "mưa", "wx.storm": "dông", "wx.snow": "tuyết",
     "home.quick": "Thực hành nhanh", "home.program": "Chương trình lúc này", "home.choose": "Chọn bài thực hành", "home.hint": "Những viên đá sống động — chạm, đẩy, nhấn.",
@@ -353,7 +353,7 @@
     "resume.text": "Tiếp tục «{t}»?", "resume.go": "Tiếp tục", "err.load": "Không tải được bài thực hành.", "src.lang": "Hướng dẫn bằng ngôn ngữ này đang được chuẩn bị; hiển thị bằng {l}.",
   };
   D.id = {
-    brand: "DSM Latihan", "intro.locating": "Mencari lokasimu…", "intro.here": "Kamu di sini", "intro.approx": "perkiraan, dari zona waktu", "intro.skip": "Lewati", "intro.breathe": "Hembuskan. Kamu sudah tiba.",
+    brand: "Air Tenang", "intro.locating": "Mencari lokasimu…", "intro.here": "Kamu di sini", "intro.approx": "perkiraan, dari zona waktu", "intro.skip": "Lewati", "intro.breathe": "Hembuskan. Kamu sudah tiba.",
     "greet.morning": "Selamat pagi", "greet.day": "Selamat siang", "greet.evening": "Selamat sore", "greet.night": "Malam yang tenang",
     "wx.clear": "cerah", "wx.partly": "berawan tipis", "wx.cloudy": "mendung", "wx.fog": "kabut", "wx.rain": "hujan", "wx.storm": "badai petir", "wx.snow": "salju",
     "home.quick": "Latihan cepat", "home.program": "Program saat ini", "home.choose": "Pilih latihan", "home.hint": "Batu-batu ini hidup — sentuh, dorong, tekan.",
@@ -381,7 +381,7 @@
     "resume.text": "Lanjutkan «{t}»?", "resume.go": "Lanjutkan", "err.load": "Gagal memuat latihan.", "src.lang": "Panduan dalam bahasa ini sedang disiapkan; ditampilkan dalam {l}.",
   };
   D.zh = {
-    brand: "DSM 练习", "intro.locating": "正在寻找你的位置…", "intro.here": "你在这里", "intro.approx": "根据时区大致估算", "intro.skip": "跳过", "intro.breathe": "呼气。你到了。",
+    brand: "静水", "intro.locating": "正在寻找你的位置…", "intro.here": "你在这里", "intro.approx": "根据时区大致估算", "intro.skip": "跳过", "intro.breathe": "呼气。你到了。",
     "greet.morning": "早上好", "greet.day": "午安", "greet.evening": "晚上好", "greet.night": "静夜安好",
     "wx.clear": "晴朗", "wx.partly": "少云", "wx.cloudy": "阴天", "wx.fog": "雾", "wx.rain": "雨", "wx.storm": "雷雨", "wx.snow": "雪",
     "home.quick": "快速练习", "home.program": "此刻的课程", "home.choose": "选择练习", "home.hint": "石头是活的——可以触碰、推动、按下。",
@@ -409,7 +409,7 @@
     "resume.text": "继续「{t}」？", "resume.go": "继续", "err.load": "无法加载练习。", "src.lang": "该语言的指引正在准备中；当前显示为{l}。",
   };
   D.ja = {
-    brand: "DSM プラクティス", "intro.locating": "あなたの居場所を探しています…", "intro.here": "あなたはここにいます", "intro.approx": "タイムゾーンからのおおよその位置", "intro.skip": "スキップ", "intro.breathe": "息を吐いて。たどり着きました。",
+    brand: "静かな水", "intro.locating": "あなたの居場所を探しています…", "intro.here": "あなたはここにいます", "intro.approx": "タイムゾーンからのおおよその位置", "intro.skip": "スキップ", "intro.breathe": "息を吐いて。たどり着きました。",
     "greet.morning": "おはようございます", "greet.day": "こんにちは", "greet.evening": "こんばんは", "greet.night": "静かな夜を",
     "wx.clear": "快晴", "wx.partly": "薄曇り", "wx.cloudy": "曇り", "wx.fog": "霧", "wx.rain": "雨", "wx.storm": "雷雨", "wx.snow": "雪",
     "home.quick": "クイック練習", "home.program": "今のためのプログラム", "home.choose": "練習を選ぶ", "home.hint": "石は生きています — 触れて、押して、タップして。",
@@ -437,7 +437,7 @@
     "resume.text": "「{t}」を続けますか？", "resume.go": "続ける", "err.load": "練習を読み込めませんでした。", "src.lang": "この言語のガイドは準備中です。{l}で表示しています。",
   };
   D.ko = {
-    brand: "DSM 수련", "intro.locating": "당신이 있는 곳을 찾는 중…", "intro.here": "당신은 여기에 있어요", "intro.approx": "시간대로 추정한 대략의 위치", "intro.skip": "건너뛰기", "intro.breathe": "숨을 내쉬세요. 도착했어요.",
+    brand: "고요한 물", "intro.locating": "당신이 있는 곳을 찾는 중…", "intro.here": "당신은 여기에 있어요", "intro.approx": "시간대로 추정한 대략의 위치", "intro.skip": "건너뛰기", "intro.breathe": "숨을 내쉬세요. 도착했어요.",
     "greet.morning": "좋은 아침", "greet.day": "좋은 오후", "greet.evening": "좋은 저녁", "greet.night": "고요한 밤",
     "wx.clear": "맑음", "wx.partly": "구름 조금", "wx.cloudy": "흐림", "wx.fog": "안개", "wx.rain": "비", "wx.storm": "뇌우", "wx.snow": "눈",
     "home.quick": "빠른 수련", "home.program": "지금을 위한 프로그램", "home.choose": "수련 고르기", "home.hint": "돌은 살아 있어요 — 만지고, 밀고, 눌러 보세요.",
@@ -685,21 +685,21 @@
   Object.assign(D.en, {"scan.breath": "Breathing: {a} → {b} per minute", "scan.title":"Body scan","scan.kicker":"Body · the light crosses the water from you to the horizon","scan.v1":"Lie on your back, arms by your sides.","scan.v2":"The lake is you: the crown at the shore, the soles at the horizon.","scan.v3":"A warm light will cross the water zone by zone. Just notice what is there.","scan.v4":"Feel something — touch the water. Nothing there is an answer too.","scan.v5":"Rest a finger on the water and the light will wait.","scan.v6":"You can lay the phone on your chest: it will feel your breathing.","scan.go":"lie down","scan.len3":"3 minutes","scan.len5":"5 minutes","scan.len10":"10 minutes","scan.arrive":"The body on its support","scan.arriveHint":"A couple of ordinary out-breaths. Close your eyes if you like.","scan.all":"The whole body, one field","scan.allHint":"Crown, soles and everything between, all at once.","scan.out":"Open your eyes when you want","scan.stay":"The light waits. Press the zone into the support or move it slightly.","scan.done":"done","scan.back":"Let's go on: {z}","scan.z.crown":"Crown","scan.z.skull":"The skull","scan.z.brow":"Forehead","scan.z.lids":"Eyelids","scan.z.eyes":"Eyes","scan.z.temples":"Temples","scan.z.ears":"Ears","scan.z.nose":"Air at the nostrils","scan.z.jaw":"Jaw","scan.z.mouth":"Tongue, lips","scan.z.nape":"Back of the head and neck","scan.z.throat":"Throat","scan.z.shoulders":"Shoulders. Compare them","scan.z.armR":"Right arm","scan.z.handR":"Right hand","scan.z.fingersR":"Fingers, one by one","scan.z.armL":"Left arm","scan.z.handL":"Left hand","scan.z.fingersL":"Fingers. Which hand is warmer?","scan.z.chest":"The chest rises by itself","scan.z.ribs":"Ribs, right and left","scan.z.belly":"Belly","scan.z.lowback":"Lower back on the support","scan.z.upperback":"Between the shoulder blades","scan.z.spine":"The spine as one line","scan.z.pelvis":"Pelvis on the support","scan.z.legR":"Right leg","scan.z.footR":"Right foot: heel, arch, toes","scan.z.legL":"Left leg","scan.z.footL":"Left foot","scan.z.head":"Head","scan.z.arms":"Shoulders and arms","scan.z.torso":"Torso","scan.z.legs":"Legs and feet","rite.skanirovanie-tela":"Body scan"});
 
   // the link's own words: the page title here, the previews in messengers through tools/build-links.js
-  Object.assign(D.en, { "link.title": "breathing and quiet by living water", "link.desc": "Water under the weather of your own place. Breathe, listen and move with it: 106 practices, free, no ads, no sign-up.", "link.try": "Try it by living water, right in the browser. Free." });
-  Object.assign(D.ru, { "link.title": "дыхание и тишина у живой воды", "link.desc": "Вода с погодой твоего места. Дыши, слушай и двигайся вместе с ней: 106 практик, бесплатно, без рекламы и регистрации.", "link.try": "Попробуй у живой воды, прямо в браузере. Бесплатно." });
-  Object.assign(D.uk, { "link.title": "дихання й тиша біля живої води", "link.desc": "Вода з погодою твого місця. Дихай, слухай і рухайся разом із нею: 106 практик, безкоштовно, без реклами й реєстрації.", "link.try": "Спробуй біля живої води, просто в браузері. Безкоштовно." });
-  Object.assign(D.es, { "link.title": "respiración y calma junto al agua viva", "link.desc": "Agua con el tiempo de tu propio lugar. Respira, escucha y muévete con ella: 106 prácticas, gratis, sin anuncios ni registro.", "link.try": "Pruébalo junto al agua viva, en el navegador. Gratis." });
-  Object.assign(D.fr, { "link.title": "souffle et calme au bord de l'eau vivante", "link.desc": "Une eau qui suit la météo de chez toi. Respire, écoute, bouge avec elle : 106 pratiques, gratuit, sans pub ni inscription.", "link.try": "Essaie au bord de l'eau vivante, dans le navigateur. Gratuit." });
-  Object.assign(D.de, { "link.title": "Atem und Stille am lebendigen Wasser", "link.desc": "Wasser mit dem Wetter deines Ortes. Atme, lausche und bewege dich mit ihm: 106 Übungen, kostenlos, ohne Werbung und Anmeldung.", "link.try": "Probier es am lebendigen Wasser, direkt im Browser. Kostenlos." });
-  Object.assign(D.it, { "link.title": "respiro e quiete accanto all'acqua viva", "link.desc": "Acqua con il tempo del luogo in cui sei. Respira, ascolta e muoviti con lei: 106 pratiche, gratis, senza pubblicità né registrazione.", "link.try": "Provala accanto all'acqua viva, nel browser. Gratis." });
-  Object.assign(D.pt, { "link.title": "respiração e calma junto à água viva", "link.desc": "Água com o tempo do lugar onde você está. Respire, escute e mova-se com ela: 106 práticas, grátis, sem anúncios nem cadastro.", "link.try": "Experimente junto à água viva, no navegador. Grátis." });
-  Object.assign(D.tr, { "link.title": "canlı suyun kıyısında nefes ve sessizlik", "link.desc": "Bulunduğun yerin havasını taşıyan su. Onunla nefes al, dinle, hareket et: 106 pratik, ücretsiz, reklamsız, kayıtsız.", "link.try": "Canlı suyun kıyısında dene, doğrudan tarayıcıda. Ücretsiz." });
-  Object.assign(D.th, { "link.title": "ลมหายใจและความเงียบริมน้ำที่มีชีวิต", "link.desc": "ผืนน้ำที่มีสภาพอากาศเดียวกับที่ที่คุณอยู่ หายใจ ฟัง และเคลื่อนไหวไปด้วยกัน 106 แบบฝึก ฟรี ไม่มีโฆษณา ไม่ต้องสมัคร", "link.try": "ลองทำริมน้ำที่มีชีวิต ในเบราว์เซอร์ได้เลย ฟรี" });
-  Object.assign(D.vi, { "link.title": "hơi thở và tĩnh lặng bên mặt nước sống động", "link.desc": "Mặt nước mang thời tiết nơi bạn đang ở. Hãy thở, lắng nghe và chuyển động cùng nước: 106 bài tập, miễn phí, không quảng cáo, không cần đăng ký.", "link.try": "Thử ngay bên mặt nước sống động, trên trình duyệt. Miễn phí." });
-  Object.assign(D.id, { "link.title": "napas dan hening di tepi air yang hidup", "link.desc": "Air dengan cuaca tempatmu berada. Bernapas, dengarkan, dan bergeraklah bersamanya: 106 latihan, gratis, tanpa iklan, tanpa daftar.", "link.try": "Coba di tepi air yang hidup, langsung di browser. Gratis." });
-  Object.assign(D.zh, { "link.title": "在流动的水边呼吸与安静", "link.desc": "水面映着你所在之处的天气。随它呼吸、聆听、活动：106 个练习，免费，无广告，无需注册。", "link.try": "在流动的水边试一试，浏览器里直接打开。免费。" });
-  Object.assign(D.ja, { "link.title": "生きた水辺で、呼吸と静けさを", "link.desc": "あなたのいる場所の天気を映す水。水とともに呼吸し、耳を澄まし、動く106の練習。無料、広告なし、登録不要。", "link.try": "生きた水辺で、ブラウザですぐに試せます。無料。" });
-  Object.assign(D.ko, { "link.title": "살아 있는 물가에서 호흡과 고요", "link.desc": "지금 있는 곳의 날씨를 담은 물. 물과 함께 숨 쉬고, 듣고, 움직이세요. 106가지 수련, 무료, 광고 없음, 가입 없음.", "link.try": "살아 있는 물가에서, 브라우저로 바로 해 보세요. 무료." });
+  Object.assign(D.en, { "link.title": "breathing and attention practices", "link.desc": "Water under the weather of your own place. Breathe, listen and move with it: 106 practices, free, no ads, no sign-up.", "link.try": "Try it by living water, right in the browser. Free." });
+  Object.assign(D.ru, { "link.title": "дыхание и практики внимания", "link.desc": "Вода с погодой твоего места. Дыши, слушай и двигайся вместе с ней: 106 практик, бесплатно, без рекламы и регистрации.", "link.try": "Попробуй у живой воды, прямо в браузере. Бесплатно." });
+  Object.assign(D.uk, { "link.title": "дихання й практики уваги", "link.desc": "Вода з погодою твого місця. Дихай, слухай і рухайся разом із нею: 106 практик, безкоштовно, без реклами й реєстрації.", "link.try": "Спробуй біля живої води, просто в браузері. Безкоштовно." });
+  Object.assign(D.es, { "link.title": "respiración y prácticas de atención", "link.desc": "Agua con el tiempo de tu propio lugar. Respira, escucha y muévete con ella: 106 prácticas, gratis, sin anuncios ni registro.", "link.try": "Pruébalo junto al agua viva, en el navegador. Gratis." });
+  Object.assign(D.fr, { "link.title": "respiration et pratiques d'attention", "link.desc": "Une eau qui suit la météo de chez toi. Respire, écoute, bouge avec elle : 106 pratiques, gratuit, sans pub ni inscription.", "link.try": "Essaie au bord de l'eau vivante, dans le navigateur. Gratuit." });
+  Object.assign(D.de, { "link.title": "Atem- und Achtsamkeitsübungen", "link.desc": "Wasser mit dem Wetter deines Ortes. Atme, lausche und bewege dich mit ihm: 106 Übungen, kostenlos, ohne Werbung und Anmeldung.", "link.try": "Probier es am lebendigen Wasser, direkt im Browser. Kostenlos." });
+  Object.assign(D.it, { "link.title": "respiro e pratiche di attenzione", "link.desc": "Acqua con il tempo del luogo in cui sei. Respira, ascolta e muoviti con lei: 106 pratiche, gratis, senza pubblicità né registrazione.", "link.try": "Provala accanto all'acqua viva, nel browser. Gratis." });
+  Object.assign(D.pt, { "link.title": "respiração e práticas de atenção", "link.desc": "Água com o tempo do lugar onde você está. Respire, escute e mova-se com ela: 106 práticas, grátis, sem anúncios nem cadastro.", "link.try": "Experimente junto à água viva, no navegador. Grátis." });
+  Object.assign(D.tr, { "link.title": "nefes ve dikkat pratikleri", "link.desc": "Bulunduğun yerin havasını taşıyan su. Onunla nefes al, dinle, hareket et: 106 pratik, ücretsiz, reklamsız, kayıtsız.", "link.try": "Canlı suyun kıyısında dene, doğrudan tarayıcıda. Ücretsiz." });
+  Object.assign(D.th, { "link.title": "ฝึกลมหายใจและสติ", "link.desc": "ผืนน้ำที่มีสภาพอากาศเดียวกับที่ที่คุณอยู่ หายใจ ฟัง และเคลื่อนไหวไปด้วยกัน 106 แบบฝึก ฟรี ไม่มีโฆษณา ไม่ต้องสมัคร", "link.try": "ลองทำริมน้ำที่มีชีวิต ในเบราว์เซอร์ได้เลย ฟรี" });
+  Object.assign(D.vi, { "link.title": "thở và luyện chú tâm", "link.desc": "Mặt nước mang thời tiết nơi bạn đang ở. Hãy thở, lắng nghe và chuyển động cùng nước: 106 bài tập, miễn phí, không quảng cáo, không cần đăng ký.", "link.try": "Thử ngay bên mặt nước sống động, trên trình duyệt. Miễn phí." });
+  Object.assign(D.id, { "link.title": "latihan napas dan perhatian", "link.desc": "Air dengan cuaca tempatmu berada. Bernapas, dengarkan, dan bergeraklah bersamanya: 106 latihan, gratis, tanpa iklan, tanpa daftar.", "link.try": "Coba di tepi air yang hidup, langsung di browser. Gratis." });
+  Object.assign(D.zh, { "link.title": "呼吸与专注练习", "link.desc": "水面映着你所在之处的天气。随它呼吸、聆听、活动：106 个练习，免费，无广告，无需注册。", "link.try": "在流动的水边试一试，浏览器里直接打开。免费。" });
+  Object.assign(D.ja, { "link.title": "呼吸と注意の練習", "link.desc": "あなたのいる場所の天気を映す水。水とともに呼吸し、耳を澄まし、動く106の練習。無料、広告なし、登録不要。", "link.try": "生きた水辺で、ブラウザですぐに試せます。無料。" });
+  Object.assign(D.ko, { "link.title": "호흡과 주의 수련", "link.desc": "지금 있는 곳의 날씨를 담은 물. 물과 함께 숨 쉬고, 듣고, 움직이세요. 106가지 수련, 무료, 광고 없음, 가입 없음.", "link.try": "살아 있는 물가에서, 브라우저로 바로 해 보세요. 무료." });
 
   function t(key, vars) {
     let s = D[current] && D[current][key];

@@ -662,3 +662,18 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
   html body .scan-rise { font-size: 32px; }
   html body .rite .rite-hint, html body .rite .kr-hint { font-size: 22px; }
 }
+
+/* ---------------- the quiet call ---------------- */
+.call-words { margin-top: 5vh; text-align: center; }
+.call-words .p-air { margin: 10px auto 0; max-width: 24em; min-height: 3em; }
+.call-stones { display: flex; justify-content: center; gap: clamp(12px, 6vw, 64px); margin: auto 0; }
+.call-spot { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.call-spot .stone { opacity: 0.62; transition: opacity 0.8s; }
+.call-spot .stone.on { opacity: 1; }
+.call-spot .stone.on .stone-body { filter: drop-shadow(0 0 16px rgba(255, 236, 190, 0.7)) brightness(1.1); }
+.call-time { position: relative; padding: 8px 12px; font-family: var(--serif); font-size: 17px; color: var(--ink-faint); text-shadow: var(--shadow-text); }
+.call-time.lit { font-size: 24px; color: var(--ink); cursor: pointer; }
+.call-time.lit span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.call-time input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; }
+.call-note { font-size: 13px; color: var(--ink-soft); text-align: center; max-width: 34em; margin: 0 auto calc(14px + var(--safe-b)); }
+.call-invite { display: block; margin: 14px auto 0; padding: 8px 14px; background: none; border: 0; font: 17px/1.4 var(--serif); color: var(--ink); text-shadow: var(--shadow-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
