@@ -319,6 +319,12 @@ html[data-sky="day"] .phase-path i { background: rgba(20,40,60,.2); }
   align-items: center; justify-content: flex-end; padding: 0 24px calc(54px + var(--safe-b)); color: #fff; text-align: center;
 }
 #intro-ui .i-line { font-family: var(--serif); font-size: 22px; text-shadow: 0 0 20px rgba(0,0,0,.6); min-height: 1.3em; transition: opacity 1.2s ease, filter 1.2s ease; }
+#intro-ui .i-line { max-width: 17em; line-height: 1.4; text-wrap: balance; }
+#intro-ui .i-line.spent { opacity: 0; filter: blur(5px); }
+.alt-line.first-line { display: block; font-family: var(--serif); font-size: 17px; color: var(--ink); text-shadow: var(--shadow-text); text-wrap: balance; pointer-events: none; }
+.first-done { text-align: center; margin: 14vh auto 0; max-width: 11em; text-wrap: balance; }
+.wv-first p { font-size: clamp(18px, 4.9vw, 23px); }
+.wv.wv-first .wv-note { margin-top: 16px; }
 #intro-ui .i-coords { font-size: 12px; letter-spacing: .14em; opacity: .7; margin-top: 8px; min-height: 1.2em; font-variant-numeric: tabular-nums; }
 #intro-ui .i-skip { position: fixed; top: calc(16px + var(--safe-t)); right: 18px; pointer-events: none; padding: 8px 14px; font-size: 13px; letter-spacing: .04em; color: rgba(255,255,255,.55); opacity: 0; transition: opacity 2.4s ease; }
 #intro-ui .i-skip.shown { opacity: 1; pointer-events: auto; }

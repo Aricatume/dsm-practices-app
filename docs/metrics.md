@@ -13,11 +13,13 @@
 | `back_d1` | зашёл на следующий календарный день |
 | `back_w1` | зашёл на 7–13-й день |
 
+Первая минута нового человека (камень «Одна минута» на главной) заканчивается без замера: у её `practice_finish` параметр `asked: 0`, а `noise_before` и `noise_after` равны и ничего не значат. В средние значения шума её не брать.
+
 Кто был в приложении до этой версии, новым не считается, и его возвраты сюда не идут.
 
 ## Каждый раз
 
-`practice_start` (практика открыта), `practice_done` / `practice_left` (дошёл до конца / ушёл раньше, `sec`), `practice_finish` и `program_finish`
+`practice_start` (практика открыта), `practice_done` / `practice_left` (дошёл до конца / ушёл раньше, `sec`; закрыл сразу — тоже `practice_left`, но без экрана итога и без записи), `practice_finish` и `program_finish`
 (отмечен шум после), `moment_open`, `moment_share` (отправил, скопировал или сохранил: `via`), `moment_cancel`,
 `moment_guest_open` и `moment_guest_start` (пришёл по чужому «моменту» и начал), `donate_click`.
 

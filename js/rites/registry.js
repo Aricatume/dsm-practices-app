@@ -10,7 +10,7 @@
   "use strict";
   const FILES = {
     "ciklicheskoe-dyhanie-s-pauzoj": "whm.js?v=563",
-    "fiziologicheskij-vzdoh": "sigh.js?v=563",
+    "fiziologicheskij-vzdoh": "sigh.js?v=780",
     "dyhanie-4-7-8": "breath478.js?v=722",
     "tryaska": "tryaska.js?v=563",
     "skanirovanie-tela": "body-scan.js?v=563",

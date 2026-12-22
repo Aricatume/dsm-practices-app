@@ -22,7 +22,7 @@
   const TRIBUTE_WEB_URL = "https://web.tribute.tg/d/UHt";
 
   // what this interface reads of the catalogue (tools/build-core.py makes it from catalog.json)
-  const CATALOG_CORE = "./catalog.core.json?v=700";
+  const CATALOG_CORE = "./catalog.core.json?v=780";
 
   const W = new window.DSMWorld.LivingWorld($("world"));
   const flora = new window.DSMFlora.Flora($("flora"), W);
@@ -86,9 +86,23 @@
     gestured = true;
     if (lsGet("dsm_amb", "1") === "1") AMB.start();
     AMB.setEnabled(lsGet("dsm_amb", "1") === "1");
+  }
+  // iPhone's browser asks before it gives the motion sensors. A new person is not asked on the first touch:
+  // the question waits for a practice that needs them, or for the first finished practice
+  let motionOn = false;
+  function wakeMotion() {
+    if (motionOn) return;
+    const DOE = window.DeviceOrientationEvent;
+    const asks = DOE && typeof DOE.requestPermission === "function" && !(tg && tg.initData && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0"));
+    if (asks && isNewcomer() && !(state.screen === "run" && !state.firstRun)) return;
+    motionOn = true;
     SN.enable();
   }
-  document.addEventListener("pointerdown", onGesture, { capture: true, passive: true });
+  // no practice finished yet, on this device or in the cloud
+  function isNewcomer() {
+    return lsGet("dsm_first_done", "0") !== "1" && !(state.atlas && state.atlas.personal.total > 0);
+  }
+  document.addEventListener("pointerdown", () => { onGesture(); wakeMotion(); }, { capture: true, passive: true });
   document.addEventListener("touchend", () => AC && AC.unlock && AC.unlock(), { capture: true, passive: true });
 
   /* ------------------------------------------------------------------ content helpers */
@@ -261,7 +275,7 @@
       const rp = findPractice(params.practiceId);
       const rit = state.atlas && state.atlas.byId[params.practiceId];
       // the gate (if still closed) keeps its own screen; once open, the rite starts with no card in between
-      if (rp && (!rit || state.atlas.isOpen(rit))) { prepSingle(rp, Number(lsGet("dsm_last_noise", "5"))); name = "run"; params = {}; opts = { ...opts, clearHistory: true }; }
+      if (rp && (!rit || state.atlas.isOpen(rit))) { prepSingle(rp, Number(lsGet("dsm_last_noise", "5"))); state.firstRun = Boolean(params.first); name = "run"; params = {}; opts = { ...opts, clearHistory: true }; }
     }
     navDepth += 1;
     const run = navQ.then(() => goInner(name, params, opts));
@@ -377,11 +391,8 @@
     const id = h >= 21 || h < 5 ? "перед-сном" : h >= 17 ? "вечер" : h < 12 ? "утро" : "день";
     return findProgram(id) || state.catalog.programs[0];
   }
-  function quickForNow() {
-    const h = localHour();
-    const id = h >= 20 || h < 5 ? "dyhanie-4-7-8" : "fiziologicheskij-vzdoh";
-    return findPractice(id) || state.catalog.practices[0];
-  }
+  // the first practice of a new person: one minute, no sensors, no permissions, any time of day, sitting or standing
+  const FIRST_ID = "fiziologicheskij-vzdoh";
 
   /* ------------------------------------------------------------------ SCREENS */
   const SCREENS = {};
@@ -412,7 +423,9 @@
     placeWord(top);
 
     const A = state.atlas;
-    let need = currentNeed();
+    // a new person sees one thing to do: a minute of breath. The rest of the shore comes after the first practice
+    const fresh = isNewcomer();
+    let need = fresh && !lsGet("dsm_need", "") ? null : currentNeed();
     const ask = document.createElement("div");
     ask.className = "needs layer";
     ask.innerHTML = `<div class="needs-q">${esc(t("need.q"))}</div><div class="needs-row">${window.DSMAtlas.NEEDS.map((n) => `<button type="button" data-n="${n}" class="leaf ${n === need ? "on" : ""}"><i>${NEED_ICON[n]}</i>${esc(t(`need.${n}`))}</button>`).join("")}</div>`;
@@ -449,7 +462,20 @@
       if (p) { const c = clampIn(el)(p[0] * Wd, p[1] * H); o.hx = c[0]; o.hy = c[1]; }
       return o;
     };
+    function renderFirst() {
+      const wh = big(212, 132);
+      nowEl = stoneEl({ seed: 23, w: wh[0], h: wh[1], mineral: "jade", label: t("first.stone"), sub: t("first.sub"), fs: 21, cls: "now-stone" });
+      place(nowEl, 0.5, 0.0, wh);
+      field.appendChild(nowEl);
+      liveStone(nowEl, () => go("arrive", { practiceId: FIRST_ID, first: true }), { delay: 0.25 });
+      altEl = document.createElement("div");
+      altEl.className = "alt-line first-line";
+      altEl.style.top = `${clamp(wh[1] + 8, 0, H)}px`;
+      altEl.textContent = t("first.tap");
+      field.appendChild(altEl);
+    }
     function renderNow(animate) {
+      if (!need && findPractice(FIRST_ID)) return renderFirst();
       const recs = A.recommend(need, { n: 3 + skipped.size, maxSec: need === "sleep" || need === "deep" ? 16 * 60 : 9 * 60 }).filter((r) => !skipped.has(r.id)).slice(0, 3);
       const it = recs[0];
       if (!it) return;
@@ -497,11 +523,11 @@
         tap: () => (runPr ? resumeProgram(run, runPr) : go("arrive", { programId: pr.id })) },
       { seed: 47, mineral: "granite", wh: big(168, 104), x: 0.28, y: 0.52, label: t("home.shore"), fs: 18,
         sub: t("home.shoreSub", { n: cnt.total, k: cnt.touched }), tap: () => go("choose", { tab: "practices" }) },
-      ...Object.keys((window.DSMRites && window.DSMRites.list) || {}).slice(0, 1).filter((id) => A.byId[id]).map((id) => ({
+      ...(fresh ? [] : Object.keys((window.DSMRites && window.DSMRites.list) || {})).slice(0, 1).filter((id) => A.byId[id]).map((id) => ({
         seed: 101, mineral: "river", wh: big(150, 70), x: 0.72, y: 0.67, label: `✦ ${t(`rite.${id}`)}`, fs: 13.5,
         tap: () => go("arrive", { practiceId: id }) })),
-      { seed: 61, mineral: "basalt", wh: big(96, 64), x: 0.13, y: 0.84, label: t("nav.rhythm"), cls: "small", tap: () => go("rhythm") },
-      { seed: 73, mineral: "amber", wh: big(80, 60), x: 0.88, y: 0.86, label: "♡", fs: 20, cls: "small", tap: () => go("support") },
+      ...(fresh ? [] : [{ seed: 61, mineral: "basalt", wh: big(96, 64), x: 0.13, y: 0.84, label: t("nav.rhythm"), cls: "small", tap: () => go("rhythm") },
+      { seed: 73, mineral: "amber", wh: big(80, 60), x: 0.88, y: 0.86, label: "♡", fs: 20, cls: "small", tap: () => go("support") }]),
       { seed: 89, mineral: "river", wh: big(108, 62), x: 0.5, y: 0.9, label: t("nav.settings"), cls: "small", tap: () => go("settings") },
     ];
     items.forEach((it, i) => {
@@ -526,12 +552,14 @@
         onThrow: () => { setPinned(id, false); return true; },
       });
     });
-    const legacy = document.createElement("a");
-    legacy.className = "legacy-link home-legacy";
-    legacy.href = "./legacy/";
-    legacy.textContent = t("set.legacy");
-    legacy.addEventListener("click", () => track("legacy_open", { at: "home" }));
-    scr.appendChild(legacy);
+    if (!fresh) {
+      const legacy = document.createElement("a");
+      legacy.className = "legacy-link home-legacy";
+      legacy.href = "./legacy/";
+      legacy.textContent = t("set.legacy");
+      legacy.addEventListener("click", () => track("legacy_open", { at: "home" }));
+      scr.appendChild(legacy);
+    }
     lsSet("dsm_home_visits", String(Number(lsGet("dsm_home_visits", "0")) + 1));
   };
 
@@ -845,6 +873,7 @@
     if (noiseBefore != null) state.noiseBefore = noiseBefore;
     state.finishing = false;
     state.saving = false;
+    state.firstRun = false;
     state.runMode = "single";
     state.program = null;
     state.practice = p;
@@ -1071,6 +1100,7 @@
       programId: state.runMode === "program" && state.program ? state.program.id : null,
       kicker: state.runMode === "program" && state.program ? `${prTitle(state.program)} · ${t("prog.step", { n: state.programStep + 1, m: state.program.steps.length })}${state.pick && state.pick.running ? ` · ${t(`cat.${CAT[PICK_ORDER[state.pick.idx]].key}`)}` : ""}` : null,
       stoneEl, liveStone, track, waterScale,
+      first: state.runMode === "single" && Boolean(state.firstRun),   // the very first minute of a new person: only what is needed to breathe
       lastNoise: () => Number(lsGet("dsm_last_noise", "5")),
       // a program measured the water once, before its first step: a step inside it does not overwrite that
       setNoiseBefore: (v) => { if (inProg) return; state.noiseBefore = v; lsSet("dsm_last_noise", String(v)); },
@@ -1372,7 +1402,21 @@
       await go(state.programStep + 1 >= state.program.steps.length ? "finish" : "between", {}, { clearHistory: true, force: true });
       return;
     }
+    if (skipped && barelyBegun()) return leaveQuietly();
+    // the first minute ends with a result, not with questions: the water is measured from the second practice on
+    if (state.firstRun) { calmAfterRun(); state.friction = "none"; return saveResult(state.noiseBefore); }
     await go("finish", {}, { clearHistory: true, force: true });
+  }
+  // closed before it really began: nothing to measure and nothing to write down, simply back to the shore
+  function barelyBegun() { return state.runMode === "single" && (state.firstRun || (state.stepElapsed || 0) < 20); }
+  function calmAfterRun() {
+    if (AC && AC.releaseWakeLock) try { AC.releaseWakeLock(); } catch (_) {}
+    AMB.duck(0);
+    if (document.documentElement.dataset.blackout === "true") setEyes(false);
+  }
+  function leaveQuietly() {
+    calmAfterRun();
+    return go("home", {}, { clearHistory: true, replace: true, force: true, dir: -1 });
   }
   function endRun() {
     if (state.finishing) return;
@@ -1380,6 +1424,7 @@
     noteRunEnd(false);
     if (AC && AC.stopBreathGlide) AC.stopBreathGlide();
     state.phaseStarted = false;
+    if (barelyBegun()) { leaveQuietly(); return; }
     if (state.runMode === "program" && state.programStep < state.program.steps.length - 1) state.completed = false;
     go("finish", {}, { clearHistory: true, force: true });
   }
@@ -1745,9 +1790,7 @@
   SCREENS.finish = (scr) => {
     flora.setMode("soft");
     W.resetPractice();
-    if (AC && AC.releaseWakeLock) try { AC.releaseWakeLock(); } catch (_) {}
-    AMB.duck(0);
-    if (document.documentElement.dataset.blackout === "true") setEyes(false);
+    calmAfterRun();
     waterTap(scr);
     const title = state.runMode === "program" ? prTitle(state.program) : (state.practice.custom ? state.practice.title : pTitle(state.practice));
     scr.insertAdjacentHTML("beforeend", `
@@ -1757,13 +1800,15 @@
       </div>
       <div class="arrive-body layer"></div>`);
     const body = scr.querySelector(".arrive-body");
-    let na = clamp(state.noiseBefore - 2, 0, 10);
+    let na = clamp(state.noiseBefore, 0, 10);   // where it was: a better number is the person's to give, not ours
     waterScale(body, na, (v) => { na = v; });
-    body.insertAdjacentHTML("beforeend", `<div class="p-air" style="text-align:center;margin:6px auto 0">${esc(t("fin.friction"))}</div><div class="chips"></div><div class="go-row"></div>`);
+    // one question at first; what got in the way is asked once a person has a few practices behind them
+    const askWhy = Boolean(state.atlas && state.atlas.personal.total >= 3);
+    body.insertAdjacentHTML("beforeend", `${askWhy ? `<div class="p-air" style="text-align:center;margin:6px auto 0">${esc(t("fin.friction"))}</div><div class="chips"></div>` : ""}<div class="go-row"></div>`);
     const chips = body.querySelector(".chips");
     state.friction = "none";
     const chipEls = {};
-    ["none", "tired", "rushed", "distracted", "stopped_early"].forEach((k, i) => {
+    (askWhy ? ["none", "tired", "rushed", "distracted", "stopped_early"] : []).forEach((k, i) => {
       const el = stoneEl({ seed: 800 + i, w: 92, h: 56, mineral: k === "none" ? "jade" : "river", label: t(`fr.${k}`), cls: `small ${k === "none" ? "on" : ""}`, ring: false, reflect: false });
       chipEls[k] = el;
       chips.appendChild(el);
@@ -1790,6 +1835,7 @@
     state.lastDelta = state.noiseBefore - after;
     state.lastResult = null;
     const token = (state.resultToken = {});
+    if (state.completed) lsSet("dsm_first_done", "1");
     const nb = state.noiseBefore;
     let job = null, ev = null;
     if (state.runMode === "program" && state.program) {
@@ -1803,7 +1849,7 @@
         friction_tag: state.friction, trigger_source: "living_world", completed: state.completed, idempotency_key: state.sessionKey,
       };
       job = () => state.client.completeSession(payload);
-      ev = ["practice_finish", { practice_id: state.practice.id, noise_before: nb, noise_after: after, focus_returns: state.focusReturns }];
+      ev = ["practice_finish", { practice_id: state.practice.id, noise_before: nb, noise_after: after, focus_returns: state.focusReturns, asked: state.firstRun ? 0 : 1 }];
     }
     if (job) {
       track(ev[0], { ...ev[1], completed: state.completed ? 1 : 0, delta_noise: state.lastDelta });   // at once: the person may leave before the storage answers
@@ -1986,13 +2032,15 @@
     flora.setMode("full");
     W.set("chop", chopFor(state.noiseAfter));
     waterTap(scr);
+    const first = state.runMode === "single" && Boolean(state.firstRun);   // nothing was measured: words, no numbers
+    if (first) W.resetPractice();
     const d = state.lastDelta;
     const sub = d > 0 ? t("done.calmer", { n: d }) : d === 0 ? t("done.same") : t("done.more", { n: Math.abs(d) });
     scr.insertAdjacentHTML("beforeend", `
       <div class="layer">
-        <div class="kicker" style="text-align:center;margin-top:6vh">${esc(t("done.title"))}</div>
+        ${first ? `<h1 class="h-air first-done">${esc(t("first.done"))}</h1>` : `<div class="kicker" style="text-align:center;margin-top:6vh">${esc(t("done.title"))}</div>
         <div class="delta-big" style="margin-top:3vh">${state.noiseBefore} <span style="opacity:.5">→</span> ${state.noiseAfter}</div>
-        <div class="delta-sub">${esc(sub)}</div>
+        <div class="delta-sub">${esc(sub)}</div>`}
         <div class="done-extra"></div>
       </div>
       <div class="run-foot layer"><div class="row r1"></div><div class="row r2"></div></div>`);
@@ -2006,11 +2054,13 @@
       liveStone(again, () => { const p = findPractice("nablyudenie-dyhaniya") || state.practice; state.noiseBefore = state.noiseAfter; startSingle(p); }, { delay: 0.4 });
     }
     const rh = stoneEl({ seed: 903, w: 70, h: 58, mineral: "basalt", label: t("nav.rhythm"), cls: "small" });
-    const sup = stoneEl({ seed: 904, w: 154, h: 84, mineral: "amber", label: glue(t("sup.btn")), cls: "small" });
-    r2.append(rh, sup);
+    const sup = stoneEl(first ? { seed: 904, w: 82, h: 62, mineral: "amber", label: "♡", fs: 20, cls: "small", aria: t("sup.btn") }
+      : { seed: 904, w: 154, h: 84, mineral: "amber", label: glue(t("sup.btn")), cls: "small" });
+    if (!first) r2.append(rh);
+    r2.append(sup);
     if (state.moment && MO) {
       const mo = stoneEl({ seed: 905, w: 82, h: 62, mineral: "river", label: t("mo.stone"), cls: "small" });
-      r2.insertBefore(mo, rh);
+      r2.prepend(mo);
       liveStone(mo, () => go("moment", { m: state.moment }), { delay: 0.45 });
     }
     liveStone(rh, () => go("rhythm"), { delay: 0.5 });
@@ -2031,7 +2081,7 @@
   };
   function doneExtra(scr, data, late) {
     const box = scr.querySelector(".done-extra");
-    if (!box || box.dataset.filled) return;
+    if (!box || box.dataset.filled || (state.runMode === "single" && state.firstRun)) return;
     const due = data.schedule && data.schedule.next_due_at ? new Date(data.schedule.next_due_at) : null;
     const dueStr = due && !isNaN(due) ? due.toLocaleDateString(I.lang, { day: "numeric", month: "long" }) : "";
     const html = `${data.reflection && data.reflection.text && I.lang === "ru" ? `<div class="reflection glass">${esc(data.reflection.text)}</div>` : ""}${dueStr ? `<div class="note" style="text-align:center">${esc(t("done.next", { d: dueStr }))}</div>` : ""}`;
@@ -2426,27 +2476,47 @@
     Promise.resolve(appReady).then(() => skip.classList.add("shown"));
     flora.setMode("none");
     flora.visible = 0; flora.reedK = 0; flora.lilyK = 0; // no reeds over open space
-    const locate = PL.locate({ tg, timeoutMs: 7000 }).then((g) => {
-      state.geo = g || PL.cached() || PL.guessFromTimezone();
-      W.setGeo(state.geo);
-      resolvePlace().then(applyPlace);
-      W.introGeoReady();
-    });
+    let asked = false, over = false;
+    const askPlace = (words) => {
+      if (asked) return;
+      asked = true;
+      // the flight does not wait for the answer longer than it can (scene.js); a late one still brings the
+      // person's own sun and weather to the shore, only the shore itself is not swapped under their feet
+      PL.locate({ tg, timeoutMs: words ? 60000 : 7000, quiet: true }).then((g) => {
+        state.geo = g || PL.cached() || PL.guessFromTimezone();
+        W.setGeo(state.geo);
+        line.classList.add("spent");
+        if (!over) { resolvePlace().then(applyPlace); W.introGeoReady(); } else { updateSkyBodies(); applyWeather(); }
+      });
+    };
+    // Never asked before: not over a black screen in the first second. The flight begins, the words say why,
+    // then the system asks. Whoever skips the flight before that is not asked this time.
+    const explain = PL.willAsk();
+    line.classList.remove("spent");
+    if (!explain) askPlace(false);
     // "reduce motion" (often on by default on laptops): still the flight, but the short, slow one
     const intro = W.playIntro({
       full: full && !reducedMotion,
       waitReady: true,
       onStage: (st) => {
+        if (st === "universe" && explain) {
+          line.textContent = t("first.geo");
+          line.animate([{ opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 1100, easing: "ease-out" });
+          setTimeout(() => { if (!over) askPlace(true); }, full ? 2600 : 1200);
+        }
+        if (st === "clouds") line.classList.add("spent");
         if (st === "point") SN.haptic("soft");
         if (st === "clouds") SN.haptic("soft");
       },
     });
+    if (explain && !W.pCosmos) askPlace(false);   // a device that cannot draw the flight: there is no moment for the words
     Promise.resolve(appReady).then(() => W.introAppReady(), () => W.introAppReady());
     await intro;
+    over = true;
     ui.classList.add("gone");
     setTimeout(() => ui.classList.add("hidden"), 1500);
     lsSet("dsm_intro_seen", "1");
-    track("intro_done", { approx: Boolean(state.geo && state.geo.approx), full: full ? 1 : 0 });
+    track("intro_done", { approx: Boolean(!state.geo || state.geo.approx), full: full ? 1 : 0 });
     newStep("new_intro");
   }
 
@@ -2501,7 +2571,9 @@
     });
     let markReady;
     const appReady = new Promise((r) => { markReady = r; });
-    const arrival = playArrival(first && !dl0.moment, appReady);
+    // the same for a link to one practice: the long flight can be seen from the settings
+    const forOne = Boolean(dl0.moment || dl0.practiceId || dl0.programId);
+    const arrival = playArrival(first && !forOne, appReady);
     try {
       state.client = await window.DSMStorage.createClient({ tg, catalogUrl: CATALOG_CORE, authHeaders: () => ({ "Content-Type": "application/json", "X-Telegram-Init-Data": tg ? tg.initData || "" : "" }) });
       state.catalog = state.client.catalog;
@@ -2537,6 +2609,13 @@
       await go("moment", { m: guestMoment, guest: true }, { clearHistory: true, force: true });
       return;
     }
+    // a link to a practice leads straight to it, the shore is where one comes out
+    const toP = dl && dl.practiceId && findPractice(dl.practiceId), toPr = dl && !toP && dl.programId && findProgram(dl.programId);
+    if (toP || toPr) {
+      await go("arrive", toP ? { practiceId: dl.practiceId } : { programId: dl.programId }, { clearHistory: true, force: true });
+      keepForLater();
+      return;
+    }
     if (first) {
       const msg = document.createElement("div");
       msg.className = "screen";
@@ -2547,9 +2626,7 @@
     }
     await go("home", {}, { clearHistory: true, force: true });
     keepForLater();
-    if (dl && dl.practiceId && findPractice(dl.practiceId)) go("arrive", { practiceId: dl.practiceId });
-    else if (dl && dl.programId && findProgram(dl.programId)) go("arrive", { programId: dl.programId });
-    else if (dl && dl.tab === "rhythm") go("rhythm");
+    if (dl && dl.tab === "rhythm") go("rhythm");
     else if (dl && (dl.tab === "single" || dl.tab === "practices")) go("choose", { tab: "practices" });
   }
   boot();
