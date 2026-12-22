@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Tiếng thở dài sinh lý",
-"summary": "Cách nhanh nhất để hạ bớt căng thẳng. Hai lần hít vào liên tiếp, không thở ra ở giữa, mở phổi hoàn toàn, và một hơi thở ra dài, chậm kích hoạt phanh của hệ thần kinh. Một chu kỳ chưa đến một phút, có thể làm ngay khi căng thẳng ập đến.",
+"summary": "Hai hơi hít vào liền nhau, không thở ra ở giữa: hơi thứ hai ngắn, đầy tới đỉnh. Rồi một hơi thở ra dài, chậm bằng miệng. Một chu kỳ chưa tới một phút, không cần yên tĩnh hay chuẩn bị. Thử năm lần và xem sau đó bạn thở thế nào.",
 "phases": [
 {
 "title": "Bắt đầu (10 giây)",
@@ -36,7 +36,7 @@
 },
 "tryaska": {
 "title": "Rung lắc",
-"summary": "Rung lắc mạnh toàn thân giải phóng căng cơ và rũ bỏ sự kích động tích tụ, giống như loài vật rũ cả người sau một lần hoảng sợ hay giao tranh."
+"summary": "Bạn rung lắc toàn thân: trước hết là bàn tay, rồi cánh tay, vai, chân. Sau đó đứng yên và lắng nghe điều còn lại: hơi ấm, cảm giác râm ran, hơi thở. Sau khi rung lắc, dễ nhận ra hơn cơ thể đang gồng ở đâu."
 },
 "kategorii": {
 "title": "Phân loại",
@@ -44,11 +44,11 @@
 },
 "nazyvanie-emocij": {
 "title": "Gọi tên cảm xúc",
-"summary": "Khi bạn gọi tên một cảm xúc bằng từ chính xác, hoạt động của hạch hạnh nhân, vùng kích hoạt lo âu và phản ứng chiến hay chạy, giảm xuống. Cảm xúc đã được gọi tên không còn điều khiển bạn từ trong bóng tối: khi chưa có tên, nó là một nền ngầm kéo lệch quyết định và tâm trạng. Đặt tên cho nó, nó chỉ còn là một trải nghiệm mà bạn có thể ở bên, không chạy trốn cũng không chìm vào.\n\nĐây không phải kỹ thuật kìm nén hay cách «xua đi» cảm xúc. Bạn không thay đổi gì trong cảm xúc, chỉ gọi tên nó cho đúng, và chỉ vậy cũng đủ để nó nới lỏng vòng siết."
+"summary": "Bạn nhận ra một cảm xúc và tìm cho nó một từ chính xác: không phải “tệ” mà là “bực” hay “mệt”. Khi cảm xúc có tên, dễ nhìn nó từ bên cạnh và ở lại gần nó hơn.\n\nĐây không phải cách để loại bỏ cảm xúc. Bạn không thay đổi gì, chỉ gọi tên. Đôi khi nó lắng xuống, đôi khi không."
 },
 "kvadratnoe-dyhanie": {
 "title": "Thở hình vuông",
-"summary": "Bạn thở theo nhịp đều «bốn, bốn, bốn, bốn»: hít vào bốn nhịp, giữ khi đầy bốn nhịp, thở ra bốn nhịp, giữ khi rỗng bốn nhịp. Việc đếm giữ cho tâm có việc làm, còn hơi thở ra chậm đều kích hoạt nhánh làm dịu của hệ thần kinh. Một hành động đơn giản làm hai việc cùng lúc: cho tâm một điểm neo và làm chậm hơi thở.",
+"summary": "Bạn thở theo nhịp đều “bốn — bốn — bốn — bốn”: bốn nhịp hít vào, bốn nhịp giữ khi đầy, bốn nhịp thở ra, bốn nhịp giữ khi rỗng. Việc đếm cho tâm trí một điểm tựa, và hơi thở trở nên chậm, đều.",
 "phases": [
 {
 "title": "Bắt đầu (30 giây)",
@@ -141,11 +141,11 @@
 },
 "skanirovanie-tela": {
 "title": "Quét cơ thể",
-"summary": "Đưa sự chú ý từ đỉnh đầu xuống bàn chân, từng vùng một. Ở mỗi vùng bạn chỉ ghi nhận điều đang cảm thấy, không phán xét và không cố sửa gì. Giúp bạn vững lại, hạ kích động và học cách nghe cơ thể như nó đang là, chứ không như bạn nghĩ về nó."
+"summary": "Đưa chú ý từ đỉnh đầu xuống bàn chân, từng vùng một. Ở mỗi vùng bạn chỉ ghi nhận điều đang cảm thấy, không phán xét và không cố sửa gì. Bài này dạy bạn nghe cơ thể như nó vốn là, không phải như bạn nghĩ về nó."
 },
 "gudenie": {
 "title": "Ngân",
-"summary": "Khi thở ra, bạn khép môi và kéo dài một tiếng «ừm» trầm. Tiếng ngân rung ở môi, thanh quản và ngực, và hơi thở ra tự dài hơn sau mỗi lần, không cần cố, chỉ nhờ độ rung. Hơi thở chậm lại và cơ thể lắng dịu.",
+"summary": "Khi thở ra, bạn kéo dài một tiếng “ừm” trầm với môi khép. Tiếng ngân vang trong môi, thanh quản và ngực, và hơi thở ra tự dài thêm qua mỗi lần lặp, không gắng sức, chỉ nhờ độ rung.",
 "phases": [
 {
 "title": "Bắt đầu (30 giây)",
@@ -188,7 +188,7 @@
 },
 "holod": {
 "title": "Lạnh",
-"summary": "Nước lạnh lên mặt hoặc cổ tay kích hoạt phản xạ lặn có sẵn trong cơ thể: tim chậm lại vài giây và hơi thở tự lắng xuống. Đây là cách nhanh nhất bằng cơ thể để tắt tình trạng quá tải, không thuốc, không chuẩn bị lâu, chỉ cần nước và da."
+"summary": "Nước lạnh trên mặt hay cổ tay: một cảm giác ngắn và mạnh, đưa chú ý trở lại cơ thể ngay. Mặt trong nước lạnh có thể làm mạch chậm lại vài giây, đó là phản xạ lặn. Chỉ cần nước và làn da."
 },
 "progressivnaya-relaksaciya": {
 "title": "Thư giãn cơ tiến dần",
@@ -212,7 +212,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Thở ra dài hơn hít vào",
-"summary": "Bạn thở sao cho hơi thở ra dài hơn hẳn hơi hít vào: hít vào 4 nhịp, thở ra 6–8, không ngừng ở giữa. Nhịp này nhẹ nhàng phanh sự kích động của thân và tâm, làm được gần như ở bất cứ đâu, không cần yên lặng hay nhắm mắt.",
+"summary": "Bạn thở sao cho hơi thở ra dài hơn hẳn hơi hít vào: hít 4 nhịp, thở ra 6–8, không ngừng ở giữa. Hơi thở chậm lại, và nhiều người thấy dễ chậm lại cùng nó. Hợp với hầu hết mọi nơi, không cần yên tĩnh hay nhắm mắt.",
 "phases": [
 {
 "title": "Bắt đầu (30 giây)",
@@ -350,7 +350,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Số tám lười",
-"summary": "Mắt dõi theo ngón cái vẽ một số tám nằm ngang trước mặt. Nhẹ nhàng kéo giãn cơ mắt, nối ánh nhìn với chuyển động của tay và xua mệt khi nhìn lâu một chỗ, màn hình hay trang sách. Không cần sức hay tốc độ, chỉ cần dõi theo mượt mà."
+"summary": "Mắt dõi theo ngón cái đang vẽ số tám nằm ngang trước mặt. Bài này nhẹ nhàng thay đổi chuyển động quen thuộc của mắt và nối ánh nhìn với bàn tay, sau khi nhìn lâu vào một điểm, màn hình hay trang sách. Không cần sức hay tốc độ, chỉ cần dõi theo mượt mà."
 },
 "dvuruchnoe-risovanie": {
 "title": "Vẽ hai tay",
@@ -3455,33 +3455,33 @@
 },
 "перед-сном": {
 "title": "Nhẹ nhàng vào giấc ngủ",
-"goal": "Đưa hệ thần kinh sang chế độ lắng dịu để ngủ mà không tua lại suy nghĩ."
+"goal": "Thở chậm lại, đưa chú ý đi qua cơ thể và để những suy nghĩ trong ngày lại trên bờ trước khi ngủ."
 },
 "тяжёлый-день": {
 "title": "Xả căng thẳng",
-"goal": "Nhanh chóng hạ kích động cơ thể, quá tải và những suy nghĩ lặp lại."
+"goal": "Thở, rung người và đưa chú ý trở lại cơ thể sau một ngày nặng nề."
 },
 "дистальный-ум": {
 "title": "Góc nhìn rộng",
-"goal": "Bước ra khỏi đường hầm căng thẳng, đến một góc nhìn rộng và bình thản về tình huống."
+"goal": "Mở rộng cái nhìn và lắng nghe, rồi nhìn tình huống từ xa hơn."
 },
 "глубокая-суббота": {
 "title": "Thở sâu và lắng dịu",
-"goal": "Làm đều nhịp tim, làm sâu hơi thở ra và xây một nguồn bình an vững vàng.",
+"goal": "Một giờ thở không vội: chậm lại, kéo dài hơi thở ra và ở trong tĩnh lặng.",
 "custom": {
 "6": "Tĩnh lặng"
 }
 },
 "глубокая-вторник": {
 "title": "Gỡ căng cứng cơ thể",
-"goal": "Buông căng cứng mãn tính ở vai, hàm và lưng, và cảm nhận lại điểm tựa của mình.",
+"goal": "Đi qua vai, hàm và lưng, nhận ra nơi bạn đang gồng và cảm nhận điểm tựa.",
 "custom": {
 "5": "Tĩnh lặng"
 }
 },
 "глубокая-воскресенье": {
 "title": "Nghỉ cho mắt và tâm",
-"goal": "Giảm mỏi mắt vì màn hình, mở rộng thị giác ngoại vi và dừng sự bận rộn.",
+"goal": "Cho mắt nghỉ khỏi màn hình, mở rộng tầm nhìn ngoại vi và chậm lại.",
 "custom": {
 "6": "Tĩnh lặng nhắm mắt"
 }

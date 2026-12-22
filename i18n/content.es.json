@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Suspiro fisiológico",
-"summary": "La forma más rápida de bajar la activación. Dos inhalaciones seguidas, sin exhalar entre ellas, abren por completo los pulmones, y una exhalación larga y lenta acciona el freno del sistema nervioso. Un ciclo dura menos de un minuto: puedes hacerlo justo cuando llega el estrés."
+"summary": "Dos inhalaciones seguidas, sin exhalar entre ellas: la segunda corta, hasta arriba. Luego una exhalación larga y lenta por la boca. Un ciclo dura menos de un minuto y no necesita silencio ni preparación. Pruébalo cinco veces y mira cómo respiras después."
 },
 "krest-razvyazki": {
 "title": "Separar mirada y atención",
@@ -10,7 +10,7 @@
 },
 "tryaska": {
 "title": "Sacudida",
-"summary": "Sacudir con fuerza todo el cuerpo libera la tensión muscular y quita de encima la activación acumulada, igual que los animales sacuden todo el cuerpo después de un susto o una pelea."
+"summary": "Sacudes todo el cuerpo: primero las manos, luego los brazos, los hombros y las piernas. Después te quedas quieto y escuchas lo que queda: calor, hormigueo, respiración. Tras sacudirte es más fácil notar dónde guarda tensión el cuerpo."
 },
 "kategorii": {
 "title": "Categorías",
@@ -18,11 +18,11 @@
 },
 "nazyvanie-emocij": {
 "title": "Nombrar emociones",
-"summary": "Cuando nombras una sensación con una palabra precisa, baja la actividad de la amígdala, la zona que dispara la ansiedad y la respuesta de lucha o huida. Una emoción nombrada deja de dirigirte desde la sombra: mientras no tiene nombre, actúa como un fondo que tira de las decisiones y del ánimo. Dale un nombre y se convierte simplemente en una experiencia junto a la que puedes quedarte, sin huir ni hundirte en ella.\n\nNo es una técnica para reprimir ni una manera de «quitarse» una sensación. No cambias nada de la emoción: solo la nombras con precisión, y eso basta para aflojar su agarre."
+"summary": "Notas un sentimiento y le buscas una palabra precisa: no «mal», sino «fastidio» o «cansancio». Cuando un sentimiento tiene nombre, es más fácil mirarlo desde fuera y quedarse a su lado.\n\nNo es una forma de librarse de él. No cambias nada, solo lo nombras. A veces se calma, a veces no."
 },
 "kvadratnoe-dyhanie": {
 "title": "Respiración cuadrada",
-"summary": "Respiras con un ritmo parejo de «cuatro, cuatro, cuatro, cuatro»: cuatro tiempos inhalando, cuatro sosteniendo lleno, cuatro exhalando, cuatro sosteniendo vacío. Contar mantiene ocupada la mente, y la exhalación lenta y uniforme activa la rama calmante del sistema nervioso. Un gesto simple hace dos cosas a la vez: da un ancla a la mente y hace más lenta la respiración."
+"summary": "Respiras con un ritmo parejo de «cuatro — cuatro — cuatro — cuatro»: cuatro tiempos al inhalar, cuatro con los pulmones llenos, cuatro al exhalar, cuatro con los pulmones vacíos. Contar da un ancla a la mente, y la respiración se vuelve lenta y pareja."
 },
 "panorama": {
 "title": "Panorama",
@@ -38,15 +38,15 @@
 },
 "skanirovanie-tela": {
 "title": "Escaneo corporal",
-"summary": "La atención baja de la coronilla a los pies, zona por zona. En cada zona solo notas lo que se siente ahí, sin juzgar ni intentar arreglar nada. Te ancla, baja la activación y enseña a escuchar el cuerpo como es, no como piensas en él."
+"summary": "Llevar la atención de la coronilla a los pies, zona por zona. En cada zona solo notas lo que se siente, sin juzgar y sin intentar arreglar nada. Enseña a escuchar el cuerpo como es, no como piensas que es."
 },
 "gudenie": {
 "title": "Zumbido",
-"summary": "Al exhalar, con los labios cerrados, alargas un «mmm» grave. El zumbido vibra en los labios, la laringe y el pecho, y la exhalación se alarga sola en cada repetición, sin esfuerzo, solo por la vibración. La respiración se hace más lenta y el cuerpo se calma."
+"summary": "Al exhalar alargas un «mmm» grave con los labios cerrados. El zumbido resuena en los labios, la laringe y el pecho, y la exhalación se alarga sola con cada repetición, sin esfuerzo, solo por la vibración."
 },
 "holod": {
 "title": "Frío",
-"summary": "El agua fría en la cara o en las muñecas activa el reflejo de inmersión que el cuerpo trae de serie: el corazón se ralentiza unos segundos y la respiración se calma sola. Es la vía corporal más rápida para cortar la sobrecarga: sin medicamentos ni largos preparativos, solo agua y piel."
+"summary": "Agua fría en la cara o las muñecas: una sensación breve e intensa que devuelve la atención al cuerpo. La cara en agua fría puede ralentizar el pulso unos segundos: es el reflejo de inmersión. Solo hacen falta agua y piel."
 },
 "progressivnaya-relaksaciya": {
 "title": "Relajación progresiva",
@@ -70,7 +70,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Exhalar más largo que inhalar",
-"summary": "Respiras de modo que la exhalación sea claramente más larga que la inhalación: 4 tiempos para inhalar, 6–8 para exhalar, sin pausas. Este ritmo frena con suavidad la activación del cuerpo y la mente, funciona casi en cualquier lugar y no necesita silencio ni ojos cerrados."
+"summary": "Respiras de modo que la exhalación sea claramente más larga que la inhalación: inhala en 4 tiempos, exhala en 6–8, sin pausas. La respiración se hace más lenta, y a mucha gente le resulta más fácil bajar el ritmo con ella. Sirve casi en cualquier lugar, sin silencio ni ojos cerrados."
 },
 "zazemlenie-stopy": {
 "title": "Anclarse por los pies",
@@ -114,7 +114,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Ochos perezosos",
-"summary": "Tus ojos siguen al pulgar mientras dibuja un ocho acostado delante de tu cara. Estira con suavidad los músculos de los ojos, une la mirada con el movimiento de la mano y alivia la tensión de mirar mucho rato un mismo punto, una pantalla o un libro. Sin fuerza ni velocidad, solo un seguimiento fluido."
+"summary": "Los ojos siguen el pulgar, que dibuja un ocho tumbado delante de la cara. Cambia con suavidad el movimiento habitual de los ojos y une la mirada con la mano después de mirar mucho rato un solo punto, una pantalla o un libro. No hace falta fuerza ni velocidad, solo seguirlo con fluidez."
 },
 "dvuruchnoe-risovanie": {
 "title": "Dibujo a dos manos",
@@ -3219,33 +3219,33 @@
 },
 "перед-сном": {
 "title": "Entrar suave en el sueño",
-"goal": "Pasar el sistema nervioso a modo descanso para dormirte sin repasar pensamientos."
+"goal": "Respira más despacio, recorre el cuerpo con la atención y deja los pensamientos del día en la orilla antes de dormir."
 },
 "тяжёлый-день": {
 "title": "Reinicio antiestrés",
-"goal": "Bajar rápido la activación del cuerpo, la sobrecarga y la rumiación."
+"goal": "Respira, sacúdete y devuelve la atención al cuerpo después de un día difícil."
 },
 "дистальный-ум": {
 "title": "Mirada amplia",
-"goal": "Salir del túnel del estrés a una visión amplia y tranquila de la situación."
+"goal": "Amplía la mirada y el oído y observa la situación desde más lejos."
 },
 "глубокая-суббота": {
 "title": "Respiración profunda y calma",
-"goal": "Igualar el pulso, hacer más honda la exhalación y construir una reserva estable de calma.",
+"goal": "Una hora de respiración sin prisa: baja el ritmo, alarga la exhalación y quédate en silencio.",
 "custom": {
 "6": "Silencio"
 }
 },
 "глубокая-вторник": {
 "title": "Soltar la tensión del cuerpo",
-"goal": "Soltar la tensión crónica de hombros, mandíbula y espalda, y volver a sentir tu apoyo.",
+"goal": "Recorre hombros, mandíbula y espalda, nota dónde guardas tensión y siente tu apoyo.",
 "custom": {
 "5": "Silencio"
 }
 },
 "глубокая-воскресенье": {
 "title": "Descanso para ojos y mente",
-"goal": "Aliviar el cansancio de las pantallas, ampliar la visión periférica y detener el ajetreo.",
+"goal": "Da a los ojos un descanso de la pantalla, amplía la visión periférica y baja el ritmo.",
 "custom": {
 "6": "Silencio con los ojos cerrados"
 }

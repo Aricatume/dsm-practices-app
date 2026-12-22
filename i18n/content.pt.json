@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Suspiro fisiológico",
-"summary": "A forma mais rápida de baixar a ativação. Duas inspirações seguidas, sem expirar entre elas, abrem os pulmões por completo, e uma expiração longa e lenta aciona o freio do sistema nervoso. Um ciclo leva menos de um minuto: dá para fazer no exato momento em que o estresse chega."
+"summary": "Duas inspirações seguidas, sem expirar entre elas: a segunda curta, até o topo. Depois uma expiração longa e lenta pela boca. Um ciclo leva menos de um minuto e não pede silêncio nem preparo. Experimente cinco vezes e veja como você respira depois."
 },
 "krest-razvyazki": {
 "title": "Separar olhar e atenção",
@@ -10,7 +10,7 @@
 },
 "tryaska": {
 "title": "Sacudir o corpo",
-"summary": "Sacudir o corpo todo com vigor solta a tensão muscular e tira de cima a ativação acumulada, como os animais que se sacodem inteiros depois de um susto ou de uma briga."
+"summary": "Você sacode o corpo inteiro: primeiro as mãos, depois os braços, os ombros, as pernas. Depois fica parado e escuta o que restou: calor, formigamento, respiração. Fica mais fácil notar onde o corpo segura tensão."
 },
 "kategorii": {
 "title": "Categorias",
@@ -18,11 +18,11 @@
 },
 "nazyvanie-emocij": {
 "title": "Nomear emoções",
-"summary": "Quando você nomeia um sentimento com uma palavra precisa, cai a atividade da amígdala, a área que dispara a ansiedade e a resposta de luta ou fuga. Uma emoção nomeada deixa de conduzir você a partir da sombra: enquanto não tem nome, ela age como um fundo que puxa decisões e humor. Dê um nome e ela vira simplesmente uma experiência ao lado da qual dá para ficar, sem fugir nem afundar.\n\nNão é técnica de repressão nem forma de «se livrar» de um sentimento. Você não muda nada na emoção: só a nomeia com precisão, e isso basta para afrouxar o aperto."
+"summary": "Você percebe um sentimento e encontra uma palavra precisa para ele: não «mal», mas «irritação» ou «cansaço». Quando um sentimento tem nome, é mais fácil olhá-lo de lado e ficar perto dele.\n\nNão é um jeito de se livrar dele. Você não muda nada, só o nomeia. Às vezes ele se aquieta, às vezes não."
 },
 "kvadratnoe-dyhanie": {
 "title": "Respiração quadrada",
-"summary": "Você respira num ritmo uniforme de «quatro, quatro, quatro, quatro»: quatro tempos inspirando, quatro segurando cheio, quatro expirando, quatro segurando vazio. Contar ocupa a mente, e a expiração lenta e uniforme ativa o ramo calmante do sistema nervoso. Um gesto simples faz duas coisas ao mesmo tempo: dá uma âncora à mente e desacelera a respiração."
+"summary": "Você respira num ritmo uniforme «quatro — quatro — quatro — quatro»: quatro tempos inspirando, quatro com os pulmões cheios, quatro expirando, quatro com os pulmões vazios. Contar dá uma âncora à mente, e a respiração fica lenta e uniforme."
 },
 "panorama": {
 "title": "Panorama",
@@ -38,15 +38,15 @@
 },
 "skanirovanie-tela": {
 "title": "Escaneamento corporal",
-"summary": "A atenção desce do alto da cabeça até os pés, região por região. Em cada região você apenas nota o que se sente ali, sem julgar e sem tentar consertar nada. Enraíza, baixa a ativação e ensina a ouvir o corpo como ele é, não como você pensa sobre ele."
+"summary": "Levar a atenção do topo da cabeça aos pés, região por região. Em cada uma você só nota o que se sente ali, sem julgar e sem tentar corrigir nada. Ensina a ouvir o corpo como ele é, não como você pensa que ele é."
 },
 "gudenie": {
 "title": "Zumbido",
-"summary": "Na expiração, de lábios fechados, você prolonga um «mmm» grave. O zumbido vibra nos lábios, na laringe e no peito, e a expiração se alonga sozinha a cada repetição, sem esforço, só pela vibração. A respiração desacelera e o corpo se acalma."
+"summary": "Ao expirar, você prolonga um «mmm» grave com os lábios fechados. O zumbido ressoa nos lábios, na laringe e no peito, e a expiração se alonga sozinha a cada repetição, sem esforço, só pela vibração."
 },
 "holod": {
 "title": "Frio",
-"summary": "Água fria no rosto ou nos pulsos aciona o reflexo de mergulho que o corpo já traz: o coração desacelera por alguns segundos e a respiração se acalma sozinha. É o caminho corporal mais rápido para desligar a sobrecarga: sem remédio e sem longa preparação, só água e pele."
+"summary": "Água fria no rosto ou nos pulsos: uma sensação breve e forte que traz a atenção de volta ao corpo na hora. O rosto na água fria pode desacelerar o pulso por alguns segundos: é o reflexo de mergulho. Bastam água e pele."
 },
 "progressivnaya-relaksaciya": {
 "title": "Relaxamento progressivo",
@@ -70,7 +70,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Expirar mais longo que inspirar",
-"summary": "Você respira de modo que a expiração seja claramente mais longa que a inspiração: 4 tempos para inspirar, 6–8 para expirar, sem pausas. Esse ritmo freia com suavidade a ativação do corpo e da mente, funciona quase em qualquer lugar e não precisa de silêncio nem de olhos fechados."
+"summary": "Você respira de modo que a expiração seja bem mais longa que a inspiração: inspire em 4 tempos, expire em 6–8, sem pausas. A respiração fica mais lenta, e para muita gente é mais fácil desacelerar com ela. Serve em quase qualquer lugar, sem silêncio nem olhos fechados."
 },
 "zazemlenie-stopy": {
 "title": "Aterrar pelos pés",
@@ -114,7 +114,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Oitos preguiçosos",
-"summary": "Os olhos seguem o polegar que desenha um oito deitado diante do rosto. Alonga com suavidade os músculos dos olhos, liga o olhar ao movimento da mão e alivia o cansaço de olhar muito tempo para um ponto, uma tela ou um livro. Sem força nem velocidade, só um acompanhamento fluido."
+"summary": "Os olhos seguem o polegar, que desenha um oito deitado diante do rosto. Isso muda com suavidade o movimento habitual dos olhos e liga o olhar à mão depois de muito tempo olhando um só ponto, uma tela ou um livro. Sem força nem velocidade, só um acompanhamento fluido."
 },
 "dvuruchnoe-risovanie": {
 "title": "Desenho com as duas mãos",
@@ -3219,33 +3219,33 @@
 },
 "перед-сном": {
 "title": "Entrar suave no sono",
-"goal": "Passar o sistema nervoso para o modo de descanso, para dormir sem ficar remoendo."
+"goal": "Desacelere a respiração, percorra o corpo com atenção e deixe os pensamentos do dia na margem antes de dormir."
 },
 "тяжёлый-день": {
 "title": "Reinício antiestresse",
-"goal": "Baixar depressa a ativação do corpo, a sobrecarga e a ruminação."
+"goal": "Respire, sacuda-se e traga a atenção de volta ao corpo depois de um dia difícil."
 },
 "дистальный-ум": {
 "title": "Olhar amplo",
-"goal": "Sair do túnel do estresse para uma visão ampla e calma da situação."
+"goal": "Amplie o olhar e a escuta e veja a situação de mais longe."
 },
 "глубокая-суббота": {
 "title": "Respiração profunda e calma",
-"goal": "Equilibrar o pulso, aprofundar a expiração e formar uma reserva estável de calma.",
+"goal": "Uma hora de respiração sem pressa: desacelere, alongue a expiração e fique no silêncio.",
 "custom": {
 "6": "Silêncio"
 }
 },
 "глубокая-вторник": {
 "title": "Soltar a tensão do corpo",
-"goal": "Soltar a tensão crônica nos ombros, na mandíbula e nas costas, e voltar a sentir seu apoio.",
+"goal": "Passe pelos ombros, mandíbula e costas, note onde você segura tensão e sinta seu apoio.",
 "custom": {
 "5": "Silêncio"
 }
 },
 "глубокая-воскресенье": {
 "title": "Descanso para olhos e mente",
-"goal": "Aliviar o cansaço das telas, ampliar a visão periférica e parar a correria.",
+"goal": "Dê aos olhos um descanso da tela, amplie a visão periférica e desacelere.",
 "custom": {
 "6": "Silêncio de olhos fechados"
 }

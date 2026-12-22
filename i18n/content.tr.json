@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Fizyolojik iç çekiş",
-"summary": "Gerginliği düşürmenin en hızlı yolu. Arada nefes vermeden art arda iki nefes almak akciğerleri tamamen açar, uzun ve yavaş bir nefes verme de sinir sisteminin frenine basar. Bir döngü bir dakikadan kısa sürer: stresin geldiği anda yapabilirsin."
+"summary": "Arada vermeden arka arkaya iki nefes alma: ikincisi kısa, en tepeye kadar. Sonra ağızdan uzun, yavaş bir nefes verme. Bir döngü bir dakikadan kısa sürer; sessizlik de hazırlık da gerekmez. Beş kez dene ve sonrasında nasıl nefes aldığına bak."
 },
 "krest-razvyazki": {
 "title": "Bakışı dikkatten ayırmak",
@@ -10,7 +10,7 @@
 },
 "tryaska": {
 "title": "Silkelenme",
-"summary": "Tüm bedeni güçlüce silkelemek kas gerginliğini bırakır ve biriken uyarılmayı üstünden atar; tıpkı hayvanların bir korku ya da kavgadan sonra bütün bedenleriyle silkelenmesi gibi."
+"summary": "Bütün bedenini sallarsın: önce eller, sonra kollar, omuzlar, bacaklar. Ardından durur ve geriye ne kaldığını dinlersin: sıcaklık, karıncalanma, nefes. Sonrasında bedenin gerginliği nerede tuttuğunu fark etmek kolaylaşır."
 },
 "kategorii": {
 "title": "Kategoriler",
@@ -18,11 +18,11 @@
 },
 "nazyvanie-emocij": {
 "title": "Duyguları adlandırmak",
-"summary": "Bir duyguyu tam yerinde bir sözcükle adlandırdığında, kaygıyı ve savaş ya da kaç tepkisini tetikleyen bölge olan amigdalanın etkinliği düşer. Adı konan bir duygu seni gölgeden yönetmeyi bırakır: adsız kaldığı sürece kararları ve ruh halini çeken bir arka plan gibi çalışır. Ona bir ad ver, artık yanında kalabileceğin bir deneyime dönüşür; ne kaçarsın ne de içinde boğulursun.\n\nBu bir bastırma tekniği ya da bir duygudan «kurtulma» yolu değil. Duygunun kendisinde hiçbir şeyi değiştirmezsin, sadece onu doğru adlandırırsın; bu kadarı bile tutuşunu gevşetmeye yeter."
+"summary": "Bir duyguyu fark eder ve ona tam bir sözcük bulursun: «kötü» değil, «kızgınlık» ya da «yorgunluk». Duygunun bir adı olunca ona yandan bakmak ve yanında kalmak kolaylaşır.\n\nBu, duygudan kurtulmanın yolu değildir. Onda bir şey değiştirmezsin, yalnızca adını koyarsın. Bazen sakinleşir, bazen sakinleşmez."
 },
 "kvadratnoe-dyhanie": {
 "title": "Kare nefes",
-"summary": "«Dört, dört, dört, dört» düzenli ritminde nefes alırsın: dört sayıda nefes al, dört sayı dolu tut, dört sayıda ver, dört sayı boş tut. Saymak zihni meşgul eder, yavaş ve düzenli nefes verme de sinir sisteminin sakinleştirici dalını devreye sokar. Tek bir basit hareket iki şey yapar: zihne bir çapa verir ve nefesi yavaşlatır."
+"summary": "Eşit bir «dört — dört — dört — dört» ritmiyle nefes alırsın: dört sayı alma, dört sayı dolu tutma, dört sayı verme, dört sayı boş tutma. Saymak zihne bir dayanak verir, nefes de yavaş ve düzgün olur."
 },
 "panorama": {
 "title": "Panorama",
@@ -38,15 +38,15 @@
 },
 "skanirovanie-tela": {
 "title": "Beden taraması",
-"summary": "Dikkati başın tepesinden ayaklara, bölge bölge indirmek. Her bölgede sadece orada ne hissedildiğini fark edersin; yargılamadan ve bir şeyi düzeltmeye çalışmadan. Topraklar, uyarılmayı düşürür ve bedeni düşündüğün gibi değil, olduğu gibi duymayı öğretir."
+"summary": "Dikkati tepeden ayaklara, bölge bölge gezdirmek. Her bölgede yalnızca orada ne hissedildiğini fark edersin; yargılamadan, bir şeyi düzeltmeye çalışmadan. Bedeni düşündüğün gibi değil, olduğu gibi duymayı öğretir."
 },
 "gudenie": {
 "title": "Mırıldanma",
-"summary": "Nefes verirken, dudaklar kapalı, alçak bir «mmm» uzatırsın. Mırıltı dudaklarda, gırtlakta ve göğüste titreşir; nefes verme her tekrarda kendiliğinden uzar, çaba göstermeden, sadece titreşimle. Nefes yavaşlar, beden sakinleşir."
+"summary": "Nefes verirken dudaklar kapalı, alçak bir «mmm» uzatırsın. Uğultu dudaklarda, gırtlakta ve göğüste yankılanır; nefes verme her tekrarda kendiliğinden uzar, çabasız, yalnızca titreşimle."
 },
 "holod": {
 "title": "Soğuk",
-"summary": "Yüze ya da bileklere soğuk su, bedenin içinde hazır bulunan dalış refleksini tetikler: kalp birkaç saniye yavaşlar ve nefes kendiliğinden sakinleşir. Aşırı yüklenmeyi kapatmanın en hızlı bedensel yolu: ilaç yok, uzun hazırlık yok, sadece su ve deri."
+"summary": "Yüze ya da bileklere soğuk su: dikkati hemen bedene geri getiren kısa ve güçlü bir his. Yüzün soğuk suda olması nabzı birkaç saniye yavaşlatabilir; bu dalış refleksidir. Gereken yalnızca su ve ten."
 },
 "progressivnaya-relaksaciya": {
 "title": "Aşamalı gevşeme",
@@ -70,7 +70,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Verişi alıştan uzun tutmak",
-"summary": "Nefes vermenin almaktan belirgin şekilde uzun olduğu biçimde nefes alırsın: 4 sayıda al, 6–8 sayıda ver, arada duraklama yok. Bu ritim beden ve zihnin uyarılmasını nazikçe frenler, neredeyse her yerde işe yarar; ne sessizlik ne de kapalı gözler gerekir."
+"summary": "Nefes vermenin almadan belirgin biçimde uzun olacağı şekilde nefes alırsın: 4 sayıda al, 6–8 sayıda ver, arada duraklama yok. Nefes yavaşlar; birçok kişi onunla birlikte daha kolay yavaşlar. Neredeyse her yere uyar, ne sessizlik ne kapalı göz ister."
 },
 "zazemlenie-stopy": {
 "title": "Ayaklarla topraklanma",
@@ -114,7 +114,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Tembel sekizler",
-"summary": "Gözlerin, yüzünün önünde yatay bir sekiz çizen başparmağını izler. Göz kaslarını nazikçe esnetir, bakışı elin hareketine bağlar ve uzun süre tek bir noktaya, ekrana ya da kitaba bakmanın yorgunluğunu alır. Güç ya da hız gerekmez, sadece akıcı takip."
+"summary": "Gözler, yüzünün önünde yatık bir sekiz çizen başparmağı izler. Uzun süre tek bir noktaya, ekrana ya da kitaba baktıktan sonra gözlerin alışılmış hareketini yumuşakça değiştirir ve bakışı ele bağlar. Güç ve hız gerekmez, yalnızca akıcı bir takip."
 },
 "dvuruchnoe-risovanie": {
 "title": "İki elle çizim",
@@ -3219,33 +3219,33 @@
 },
 "перед-сном": {
 "title": "Uykuya yumuşak giriş",
-"goal": "Düşünceleri döndürmeden uykuya dalmak için sinir sistemini dinlenme moduna geçirmek."
+"goal": "Nefesini yavaşlat, dikkatinle bedeni dolaş ve uyumadan önce günün düşüncelerini kıyıda bırak."
 },
 "тяжёлый-день": {
 "title": "Stres sıfırlama",
-"goal": "Bedensel uyarılmayı, aşırı yüklenmeyi ve zihinsel sakızı hızla bırakmak."
+"goal": "Nefes al, silkelen ve zor bir günün ardından dikkatini bedene geri getir."
 },
 "дистальный-ум": {
 "title": "Geniş bakış",
-"goal": "Stres tünelinden çıkıp duruma geniş ve sakin bir bakışa geçmek."
+"goal": "Bakışını ve işitmeni genişlet, duruma daha uzaktan bak."
 },
 "глубокая-суббота": {
 "title": "Derin nefes ve yavaşlama",
-"goal": "Nabzı dengelemek, verişi derinleştirmek ve sağlam bir sakinlik rezervi oluşturmak.",
+"goal": "Acelesiz bir saatlik nefes: yavaşla, nefes vermeyi uzat ve sessizlikte kal.",
 "custom": {
 "6": "Sessizlik"
 }
 },
 "глубокая-вторник": {
 "title": "Bedendeki gerginliği çözmek",
-"goal": "Omuzlarda, çenede ve sırttaki kronik gerginliği bırakıp dayanağını yeniden hissetmek.",
+"goal": "Omuzları, çeneyi ve sırtı dolaş, gerginliği nerede tuttuğunu fark et ve dayanağını hisset.",
 "custom": {
 "5": "Sessizlik"
 }
 },
 "глубокая-воскресенье": {
 "title": "Gözler ve zihin için dinlenme",
-"goal": "Ekran yorgunluğunu almak, çevresel görüşü genişletmek ve telaşı durdurmak.",
+"goal": "Gözlerini ekrandan dinlendir, çevresel görüşünü genişlet ve yavaşla.",
 "custom": {
 "6": "Gözler kapalı sessizlik"
 }

@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Physiological sigh",
-"summary": "A fast way to release arousal. Two inhales in a row, with no exhale between them, open the lungs fully, and a long slow exhale engages the nervous system's brake. One cycle takes less than a minute — you can do it right when stress hits.",
+"summary": "Two inhales in a row with no exhale between them: the second one short, to the very top. Then a long slow exhale through the mouth. One cycle takes less than a minute and needs no silence or preparation. Try it five times and see how you breathe afterwards.",
 "phases": [
 {
 "title": "Entry (10 s)",
@@ -78,7 +78,7 @@
 },
 "tryaska": {
 "title": "Shaking",
-"summary": "Vigorous whole-body shaking releases muscle tension and shakes off built-up arousal — just as animals shake their whole body after a fright or a fight.",
+"summary": "You shake your whole body: first the hands, then the arms, shoulders and legs. Then you stand still and listen to what is left: warmth, tingling, breath. After shaking it is easier to notice where the body holds tension.",
 "phases": [
 {
 "title": "Entry (15 s)",
@@ -150,7 +150,7 @@
 },
 "nazyvanie-emocij": {
 "title": "Naming emotions",
-"summary": "When you name a feeling with a precise word, activity drops in the amygdala — the area that triggers anxiety and the fight-or-flight response. A named emotion stops steering you from the shadows: while a feeling is nameless, it works as a background that pulls on decisions and mood. Give it a name and it becomes simply an experience you can stay beside, without running away or sinking into it.\n\nThis is not a suppression technique or a way to “get rid of” a feeling. You change nothing in the emotion itself — you only name it precisely, and that alone is enough to loosen its grip.",
+"summary": "You notice a feeling and find a precise word for it: not “bad” but “annoyed” or “tired”. When a feeling has a name, it is easier to look at it from the side and stay beside it.\n\nThis is not a way to get rid of a feeling. You change nothing in it, you only name it. Sometimes it grows quieter, sometimes not.",
 "phases": [
 {
 "title": "Entry (15 s)",
@@ -199,7 +199,7 @@
 },
 "kvadratnoe-dyhanie": {
 "title": "Box breathing",
-"summary": "You breathe in an even “four — four — four — four” rhythm: four counts in, four counts holding full, four counts out, four counts holding empty. Counting keeps the mind occupied, and the slow even exhale engages the calming branch of the nervous system. One simple action does two things at once: it gives the mind an anchor and slows the breath.",
+"summary": "You breathe in an even “four — four — four — four” rhythm: four counts in, four counts holding full, four counts out, four counts holding empty. Counting gives the mind an anchor, and the breath becomes slow and even.",
 "phases": [
 {
 "title": "Entry (30 s)",
@@ -354,7 +354,7 @@
 },
 "skanirovanie-tela": {
 "title": "Body scan",
-"summary": "Moving attention from the crown to the feet, zone by zone. In each zone you simply note what is felt there — without judging and without trying to fix anything. Grounds you, lowers arousal and teaches you to hear the body as it is, not as you think about it.",
+"summary": "Moving attention from the crown to the feet, zone by zone. In each zone you simply note what is felt there — without judging and without trying to fix anything. It teaches you to hear the body as it is, not as you think about it.",
 "phases": [
 {
 "title": "Phase 1 — head (2 min)",
@@ -424,7 +424,7 @@
 },
 "gudenie": {
 "title": "Humming",
-"summary": "On the exhale you draw out a low “mmm” with closed lips. The hum resonates in the lips, larynx and chest, and the exhale naturally grows longer with each repetition — effortlessly, just from the vibration. Breathing slows and the body calms.",
+"summary": "On the exhale you draw out a low “mmm” with closed lips. The hum resonates in the lips, larynx and chest, and the exhale naturally grows longer with each repetition — effortlessly, just from the vibration.",
 "phases": [
 {
 "title": "Entry (30 s)",
@@ -467,7 +467,7 @@
 },
 "holod": {
 "title": "Cold",
-"summary": "Cold water on the face or wrists triggers the body's built-in diving reflex: the heart slows for a few seconds and breathing calms by itself. It is the fastest bodily way to switch off overload — no medication and no long setup, just water and skin.",
+"summary": "Cold water on the face or wrists: a short strong sensation that brings attention straight back to the body. A face in cold water can slow the pulse for a few seconds, this is the diving reflex. All you need is water and skin.",
 "phases": [
 {
 "title": "Entry (15 s)",
@@ -746,7 +746,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Exhale longer than inhale",
-"summary": "You breathe so that the exhale is noticeably longer than the inhale: inhale for 4 counts, exhale for 6–8, with no pauses between. This rhythm gently brakes the arousal of body and mind, works almost anywhere, and needs neither silence nor closed eyes.",
+"summary": "You breathe so that the exhale is noticeably longer than the inhale: inhale for 4 counts, exhale for 6–8, with no pauses between. The breath slows down, and many people find it easier to slow down with it. It fits almost any place and needs neither silence nor closed eyes.",
 "phases": [
 {
 "title": "Entry (30 s)",
@@ -1179,7 +1179,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Lazy eights",
-"summary": "Your eyes follow your thumb as it draws a sideways figure eight in front of your face. This gently stretches the eye muscles, connects the gaze with the movement of the hand and relieves the strain of looking at one spot for a long time — a screen or a book. No strength or speed needed, only smooth tracking.",
+"summary": "Your eyes follow your thumb as it draws a sideways figure eight in front of your face. It gently changes the habitual movement of the eyes and connects the gaze with the hand after a long time looking at one spot — a screen or a book. No strength or speed needed, only smooth tracking.",
 "phases": [
 {
 "title": "Entry (20 s)",
@@ -4365,33 +4365,33 @@
 },
 "перед-сном": {
 "title": "Gentle way into sleep",
-"goal": "Shift the nervous system into wind-down mode so you fall asleep without replaying thoughts."
+"goal": "Slow your breath, pass attention through the body and leave the day's thoughts on the shore before sleep."
 },
 "тяжёлый-день": {
 "title": "Anti-stress reset",
-"goal": "Quickly release bodily arousal, overload and mental chewing gum."
+"goal": "Breathe, shake it out and bring attention back to the body after a hard day."
 },
 "дистальный-ум": {
 "title": "Wide view",
-"goal": "Step out of tunnel stress into a spacious, calm view of the situation."
+"goal": "Widen your sight and hearing and look at the situation from further away."
 },
 "глубокая-суббота": {
 "title": "Deep breath and wind-down",
-"goal": "Even out your pulse, deepen the exhale and build a steady reserve of calm.",
+"goal": "An hour of unhurried breathing: slow down, lengthen the exhale and stay in the quiet.",
 "custom": {
 "6": "Silence"
 }
 },
 "глубокая-вторник": {
 "title": "Releasing body tension",
-"goal": "Let go of chronic tension in shoulders, jaw and back, and feel your support again.",
+"goal": "Pass through shoulders, jaw and back, notice where you hold tension and feel your support.",
 "custom": {
 "5": "Silence"
 }
 },
 "глубокая-воскресенье": {
 "title": "Rest for eyes and mind",
-"goal": "Relieve screen fatigue, widen peripheral vision and stop the bustle.",
+"goal": "Give your eyes a rest from the screen, widen peripheral vision and slow down.",
 "custom": {
 "6": "Silence with eyes closed"
 }
