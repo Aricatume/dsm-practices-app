@@ -4,6 +4,7 @@ import { createHmac } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { nextAt, nextCall } from "../src/when.js";
 import { WORDS } from "../src/words.js";
+import { CHAT, lights } from "../src/chat-words.js";
 import worker, { callAll } from "../src/index.js";
 
 const MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR;
@@ -32,7 +33,7 @@ globalThis.fetch = async (url, o) => {
 // one database for the file: the worker keeps "tables are made" per process, as an isolate does
 const DB = fakeD1();
 const env = { BOT_TOKEN: TOKEN, DB, APP_ORIGIN: "https://app.test", APP_LINK: "https://t.me/b/a", PER_MINUTE: "40" };
-const clean = () => { try { DB.raw.exec("DELETE FROM people"); } catch (_) {} sentTo.length = 0; answer = () => ({ ok: true, result: {} }); };
+const clean = () => { try { DB.raw.exec("DELETE FROM people; DELETE FROM chats; DELETE FROM guests"); } catch (_) {} sentTo.length = 0; answer = () => ({ ok: true, result: {} }); };
 const row = (id) => DB.raw.prepare("SELECT * FROM people WHERE id = ?").get(id);
 
 function sign(id, { token = TOKEN, age = 0 } = {}) {
@@ -185,4 +186,182 @@ test("/start: a greeting, the mark goes into the app, nobody is signed up", asyn
   assert.equal(link(await start("/start a&b=<c>", "kk")), "https://t.me/b/a?startapp=src_bot");
   assert.equal(sentTo.at(-1).text, WORDS.ru.start);
   assert.equal(row(3), undefined);
+});
+
+/* ---------------------------------------------------------------- a minute for a whole chat */
+const G = { id: -100, type: "supergroup" };
+const added = (chat = G, from = { id: 1, language_code: "ru" }) => fromTg({ my_chat_member: { chat, from, old_chat_member: { status: "left" }, new_chat_member: { status: "member" } } });
+const says = (text, from = { id: 1, language_code: "ru" }, more = {}) => fromTg({ message: { text, chat: G, from, ...more } });
+const chat = (id = -100) => DB.raw.prepare("SELECT * FROM chats WHERE chat = ?").get(id);
+const guests = () => DB.raw.prepare("SELECT count(*) n FROM guests").get().n;
+let mid = 100;
+const tgWith = (more = {}) => (m, b) => (more[m] ? more[m](b) : { ok: true, result: m === "sendMessage" ? { message_id: (mid += 1) } : m === "getChatAdministrators" ? [{ user: { id: 9 } }] : true });
+const run = () => worker.scheduled({}, env);
+const c = (what, id, more) => ask({ do: `c_${what}`, initData: sign(id), c: chat() ? chat().code : "0".repeat(20), tz: "Asia/Ho_Chi_Minh", lang: "ru", ...more }).then((r) => r[1]);
+const dueChat = (set = "") => DB.raw.exec(`UPDATE chats SET next_at = ${Date.now() - MIN}${set}`);
+async function chatOn() { clean(); answer = tgWith(); await added(); assert.equal((await c("set", 1, { at: 780 })).ok, true); sentTo.length = 0; }
+
+test("chat words: every language has every line, plurals work", () => {
+  assert.deepEqual(Object.keys(CHAT).sort(), Object.keys(WORDS).sort());
+  for (const [l, w] of Object.entries(CHAT)) {
+    for (const k of ["ask", "pick", "now", "set", "lake", "change", "sum", "bye"]) assert.ok(w[k], `${l}.${k}`);
+    assert.equal(w.call.length, 3, l);
+    assert.ok(w.set.includes("{t}") && w.set.includes("{off}") && w.sum.includes("{l}") && w.bye.includes("{on}"), l);
+    for (const n of [1, 2, 5, 21]) assert.match(lights(l, n), new RegExp(`${n}`), l);
+  }
+  assert.deepEqual([1, 3, 7, 11, 21].map((n) => lights("ru", n)), ["1 огонёк", "3 огонька", "7 огоньков", "11 огоньков", "21 огонёк"]);
+});
+
+test("added to a chat: one opening message even when Telegram tells twice, no call before the hour is chosen", async () => {
+  clean(); answer = tgWith();
+  await added();
+  await says("/start@b minute");
+  assert.equal(sentTo.length, 1);
+  assert.equal(sentTo[0].text, CHAT.ru.ask);
+  assert.match(sentTo[0].reply_markup.inline_keyboard[0][0].url, /^https:\/\/t\.me\/b\/a\?startapp=h_[0-9a-f]{20}__src_chat$/);
+  assert.ok(sentTo[0].reply_markup.inline_keyboard.flat().every((b) => new URL(b.url).searchParams.get("startapp").length <= 64));
+  await run();
+  assert.equal(sentTo.length, 1);
+});
+
+test("what people write in the chat is not answered and not kept; other bots' commands neither", async () => {
+  await chatOn();
+  for (const t of ["hello", "/start", "/stop", "/stop@other_bot", "say /stop@b"]) await says(t, { id: 9 });
+  await fromTg({ message: { text: "/start", chat: { id: -5, type: "channel" }, from: { id: 1 } } });
+  assert.equal(sentTo.length, 0);
+  assert.ok(chat());
+  assert.equal(DB.raw.prepare("SELECT count(*) n FROM people").get().n, 0);
+});
+
+test("the hour: whoever chose it and the admins may change it, others may not", async () => {
+  await chatOn();
+  assert.equal(chat().at, 780); assert.equal(chat().tz, "Asia/Ho_Chi_Minh"); assert.equal(chat().boss, 1);
+  assert.deepEqual(await c("set", 2, { at: 60 }), { ok: false, why: "may" });
+  assert.deepEqual(await c("off", 2), { ok: false, why: "may" });
+  assert.equal((await c("get", 2)).may, false);
+  assert.equal((await c("get", 9)).may, true);
+  sentTo.length = 0;
+  assert.equal((await c("set", 9, { at: 1260 })).ok, true);
+  const e = sentTo.find((x) => x.method === "editMessageText");
+  assert.match(e.text, /21:00 \(Ho Chi Minh\)/); assert.match(e.text, /\/stop@b/);
+  assert.ok(!sentTo.some((x) => x.method === "sendMessage"));
+  assert.equal(chat().boss, 1);
+  await says("/stop@b", { id: 2 });
+  assert.ok(chat());
+  await says("/stop@b", { id: 9 });
+  assert.equal(chat(), undefined);
+});
+
+test("a new hour never makes a second call the same day", async () => {
+  await chatOn();
+  dueChat(); await run();
+  const now = Date.now(), soon = new Date(now + 7 * HOUR + 10 * MIN); // ten minutes from now by the chat's clock
+  await c("set", 1, { at: soon.getUTCHours() * 60 + soon.getUTCMinutes() });
+  assert.ok(chat().next_at - now > 12 * HOUR);
+});
+
+test("the day of a chat: one silent call, lights on the lake, the same message says how many", async () => {
+  await chatOn();
+  dueChat(); await run();
+  assert.equal(sentTo.length, 1);
+  assert.equal(sentTo[0].disable_notification, true);
+  assert.ok(CHAT.ru.call.includes(sentTo[0].text));
+  assert.match(sentTo[0].reply_markup.inline_keyboard[0][0].url, /startapp=g_[0-9a-f]{20}__src_chat$/);
+  await run();
+  assert.equal(sentTo.length, 1); // once a day
+  assert.ok(chat().next_at > Date.now());
+
+  let r = await c("in", 1);
+  assert.deepEqual(r.lights, []); assert.equal(r.fresh, true); assert.equal(r.back, false);
+  r = await c("in", 2);
+  assert.equal(r.lights.length, 1); assert.equal(r.lights[0].now, 1);
+  assert.deepEqual(Object.keys(r.lights[0]).sort(), ["now", "s"]); // a place and nothing else
+  await c("done", 1); await c("done", 1); await c("done", 2);
+  assert.equal((await c("see", 3)).lights.length, 2);
+  await c("in", 3); // came and left
+  DB.raw.exec("UPDATE chats SET edit_at = 1");
+  sentTo.length = 0;
+  await run(); await run();
+  assert.equal(sentTo.length, 1);
+  assert.equal(sentTo[0].method, "editMessageText");
+  assert.equal(sentTo[0].text, "Минута тишины. Сегодня на озере 2 огонька.");
+  const kept = JSON.stringify(DB.raw.prepare("SELECT who FROM guests").all());
+  assert.ok(!/"who":"[123]"/.test(kept));
+
+  // the next day the lake is empty again, yesterday's message stays, the first person is back
+  dueChat(); DB.raw.exec("UPDATE guests SET seen = seen - 86400000");
+  sentTo.length = 0;
+  await run();
+  assert.deepEqual(sentTo.map((x) => x.method), ["sendMessage"]);
+  r = await c("in", 1);
+  assert.deepEqual(r.lights, []); assert.equal(r.back, true); assert.equal(r.fresh, false);
+});
+
+test("nobody came: the old message goes away; after a week one goodbye and silence", async () => {
+  await chatOn();
+  dueChat(); await run();
+  for (let i = 1; i < 7; i += 1) {
+    sentTo.length = 0; dueChat(); await run();
+    assert.deepEqual(sentTo.map((x) => x.method), ["deleteMessage", "sendMessage"]);
+  }
+  sentTo.length = 0; dueChat(); await run();
+  assert.match(sentTo.at(-1).text, /\/start@b$/);
+  assert.equal(sentTo.at(-1).reply_markup, undefined);
+  assert.equal(chat(), undefined);
+});
+
+test("removed, switched off, moved, late", async () => {
+  await chatOn(); await c("in", 1);
+  await fromTg({ my_chat_member: { chat: G, from: { id: 1 }, old_chat_member: { status: "member" }, new_chat_member: { status: "kicked" } } });
+  assert.equal(chat(), undefined); assert.equal(guests(), 0);
+
+  await chatOn(); await c("in", 1);
+  const { code } = chat();
+  assert.deepEqual(await c("off", 1), { ok: true, on: false });
+  assert.equal(sentTo.at(-1).text, WORDS.ru.stopped); assert.equal(guests(), 0);
+  assert.equal((await c("in", 1, { c: code })).gone, true);
+
+  await chatOn();
+  await fromTg({ message: { chat: { id: -100, type: "group" }, migrate_to_chat_id: -200, from: { id: 1 } } });
+  assert.equal(chat(-200).at, 780); assert.equal(chat(), undefined);
+
+  await chatOn();
+  DB.raw.prepare("UPDATE chats SET next_at = ?").run(Date.now() - 2 * HOUR);
+  await run();
+  assert.equal(sentTo.length, 0); assert.ok(chat().next_at > Date.now());
+
+  await chatOn(); dueChat();
+  answer = tgWith({ sendMessage: () => ({ ok: false, error_code: 403, description: "Forbidden: bot was kicked from the supergroup chat" }) });
+  await run();
+  assert.equal(chat(), undefined);
+
+  await chatOn(); dueChat();
+  answer = tgWith({ sendMessage: (b) => (b.chat_id === -100 ? { ok: false, error_code: 400, description: "Bad Request: group chat was upgraded to a supergroup chat", parameters: { migrate_to_chat_id: -300 } } : { ok: true, result: { message_id: 7 } }) });
+  await run(); 
+  assert.equal(chat(-300).msg, null);
+  await new Promise((r) => setTimeout(r, 5));
+  await run();
+  assert.equal(chat(-300).msg, 7);
+});
+
+test("personal calls and chats share the free plan's fifty requests", async () => {
+  await chatOn();
+  for (let id = 1; id <= 45; id += 1) await agree(id);
+  for (let i = 1; i <= 30; i += 1) DB.raw.prepare("INSERT INTO chats (code, chat, lang, tz, at, next_at, msg) VALUES (?, ?, 'en', 'UTC', 60, 1, 5)").run(String(i).padStart(20, "0"), -1000 - i);
+  const now = Date.now();
+  DB.raw.prepare("UPDATE people SET next_at = ?").run(now - MIN);
+  DB.raw.prepare("UPDATE chats SET next_at = ?").run(now - MIN);
+  sentTo.length = 0;
+  await run();
+  assert.ok(sentTo.length <= 48 && sentTo.length > 40, String(sentTo.length));
+  sentTo.length = 0;
+  await run();
+  assert.ok(sentTo.length <= 48, String(sentTo.length));
+});
+
+test("a stranger's code opens nothing", async () => {
+  clean(); answer = tgWith();
+  assert.equal((await ask({ do: "c_in", initData: sign(1), c: "x" }))[0], 400);
+  assert.equal((await ask({ do: "c_in", c: "0".repeat(20) }))[0], 401);
+  assert.equal((await c("set", 1, { at: 60 })).gone, true);
 });

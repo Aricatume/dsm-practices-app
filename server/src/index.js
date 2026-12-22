@@ -1,11 +1,14 @@
 /* The bot's quiet call: morning and/or evening, only to those who agreed in the app.
  *   POST /api  — the app (signed by Telegram: initData): get | set | off | here
- *   POST /tg   — Telegram: the "stop calling" button, /start, /stop, a blocked bot
+ *                A minute for a whole chat (chats.js): c_get | c_set | c_off | c_in | c_see | c_done
+ *   POST /tg   — Telegram: the "stop calling" button, /start, /stop, a blocked bot, a group the bot was added to
  *   GET  /     — a page for the owner: does everything work; its button connects the bot
  *   every minute — whom to call now
  * Kept about a person: Telegram id, language, time zone, the two times, when they last came. "Off" erases it. */
 import { nextCall, knownZone } from "./when.js";
 import { WORDS, words } from "./words.js";
+import { tell, hmac, hex, unreachable, minutes, appLang } from "./common.js";
+import { TABLES, chatApi, groupHook, chatsAll } from "./chats.js";
 
 const MIN = 60000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const LATE = 90 * MIN;        // a call later than this is not a morning call any more: skip it
@@ -19,22 +22,13 @@ function db(env) {
   tables = tables || env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS people (id INTEGER PRIMARY KEY, lang TEXT NOT NULL, tz TEXT NOT NULL, morning INTEGER, evening INTEGER, next_at INTEGER NOT NULL, slot TEXT NOT NULL, seen INTEGER NOT NULL, done INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS people_next ON people (next_at)"),
+    ...TABLES.map((q) => env.DB.prepare(q)),
   ]).catch((e) => { tables = null; throw e; });
   return tables.then(() => env.DB);
 }
 const forget = (d, id) => d.prepare("DELETE FROM people WHERE id = ?").bind(id).run();
 
 /* ---------------------------------------------------------------- Telegram */
-async function tell(env, method, body) {
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}),
-    });
-    return await res.json();
-  } catch (_) {
-    return { ok: false, error_code: 0, description: "network" }; // never the error itself: its text may hold the address with the token
-  }
-}
 function letter(env, id, lang, text, slot) {
   const w = words(lang);
   return {
@@ -45,16 +39,7 @@ function letter(env, id, lang, text, slot) {
     ] },
   };
 }
-// blocked the bot, deleted the account, never let it write
-const unreachable = (r) => r.error_code === 403 || (r.error_code === 400 && /chat not found|user is deactivated/i.test(r.description || ""));
-
 /* ---------------------------------------------------------------- signatures */
-const enc = new TextEncoder();
-async function hmac(key, text) {
-  const k = await crypto.subtle.importKey("raw", typeof key === "string" ? enc.encode(key) : key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(text)));
-}
-const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
 function same(a, b) {
   if (a.length !== b.length) return false;
   let d = 0;
@@ -75,7 +60,6 @@ export async function whoIs(initData, token, now) {
 const hookSecret = async (env) => hex(await hmac(env.BOT_TOKEN, "keepandcalm webhook"));
 
 /* ---------------------------------------------------------------- the app */
-const minutes = (v) => (Number.isInteger(v) && v >= 0 && v < 1440 ? v : null);
 const view = (r) => (r ? { ok: true, on: true, morning: r.morning, evening: r.evening } : { ok: true, on: false });
 
 async function api(req, env, now) {
@@ -84,6 +68,7 @@ async function api(req, env, now) {
   const user = await whoIs(q && q.initData, env.BOT_TOKEN, now);
   if (!user) return [401, { ok: false, why: "who" }];
   const d = await db(env);
+  if (/^c_/.test(q.do)) return chatApi(q, user, env, d, now);
   const row = await d.prepare("SELECT * FROM people WHERE id = ?").bind(user.id).first();
 
   if (q.do === "get") return [200, view(row)];
@@ -120,10 +105,10 @@ async function hook(req, env) {
   if (!same(req.headers.get("X-Telegram-Bot-Api-Secret-Token") || "", await hookSecret(env))) return new Response("", { status: 401 });
   const u = await req.json();
   const d = await db(env);
+  if (await groupHook(u, env, d, Date.now())) return new Response("");
   const langOf = async (id, from) => {
     const r = await d.prepare("SELECT lang FROM people WHERE id = ?").bind(id).first();
-    const l = r ? r.lang : String((from && from.language_code) || "en").slice(0, 2);
-    return /^(be|kk|ky)$/.test(l) ? "ru" : l; // as the app does
+    return r ? r.lang : appLang(from);
   };
   if (u.callback_query && u.callback_query.data === "off") {
     const { id, from, message } = u.callback_query;
@@ -154,7 +139,7 @@ export async function callAll(env, now) {
   const d = await db(env);
   const n = Math.max(1, Math.min(1200, Number(env.PER_MINUTE) || 40));
   const { results } = await d.prepare("SELECT * FROM people WHERE next_at <= ? ORDER BY next_at LIMIT ?").bind(now, n).all();
-  if (!results.length) return { due: 0, sent: 0 };
+  if (!results.length) return { due: 0, sent: 0, used: 0 };
 
   // first the next date, then the message: if this run breaks off, a call is lost, never doubled
   const claimed = await d.batch(results.map((r) => {
@@ -180,7 +165,7 @@ export async function callAll(env, now) {
     if (mine.length > i + 5) await new Promise((r) => setTimeout(r, Math.max(0, 200 - (Date.now() - t0))));
   }
   if (gone.length) await d.batch(gone.map((id) => d.prepare("DELETE FROM people WHERE id = ?").bind(id)));
-  return { due: results.length, sent, gone: gone.length, halt };
+  return { due: results.length, sent, gone: gone.length, halt, used: mine.length };
 }
 
 /* ---------------------------------------------------------------- the owner's page */
@@ -196,6 +181,8 @@ async function status(env, url, connect) {
     else {
       const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
       out.push(line(true, `Токен подходит: @${esc(me.result.username)}`));
+      out.push(line(me.result.can_join_groups, me.result.can_join_groups ? "Бота можно добавлять в чаты" : "Бота нельзя добавить в чат: @BotFather → /setjoingroups → бот → Enable"));
+      out.push(line(!me.result.can_read_all_group_messages, me.result.can_read_all_group_messages ? "Бот может видеть переписку в чатах: @BotFather → /setprivacy → бот → Enable" : "Переписку в чатах бот не видит"));
       const own = `${url.origin}/tg`;
       const cur = await tell(env, "getWebhookInfo");
       let at = cur.ok ? cur.result.url : null;
@@ -231,7 +218,16 @@ export default {
   },
   async scheduled(ev, env) {
     if (!env.BOT_TOKEN) return;
-    const r = await callAll(env, Date.now());
-    if (r.due) console.log(JSON.stringify(r));
+    const now = Date.now();
+    let r = { used: 0 };
+    try {
+      r = await callAll(env, now);
+      if (r.due) console.log(JSON.stringify(r));
+    } finally { // whatever happens to the personal calls, the chats get what is left of this minute's requests
+      if (!r.halt) {
+        const c = await chatsAll(env, await db(env), now, (Number(env.PER_MINUTE) || 40) + 8 - r.used);
+        if (c.sent || c.edited) console.log(JSON.stringify({ chats: c }));
+      }
+    }
   },
 };
