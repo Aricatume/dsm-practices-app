@@ -99,11 +99,11 @@ ${tags(o).join("\n")}
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>DSM Practices</title>
+<title>Quiet Water</title>
 <style>html{background:#0b1220}a{color:#dfe8f2}</style>
 <script>${onward(JSON.stringify(base), `(location.pathname.slice(${base.length}).match(/^[a-z]{2}\\/([a-z0-9-]+)\\/?$/)||[])[1]`)}</script>
 </head>
-<body><noscript><a href="${base}">DSM Practices</a></noscript></body>
+<body><noscript><a href="${base}">Quiet Water</a></noscript></body>
 </html>
 `);
   console.log(`${n} pages`);
