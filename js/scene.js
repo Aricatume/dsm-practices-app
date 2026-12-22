@@ -1696,6 +1696,8 @@ void main(){
       } catch (_) { cv = null; }
       list.forEach((r) => r(cv));
     }
+    // an eyes-closed practice under a fully black screen: the frame clock runs, the GPU rests
+    sleep(on) { this._asleep = Boolean(on); }
     offFrame(fn) { this.listeners = this.listeners.filter((f) => f !== fn); }
 
     // --- intro: the field → the universe → the Earth → here ------------------
@@ -2170,7 +2172,7 @@ void main(){
       if (this.ok && this.uploads.length) { try { this.uploads.shift()(); } catch (e) { console.warn(e); } }
       // behind the closed-eyes veil the water barely shows: a few frames a second are enough
       const rest = this.veiled && !(this._grabs && this._grabs.length) && now - (this._drawn || 0) < 120;
-      if (this.ok && !rest) {
+      if (this.ok && !rest && !this._asleep) {
         this._drawn = now;
         const gl = this.gl;
         const globe = this.mode === "globe" && this.intro;

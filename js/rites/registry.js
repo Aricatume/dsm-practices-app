@@ -47,6 +47,7 @@
     "pauza-posle-vydoha": ["pauza-text.js?v=641", "pauza.js?v=641"],
     "svyaznoe-dyhanie": ["svyaznoe-text.js?v=650", "svyaznoe.js?v=650"],
     "sakkady": ["sakkady-text.js?v=651", "sakkady.js?v=651"],
+    "glubokij-otdyh": ["nsdr-text.js?v=660", "nsdr.js?v=660"],
     "__tishina": "tishina.js?v=610",
   };
   const here = (document.currentScript && document.currentScript.src || "").replace(/registry\.js.*$/, "") || "./js/rites/";
