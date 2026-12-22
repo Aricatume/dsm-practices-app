@@ -37,7 +37,7 @@
     running: false, paused: false, phaseStarted: false,
     program: null, programRunId: null, programStep: 0,
     noiseBefore: 5, noiseAfter: 4, friction: "none", focusReturns: 0, completed: true,
-    sessionKey: null, lastDelta: 0, legacyViz: null,
+    sessionKey: null, lastDelta: 0, fig: null,
     breath: { idx: -1 }, fx: {},
   };
 
@@ -132,6 +132,8 @@
     const s = W._sun;
     return s && s.dir[0] > 0.02 ? 1 : -1;
   }
+  // «в Tribute», «5 мин»: a short word stays with the one it belongs to when the stone breaks the line
+  const glue = (x) => String(x).replace(/(^|\s)(\S{1,3}) (\S+)$/, "$1$2\u00a0$3");
   function stoneEl(o) {
     const w = o.w || 140, h = o.h || 96;
     const el = document.createElement("button");
@@ -265,6 +267,7 @@
     if (old && !opts.replace) state.history.push({ name: state.screen, params: state.params });
     if (opts.clearHistory) state.history = [];
     if (state.rite && name !== "run") { try { state.rite.destroy(); } catch (_) {} state.rite = null; }
+    if (state.fig) { const f = state.fig; state.fig = null; setTimeout(() => f.stop(), 1400); }
     state.screen = name;
     state.params = params;
     const scene = name === "run" ? riteForRun() : null;
@@ -758,18 +761,18 @@
       const m = CAT[catOf(p)] || CAT["экстра"];
       head.innerHTML = `
         <div class="kicker">${esc(t(`cat.${m.key}`))} · ${esc(minLabel(p.total_sec || p.duration_min * 60))}</div>
-        <h1 class="h-air sm">${esc(p.emoji || "")} ${esc(pTitle(p))}</h1>
+        <h1 class="h-air sm">${esc(pTitle(p))}</h1>
         <p class="p-air clamp" tabindex="0">${esc(pSummary(p))}</p>
         ${langNote(I.pick("practices", p.id, "summary", null).v ? I.pick("practices", p.id, "summary", null).lang : "ru")}
         <details class="steps"><summary>${esc(t("arrive.steps"))} · ${phases.length}</summary>
-          <div class="steps-body glass">${phases.map((ph) => `<h4>${esc(ph.title)}</h4><ul>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`).join("")}
+          <div class="steps-body glass">${phases.map((ph) => `<h4>${esc(airTitle(ph.title))}</h4><ul>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`).join("")}
           ${p.mode_note && I.lang === "ru" ? `<h4>⚠︎</h4><p>${esc(p.mode_note)}</p>` : ""}
           ${(p.safety || []).length && (I.lang === "ru" || lang === "ru") ? `<h4>⚠︎</h4><ul>${p.safety.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
           </div></details>`;
     } else {
       head.innerHTML = `
         <div class="kicker">${esc(t("arrive.program"))} · ${pr.duration_min} ${esc(t("min"))}</div>
-        <h1 class="h-air sm">${esc(pr.emoji || "")} ${esc(prTitle(pr))}</h1>
+        <h1 class="h-air sm">${esc(prTitle(pr))}</h1>
         <p class="p-air">${esc(prGoal(pr))}</p>
         <div class="path">${pr.steps.map((s, i) => `${i ? '<span class="arr" aria-hidden="true"></span>' : ""}<span class="pp">${esc(stepTitle(pr, s, i))} · ${Math.max(1, Math.round(s.duration_sec / 60))}′</span>`).join("")}</div>`;
     }
@@ -908,7 +911,7 @@
     state.phases = ph.phases;
     state.phaseIdx = 0;
     state.spec = (p.id && SPECS[p.id]) || { engine: p.custom ? "deep" : "body", mode: p.custom ? "silence" : "slow" };
-    state.legacyViz = null;
+    state.fig = null;
     W.resetPractice();
     W.set("chop", chopFor(Math.max(1, state.noiseBefore - 2)));
     state.isFocus = p.interactive_kind === "focus_return";
@@ -917,32 +920,26 @@
       if (state.isFocus) {
         state.focusReturns += 1;
         SN.haptic("light");
-        const c = scr.querySelector(".drift-count");
-        if (c) c.textContent = `${state.focusReturns} ${t("run.returns")}`;
-        if (state.legacyViz) state.legacyViz.pulseReturn();
+        paintReturns(scr);
       }
     });
     const pr = state.program;
     const kicker = pr ? `${prTitle(pr)} · ${t("prog.step", { n: state.programStep + 1, m: pr.steps.length })}` : t(`cat.${(CAT[catOf(p)] || CAT["экстра"]).key}`);
     scr.insertAdjacentHTML("beforeend", `
       <div class="run-head layer">
-        <div class="titles"><div class="kicker">${esc(kicker)}</div><div class="h-air sm" style="font-size:24px">${esc(p.emoji || "")} ${esc(p.custom ? p.title : pTitle(p))}</div>
-          ${pr ? `<div class="prog-bar"><i style="width:${Math.round((state.programStep / pr.steps.length) * 100)}%"></i></div>` : ""}
-          <div class="meta-air run-phase-n"></div></div>
-        <div class="timer-ring"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="28" fill="none" stroke-width="2"/><circle class="tr-fg" cx="32" cy="32" r="28" fill="none" stroke-width="2" stroke-dasharray="175.9" stroke-dashoffset="0"/></svg><div class="tr-t">0:00</div></div>
+        <div class="titles"><div class="kicker">${esc(kicker)}</div><div class="h-air sm run-name">${esc(p.custom ? p.title : pTitle(p))}</div></div>
+        <div class="phase-path" role="img">${state.phases.map(() => "<i><b></b></i>").join("")}</div>
       </div>
       <div class="run-center">
         <div class="phase-title"></div>
         <div class="two-legend hidden"></div>
-        <div class="breath-word"></div>
-        <div class="breath-count"></div>
         <div class="step-line"></div>
       </div>
+      <div class="breath-word"></div>
       <svg class="two-ring" aria-hidden="true"><path d=""/></svg>
-      <div class="ready-panel glass layer hidden"></div>
-      <div class="legacy-wrap layer legacy-viz hidden"></div>
+      <div class="ready-panel layer hidden"></div>
       <div class="run-foot layer">
-        ${state.isFocus ? `<div class="drift-count">0 ${esc(t("run.returns"))}</div><div class="drift-hint">${esc(t("run.drift"))}</div>` : ""}
+        ${state.isFocus ? `<div class="drift-dots" role="status"></div><div class="drift-hint">${esc(t("run.drift"))}</div>` : ""}
         <div class="row ctl"></div>
       </div>`);
     const ctl = scr.querySelector(".ctl");
@@ -963,11 +960,14 @@
     end.addEventListener("click", () => { if (state.finishing) return; state.completed = state.phaseIdx >= state.phases.length - 1; endRun(); });
     scr.querySelector(".run-foot").appendChild(end);
     state.ui = {
-      scr, main, phaseN: scr.querySelector(".run-phase-n"), ring: scr.querySelector(".tr-fg"), ringT: scr.querySelector(".tr-t"),
-      phaseTitle: scr.querySelector(".phase-title"), word: scr.querySelector(".breath-word"), count: scr.querySelector(".breath-count"),
-      line: scr.querySelector(".step-line"), ready: scr.querySelector(".ready-panel"), legacy: scr.querySelector(".legacy-wrap"),
+      scr, main, path: scr.querySelector(".phase-path"),
+      phaseTitle: scr.querySelector(".phase-title"), word: scr.querySelector(".breath-word"),
+      line: scr.querySelector(".step-line"), ready: scr.querySelector(".ready-panel"),
       center: scr.querySelector(".run-center"), head: scr.querySelector(".run-head"), legend: scr.querySelector(".two-legend"), ring: scr.querySelector(".two-ring"),
     };
+    if (p.id && window.DSMFigures && window.DSMFigures.has(p.id)) {
+      state.fig = window.DSMFigures.start(p.id, { W, scr, SN, TT, AC, sound: () => lsGet("dsm_snd", "1") === "1" });
+    }
     AMB.duck(0.45);
     preparePhase(0, true);
   };
@@ -988,6 +988,55 @@
       if (state.program !== pr) return;
       await R.load(s.kind === "practice" && s.practice_id ? s.practice_id : TISHINA);
     }
+  }
+  // the name of a phase as a person would say it: without «Phase 2 —» and without «(90 s)», the lake keeps the time
+  const airTitle = (s) => {
+    const x = String(s || "").replace(/\s*[（(][^()（）]*\d[^()（）]*[)）]\s*$/, "").replace(/^[^\d—–:]{0,16}\d+\s*(?:단계)?\s*[—–:：.\-]+\s*/, "").trim();
+    return x ? x[0].toLocaleUpperCase(I.lang) + x.slice(1) : String(s || "");
+  };
+  // long steps are said one breath at a time: whole sentences, a few lines each, longer ones stay longer
+  function phaseLines(ph) {
+    const out = [];
+    // scripts without spaces say more in fewer signs
+    const cjk = /^(zh|ja|ko)/.test(I.lang), MAX = (window.innerHeight < 620 ? 78 : 120) * (cjk ? 0.5 : 1);
+    const join = (a, b) => (/[。！？；，、]$/.test(a) ? a + b : `${a} ${b}`);
+    (ph.steps || []).forEach((step) => {
+      const parts = String(step).replace(/([.!?…;])\s+(?=\S)|([。！？；])\s*(?=\S)/g, "$1$2\u0001").split("\u0001").reduce((a, x) => {
+        // «т. е.», «см. панель», «4.5» are not ends of a sentence
+        const prev = a[a.length - 1];
+        if (prev && (/(?:^|[\s(«„"])\p{L}{1,3}\.$/u.test(prev) || (/^[\p{Ll}\d)»”]/u.test(x) && !/[;；。]$/.test(prev)))) a[a.length - 1] = join(prev, x);
+        else a.push(x);
+        return a;
+      }, []);
+      const small = [];
+      parts.forEach((x) => {
+        while (x.length > MAX * 1.35) {
+          const mid = x.slice(0, MAX);
+          let at = Math.max(mid.lastIndexOf(" — ") + 1, mid.lastIndexOf(": ") + 1, mid.lastIndexOf(", ") + 1, mid.lastIndexOf("、") + 1, mid.lastIndexOf("，") + 1);
+          if (at < MAX * 0.4) at = mid.lastIndexOf(" ");
+          if (at < MAX * 0.4) break;
+          small.push(x.slice(0, at).trim());
+          x = x.slice(at).trim();
+        }
+        small.push(x);
+      });
+      let cur = "";
+      small.forEach((x) => {
+        if (cur && cur.length + x.length > MAX) { out.push(cur); cur = x; } else cur = cur ? join(cur, x) : x;
+      });
+      if (cur) out.push(cur);
+    });
+    const w = out.map((x) => x.length + 30), sum = w.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0;
+    return out.map((text, i) => { const at = acc; acc += w[i] / sum; return { text, at }; });
+  }
+  // every return of attention leaves a small light by the water; no score
+  function paintReturns(scr) {
+    const d = scr.querySelector(".drift-dots"), h = scr.querySelector(".drift-hint");
+    if (!d) return;
+    if (h) h.classList.add("gone");
+    if (d.children.length < 24) d.appendChild(document.createElement("i"));
+    d.setAttribute("aria-label", `${state.focusReturns} ${t("run.returns")}`);
   }
   function mountRite(scr, p, riteId, extra = {}) {
     W.resetPractice();
@@ -1035,51 +1084,26 @@
     state.paused = false;
     state.breath = { idx: -1 };
     state.fx = { lastEmit: 0, stepIdx: -1, words: [] };
+    state.lines = phaseLines(ph);
     const u = state.ui;
-    u.phaseN.textContent = t("run.phase", { n: i + 1, m: state.phases.length });
-    u.ringT.textContent = fmtClock(ph.duration_sec);
-    u.ring.style.strokeDashoffset = "0";
-    u.phaseTitle.textContent = ph.title;
+    u.path.setAttribute("aria-label", t("run.phase", { n: i + 1, m: state.phases.length }));
+    [...u.path.children].forEach((x, k) => { x.className = k < i ? "done" : k === i ? "cur" : ""; x.style.setProperty("--p", k < i ? 1 : 0); });
+    u.phaseTitle.textContent = airTitle(ph.title);
     u.word.textContent = "";
-    u.count.textContent = "";
     u.line.textContent = "";
     renderTwoLegend(ph, i);
     placeCenter();
     const auto = !first && AUTOFLOW.has(state.practice.category);
     if (auto) return beginPhase();
-    const g = state.practice.guidance && I.lang === "ru" ? state.practice.guidance : null;
-    u.ready.innerHTML = `<div class="rp-title">${esc(ph.title)}</div><ol>${(ph.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-      ${g ? `<div class="guidance">${[g.eyes, g.attention, g.body].filter(Boolean).map(esc).join("<br>")}</div>` : ""}
-      <div class="guidance">${esc(t("run.ready"))}</div>`;
-    // the instructions card replaces the visualizer while waiting, so the stones never leave the screen
-    u.legacy.classList.add("hidden");
-    if (state.legacyViz && state.legacyViz.setPaused) try { state.legacyViz.setPaused(true); } catch (_) {}
+    // no card: the steps simply stand in the air above the water, the lilies step aside for them
+    u.ready.innerHTML = `<div class="rp-title">${esc(airTitle(ph.title))}</div>${(ph.steps || []).map((s) => `<p>${esc(s)}</p>`).join("")}`;
+    u.ready.scrollTop = 0;
+    flora.lilyKT = 0;
+    if (state.fig) state.fig.quiet();
     u.ready.classList.remove("hidden");
     u.center.style.opacity = "0";
     setMainLabel(t("run.go"));
     WIND.settleIn(u.ready);
-  }
-  // the classic visualizer writes emoji into its words (✊ КУЛАК, 🔔); in the world they read as screen widgets, so they go
-  const PICTO = /(?![\u2190-\u21FF])(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]*/gu;
-  function unpictograph(root) {
-    const clean = (n) => {
-      const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
-      for (let tn = w.nextNode(); tn; tn = w.nextNode()) {
-        if (!PICTO.test(tn.data)) continue;
-        PICTO.lastIndex = 0;
-        tn.data = tn.data.replace(PICTO, "").replace(/\s{2,}/g, " ").trim();
-      }
-      PICTO.lastIndex = 0;
-    };
-    clean(root);
-    if (root._picto) return;
-    root._picto = new MutationObserver((ms) => ms.forEach((m) => clean(m.type === "characterData" ? m.target.parentNode || root : m.target)));
-    root._picto.observe(root, { childList: true, subtree: true, characterData: true });
-  }
-  // mechanics that only the classic visualizer draws faithfully (until each gets its own living rite)
-  const LEGACY_EYE = new Set(["fixation", "fixation_head"]);
-  function usesLegacyViz(s) {
-    return s.engine === "neuro" || s.engine === "path" || (s.engine === "attention" && s.mode !== "orbit_attn") || (s.engine === "eye" && LEGACY_EYE.has(s.mode));
   }
   // the phase text starts right under the header (long titles wrap to 2–3 lines; a fixed % top overlapped them)
   function placeCenter() {
@@ -1089,8 +1113,45 @@
     u.center.style.top = `${Math.round(top + 14)}px`;
     u.center.classList.toggle("two", Boolean(state.twoKind));
     u.scr.classList.toggle("two-mode", Boolean(state.twoKind));
-    if (state.twoKind) fitTwoFigure();
-    else u.line.style.top = "";
+    if (state.twoKind) { u.line.style.minHeight = ""; if (state.fx) state.fx.lineKey = null; fitTwoFigure(); }
+    else { u.line.style.top = ""; fitAir(); }
+  }
+  // the free air between the words and the stones: whatever the practice shows lives there and nowhere else
+  function fitAir() {
+    const u = state.ui;
+    const H = window.innerHeight, Wd = window.innerWidth;
+    const foot = u.scr.querySelector(".run-foot").getBoundingClientRect().top;
+    const breath = state.spec.engine === "breath";
+    // room for the tallest line of this phase, so that the light under it never jumps and is never covered
+    const lines = state.lines || [], key = `${state.phaseIdx}:${Wd}`;
+    if (state.fx && state.fx.lineKey !== key) {
+      const said = u.line.textContent;
+      state.fx.lineKey = key;
+      u.line.style.minHeight = "0";
+      let h = 0;
+      lines.forEach((l) => { u.line.textContent = l.text; h = Math.max(h, u.line.offsetHeight); });
+      u.line.textContent = said;
+      u.line.style.minHeight = `${h}px`;
+    }
+    const top = u.center.getBoundingClientRect().bottom + 6;
+    const wordH = breath ? 40 : 0;
+    const bottom = Math.max(top + 70, foot - 10 - wordH);
+    u.word.style.top = `${Math.round(bottom - u.scr.getBoundingClientRect().top)}px`;
+    state.air = { top, bottom, w: Wd, h: H };
+    if (state.fig) state.fig.layout(state.air);
+  }
+  // a light in that free air: sx in half-widths, k = 0 (low) … 1 (high), r in pixels
+  function airOrb(sx, k, r, col, glow, z = 5) {
+    const A = state.air || { top: 220, bottom: 460, w: window.innerWidth, h: window.innerHeight };
+    const gap = A.bottom - A.top, H = A.h;
+    r = Math.min(r, gap * 0.24);
+    const sy = A.bottom - r - 6 - k * Math.max(0, gap - r * 2.6 - 10);
+    const p = W.params.pitch + (W.params.devPitch || 0), cp = Math.cos(p), sp = Math.sin(p), q = (H / 2 - sy) / H / 1.45;
+    const dy = (z * (q * cp - sp)) / (cp + q * sp), zf = -dy * sp + z * cp;
+    const x = (sx * Math.min(A.w * 0.5, 300)) / H * (zf / 1.45);
+    W.set("orb", [x, W.params.camH + dy, z, ((r / H) * zf) / 1.45]);
+    W.set("orbCol", [...col, glow]);
+    return [A.w / 2 + sx * Math.min(A.w * 0.5, 300), sy];
   }
   // put the figure into the free air between the text and the stones, then lift it into world space
   function fitTwoFigure() {
@@ -1236,28 +1297,11 @@
     setMainLabel(t("run.pause"));
     SN.haptic("medium");
     if (AC && AC.acquireWakeLock) try { AC.acquireWakeLock(); } catch (_) {}
-    const s = state.spec;
-    const legacy = usesLegacyViz(s);
-    if (legacy && window.DSMVisualizer) {
-      u.legacy.classList.remove("hidden");
-      if (!state.legacyViz) {
-        state.legacyViz = new window.DSMVisualizer.PracticeVisualizer(u.legacy);
-        state.legacyViz.mount(state.practice, { startPaused: false, phaseIdx: state.phaseIdx, phaseObj: state.phases[state.phaseIdx] });
-        // its own sound toggle is hidden in the world skin: the beat follows the app's sound setting
-        state.legacyViz.soundOn = lsGet("dsm_snd", "1") === "1";
-        unpictograph(u.legacy);
-      } else {
-        state.legacyViz.setPhase(state.phaseIdx, state.phases[state.phaseIdx]);
-        state.legacyViz.startFromZero();
-        if (state.legacyViz.setPaused) state.legacyViz.setPaused(false);
-      }
-      u.center.style.opacity = "0";
-    }
+    flora.lilyKT = 0;
   }
   function setPaused(p) {
     state.paused = p;
     setMainLabel(p ? t("run.resume") : t("run.pause"));
-    if (state.legacyViz) state.legacyViz.setPaused(p);
     if (p && AC && AC.stopBreathGlide) AC.stopBreathGlide();
     SN.haptic("light");
   }
@@ -1335,18 +1379,22 @@
     state.totalElapsed += dt;
     state.stepElapsed = (state.stepElapsed || 0) + dt;
     const u = state.ui;
-    const left = ph.duration_sec - state.phaseElapsed;
-    u.ringT.textContent = fmtClock(left);
-    u.ring.style.strokeDashoffset = String(175.9 * clamp(state.phaseElapsed / ph.duration_sec, 0, 1));
-    // step line rotation
-    const steps = ph.steps || [];
-    if (steps.length) {
-      const si = Math.min(steps.length - 1, Math.floor((state.phaseElapsed / ph.duration_sec) * steps.length));
+    const left = ph.duration_sec - state.phaseElapsed, prog = clamp(state.phaseElapsed / ph.duration_sec, 0, 1);
+    const cur = u.path.children[state.phaseIdx];
+    if (cur) cur.style.setProperty("--p", prog.toFixed(3));
+    // the words: one breath of text at a time; once read, they thin out and leave the place to the practice
+    const lines = state.lines || [];
+    if (lines.length) {
+      let si = 0;
+      while (si < lines.length - 1 && prog >= lines[si + 1].at) si++;
       if (si !== state.fx.stepIdx) {
+        const first = state.fx.stepIdx < 0;
         state.fx.stepIdx = si;
+        state.fx.saidAt = state.phaseElapsed;
+        u.line.classList.remove("far");
         u.line.classList.add("fade");
-        setTimeout(() => { u.line.textContent = steps[si]; u.line.classList.remove("fade"); }, state.fx.stepIdx === 0 && !u.line.textContent ? 0 : 700);
-      }
+        setTimeout(() => { if (state.fx.stepIdx === si) { u.line.textContent = lines[si].text; u.line.classList.remove("fade"); } }, first ? 60 : 700);
+      } else if (state.phaseElapsed - state.fx.saidAt > 8 + lines[si].text.length * 0.09) u.line.classList.add("far");
     }
     natureFrame(dt, time, ph);
     if (left <= 0) nextPhase(false);
@@ -1377,26 +1425,25 @@
           else if (kind === "out" || kind === "hum") AC.playBreathGlide(300, 190, c.sec, 0.03);
           else if (AC.stopBreathGlide) AC.stopBreathGlide();
         }
-        if (kind === "out" || kind === "hum") W.ripple(state.fx.orbX || 0, 8.2, 1.3);
+        if ((kind === "out" || kind === "hum") && state.air) { const wp = W.screenToWater((state.fx.orbAt || [state.air.w / 2])[0], state.air.bottom); if (wp) W.ripple(wp[0], wp[1], 1.1); }
       }
-      u.count.textContent = String(Math.max(1, Math.ceil(c.sec - pos)));
       let x = 0;
-      if (s.shape === "nostrils") x = c.side === "left" ? -0.9 : c.side === "right" ? 0.9 : 0;
+      if (s.shape === "nostrils") x = c.side === "left" ? -0.42 : c.side === "right" ? 0.42 : 0;
       state.fx.orbX = x;
-      W.set("orb", [x, 1.02 + b * 0.36, 8.5, 0.17 + b * 0.24]);
-      W.set("orbCol", [...lightCol, (0.5 + b * 0.8) * (1 + day * 1.3) + (1 - day) * 0.15]);
+      const lit = airOrb(x, b, 16 + b * 26, lightCol, 0.42 + b * 0.38 + (1 - day) * 0.12);
+      state.fx.orbAt = lit;
       W.set("chop", chopFor(1.2 + (1 - b) * 0.8));
       if (s.shape === "hum" && c.target < prev && Math.floor(e * 2.5) !== state.fx.hum) {
         state.fx.hum = Math.floor(e * 2.5);
-        W.ripple(x + (Math.random() - 0.5) * 0.3, 8.3, 0.5);
+        if (state.air) { const wp = W.screenToWater(lit[0] + (Math.random() - 0.5) * 40, state.air.bottom); if (wp) W.ripple(wp[0], wp[1], 0.5); }
       }
       return;
     }
     u.word.textContent = "";
-    u.count.textContent = "";
     const pace = s.defaultPaceSec || 1.4;
     if (state.twoKind) { twoFrame(state.twoKind, e, day); return; }
-    if (s.engine === "eye" && !usesLegacyViz(s)) {
+    if (state.fig) { state.fig.frame(e, state.phaseIdx, ph, dt); return; }
+    if (s.engine === "eye") {
       let fx = 0, fy = 1.05, fz = 6, k = 1;
       if (s.mode === "smooth") { fx = Math.sin(e * 0.55) * 1.5; fy = 1.05 + Math.sin(e * 0.37) * 0.32; }
       else if (s.mode === "saccade") {
@@ -1430,7 +1477,7 @@
     if (s.engine === "deep") {
       if (s.mode === "silence") { W.set("chop", 0.02); }
       else if (s.mode === "space") { W.set("camH", 3.2); W.set("pitch", -0.02); W.set("chop", 0.15); }
-      else if (s.mode === "light") { W.set("orb", [0, 1.4, 10, 0.2 + Math.min(1, e / 90) * 0.45]); W.set("orbCol", [1, 0.96, 0.9, 0.5 + Math.min(1, e / 90) * 0.6]); W.set("chop", 0.1); }
+      else if (s.mode === "light") { airOrb(0, 0.55, 26 + Math.min(1, e / 90) * 34, [1, 0.94, 0.84], 0.5 + Math.min(1, e / 90) * 0.5); W.set("chop", 0.1); }
       else if (s.mode === "sky") { W.set("pitch", -0.22); W.set("chop", 0.2); }
       return;
     }
@@ -1459,7 +1506,7 @@
       else if (s.mode === "cold") { W.set("tint", [0.72, 0.9, 1.15, 0.45]); W.set("mist", 0.7); W.set("chop", 0.5); }
       else if (s.mode === "shake") { W.set("chop", 1.4 + Math.abs(Math.sin(e * 3.2)) * 1.2); }
       else if (s.mode === "feet") { W.set("camH", 0.75); W.set("chop", 0.35); }
-      else if (s.mode === "slow") { W.set("chop", 0.25); W.set("orb", [0, 0.9 + Math.sin(e * 0.4) * 0.15, 9, 0.18]); W.set("orbCol", [...lightCol, 0.5]); }
+      else if (s.mode === "slow") { W.set("chop", 0.25); airOrb(Math.sin(e * 0.13) * 0.45, 0.5 + Math.sin(e * 0.4) * 0.3, 15, lightCol, 0.7); }
       else if (s.mode === "tense_release") {
         const cyc = 12, k = e % cyc;
         W.set("chop", k < 7 ? 0.3 + (k / 7) * 2.2 : 0.15);
@@ -1467,7 +1514,6 @@
       } else if (s.mode === "balance") { W.set("tilt", Math.sin(e * 0.5) * 0.06 * Math.max(0, 1 - e / 120)); W.set("chop", 0.2); }
       return;
     }
-    // legacy (neuro/path/attention): gentle water only
     W.set("chop", 0.3);
   }
 
@@ -1621,7 +1667,7 @@
     const step = pr.steps[i];
     const p = step.kind === "practice" && step.practice_id ? findPractice(step.practice_id) : null;
     const mins = Math.max(1, Math.round(step.duration_sec / 60));
-    const lead = p ? String(pSummary(p) || "").split(/(?<=[.!?…])\s/)[0] : "";
+    const lead = p ? (String(pSummary(p) || "").match(/^[\s\S]*?[.!?…](?=\s|$)/) || [String(pSummary(p) || "")])[0] : "";
     scr.classList.add("between");
     scr.insertAdjacentHTML("beforeend", `
       <div class="layer bt-air">
@@ -1913,15 +1959,15 @@
     r1.appendChild(home);
     liveStone(home, () => go("home", {}, { clearHistory: true, replace: true }), { delay: 0.3 });
     if (state.runMode === "single") {
-      const again = stoneEl({ seed: 902, w: 160, h: 92, mineral: "jade", label: t("done.again"), fs: 15 });
+      const again = stoneEl({ seed: 902, w: 160, h: 92, mineral: "jade", label: glue(t("done.again")), fs: 15 });
       r1.appendChild(again);
       liveStone(again, () => { const p = findPractice("nablyudenie-dyhaniya") || state.practice; state.noiseBefore = state.noiseAfter; startSingle(p); }, { delay: 0.4 });
     }
-    const rh = stoneEl({ seed: 903, w: 96, h: 64, mineral: "basalt", label: t("nav.rhythm"), cls: "small" });
-    const sup = stoneEl({ seed: 904, w: 150, h: 70, mineral: "amber", label: t("sup.btn"), cls: "small" });
+    const rh = stoneEl({ seed: 903, w: 70, h: 58, mineral: "basalt", label: t("nav.rhythm"), cls: "small" });
+    const sup = stoneEl({ seed: 904, w: 154, h: 84, mineral: "amber", label: glue(t("sup.btn")), cls: "small" });
     r2.append(rh, sup);
     if (state.moment && MO) {
-      const mo = stoneEl({ seed: 905, w: 110, h: 70, mineral: "river", label: t("mo.stone"), cls: "small" });
+      const mo = stoneEl({ seed: 905, w: 82, h: 62, mineral: "river", label: t("mo.stone"), cls: "small" });
       r2.insertBefore(mo, rh);
       liveStone(mo, () => go("moment", { m: state.moment }), { delay: 0.45 });
     }
@@ -2126,7 +2172,7 @@
     const box = document.createElement("div");
     box.className = "support glass layer";
     box.innerHTML = `<h3>${esc(t("sup.title"))}</h3><p>${esc(t("sup.text"))}</p>`;
-    const btn = stoneEl({ seed: 1300, w: 230, h: 84, mineral: "amber", label: t("sup.btn"), fs: 16 });
+    const btn = stoneEl({ seed: 1300, w: 230, h: 84, mineral: "amber", label: glue(t("sup.btn")), fs: 16 });
     box.appendChild(btn);
     parent.appendChild(box);
     liveStone(btn, () => openTribute(placement), { delay: 0.3 });
@@ -2366,5 +2412,5 @@
   boot();
 
   // debugging handle for development
-  window.__dsm = { state, W, go, stepDone: () => finishPracticeOrStep(false), setPlace: (k, now) => (now ? applyPlace(k) : dissolveTo(k)) };
+  window.__dsm = { state, W, go, begin: () => beginPhase(), next: () => nextPhase(true), stepDone: () => finishPracticeOrStep(false), setPlace: (k, now) => (now ? applyPlace(k) : dissolveTo(k)) };
 })();

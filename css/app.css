@@ -233,11 +233,25 @@ details.steps[open] summary::after { content: " ⌄"; }
 .run-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .run-head .titles { min-width: 0; }
 .run-center { position: absolute; left: 0; right: 0; top: 13%; text-align: center; padding: 0 26px; pointer-events: none; }
-.breath-word { font-family: var(--serif); font-size: clamp(34px, 10vw, 54px); font-weight: 400; text-shadow: var(--shadow-text); transition: opacity .6s ease; min-height: 1.2em; }
-.breath-count { font-size: 15px; color: var(--ink-soft); font-variant-numeric: tabular-nums; text-shadow: var(--shadow-text); margin-top: 2px; min-height: 1.4em; }
-.phase-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); text-shadow: var(--shadow-text); margin-bottom: 8px; }
+.breath-word { position: absolute; left: 0; right: 0; padding: 0 26px; text-align: center; pointer-events: none; font-family: var(--serif); font-size: clamp(20px, 5.8vw, 28px); line-height: 1.3; font-weight: 400; text-shadow: var(--shadow-text); transition: opacity .6s ease; }
+.phase-title { font-size: 13.5px; letter-spacing: .06em; color: var(--ink-soft); text-shadow: var(--shadow-text); margin-bottom: 8px; }
 .step-line { font-family: var(--serif); font-size: clamp(18px, 5vw, 23px); line-height: 1.38; text-shadow: var(--shadow-text); max-width: 26em; margin: 0 auto; transition: opacity 1s ease, filter 1s ease; }
+.step-line.far { opacity: .5; }
 .step-line.fade { opacity: 0; filter: blur(6px); }
+.run-name { font-size: 24px; }
+@media (max-height: 619px) { .run-name { font-size: 20px; } .step-line { font-size: 17px; } }
+/* time without digits: one light for every part of the practice, the present one fills as it goes */
+.phase-path { flex: 0 0 auto; display: flex; align-items: center; gap: 7px; padding: 7px 2px 0; }
+.phase-path i { --p: 0; position: relative; width: 6px; height: 6px; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.3); transition: width .9s ease; }
+html[data-sky="day"] .phase-path i { background: rgba(20,40,60,.2); }
+.phase-path i.cur { width: 30px; }
+.phase-path b { position: absolute; inset: 0; border-radius: 6px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p)); opacity: .8; }
+/* what the lake shows: hands of water, small lights that mark a place, the wet trace of a passing light */
+.air-hands { position: absolute; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.air-hands.on { opacity: 1; }
+.air-glint { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; pointer-events: none; transition: opacity .7s ease;
+  background: radial-gradient(circle, rgba(255,250,238,.95) 0, rgba(255,226,176,.5) 26%, rgba(255,214,150,0) 70%); }
+
 /* two channels: legend floats in the air, the dots echo the two lights over the water */
 .two-legend { display: inline-flex; flex-direction: column; gap: 4px; align-items: flex-start; text-align: left; margin: 0 auto 10px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); text-shadow: var(--shadow-text); max-width: 26em; }
 .two-legend.hidden { display: none; }
@@ -246,30 +260,21 @@ details.steps[open] summary::after { content: " ⌄"; }
 .two-legend i { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; transform: translateY(-1px); }
 .two-legend .gaze i { background: #e9f6ff; box-shadow: 0 0 6px 2px rgba(150, 210, 255, .85); }
 .two-legend .attn i { background: #ffd08a; box-shadow: 0 0 6px 2px rgba(255, 170, 70, .85); }
-.timer-ring { width: 64px; height: 64px; position: relative; flex: 0 0 auto; }
-.timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.timer-ring .tr-bg { stroke: rgba(255,255,255,.18); }
-html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
-.timer-ring .tr-fg { stroke: var(--ink); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
-.timer-ring .tr-t { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-variant-numeric: tabular-nums; text-shadow: var(--shadow-text); }
 .run-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .run-foot .row { display: flex; gap: 10px; justify-content: center; align-items: flex-end; }
 .run-foot .stone { --w: 84px; --h: 64px; }
 .run-foot .stone.main { --w: 112px; --h: 80px; }
-.drift-hint { font-size: 12.5px; color: var(--ink-faint); text-align: center; text-shadow: var(--shadow-text); max-width: 26em; }
-.drift-count { font-family: var(--serif); font-size: 18px; text-shadow: var(--shadow-text); }
-.ready-panel { padding: 16px 18px; margin: 10px 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; min-height: 120px; }
-.ready-panel .rp-title { font-family: var(--serif); font-size: 19px; margin-bottom: 6px; }
-.ready-panel ol { margin: 6px 0 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); }
-.ready-panel ol li { margin: 4px 0; }
-.ready-panel .guidance { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; line-height: 1.45; }
-/* the visualizer takes the room between the header and the stones; if it is taller, it scrolls inside instead of clipping its own controls */
-.legacy-wrap { margin: 12px auto 0; width: min(420px, 100%); padding: 8px; border-radius: 26px; min-height: 160px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; }
-.legacy-wrap canvas { max-height: 100%; }
-.prog-bar { height: 2px; background: rgba(255,255,255,.18); border-radius: 2px; overflow: hidden; margin-top: 8px; }
-.prog-bar > i { display: block; height: 100%; background: var(--ink); width: 0; transition: width 1s ease; }
-.float-word { position: absolute; font-family: var(--serif); font-size: 22px; text-shadow: var(--shadow-text); pointer-events: none; transition: opacity 1.4s ease, transform 6s linear; }
-
+.drift-hint { font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); text-align: center; text-shadow: var(--shadow-text); max-width: 25em; transition: opacity 1.6s ease; }
+.drift-hint.gone { opacity: 0; }
+.screen[data-name="done"] .run-foot .row { gap: 5px; }
+.screen[data-name="done"] .reflection.glass { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-align: center; font-family: var(--serif); font-size: 17px; color: var(--ink); }
+.drift-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; min-height: 8px; max-width: 260px; }
+.drift-dots i { width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle, #fff 0, #ffe6b8 45%, rgba(255,214,150,.2) 100%); box-shadow: 0 0 8px 2px rgba(255,220,160,.6); animation: scanUp 1.2s ease both; }
+.ready-panel { padding: 18px 2px 26px; margin: 6px 0 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; flex-shrink: 1 !important; min-height: 120px; scrollbar-width: none; text-shadow: var(--shadow-text);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(180deg, transparent, #000 16px, #000 calc(100% - 40px), transparent); }
+.ready-panel::-webkit-scrollbar { display: none; }
+.ready-panel .rp-title { font-family: var(--serif); font-size: 21px; margin-bottom: 10px; color: var(--ink); }
+.ready-panel p { font-family: var(--serif); font-size: clamp(16px, 4.4vw, 19px); line-height: 1.42; color: var(--ink); margin: 0 0 .6em; max-width: 34em; }
 /* finish / done */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .chips .stone { --w: 92px; --h: 56px; }
@@ -458,7 +463,8 @@ html[data-sky="day"] .timer-ring .tr-bg { stroke: rgba(20,40,60,.16); }
 .two-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none !important; opacity: 0; transition: opacity 1.6s ease; overflow: visible; }
 .two-ring.on { opacity: 1; }
 .two-ring path { fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: 1; stroke-dasharray: 1.5 5; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(255, 255, 255, .35)); }
-html[data-sky="day"] .two-ring path { stroke: rgba(255, 255, 255, .55); filter: drop-shadow(0 0 2px rgba(20, 40, 60, .25)); }
+.two-ring.trace path { stroke: rgba(255, 240, 210, .75); stroke-width: 2; stroke-dasharray: none; stroke-linejoin: round; filter: drop-shadow(0 0 5px rgba(255, 226, 170, .7)); }
+html[data-sky="day"] .two-ring:not(.trace) path { stroke: rgba(255, 255, 255, .55); filter: drop-shadow(0 0 2px rgba(20, 40, 60, .25)); }
 .run-center.two .step-line { position: absolute; left: 26px; right: 26px; }
 .screen.two-mode .drift-hint { display: none; }
 .home-top:has(.place-pick.open) ~ .needs { opacity: 0.12; transition: opacity 0.4s; pointer-events: none; }
@@ -578,9 +584,6 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
   background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.75), rgba(150,165,170,.55) 55%, rgba(60,70,75,.5)); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
 /* inside a program the water was measured once before the first step */
 .in-prog .wv-noise { display: none; }
-/* steps that still use the classic run screen: instructions in the air, not in a framed card */
-.in-prog .ready-panel.glass { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: var(--shadow-text); padding-left: 6px; padding-right: 6px; }
-.in-prog .ready-panel ol { color: var(--ink); }
 .between .bt-air { margin-top: 8vh; text-align: center; }
 .between .bt-onward { margin-top: 18px; font-size: 13px; letter-spacing: .14em; text-transform: lowercase; color: var(--ink-faint); text-shadow: var(--shadow-text); }
 .between .bt-air .h-air { margin-top: 6px; }
@@ -637,3 +640,25 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
 .mo-invite { margin: auto auto 0; text-align: center; max-width: 22em; padding: 0 24px; }
 .screen[data-name="moment"] .run-foot { margin-top: auto; }
 .screen[data-name="moment"] .mo-invite + .run-foot { margin-top: 14px; }
+
+/* ---- a laptop is read from an arm's length away: the words of the stories and of the shared screen grow with it */
+@media (min-width: 1000px) and (min-height: 700px) {
+  .step-line, html body .run-center.two .step-line { font-size: 28px; }
+  .phase-title { font-size: 16px; }
+  .run-name { font-size: 32px; }
+  .breath-word { font-size: 34px; }
+  .drift-hint { font-size: 17px; }
+  .two-legend { font-size: 18px; }
+  .ready-panel .rp-title { font-size: 28px; }
+  .ready-panel p { font-size: 23px; }
+  html body .md-say .s-a, html body .nb-say .s-a, html body .pz-say .s-a, html body .sk-say .s-a, html body .sv-say .s-a, html body .vl-say .s-a,
+  html body .ns-line .s-a, html body .zv-line .s-a, html body .kg-line .s-u, html body .kv-line .s-u, html body .vd-line .s-u, html body .b478-line .s-u { font-size: 28px; }
+  html body .wv p { font-size: 28px; }
+  html body .wv h1, html body .scan-verses h1, html body .rite-emo .emo-open h1 { font-size: 54px; }
+  html body .wv .wv-sub, html body .wv .wv-tiny, html body .wv .wv-note { font-size: 17px; }
+  html body .wv .wv-quiet { font-size: 23px; }
+  html body .wv-safe p { font-size: 25px; }
+  html body .scan-verses p, html body .rite-emo .emo-open p { font-size: 25px; }
+  html body .scan-rise { font-size: 32px; }
+  html body .rite .rite-hint, html body .rite .kr-hint { font-size: 22px; }
+}
