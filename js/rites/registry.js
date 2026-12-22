@@ -54,6 +54,7 @@
     "vizualnaya-fiksaciya": ["fix-text.js?v=720", "fix.js?v=720"],
     "balans": ["heron-text.js?v=721", "heron.js?v=721"],
     "stabilizaciya-vzglyada": ["shell-text.js?v=730", "shell.js?v=730"],
+    "dekoncentraciya-vnimaniya": ["rain-text.js?v=730", "rain.js?v=730"],
     "__tishina": "tishina.js?v=610",
   };
   const here = (document.currentScript && document.currentScript.src || "").replace(/registry\.js.*$/, "") || "./js/rites/";

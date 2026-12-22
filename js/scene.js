@@ -665,6 +665,12 @@ uniform float uMist;
 uniform float uWind;
 uniform float uSplit;       // 1 = sharp elements are drawn by the native-resolution pass
 uniform vec3 uFlash;        // lightning: intensity, screen-x of the bolt's cloud, unused
+uniform vec2 uShower;       // a rite's own rain: how dense the drops are 0..1, how far the sky is overcast 0..1
+uniform vec4 uShowEye;      // where it falls: centre on the screen (x, y in heights, y up), radius, soft edge
+uniform vec4 uShowGap;      // where it pauses: direction from the centre (x, y), where the edge lies, how much 0..1
+vec2 gUv = vec2(0.0);       // this pixel on the screen
+float gSplash = 0.0;        // light on the drops that are just landing
+vec2 gRing = vec2(0.0);     // slopes of their rings: one side of a ring takes the light of the sky, the other the dark of the water
 ` + LAND + `
 
 const float PI = 3.14159265;
@@ -672,7 +678,7 @@ const float PI = 3.14159265;
 vec3 skyCol(vec3 rd, bool withClouds, float direct){
   float sk = 1.0 - uSplit*direct;
   float s = uSun.y;
-  float over = max(uRain, uSnow*0.85);
+  float over = max(max(uRain, uSnow*0.85), uShower.y);
   float dayK = smoothstep(-0.12, 0.22, s);
   float duskK = smoothstep(-0.22, -0.02, s)*(1.0 - smoothstep(0.04, 0.32, s));
   float y = max(rd.y, 0.0);
@@ -685,7 +691,7 @@ vec3 skyCol(vec3 rd, bool withClouds, float direct){
   // sun
   float sd = max(dot(rd, uSun), 0.0);
   vec3 sunC = mix(vec3(1.0,0.55,0.3), vec3(1.0,0.95,0.86), smoothstep(0.0,0.35,s));
-  col += (1.0-over*0.85)*sunC*(pow(sd, 1600.0)*18.0*sk + pow(sd, 90.0)*0.45 + pow(sd, 8.0)*0.16) * smoothstep(-0.06, 0.02, s);
+  col += (1.0-over*0.85)*(1.0-uShower.y)*sunC*(pow(sd, 1600.0)*18.0*sk + pow(sd, 90.0)*0.45 + pow(sd, 8.0)*0.16) * smoothstep(-0.06, 0.02, s);
   // night: stars + moon
   float nightK = (1.0 - dayK);
   if(nightK > 0.01){
@@ -726,7 +732,7 @@ vec3 skyCol(vec3 rd, bool withClouds, float direct){
     col = mix(col, cc, c*0.85);
   }
   // overcast / weather
-  vec3 grey = mix(vec3(0.05,0.06,0.08), mix(vec3(0.55,0.58,0.62), vec3(0.80,0.82,0.86), uSnow), dayK);
+  vec3 grey = mix(vec3(0.05,0.06,0.08)*(1.0 + uShower.y*0.9), mix(vec3(0.55,0.58,0.62), vec3(0.80,0.82,0.86), uSnow), dayK);
   col = mix(col, grey*(0.85+0.15*fbm3(rd.xz/(rd.y+0.1)*0.6+uTime*0.02)), over*0.85);
   // lightning inside the clouds: the whole cloud deck lights from within, brightest around the bolt
   if(uFlash.x > 0.001){
@@ -776,6 +782,35 @@ vec3 waveNormal(vec2 p, float dist){
       g += (dv2/r2) * sin(ring*120.0) * a * 0.7 * fine;
     }
   }
+  // a rite's rain: every drop lands in a new place, and its rings widen and fade. No spot is marked out
+  if(uShower.x > 0.003){
+    float where = (1.0 - smoothstep(uShowEye.z, uShowEye.z + uShowEye.w, length(gUv - uShowEye.xy)))
+                * (1.0 - uShowGap.w*smoothstep(uShowGap.z - 0.05, uShowGap.z + 0.09, dot(gUv, uShowGap.xy)));
+    if(where > 0.004){
+      float foot = dist*dist/(uCamH*uFocal*uRes.y); // metres of water under one pixel
+      for(int k=0;k<5;k++){
+        float fk = float(k);
+        float sc = 1.7 + fk*0.75;                        // big drops with wide rings, small ones between them
+        vec2 q3 = mat2(0.8,0.6,-0.6,0.8)*p*sc + fk*31.7; // turned, so the cells never line up with the screen
+        vec2 cell = floor(q3), f3 = fract(q3) - 0.5;
+        float h = hash12(cell + fk*5.3);
+        float tt = t*(0.62 + 0.4*h + fk*0.12) + h*37.0;
+        float turn = mod(floor(tt), 61.0), ph = fract(tt);
+        float on = step(hash12(cell + turn*1.37), uShower.x*0.92);
+        if(on < 0.5) continue;
+        vec2 c3 = (vec2(hash12(cell + turn*2.1 + 3.1), hash12(cell + turn*1.7 + 7.7)) - 0.5)*0.36;
+        vec2 dv3 = f3 - c3;
+        float r3 = length(dv3) + 1e-4;
+        float ring = r3 - ph*0.33;
+        float fade = (1.0 - ph)*sqrt(1.0 - ph)*smoothstep(0.0, 0.05, ph)*smoothstep(0.5, 0.4, max(abs(f3.x), abs(f3.y)));
+        float crest = 1.0 - smoothstep(0.3, 0.95, foot*sc*9.5);   // rings thinner than a pixel melt into the sheen
+        vec2 w3 = (dv3/r3)*sin(ring*60.0)*exp(-ring*ring*380.0)*fade*where*crest;
+        g += w3*0.8*fine;
+        gRing += w3*fine;
+        gSplash += exp(-r3*r3*1500.0)*smoothstep(0.1, 0.0, ph)*fine*where;
+      }
+    }
+  }
   // a hum: a steady train of fine capillary waves running out from under the light, like water on a singing bowl
   if(uHum.z > 0.001){
     vec2 dv = p - uHum.xy;
@@ -800,6 +835,13 @@ vec3 waveNormal(vec2 p, float dist){
     float env = exp(-x*x*1.6) * exp(-age*0.55) * r.w / (1.0 + rr*0.6);
     float dh = cos(x*9.0) * 9.0 * env * 0.03;
     g += (dv/rr) * dh;
+    if(uShower.y > 0.01){   // under a rite's rain sky it is a drop: fine rings close around the place it fell
+      float x2 = rr - age*0.24 - 0.02;
+      float a2 = exp(-x2*x2*130.0) * exp(-age*0.9) * smoothstep(0.0, 0.08, age) * min(r.w, 1.0) * smoothstep(0.0, 0.3, uShower.y);
+      vec2 w4 = (dv/rr) * sin(x2*36.0) * a2;
+      g += w4*0.6; gRing += w4;
+      gSplash += exp(-rr*rr*420.0) * smoothstep(0.28, 0.05, age) * min(r.w, 1.0);
+    }
   }
   return normalize(vec3(-g.x, 1.0, -g.y));
 }
@@ -848,6 +890,7 @@ vec3 emissive(vec3 ro, vec3 rd, float maxT, float direct){
 void main(){
   vec2 uv = (gl_FragCoord.xy - 0.5*uRes)/uRes.y;
   float ct = cos(uTilt), st = sin(uTilt);
+  gUv = uv;
   uv = vec2(ct*uv.x - st*uv.y, st*uv.x + ct*uv.y);
   vec3 ro = vec3(0.0, uCamH, 0.0);
   float cp = cos(uPitch), sp = sin(uPitch);
@@ -895,11 +938,16 @@ void main(){
     vec3 hS = normalize(uSun - rd);
     float sunVis = smoothstep(-0.05, 0.03, uSun.y);
     float lowSun = 1.0 - smoothstep(0.15, 0.6, uSun.y);
-    float clear = (1.0 - max(uRain, uSnow*0.8)*0.9)*sunOpen;
+    float clear = (1.0 - max(uRain, uSnow*0.8)*0.9)*(1.0 - uShower.y)*sunOpen;
     col += vec3(1.0,0.9,0.75) * pow(max(dot(n, hS),0.0), mix(2400.0, 900.0, lowSun)) * mix(2.5, 9.0, lowSun) * sunVis * clear;
     col += vec3(1.0,0.85,0.7) * pow(max(dot(n, hS),0.0), 90.0) * 0.18 * sunVis * clear;
     vec3 hM = normalize(uMoon - rd);
-    col += vec3(0.85,0.9,1.0) * (pow(max(dot(n, hM),0.0), 400.0) * 4.0 + pow(max(dot(n, hM),0.0), 60.0)*0.08) * smoothstep(-0.02,-0.15,uSun.y) * (1.0-uRain*0.8) * (0.2+0.8*uMoonPhase.x) * step(0.02, uMoon.y);
+    col += vec3(0.85,0.9,1.0) * (pow(max(dot(n, hM),0.0), 400.0) * 4.0 + pow(max(dot(n, hM),0.0), 60.0)*0.08) * smoothstep(-0.02,-0.15,uSun.y) * (1.0-uRain*0.8)*(1.0-uShower.y) * (0.2+0.8*uMoonPhase.x) * step(0.02, uMoon.y);
+    if(uShower.y > 0.003){
+      col += vec3(0.020,0.030,0.046)*uShower.y*(1.0 - dayK);   // a cloud deck with the moon behind it lights the whole lake a little
+      vec3 lit = mix(vec3(0.30,0.37,0.48), vec3(0.66,0.72,0.76), dayK);
+      col += lit*(clamp(dot(gRing, normalize(rd.xz + 1e-4)), -0.35, 1.0)*0.75 + min(gSplash, 1.0)*0.8);
+    }
     // light from emitters onto the water (diffuse pools)
     if(uOrbCol.w>0.0){ float d=distance(p.xz,uOrb.xz); col += uOrbCol.rgb*uOrbCol.w*0.10/(1.0+d*d*1.2); }
     if(uOrbGlint>0.0){ vec3 hO=normalize(normalize(uOrb.xyz-p)-rd); float gO=max(dot(n,hO),0.0); col += mix(uOrbCol.rgb,vec3(1.0),0.3)*uOrbGlint*(pow(gO,700.0)*3.2 + pow(gO,70.0)*0.06); }
@@ -1024,6 +1072,7 @@ uniform float uCamH;
 uniform float uPitch;
 uniform float uFocal;      // focal length of the eye (1.45 normal; smaller = wider view)
 uniform float uStarK;
+uniform vec2 uShower;       // a rite's own rain (see the world's shader): only its overcast sky matters here
 uniform float uRain;
 uniform float uSnow;
 uniform float uWind;
@@ -1081,7 +1130,7 @@ void main(){
   { float cy = cos(uYaw), sy = sin(uYaw); rd = vec3(rd.x*cy + rd.z*sy, rd.y, -rd.x*sy + rd.z*cy); }
   float px = 1.0/(uFocal*uRes.y);           // one screen pixel in radians
   float s = uSun.y;
-  float over = max(uRain, uSnow*0.85);
+  float over = max(max(uRain, uSnow*0.85), uShower.y);
   float dayK = smoothstep(-0.12, 0.22, s);
   vec3 add = vec3(0.0);
   // the place's trees, houses and towers stand in front of the sky
@@ -1096,7 +1145,7 @@ void main(){
       float disc = smoothstep(R + px*1.2, R - px*1.2, ang);
       vec3 sunC = mix(vec3(1.0,0.42,0.18), vec3(1.0,0.95,0.86), smoothstep(0.0,0.35,s));
       float occ = cloudAt(rd);
-      float vis = (1.0-over*0.9)*(1.0-occ*0.9)*smoothstep(-0.03, 0.01, s);
+      float vis = (1.0-over*0.9)*(1.0-uShower.y)*(1.0-occ*0.9)*smoothstep(-0.03, 0.01, s);
       float mu = sqrt(max(0.0, 1.0 - min(1.0, (ang*ang)/(R*R))));
       float limb = 0.42 + 0.58*pow(mu, 0.55);         // limb darkening (I(mu) ≈ 1 − 0.6(1 − mu))
       float dOut = max(ang - R, 0.0);
@@ -1334,6 +1383,7 @@ void main(){
         hum: [0, 7, 0, 6], humT: [0, 7, 0, 6],
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
         starK: 1, moonSink: 0, // a rite that brings its own sky puts out the fixed stars and lets the moon set
+        shower: [0, 0], showerEye: [0, 0, 3, 0.5], showerGap: [1, 0, 9, 0], // a rite's own even rain: see uShower in the shader
         sunOverride: null, sunAz: null, // a rite may set the sun's height, and (without a compass) its bearing in the world
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
         place: 0, fire: 0, fireT: 0, conifer: 0.7,
@@ -1551,7 +1601,7 @@ void main(){
         gl.uniform3fv(p.u.uMoon, f.moon);
         gl.uniform2fv(p.u.uMoonPhase, P.moonPhase);
         gl.uniform1f(p.u.uYaw, this._yaw || 0);
-        gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow));
+        gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow, P.shower[1]));
         gl.uniform4fv(p.u.uOrb, this._emit.orb);
         gl.uniform4fv(p.u.uOrbCol, P.orbCol);
         gl.uniform1f(p.u.uOrbGlint, P.orbGlint || 0);
@@ -1563,11 +1613,12 @@ void main(){
         gl.uniform1f(p.u.uCamH, P.camH);
         gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
         gl.uniform1f(p.u.uFocal, P.focal);
-        gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place] * P.starK);
+        gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow, P.shower[1])) * STAR_K[P.place] * P.starK);
       gl.uniform1f(p.u.uPlace, P.place);
       gl.uniform1f(p.u.uFire, P.fire);
       gl.uniform1f(p.u.uConifer, P.conifer);
         gl.uniform1f(p.u.uRain, P.rain);
+        gl.uniform2fv(p.u.uShower, P.shower);
         gl.uniform1f(p.u.uSnow, P.snow);
         gl.uniform1f(p.u.uWind, P.wind);
       }
@@ -2092,7 +2143,7 @@ void main(){
       gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
         gl.uniform1f(p.u.uFocal, P.focal);
       gl.uniform1f(p.u.uReveal, P.reveal);
-      gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place] * P.starK);
+      gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow, P.shower[1])) * STAR_K[P.place] * P.starK);
       gl.uniform1f(p.u.uPlace, P.place);
       gl.uniform1f(p.u.uFire, P.fire);
       gl.uniform1f(p.u.uConifer, P.conifer);
@@ -2101,7 +2152,10 @@ void main(){
       gl.uniform1f(p.u.uMist, P.mist);
       gl.uniform1f(p.u.uWind, P.wind);
       gl.uniform3f(p.u.uFlash, P.flash, P.flashX, 0);
-      gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow));
+      gl.uniform2fv(p.u.uShower, P.shower);
+      gl.uniform4fv(p.u.uShowEye, P.showerEye);
+      gl.uniform4fv(p.u.uShowGap, P.showerGap);
+      gl.uniform1f(p.u.uCloudCover, Math.max(P.cloud, P.rain, P.snow, P.shower[1]));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
