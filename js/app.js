@@ -1355,7 +1355,8 @@
     if (on) {
       lsSet("dsm_snd", "1");
       if (AC && AC.setEnabled) AC.setEnabled(true);
-      if (!state.phaseStarted && state.screen === "run") beginPhase();
+      // a living story has its own beginning: the common phase must not start behind it
+      if (!state.rite && !state.phaseStarted && state.screen === "run") beginPhase();
     }
     SN.haptic("medium");
     syncChrome();
