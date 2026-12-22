@@ -179,7 +179,7 @@ export async function callAll(env, now) {
 async function status(env, url, connect) {
   const line = (ok, text) => `<p>${ok ? "✓" : "○"} ${text}</p>`;
   const out = [];
-  let button = false;
+  let button = "";
   if (!env.BOT_TOKEN) out.push(line(false, "Токен бота ещё не вписан: Settings → Variables and Secrets → Add → Secret, имя BOT_TOKEN."));
   else {
     const me = await tell(env, "getMe");
@@ -191,19 +191,19 @@ async function status(env, url, connect) {
       const own = `${url.origin}/tg`;
       const cur = await tell(env, "getWebhookInfo");
       let at = cur.ok ? cur.result.url : null;
-      if (connect && at === "") {
+      if (connect && (at === "" || at === own)) { // again after a new token: the hook's secret is made from it
         const r = await tell(env, "setWebhook", { url: own, secret_token: await hookSecret(env), allowed_updates: ["message", "callback_query", "my_chat_member"] });
         if (r.ok) at = own;
       }
-      if (at === own) out.push(line(true, "Бот подключён: кнопка «Больше не звать» работает"));
+      if (at === own) { out.push(line(true, "Бот подключён: кнопка «Больше не звать» работает")); button = "Подключить заново"; }
       else if (at) out.push(line(false, "У бота уже есть другой сервер. Я его не трогаю: сначала нужно решить, как им ужиться."));
-      else { out.push(line(false, "Бот ещё не подключён")); button = true; }
+      else { out.push(line(false, "Бот ещё не подключён")); button = "Подключить бота"; }
     }
   }
   try { await db(env); out.push(line(true, "Память на месте")); } catch (_) { out.push(line(false, "Нет базы DB")); }
   return new Response(`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Тихий зов</title>
 <style>body{font:17px/1.5 system-ui;background:#0b1220;color:#dfe9f2;max-width:32em;margin:12vh auto;padding:0 24px}button{font:inherit;padding:12px 22px;border:0;border-radius:24px;background:#9fc7b8;color:#0b1220}</style>
-<h1>Тихий зов</h1>${out.join("")}${button ? `<form method="post" action="/connect"><button>Подключить бота</button></form>` : ""}</html>`,
+<h1>Тихий зов</h1>${out.join("")}${button ? `<form method="post" action="/connect"><button>${button}</button></form>` : ""}</html>`,
   { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
