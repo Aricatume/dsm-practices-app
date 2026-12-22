@@ -3,7 +3,7 @@
  * To switch it on: put the server's address here AND into connect-src in index.html, raise ?v= of this file. */
 (function () {
   "use strict";
-  const SERVER = "";
+  const SERVER = "https://keepandcalm-call.aricatume.workers.dev";
   const KEY = "dsm_call_v1"; // {morning, evening} in minutes: what the server knows, so the app need not ask each time
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
   const I = window.DSMi18n;
