@@ -4,9 +4,11 @@
 
 ## Поставить (один раз, из браузера)
 
-1. Открой [установку в Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/Aricatume/dsm-practices-app/tree/main/server), войди или заведи бесплатный аккаунт, подключи GitHub.
-2. В поле `BOT_TOKEN` впиши токен из [@BotFather](https://t.me/BotFather) (`/mybots` → бот → API Token). Больше никуда его не вставляй. База создастся сама. Нажми Deploy.
+1. В [Cloudflare](https://dash.cloudflare.com/) → Workers → Create → импорт репозитория `dsm-practices-app`. Project name: `keepandcalm-call`. Build command пустая, Deploy command `npx wrangler deploy`, Preview builds выключить. В Advanced settings корневая папка (Root directory): `server`. Нажми Deploy. База создастся сама.
+2. Когда сборка закончится: Settings → Variables and Secrets → Add → тип Secret, имя `BOT_TOKEN`, значение: токен из [@BotFather](https://t.me/BotFather) (`/mybots` → бот → API Token). Больше никуда его не вставляй.
 3. Открой адрес сервера (`https://keepandcalm-call.….workers.dev`) и нажми «Подключить бота». Должно стать три галочки.
+
+Сервер собирается прямо из `main`: правка в `server/` уходит на живой сервер сама. Чтобы он не пересобирался от каждой правки приложения, в Settings → Build → Build watch paths поставь `server/*`.
 
 Потом включить в приложении: этот адрес в `SERVER` в `js/remind.js`, в `connect-src` в `index.html`, и поднять `?v=`. Пока `SERVER` пуст, в приложении напоминаний не видно.
 
