@@ -159,7 +159,8 @@
 
     const history = ls.get("dsm_478_v1", []);
     const last = history[history.length - 1];
-    const cfg = Object.assign({ rounds: 4, tempo: "std", rhythm: "full", eyes: false, exhale: "soft" }, ls.get("dsm_478_cfg", {}));
+    const cfg = Object.assign({ rounds: 4, tempo: "std", rhythm: "full", eyes: false }, ls.get("dsm_478_cfg", {}));
+    cfg.exhale = "sh"; // chosen by ear (2026-12-22): the exhale with a soft "sh" through the lips
     const moreOpen = history.length >= UNLOCK_MORE;
     if (!moreOpen) cfg.rounds = 4;
     const CYCLE = { rounds: moreOpen ? [4, 6, 8] : [4], tempo: ["std", "calm", "quick"], rhythm: ["full", "soft"], eyes: [false, true] };
