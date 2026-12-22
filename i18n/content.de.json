@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Physiologischer Seufzer",
-"summary": "Der schnellste Weg, Anspannung abzubauen. Zwei Einatmungen hintereinander, ohne Ausatmen dazwischen, öffnen die Lunge ganz, und eine lange, langsame Ausatmung zieht die Bremse des Nervensystems. Ein Zyklus dauert weniger als eine Minute: Du kannst ihn genau dann machen, wenn der Stress kommt."
+"summary": "Zwei Einatmungen hintereinander, ohne dazwischen auszuatmen: die zweite kurz, bis ganz oben. Dann eine lange, langsame Ausatmung durch den Mund. Ein Zyklus dauert weniger als eine Minute und braucht weder Stille noch Vorbereitung. Probier es fünfmal und schau, wie du danach atmest."
 },
 "krest-razvyazki": {
 "title": "Blick und Aufmerksamkeit entkoppeln",
@@ -10,7 +10,7 @@
 },
 "tryaska": {
 "title": "Schütteln",
-"summary": "Kräftiges Schütteln des ganzen Körpers löst Muskelspannung und schüttelt aufgestaute Erregung ab, so wie Tiere ihren ganzen Körper nach einem Schreck oder Kampf schütteln."
+"summary": "Du schüttelst den ganzen Körper: erst die Hände, dann Arme, Schultern und Beine. Dann stehst du still und lauschst, was bleibt: Wärme, Kribbeln, Atem. Danach merkst du leichter, wo der Körper Spannung hält."
 },
 "kategorii": {
 "title": "Kategorien",
@@ -18,11 +18,11 @@
 },
 "nazyvanie-emocij": {
 "title": "Gefühle benennen",
-"summary": "Wenn du ein Gefühl mit einem genauen Wort benennst, sinkt die Aktivität der Amygdala, des Bereichs, der Angst und die Kampf-oder-Flucht-Reaktion auslöst. Ein benanntes Gefühl steuert dich nicht mehr aus dem Schatten: Solange ein Gefühl namenlos ist, wirkt es als Hintergrund, der an Entscheidungen und Stimmung zieht. Gib ihm einen Namen, und es wird einfach eine Erfahrung, neben der du bleiben kannst, ohne zu fliehen oder darin zu versinken.\n\nDas ist keine Unterdrückungstechnik und kein Weg, ein Gefühl „loszuwerden“. Du änderst nichts am Gefühl selbst, du benennst es nur genau, und das allein lockert seinen Griff."
+"summary": "Du bemerkst ein Gefühl und suchst das genaue Wort dafür: nicht „schlecht“, sondern „Ärger“ oder „Müdigkeit“. Hat ein Gefühl einen Namen, ist es leichter, es von der Seite anzuschauen und bei ihm zu bleiben.\n\nDas ist kein Weg, ein Gefühl loszuwerden. Du änderst nichts daran, du benennst es nur. Manchmal wird es leiser, manchmal nicht."
 },
 "kvadratnoe-dyhanie": {
 "title": "Box-Atmung",
-"summary": "Du atmest im gleichmäßigen Rhythmus „vier, vier, vier, vier“: vier Takte ein, vier Takte voll halten, vier Takte aus, vier Takte leer halten. Das Zählen beschäftigt den Geist, und die langsame, gleichmäßige Ausatmung schaltet den beruhigenden Zweig des Nervensystems ein. Eine einfache Handlung bewirkt zweierlei: Sie gibt dem Geist einen Anker und verlangsamt den Atem."
+"summary": "Du atmest in gleichmäßigem Rhythmus „vier — vier — vier — vier“: vier Takte ein, vier mit voller Lunge halten, vier aus, vier mit leerer Lunge halten. Das Zählen gibt dem Geist einen Anker, und der Atem wird langsam und gleichmäßig."
 },
 "panorama": {
 "title": "Panorama",
@@ -38,15 +38,15 @@
 },
 "skanirovanie-tela": {
 "title": "Body-Scan",
-"summary": "Die Aufmerksamkeit wandert vom Scheitel zu den Füßen, Zone für Zone. In jeder Zone bemerkst du einfach, was dort zu spüren ist, ohne zu bewerten und ohne etwas korrigieren zu wollen. Erdet, senkt die Erregung und lehrt, den Körper so zu hören, wie er ist, nicht wie du über ihn denkst."
+"summary": "Mit der Aufmerksamkeit vom Scheitel zu den Füßen wandern, Zone für Zone. In jeder Zone bemerkst du einfach, was dort zu spüren ist, ohne zu urteilen und ohne etwas verbessern zu wollen. So lernst du, den Körper zu hören, wie er ist, nicht wie du über ihn denkst."
 },
 "gudenie": {
 "title": "Summen",
-"summary": "Beim Ausatmen ziehst du mit geschlossenen Lippen ein tiefes „mmm“ in die Länge. Das Summen schwingt in Lippen, Kehlkopf und Brust, und die Ausatmung wird mit jeder Wiederholung von selbst länger, ohne Anstrengung, nur durch die Vibration. Der Atem verlangsamt sich, der Körper beruhigt sich."
+"summary": "Beim Ausatmen ziehst du mit geschlossenen Lippen ein tiefes „mmm“ in die Länge. Das Summen schwingt in Lippen, Kehlkopf und Brust, und die Ausatmung wird mit jeder Wiederholung von selbst länger, ohne Mühe, nur durch die Vibration."
 },
 "holod": {
 "title": "Kälte",
-"summary": "Kaltes Wasser im Gesicht oder an den Handgelenken löst den angeborenen Tauchreflex aus: Das Herz schlägt für einige Sekunden langsamer, und der Atem beruhigt sich von selbst. Der schnellste körperliche Weg, Überlastung abzuschalten, ohne Medikamente und ohne lange Vorbereitung, nur Wasser und Haut."
+"summary": "Kaltes Wasser auf Gesicht oder Handgelenken: eine kurze, starke Empfindung, die die Aufmerksamkeit sofort in den Körper zurückholt. Das Gesicht in kaltem Wasser kann den Puls für einige Sekunden verlangsamen, das ist der Tauchreflex. Du brauchst nur Wasser und Haut."
 },
 "progressivnaya-relaksaciya": {
 "title": "Progressive Muskelentspannung",
@@ -70,7 +70,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Länger aus- als einatmen",
-"summary": "Du atmest so, dass die Ausatmung deutlich länger ist als die Einatmung: 4 Takte ein, 6–8 aus, ohne Pausen dazwischen. Dieser Rhythmus bremst sanft die Erregung von Körper und Geist, wirkt fast überall und braucht weder Stille noch geschlossene Augen."
+"summary": "Du atmest so, dass die Ausatmung deutlich länger ist als die Einatmung: 4 Takte ein, 6–8 aus, ohne Pausen. Der Atem wird langsamer, und vielen fällt es so leichter, selbst langsamer zu werden. Es passt fast überall und braucht weder Stille noch geschlossene Augen."
 },
 "zazemlenie-stopy": {
 "title": "Erden über die Füße",
@@ -114,7 +114,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Liegende Acht",
-"summary": "Deine Augen folgen dem Daumen, der vor deinem Gesicht eine liegende Acht zeichnet. Das dehnt sanft die Augenmuskeln, verbindet den Blick mit der Bewegung der Hand und löst die Ermüdung vom langen Starren auf eine Stelle, Bildschirm oder Buch. Weder Kraft noch Tempo nötig, nur gleichmäßiges Folgen."
+"summary": "Die Augen folgen dem Daumen, der vor dem Gesicht eine liegende Acht zeichnet. Das ändert sanft die gewohnte Augenbewegung und verbindet Blick und Hand, nachdem du lange auf einen Punkt geschaut hast, auf einen Bildschirm oder in ein Buch. Keine Kraft, kein Tempo, nur fließendes Folgen."
 },
 "dvuruchnoe-risovanie": {
 "title": "Beidhändiges Zeichnen",
@@ -3219,33 +3219,33 @@
 },
 "перед-сном": {
 "title": "Sanft in den Schlaf",
-"goal": "Das Nervensystem auf Herunterfahren umstellen, damit du einschläfst, ohne Gedanken zu wälzen."
+"goal": "Verlangsame den Atem, geh mit der Aufmerksamkeit durch den Körper und lass die Gedanken des Tages vor dem Schlafen am Ufer."
 },
 "тяжёлый-день": {
 "title": "Anti-Stress-Reset",
-"goal": "Körperliche Erregung, Überlastung und Gedankenkreisen schnell abbauen."
+"goal": "Atme, schüttle dich aus und komm nach einem schweren Tag mit der Aufmerksamkeit in den Körper zurück."
 },
 "дистальный-ум": {
 "title": "Weiter Blick",
-"goal": "Aus dem Stresstunnel heraus zu einem weiten, ruhigen Blick auf die Lage."
+"goal": "Weite Blick und Gehör und schau aus größerem Abstand auf die Situation."
 },
 "глубокая-суббота": {
 "title": "Tiefer Atem und Herunterfahren",
-"goal": "Den Puls ausgleichen, die Ausatmung vertiefen und eine stabile Reserve an Ruhe aufbauen.",
+"goal": "Eine Stunde Atmen ohne Eile: Werde langsamer, verlängere die Ausatmung und bleib in der Stille.",
 "custom": {
 "6": "Stille"
 }
 },
 "глубокая-вторник": {
 "title": "Körperspannung lösen",
-"goal": "Chronische Spannung in Schultern, Kiefer und Rücken loslassen und deinen Halt wieder spüren.",
+"goal": "Geh durch Schultern, Kiefer und Rücken, bemerke, wo du Spannung hältst, und spüre deinen Halt.",
 "custom": {
 "5": "Stille"
 }
 },
 "глубокая-воскресенье": {
 "title": "Ruhe für Augen und Geist",
-"goal": "Bildschirmmüdigkeit lindern, das periphere Sehen weiten und die Hektik anhalten.",
+"goal": "Gönn den Augen eine Pause vom Bildschirm, weite das periphere Sehen und werde langsamer.",
 "custom": {
 "6": "Stille mit geschlossenen Augen"
 }

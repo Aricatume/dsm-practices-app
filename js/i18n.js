@@ -732,7 +732,7 @@
   async function loadContent(lang) {
     if (lang === "ru" || content[lang] !== undefined) return content[lang];
     try {
-      const r = await fetch(`./i18n/content.${lang}.json?v=780`, { cache: "force-cache" });
+      const r = await fetch(`./i18n/content.${lang}.json?v=781`, { cache: "force-cache" });
       content[lang] = r.ok ? await r.json() : null;
     } catch (_) { content[lang] = null; }
     return content[lang];

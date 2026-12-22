@@ -2,7 +2,7 @@
 "practices": {
 "fiziologicheskij-vzdoh": {
 "title": "Soupir physiologique",
-"summary": "Le moyen le plus rapide de faire retomber la tension. Deux inspirations d'affilée, sans expirer entre les deux, ouvrent pleinement les poumons, et une longue expiration lente actionne le frein du système nerveux. Un cycle prend moins d'une minute : tu peux le faire au moment même où le stress arrive."
+"summary": "Deux inspirations de suite, sans expirer entre les deux : la seconde courte, jusqu'en haut. Puis une longue expiration lente par la bouche. Un cycle dure moins d'une minute et ne demande ni silence ni préparation. Essaie cinq fois et regarde comment tu respires ensuite."
 },
 "krest-razvyazki": {
 "title": "Dissocier regard et attention",
@@ -10,7 +10,7 @@
 },
 "tryaska": {
 "title": "Secouer le corps",
-"summary": "Secouer vigoureusement tout le corps relâche les tensions musculaires et fait tomber l'excitation accumulée, comme les animaux qui se secouent entièrement après une frayeur ou un combat."
+"summary": "Tu secoues tout le corps : d'abord les mains, puis les bras, les épaules, les jambes. Ensuite tu t'immobilises et tu écoutes ce qui reste : chaleur, picotements, souffle. Après, il est plus facile de remarquer où le corps retient de la tension."
 },
 "kategorii": {
 "title": "Catégories",
@@ -18,11 +18,11 @@
 },
 "nazyvanie-emocij": {
 "title": "Nommer les émotions",
-"summary": "Quand tu nommes un ressenti avec un mot précis, l'activité de l'amygdale, la zone qui déclenche l'anxiété et la réaction combat-fuite, diminue. Une émotion nommée cesse de te diriger depuis l'ombre : tant qu'un ressenti n'a pas de nom, il agit comme un fond qui tire sur les décisions et l'humeur. Donne-lui un nom et il devient simplement une expérience près de laquelle tu peux rester, sans fuir ni t'y noyer.\n\nCe n'est pas une technique de répression ni une façon de « se débarrasser » d'un ressenti. Tu ne changes rien à l'émotion elle-même : tu la nommes juste avec précision, et cela suffit à desserrer son emprise."
+"summary": "Tu remarques une émotion et tu lui trouves un mot précis : pas « mal », mais « agacement » ou « fatigue ». Quand une émotion a un nom, il est plus facile de la regarder de côté et de rester près d'elle.\n\nCe n'est pas un moyen de s'en débarrasser. Tu n'y changes rien, tu la nommes seulement. Parfois elle s'apaise, parfois non."
 },
 "kvadratnoe-dyhanie": {
 "title": "Respiration carrée",
-"summary": "Tu respires sur un rythme égal « quatre, quatre, quatre, quatre » : quatre temps d'inspiration, quatre temps poumons pleins, quatre temps d'expiration, quatre temps poumons vides. Compter occupe l'esprit, et l'expiration lente et régulière active la branche apaisante du système nerveux. Un geste simple fait deux choses à la fois : il donne un ancrage à l'esprit et ralentit le souffle."
+"summary": "Tu respires sur un rythme égal « quatre — quatre — quatre — quatre » : quatre temps d'inspiration, quatre poumons pleins, quatre d'expiration, quatre poumons vides. Compter donne un point d'appui à l'esprit, et le souffle devient lent et régulier."
 },
 "panorama": {
 "title": "Panorama",
@@ -38,15 +38,15 @@
 },
 "skanirovanie-tela": {
 "title": "Scan corporel",
-"summary": "L'attention descend du sommet de la tête jusqu'aux pieds, zone par zone. Dans chaque zone, tu notes simplement ce qui s'y ressent, sans juger et sans chercher à corriger. Cela ancre, fait baisser l'activation et apprend à écouter le corps tel qu'il est, et non tel que tu le penses."
+"summary": "Faire passer l'attention du sommet du crâne aux pieds, zone par zone. Dans chaque zone, tu notes simplement ce qui s'y ressent, sans juger et sans chercher à corriger. Cela apprend à écouter le corps tel qu'il est, et non tel que tu l'imagines."
 },
 "gudenie": {
 "title": "Fredonnement",
-"summary": "À l'expiration, lèvres fermées, tu fais durer un « mmm » grave. Le son vibre dans les lèvres, le larynx et la poitrine, et l'expiration s'allonge naturellement à chaque répétition, sans effort, rien que par la vibration. Le souffle ralentit et le corps s'apaise."
+"summary": "À l'expiration, tu étires un « mmm » grave, lèvres fermées. Le son résonne dans les lèvres, le larynx et la poitrine, et l'expiration s'allonge d'elle-même à chaque répétition, sans effort, par la seule vibration."
 },
 "holod": {
 "title": "Froid",
-"summary": "L'eau froide sur le visage ou les poignets déclenche le réflexe de plongée inné : le cœur ralentit quelques secondes et la respiration se calme d'elle-même. C'est la voie corporelle la plus rapide pour couper la surcharge : ni médicament ni longue préparation, juste l'eau et la peau."
+"summary": "De l'eau froide sur le visage ou les poignets : une sensation brève et forte qui ramène aussitôt l'attention dans le corps. Le visage dans l'eau froide peut ralentir le pouls quelques secondes, c'est le réflexe de plongée. Il suffit d'eau et de peau."
 },
 "progressivnaya-relaksaciya": {
 "title": "Relaxation progressive",
@@ -70,7 +70,7 @@
 },
 "vydoh-dlinnee": {
 "title": "Expirer plus long qu'inspirer",
-"summary": "Tu respires de façon que l'expiration soit nettement plus longue que l'inspiration : 4 temps pour inspirer, 6 à 8 pour expirer, sans pause entre les deux. Ce rythme freine en douceur l'activation du corps et de l'esprit, fonctionne presque partout et ne demande ni silence ni yeux fermés."
+"summary": "Tu respires de façon que l'expiration soit nettement plus longue que l'inspiration : inspire sur 4 temps, expire sur 6 à 8, sans pause. Le souffle ralentit, et beaucoup ralentissent plus facilement avec lui. Cela convient presque partout, sans silence ni yeux fermés."
 },
 "zazemlenie-stopy": {
 "title": "S'ancrer par les pieds",
@@ -114,7 +114,7 @@
 },
 "lenivye-vosmyorki": {
 "title": "Huit paresseux",
-"summary": "Tes yeux suivent ton pouce qui dessine un huit couché devant ton visage. Cela étire en douceur les muscles des yeux, relie le regard au mouvement de la main et soulage la fatigue d'avoir fixé longtemps un même endroit, écran ou livre. Ni force ni vitesse : seulement un suivi fluide."
+"summary": "Les yeux suivent le pouce qui dessine un huit couché devant le visage. Cela change en douceur le mouvement habituel des yeux et relie le regard à la main après un long moment à fixer un seul point, un écran ou un livre. Ni force ni vitesse, seulement un suivi fluide."
 },
 "dvuruchnoe-risovanie": {
 "title": "Dessin à deux mains",
@@ -3219,33 +3219,33 @@
 },
 "перед-сном": {
 "title": "Glisser doucement dans le sommeil",
-"goal": "Faire passer le système nerveux en mode détente pour t'endormir sans ressasser."
+"goal": "Ralentis ton souffle, parcours le corps avec attention et laisse les pensées du jour sur la rive avant de dormir."
 },
 "тяжёлый-день": {
 "title": "Réinitialisation anti-stress",
-"goal": "Faire retomber vite l'activation du corps, la surcharge et la rumination."
+"goal": "Respire, secoue-toi et ramène l'attention dans le corps après une journée difficile."
 },
 "дистальный-ум": {
 "title": "Vue large",
-"goal": "Sortir du tunnel du stress vers une vue ample et calme de la situation."
+"goal": "Élargis le regard et l'écoute, et vois la situation d'un peu plus loin."
 },
 "глубокая-суббота": {
 "title": "Souffle profond et apaisement",
-"goal": "Égaliser le pouls, approfondir l'expiration et bâtir une réserve stable de calme.",
+"goal": "Une heure de respiration sans hâte : ralentis, allonge l'expiration et reste dans le calme.",
 "custom": {
 "6": "Silence"
 }
 },
 "глубокая-вторник": {
 "title": "Libérer les tensions du corps",
-"goal": "Lâcher les tensions chroniques des épaules, de la mâchoire et du dos, et retrouver ton appui.",
+"goal": "Parcours les épaules, la mâchoire et le dos, remarque où tu retiens de la tension et sens ton appui.",
 "custom": {
 "5": "Silence"
 }
 },
 "глубокая-воскресенье": {
 "title": "Repos des yeux et de l'esprit",
-"goal": "Soulager la fatigue des écrans, élargir la vision périphérique et arrêter l'agitation.",
+"goal": "Offre à tes yeux une pause loin de l'écran, élargis la vision périphérique et ralentis.",
 "custom": {
 "6": "Silence les yeux fermés"
 }

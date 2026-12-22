@@ -22,7 +22,7 @@
   const TRIBUTE_WEB_URL = "https://web.tribute.tg/d/UHt";
 
   // what this interface reads of the catalogue (tools/build-core.py makes it from catalog.json)
-  const CATALOG_CORE = "./catalog.core.json?v=780";
+  const CATALOG_CORE = "./catalog.core.json?v=781";
 
   const W = new window.DSMWorld.LivingWorld($("world"));
   const flora = new window.DSMFlora.Flora($("flora"), W);
