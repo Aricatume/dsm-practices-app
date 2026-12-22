@@ -83,7 +83,7 @@
     try { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fb; } catch (_) { return fb; }
   };
   function wrapLines(ctx, text, maxW) {
-    const words = String(text).split(/\s+/).filter(Boolean);
+    const words = String(text).split(/[^\S\u00a0]+/).filter(Boolean);
     const lines = [];
     let cur = "";
     for (const w of words) {
