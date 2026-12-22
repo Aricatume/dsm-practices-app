@@ -52,6 +52,7 @@
     "medlennoe-dvizhenie": ["slow-text.js?v=710", "slow.js?v=710"],
     "uderzhanie-zvuka": ["uzor-text.js?v=711", "uzor.js?v=711"],
     "vizualnaya-fiksaciya": ["fix-text.js?v=720", "fix.js?v=720"],
+    "balans": ["heron-text.js?v=721", "heron.js?v=721"],
     "__tishina": "tishina.js?v=610",
   };
   const here = (document.currentScript && document.currentScript.src || "").replace(/registry\.js.*$/, "") || "./js/rites/";
