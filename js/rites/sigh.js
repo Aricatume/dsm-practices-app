@@ -22,7 +22,7 @@
 
   window.DSMRites.register(ID, (scr, ctx) => {
     const { W, SN, AC, AMB, t, esc } = ctx;
-    const cfg = Object.assign({ min: 1, mic: false }, ls.get("dsm_sigh_cfg", {}));
+    const cfg = Object.assign({ min: 1, mic: false }, ctx.first ? {} : ls.get("dsm_sigh_cfg", {}));
     const history = ls.get("dsm_sigh_v1", []);
     const last = history[history.length - 1];
     // inside a program the step decides the length: ~11 s per sigh after a short arrival
@@ -82,7 +82,8 @@
     let verseEls = [], rose = new WeakSet(), autoRise = null, userTouched = false;
     function renderVerses() {
       const v = (cls, html) => `<div class="wv ${cls}">${html}</div>`;
-      ui.verses.innerHTML = `
+      ui.verses.innerHTML = ctx.first ? `
+        ${v("wv-title wv-first", `<h1>${esc(typo(t("first.stone")))}</h1><p>${esc(typo(t("sigh.vs.how")))}</p><p class="wv-note">${esc(typo(t("sigh.vs.safe")))}</p>`)}` : `
         ${v("wv-title", `<div class="kicker">${esc(typo(ctx.kicker || t("sigh.kicker")))}</div><h1>${esc(typo(t("rite." + ID)))}</h1><p class="wv-sub">${esc(typo(t("sigh.vs.sub")))}</p><p class="wv-scrollhint">${esc(typo(t("whm.vs.scroll")))}<i>↓</i></p>`)}
         ${v("", `<p>${esc(typo(t("sigh.vs.how")))}</p>`)}
         ${v("", `<p>${esc(typo(t("sigh.vs.touch")))}</p>`)}
@@ -110,7 +111,7 @@
         syncUnder(box);
       });
       const noise = ui.verses.querySelector(".wv-scale");
-      if (ctx.waterScale) ctx.waterScale(noise, noiseVal, (val) => { noiseVal = val; setMistFor(val); });
+      if (ctx.waterScale && noise) ctx.waterScale(noise, noiseVal, (val) => { noiseVal = val; setMistFor(val); });
     }
     function syncUnder(box) {
       let u = box.querySelector(".wv-u");
@@ -127,7 +128,7 @@
       const stop = () => { userTouched = true; autoRise = null; };
       ["pointerdown", "wheel", "touchstart"].forEach((ev) => ui.verses.addEventListener(ev, stop, { passive: true }));
       const first = verseEls[0];
-      autoRise = { from: 0, to: first ? Math.max(0, first.offsetTop - innerHeight * 0.34) : 0, t: 0, dur: 3.2 };
+      autoRise = { from: 0, to: first ? Math.max(0, first.offsetTop - innerHeight * (ctx.first ? 0.16 : 0.34)) : 0, t: 0, dur: 3.2 };
     }
     const waveT = () => document.getElementById("whm-wave-t");
     function styleVerses(dt) {

@@ -61,6 +61,12 @@
     return null;
   }
 
+  // Telegram's own question about the place exists from Bot API 8.0. Where it does, the browser inside
+  // Telegram is not asked as well: one question, and a "no" is a "no"
+  const tgAsks = (tg) => {
+    try { return Boolean(tg && tg.initData && tg.LocationManager && tg.isVersionAtLeast && tg.isVersionAtLeast("8.0")); } catch (_) { return false; }
+  };
+
   function viaTelegram(tg, timeoutMs) {
     return new Promise((resolve) => {
       const lm = tg && tg.LocationManager;
@@ -70,7 +76,7 @@
       setTimeout(() => finish(null), timeoutMs);
       try {
         lm.init(() => {
-          if (!lm.isLocationAvailable) return finish(null);
+          if (!lm.isLocationAvailable) return finish("none");
           try {
             lm.getLocation((loc) => {
               if (loc && typeof loc.latitude === "number") finish({ lat: loc.latitude, lon: loc.longitude, approx: false, source: "telegram" });
@@ -98,12 +104,22 @@
     });
   }
 
-  /** Ask the device where we are. Always resolves (falls back to timezone). */
-  async function locate({ tg, timeoutMs = 7000 } = {}) {
+  const browserGranted = async () => {
+    try { return (await navigator.permissions.query({ name: "geolocation" })).state === "granted"; } catch (_) { return false; }
+  };
+
+  /** Will the person see a question if we ask now? No, if the place is known or was refused before. */
+  const willAsk = () => !cached();
+
+  /** Ask the device where we are. Always resolves (falls back to timezone).
+   * quiet: a launch, not a request. A place that was refused is not asked for again (it can be in the settings). */
+  async function locate({ tg, timeoutMs = 7000, quiet = false } = {}) {
     let g = null;
-    const inTg = Boolean(tg && tg.initData);
-    if (inTg) g = await viaTelegram(tg, timeoutMs);
-    if (!g) g = await viaBrowser(timeoutMs);
+    const before = cached();
+    const refused = quiet && Boolean(before && before.approx);
+    let browser = true;
+    if (tgAsks(tg)) { g = await viaTelegram(tg, timeoutMs); browser = g === "none"; if (browser) g = null; }
+    if (!g && browser && (!refused || await browserGranted())) g = await viaBrowser(timeoutMs);
     if (!g) {
       const prev = cached();
       if (prev && !prev.approx) return prev;
@@ -180,5 +196,5 @@
     return `${Math.abs(g.lat).toFixed(2)}° ${ns} · ${Math.abs(g.lon).toFixed(2)}° ${ew}`;
   }
 
-  window.DSMPlace = { locate, weather, cached, guessFromTimezone, toScene, formatCoords, classify };
+  window.DSMPlace = { locate, willAsk, weather, cached, guessFromTimezone, toScene, formatCoords, classify };
 })();
