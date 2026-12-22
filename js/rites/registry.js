@@ -51,6 +51,7 @@
     "utrennij-svet": ["utro-text.js?v=701", "utro.js?v=701"],
     "medlennoe-dvizhenie": ["slow-text.js?v=710", "slow.js?v=710"],
     "uderzhanie-zvuka": ["uzor-text.js?v=711", "uzor.js?v=711"],
+    "vizualnaya-fiksaciya": ["fix-text.js?v=720", "fix.js?v=720"],
     "__tishina": "tishina.js?v=610",
   };
   const here = (document.currentScript && document.currentScript.src || "").replace(/registry\.js.*$/, "") || "./js/rites/";

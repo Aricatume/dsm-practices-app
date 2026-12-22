@@ -1333,6 +1333,7 @@ void main(){
         bandX: [0, 0, 0, 0], bandXT: [0, 0, 0, 0],
         hum: [0, 7, 0, 6], humT: [0, 7, 0, 6],
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
+        starK: 1, moonSink: 0, // a rite that brings its own sky puts out the fixed stars and lets the moon set
         sunOverride: null, sunAz: null, // a rite may set the sun's height, and (without a compass) its bearing in the world
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
         place: 0, fire: 0, fireT: 0, conifer: 0.7,
@@ -1562,7 +1563,7 @@ void main(){
         gl.uniform1f(p.u.uCamH, P.camH);
         gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
         gl.uniform1f(p.u.uFocal, P.focal);
-        gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place]);
+        gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place] * P.starK);
       gl.uniform1f(p.u.uPlace, P.place);
       gl.uniform1f(p.u.uFire, P.fire);
       gl.uniform1f(p.u.uConifer, P.conifer);
@@ -2058,6 +2059,7 @@ void main(){
         const alt = md ? clamp(md.alt, -0.2, 0.13) : 0.1;
         moon = v3.norm([-sun.dir[0] * 0.7 + 0.04, md ? (md.alt > 0 ? Math.max(0.07, Math.sin(alt)) : -0.3) : 0.1, 1]);
       }
+      if (P.moonSink > 0) moon = v3.norm([moon[0], moon[1] - P.moonSink * 0.6, moon[2]]);
       const p = this.pWorld;
       gl.useProgram(p.p);
       gl.uniform2f(p.u.uRes, this.pSharp ? this.fbW : this.canvas.width, this.pSharp ? this.fbH : this.canvas.height);
@@ -2090,7 +2092,7 @@ void main(){
       gl.uniform1f(p.u.uPitch, P.pitch + P.devPitch);
         gl.uniform1f(p.u.uFocal, P.focal);
       gl.uniform1f(p.u.uReveal, P.reveal);
-      gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place]);
+      gl.uniform1f(p.u.uStarK, (1 - Math.max(P.rain, P.snow)) * STAR_K[P.place] * P.starK);
       gl.uniform1f(p.u.uPlace, P.place);
       gl.uniform1f(p.u.uFire, P.fire);
       gl.uniform1f(p.u.uConifer, P.conifer);
