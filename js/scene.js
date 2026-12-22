@@ -1333,7 +1333,7 @@ void main(){
         bandX: [0, 0, 0, 0], bandXT: [0, 0, 0, 0],
         hum: [0, 7, 0, 6], humT: [0, 7, 0, 6],
         tint: [1, 1, 1, 0], tintT: [1, 1, 1, 0],
-        sunOverride: null,
+        sunOverride: null, sunAz: null, // a rite may set the sun's height, and (without a compass) its bearing in the world
         devTilt: 0, devPitch: 0, heading: null, moonPhase: [0.5, 1], moonDir: null,
         place: 0, fire: 0, fireT: 0, conifer: 0.7,
         rain: 0, rainT: 0, snow: 0, snowT: 0, storm: 0, flash: 0, flashX: 0, nextFlash: 4, mist: 0.15, mistT: 0.15, wind: 0.3, windT: 0.3,
@@ -1605,6 +1605,7 @@ void main(){
         const lim = clamp(aspect * 0.16, 0.08, 0.45);
         az = clamp(Math.sin(s.az) * lim, -lim, lim);
       }
+      if (this.params.sunAz != null) az = this.params.sunAz;
       const ce = Math.cos(elev);
       return { dir: v3.norm([Math.sin(az) * ce, Math.sin(elev), Math.cos(az) * ce]), elev, raw: s };
     }
