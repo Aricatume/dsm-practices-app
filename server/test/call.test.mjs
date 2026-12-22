@@ -64,7 +64,7 @@ test("every language has every line", () => {
   assert.equal(Object.keys(WORDS).length, 15);
   for (const [l, w] of Object.entries(WORDS)) {
     assert.equal(w.m.length, 3, l); assert.equal(w.e.length, 3, l);
-    for (const k of ["open", "off", "hello", "stopped", "bye"]) assert.ok(w[k], `${l}.${k}`);
+    for (const k of ["start", "enter", "open", "off", "hello", "stopped", "bye"]) assert.ok(w[k], `${l}.${k}`);
   }
 });
 
@@ -170,4 +170,19 @@ test("another server's webhook is never replaced", async () => {
   answer = (m) => ({ ok: true, result: m === "getMe" ? { username: "b" } : m === "getWebhookInfo" ? { url: "https://w.test/tg" } : true });
   await press();
   assert.ok(sentTo.some((x) => x.method === "setWebhook"));
+});
+
+test("/start: a greeting, the mark goes into the app, nobody is signed up", async () => {
+  clean();
+  const start = async (text, language_code) => { await fromTg({ message: { text, chat: { type: "private" }, from: { id: 3, language_code } } }); return sentTo.at(-1); };
+  const link = (m) => m.reply_markup.inline_keyboard[0][0].url;
+  const m = await start("/start src_ads1__p_balans", "ru");
+  assert.equal(m.text, WORDS.ru.start);
+  assert.equal(link(m), "https://t.me/b/a?startapp=src_ads1__p_balans");
+  assert.equal(link(await start("/start", "pt-br")), "https://t.me/b/a?startapp=src_bot");
+  assert.equal(sentTo.at(-1).text, WORDS.pt.start);
+  assert.equal(link(await start("/start p_balans", "xx")), "https://t.me/b/a?startapp=src_bot__p_balans");
+  assert.equal(link(await start("/start a&b=<c>", "kk")), "https://t.me/b/a?startapp=src_bot");
+  assert.equal(sentTo.at(-1).text, WORDS.ru.start);
+  assert.equal(row(3), undefined);
 });
