@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Respiración 4-7-8 · Agua en calma</title>
-<meta name="description" content="Pruébalo junto al agua viva, en el navegador. Gratis. Inhala en 4 tiempos, sostén 7, exhala 8." />
+<title>Respiración 4-7-8: temporizador online gratis</title>
+<meta name="description" content="Inhala 4, sostén 7, exhala 8. Temporizador online gratis con una luz sobre el agua y sonido suave de respiración. Sin instalar nada. Cómo se hace y qué dicen los estudios." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Agua en calma" />
 <meta property="og:locale" content="es_ES" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Respiración 4-7-8 · Agua en calma</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">gratis · en el navegador · sin registro</p>
+<h1>Temporizador de respiración 4-7-8</h1>
+<p class="lead">Cuatro tiempos para inhalar, siete para sostener, ocho para exhalar. Cuatro rondas, poco más de un minuto.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">La luz sube: inhala. Baja hasta el agua: exhala.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="true" data-i="0">4-7-8</button><button type="button" aria-pressed="false" data-i="1">4-4-6</button></div>
+
+<button type="button" class="stone go">Empezar</button>
+<button type="button" class="snd">con sonido</button>
+</div>
+</section>
+<article>
+<h2>Cómo se hace</h2>
+<ol>
+<li>Siéntate o túmbate. Apoya la punta de la lengua detrás de los dientes de arriba.</li>
+<li>Suelta todo el aire por la boca.</li>
+<li>Inhala en silencio por la nariz contando 4.</li>
+<li>Sostén contando 7. No aprietes nada, el aire solo se queda.</li>
+<li>Exhala por la boca contando 8, en un hilo parejo. Eso es una ronda.</li>
+</ol>
+<h2>Cuándo viene bien</h2>
+<p>Sobre todo por la noche, en la cama o justo antes. La exhalación dura el doble que la inhalación, así que la respiración se vuelve más lenta sola, y contar ocupa la mente con algo sencillo.</p>
+<h2>Qué dicen los estudios</h2>
+<p>En un <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" rel="noopener">estudio de 2022</a>, 43 adultos jóvenes y sanos hicieron la respiración 4-7-8 tumbados. Justo después tenían más bajos el pulso y la presión sistólica. Todos respiraron así, de modo que no había con quién compararlos, y no se midió si se dormían antes.</p>
+<h2>Cuándo tener cuidado</h2>
+<p>Si te mareas o la pausa se te hace larga, elige el ritmo 4-4-6 o para. Con enfermedades del corazón o del pulmón, o en el embarazo, hazlo sin pausa o consulta antes a tu médico. Nunca al volante ni en el agua.</p>
+<h2>Preguntas</h2>
+<h3>¿Cuántas rondas hago?</h3>
+<p>Cuatro para empezar. Andrew Weil, el médico que popularizó este ritmo, aconseja no pasar de ahí al principio.</p>
+<h3>¿Tienen que ser segundos exactos?</h3>
+<p>No. Importa más la proporción que el reloj. Si 7 es mucho para ti, cuenta más rápido o usa el ritmo corto.</p>
+<h3>¿Me voy a dormir?</h3>
+<p>Nadie puede prometerlo. Te da una respiración lenta y algo tranquilo que seguir. A algunos les entra sueño, otros solo se calman y otros no notan nada.</p>
+<h2>Quédate junto al agua</h2>
+<p>Este temporizador es una pequeña parte de Agua en calma. Allí el agua tiene el tiempo de tu propio lugar y hay 106 prácticas para la respiración, la vista, el oído y el cuerpo. Gratis y sin anuncios.</p>
+<p><a class="on" href="./?practice=dyhanie-4-7-8&amp;src=page">Abrir esta práctica junto al agua viva</a></p>
+<h2>Otros temporizadores de respiración</h2>
+<ul>
+<li><a href="./es/kvadratnoe-dyhanie/">Respiración cuadrada</a></li>
+<li><a href="./es/fiziologicheskij-vzdoh/">Suspiro fisiológico</a></li>
+<li><a href="./es/kogerentnoe-dyhanie/">Respiración coherente</a></li>
+</ul>
+<footer>
+<p>Esto es un ejercicio, no un tratamiento, y no sustituye al médico.</p>
+<nav aria-label="En otros idiomas"><a href="./en/dyhanie-4-7-8/" hreflang="en" lang="en">English</a> <a href="./pt/dyhanie-4-7-8/" hreflang="pt" lang="pt">Português</a> <a href="./fr/dyhanie-4-7-8/" hreflang="fr" lang="fr">Français</a> <a href="./de/dyhanie-4-7-8/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/dyhanie-4-7-8/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/dyhanie-4-7-8/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/dyhanie-4-7-8/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"dyhanie-4-7-8","lang":"es","beats":[[4,7,8,0],[4,4,6,0]],"rounds":4,"words":{"start":"Empezar","stop":"Parar","again":"Otra vez","in":"inhala","more":"un poco más","hold":"sostén","out":"exhala","rest":"descansa","ready":"La luz sube: inhala. Baja hasta el agua: exhala.","done":"Listo. Nota cómo respiras ahora.","round":"ronda {n} de {m}","soundOn":"con sonido","soundOff":"sin sonido"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

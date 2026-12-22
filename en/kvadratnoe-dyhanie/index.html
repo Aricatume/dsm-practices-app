@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Box breathing · Quiet Water</title>
-<meta name="description" content="Try it by living water, right in the browser. Free. You breathe in an even “four — four — four — four” rhythm: four counts in, four counts holding full, four counts out…" />
+<title>Box breathing timer 4-4-4-4, free online</title>
+<meta name="description" content="Inhale 4, hold 4, exhale 4, hold 4. A free online box breathing timer with sound: 3 to 6 seconds a side, 2 to 10 minutes. No app, no sign-up." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Quiet Water" />
 <meta property="og:locale" content="en_US" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Box breathing · Quiet Water</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">free · in the browser · no sign-up</p>
+<h1>Box breathing timer</h1>
+<p class="lead">Four equal sides: in, hold, out, hold. Choose the length of a side and the time.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">The light rises: breathe in. It sinks to the water: breathe out.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">3 s</button><button type="button" aria-pressed="true" data-i="1">4 s</button><button type="button" aria-pressed="false" data-i="2">5 s</button><button type="button" aria-pressed="false" data-i="3">6 s</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="false" data-i="0">2 min</button><button type="button" aria-pressed="true" data-i="1">5 min</button><button type="button" aria-pressed="false" data-i="2">10 min</button></div>
+<button type="button" class="stone go">Start</button>
+<button type="button" class="snd">sound on</button>
+</div>
+</section>
+<article>
+<h2>How to do it</h2>
+<ol>
+<li>Sit with your back straight and both feet on the floor.</li>
+<li>Inhale through the nose for 4 counts.</li>
+<li>Hold with full lungs for 4, without straining.</li>
+<li>Exhale evenly for 4.</li>
+<li>Stay empty for 4, then begin the next side.</li>
+</ol>
+<h2>When it fits</h2>
+<p>Before a talk, an exam, a hard call, or between two tasks. You stay awake and collected: counting four sides leaves little room for other thoughts.</p>
+<h2>What studies show</h2>
+<p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">2023 study</a> 108 people spent 5 minutes a day for four weeks on one of three breathing exercises or on mindfulness meditation. Mood improved in every group. Box breathing, done by 21 of them, did not clearly beat meditation.</p>
+<h2>When to be careful</h2>
+<p>If the empty hold is unpleasant, take 3 seconds a side or skip the holds. With asthma that is acting up, heart trouble or pregnancy, breathe without holds or ask your doctor. Never while driving or in water.</p>
+<h2>Questions</h2>
+<h3>How long should one side be?</h3>
+<p>Start with 4 seconds. If that is easy after a few minutes, try 5 or 6. If you catch yourself gasping, go down to 3.</p>
+<h3>Through the nose or the mouth?</h3>
+<p>Inhale through the nose if it is clear. Exhale whichever way is easier.</p>
+<h3>How is it different from 4-7-8?</h3>
+<p>Here all sides are equal and you stay alert. In 4-7-8 the exhale is long, and people usually keep it for the evening.</p>
+<h2>Stay by the water</h2>
+<p>This timer is one small part of Quiet Water. There the water has the weather of your own place, and 106 practices for breath, sight, hearing and body. Free, no ads.</p>
+<p><a class="on" href="./?practice=kvadratnoe-dyhanie&amp;src=page">Open this practice by the living water</a></p>
+<h2>Other breathing timers</h2>
+<ul>
+<li><a href="./en/dyhanie-4-7-8/">4-7-8 breathing</a></li>
+<li><a href="./en/fiziologicheskij-vzdoh/">Physiological sigh</a></li>
+<li><a href="./en/kogerentnoe-dyhanie/">Coherent breathing</a></li>
+</ul>
+<footer>
+<p>This is an exercise, not a treatment, and it does not replace a doctor.</p>
+<nav aria-label="In other languages"><a href="./es/kvadratnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./pt/kvadratnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kvadratnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./de/kvadratnoe-dyhanie/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/kvadratnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/kvadratnoe-dyhanie/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/kvadratnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kvadratnoe-dyhanie","lang":"en","beats":[[3,3,3,3],[4,4,4,4],[5,5,5,5],[6,6,6,6]],"beat":1,"mins":[2,5,10],"min":1,"words":{"start":"Start","stop":"Stop","again":"Once more","in":"inhale","more":"a little more","hold":"hold","out":"exhale","rest":"rest","ready":"The light rises: breathe in. It sinks to the water: breathe out.","done":"Done. Notice how you breathe now.","round":"round {n} of {m}","soundOn":"sound on","soundOff":"sound off"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

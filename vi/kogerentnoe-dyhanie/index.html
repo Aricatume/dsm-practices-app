@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Thở nhịp nhàng · Nước lặng</title>
-<meta name="description" content="Thử ngay bên mặt nước sống động, trên trình duyệt. Miễn phí. Thở chậm, đều theo nhịp đếm: hít vào và thở ra dài bằng nhau, mỗi lần khoảng 5–6 giây, chừng năm hơi một phút." />
+<title>Thở nhịp nhàng (coherent breathing) online</title>
+<meta name="description" content="Thở đều 5 đến 6 lần mỗi phút. Đồng hồ coherent breathing online miễn phí, có tiếng: 5, 5,5 hoặc 6 giây mỗi hơi, 5 hoặc 10 phút. Không cần cài đặt." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Nước lặng" />
 <meta property="og:locale" content="vi_VN" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/vi/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Thở nhịp nhàng · Nước lặng</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">miễn phí · trên trình duyệt · không cần đăng ký</p>
+<h1>Thở nhịp nhàng: đồng hồ đếm nhịp</h1>
+<p class="lead">Hít vào và thở ra dài bằng nhau, không giữ hơi, khoảng năm sáu lần mỗi phút.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Đốm sáng dâng lên: hít vào. Hạ xuống mặt nước: thở ra.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">5 giây</button><button type="button" aria-pressed="true" data-i="1">5,5 giây</button><button type="button" aria-pressed="false" data-i="2">6 giây</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">5 phút</button><button type="button" aria-pressed="false" data-i="1">10 phút</button></div>
+<button type="button" class="stone go">Bắt đầu</button>
+<button type="button" class="snd">có tiếng</button>
+</div>
+</section>
+<article>
+<h2>Cách tập</h2>
+<ol>
+<li>Ngồi thẳng và thả lỏng vai.</li>
+<li>Hít vào bằng mũi khi đốm sáng dâng lên.</li>
+<li>Thở ra lâu bằng như thế khi nó hạ xuống.</li>
+<li>Đừng dừng ở chỗ chuyển: hơi này chảy sang hơi kia.</li>
+<li>Thở nhẹ, lấy ít không khí hơn mức bạn muốn.</li>
+</ol>
+<h2>Khi nào nên tập</h2>
+<p>Khi bạn có năm phút yên và muốn thứ gì đó không tốn sức: buổi sáng, sau bữa trưa, trên tàu xe. Bài này không giữ hơi nên là bài nhẹ nhàng nhất ở đây.</p>
+<h2>Nghiên cứu cho thấy gì</h2>
+<p>Trong một <a href="https://www.nature.com/articles/s41598-023-49279-8" rel="noopener">thử nghiệm năm 2023</a>, 400 người thở theo nhịp khoảng mười phút mỗi ngày trong bốn tuần: một nửa ở nhịp 5,5 lần mỗi phút, một nửa ở nhịp 12. Căng thẳng giảm ở cả hai nhóm gần như nhau. Vậy con số chính xác có lẽ không có gì thần kỳ, và khoảng nghỉ mỗi ngày có thể cũng quan trọng không kém.</p>
+<h2>Khi nào cần cẩn thận</h2>
+<p>Chóng mặt thường do lấy quá nhiều không khí: hãy thở nhẹ hơn hoặc chọn 5 giây. Nếu bạn hay chóng mặt hoặc có vấn đề về tim, hãy hỏi bác sĩ xem thở chậm có hợp với bạn không.</p>
+<h2>Câu hỏi thường gặp</h2>
+<h3>5, 5,5 hay 6 giây?</h3>
+<p>Mức nào bạn giữ được mà không thèm hớp thêm không khí. Hít 5,5 giây và thở 5,5 giây là khoảng năm lần rưỡi mỗi phút.</p>
+<h3>Có giống thở cộng hưởng không?</h3>
+<p>Gần giống. Thở cộng hưởng tìm nhịp riêng của bạn, thường từ 4,5 đến 7 lần mỗi phút. Thở nhịp nhàng dùng một nhịp chung cho mọi người.</p>
+<h3>Bao lâu tập một lần?</h3>
+<p>Năm phút mỗi ngày là khởi đầu tốt. Bài ngắn mà bạn quay lại đáng giá hơn bài dài rồi bỏ.</p>
+<h2>Ở lại bên mặt nước</h2>
+<p>Đồng hồ này là một phần nhỏ của Nước lặng. Ở đó mặt nước mang thời tiết nơi bạn đang ở, cùng 106 bài tập cho hơi thở, mắt, tai và cơ thể. Miễn phí, không quảng cáo.</p>
+<p><a class="on" href="./?practice=kogerentnoe-dyhanie&amp;src=page">Mở bài này bên mặt nước sống động</a></p>
+<h2>Các bài thở khác</h2>
+<ul>
+<li><a href="./vi/dyhanie-4-7-8/">Thở 4-7-8</a></li>
+<li><a href="./vi/kvadratnoe-dyhanie/">Thở hình vuông</a></li>
+<li><a href="./vi/fiziologicheskij-vzdoh/">Tiếng thở dài sinh lý</a></li>
+</ul>
+<footer>
+<p>Đây là bài tập, không phải cách chữa bệnh, và không thay thế bác sĩ.</p>
+<nav aria-label="Ngôn ngữ khác"><a href="./en/kogerentnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./es/kogerentnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./pt/kogerentnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kogerentnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./de/kogerentnoe-dyhanie/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/kogerentnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./th/kogerentnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kogerentnoe-dyhanie","lang":"vi","beats":[[5,0,5,0],[5.5,0,5.5,0],[6,0,6,0]],"beat":1,"mins":[5,10],"words":{"start":"Bắt đầu","stop":"Dừng","again":"Thêm lần nữa","in":"hít vào","more":"thêm chút nữa","hold":"giữ","out":"thở ra","rest":"nghỉ","ready":"Đốm sáng dâng lên: hít vào. Hạ xuống mặt nước: thở ra.","done":"Xong rồi. Hãy để ý lúc này bạn thở thế nào.","round":"vòng {n} / {m}","soundOn":"có tiếng","soundOff":"tắt tiếng"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

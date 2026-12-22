@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>4-7-8 breathing · Quiet Water</title>
-<meta name="description" content="Try it by living water, right in the browser. Free. Inhale for 4 counts, hold for 7, exhale for 8. The exhale is twice as long as the inhale, so the breath slows down by itself." />
+<title>4-7-8 breathing timer, free online</title>
+<meta name="description" content="Inhale 4, hold 7, exhale 8. A free online timer with a light over water and soft breath sounds. No app, no sign-up. How to do it and what studies show." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Quiet Water" />
 <meta property="og:locale" content="en_US" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="dyhanie-4-7-8";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/dyhanie-4-7-8/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/dyhanie-4-7-8/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">4-7-8 breathing · Quiet Water</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">free · in the browser · no sign-up</p>
+<h1>4-7-8 breathing timer</h1>
+<p class="lead">Four counts in, seven held, eight out. Four rounds, a little over a minute.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">The light rises: breathe in. It sinks to the water: breathe out.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="true" data-i="0">4-7-8</button><button type="button" aria-pressed="false" data-i="1">4-4-6</button></div>
+
+<button type="button" class="stone go">Start</button>
+<button type="button" class="snd">sound on</button>
+</div>
+</section>
+<article>
+<h2>How to do it</h2>
+<ol>
+<li>Sit or lie down. Rest the tip of your tongue behind your upper front teeth.</li>
+<li>Breathe out fully through the mouth.</li>
+<li>Inhale quietly through the nose for 4 counts.</li>
+<li>Hold for 7. Nothing is squeezed, the air just stays.</li>
+<li>Exhale through the mouth for 8, in one even stream. That is one round.</li>
+</ol>
+<h2>When it fits</h2>
+<p>Mostly in the evening, in bed or just before it. The exhale is twice as long as the inhale, so breathing slows down by itself and the counting keeps the mind busy with something simple.</p>
+<h2>What studies show</h2>
+<p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/" rel="noopener">2022 study</a> 43 healthy young adults did 4-7-8 breathing lying down. Right afterwards their heart rate and upper blood pressure were lower. Everyone in the study breathed this way, so there was nobody to compare them with, and falling asleep faster was not tested.</p>
+<h2>When to be careful</h2>
+<p>If your head spins or the hold feels like too much, choose the 4-4-6 rhythm or stop. With heart or lung disease, or in pregnancy, leave out the hold or ask your doctor first. Never while driving or in water.</p>
+<h2>Questions</h2>
+<h3>How many rounds should I do?</h3>
+<p>Four to begin with. Andrew Weil, the doctor who made this rhythm popular, suggests no more than that at first.</p>
+<h3>Do the counts have to be seconds?</h3>
+<p>No. The ratio matters more than the clock. If 7 is long for you, count faster or take the shorter rhythm.</p>
+<h3>Will it put me to sleep?</h3>
+<p>Nobody can promise that. It gives a slow breath and something quiet to follow. Some people get sleepy, some just get calmer, some notice nothing.</p>
+<h2>Stay by the water</h2>
+<p>This timer is one small part of Quiet Water. There the water has the weather of your own place, and 106 practices for breath, sight, hearing and body. Free, no ads.</p>
+<p><a class="on" href="./?practice=dyhanie-4-7-8&amp;src=page">Open this practice by the living water</a></p>
+<h2>Other breathing timers</h2>
+<ul>
+<li><a href="./en/kvadratnoe-dyhanie/">Box breathing</a></li>
+<li><a href="./en/fiziologicheskij-vzdoh/">Physiological sigh</a></li>
+<li><a href="./en/kogerentnoe-dyhanie/">Coherent breathing</a></li>
+</ul>
+<footer>
+<p>This is an exercise, not a treatment, and it does not replace a doctor.</p>
+<nav aria-label="In other languages"><a href="./es/dyhanie-4-7-8/" hreflang="es" lang="es">Español</a> <a href="./pt/dyhanie-4-7-8/" hreflang="pt" lang="pt">Português</a> <a href="./fr/dyhanie-4-7-8/" hreflang="fr" lang="fr">Français</a> <a href="./de/dyhanie-4-7-8/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/dyhanie-4-7-8/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/dyhanie-4-7-8/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/dyhanie-4-7-8/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"dyhanie-4-7-8","lang":"en","beats":[[4,7,8,0],[4,4,6,0]],"rounds":4,"words":{"start":"Start","stop":"Stop","again":"Once more","in":"inhale","more":"a little more","hold":"hold","out":"exhale","rest":"rest","ready":"The light rises: breathe in. It sinks to the water: breathe out.","done":"Done. Notice how you breathe now.","round":"round {n} of {m}","soundOn":"sound on","soundOff":"sound off"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

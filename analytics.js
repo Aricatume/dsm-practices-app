@@ -43,7 +43,8 @@
     const out = new URLSearchParams();
     new URLSearchParams(location.search || "").forEach((v, k) => { if (URL_KEEP.test(k)) out.set(k, v.slice(0, 120)); });
     const src = source();
-    if (!out.has("utm_source") && src !== "web") out.set("utm_source", src);
+    // from our own practice page (js/pace.js) the visit goes on: a UTM tag here would start a new one and hide the search engine
+    if (!out.has("utm_source") && src !== "web" && !/^(search-|page$)/.test(src)) out.set("utm_source", src);
     const q = out.toString();
     return `${location.origin}${location.pathname}${q ? `?${q}` : ""}`;
   }

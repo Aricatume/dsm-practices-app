@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Physiological sigh · Quiet Water</title>
-<meta name="description" content="Try it by living water, right in the browser. Free. Two inhales in a row with no exhale between them: the second one short, to the very top." />
+<title>Physiological sigh timer (cyclic sighing), free</title>
+<meta name="description" content="Two inhales in a row, then a long exhale. A free online timer for the physiological sigh and 5 minutes of cyclic sighing, with sound. No app, no sign-up." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Quiet Water" />
 <meta property="og:locale" content="en_US" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="fiziologicheskij-vzdoh";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/fiziologicheskij-vzdoh/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/fiziologicheskij-vzdoh/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Physiological sigh · Quiet Water</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">free · in the browser · no sign-up</p>
+<h1>Physiological sigh timer</h1>
+<p class="lead">Two inhales in a row and one long exhale. One minute is enough to try.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">The light rises: breathe in. It sinks to the water: breathe out.</p>
+
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">1 min</button><button type="button" aria-pressed="false" data-i="1">3 min</button><button type="button" aria-pressed="false" data-i="2">5 min</button></div>
+<button type="button" class="stone go">Start</button>
+<button type="button" class="snd">sound on</button>
+</div>
+</section>
+<article>
+<h2>How to do it</h2>
+<ol>
+<li>Sit or stand so that nothing presses on your belly.</li>
+<li>Inhale through the nose, as usual.</li>
+<li>Without exhaling, take a second short sip of air to the very top.</li>
+<li>Exhale slowly through the mouth until the air is gone.</li>
+<li>Rest for a moment and repeat.</li>
+</ol>
+<h2>When it fits</h2>
+<p>When something has just wound you up and there is no time to sit down with it. It needs no silence, and nobody around has to notice.</p>
+<h2>What studies show</h2>
+<p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">2023 study</a> 108 people practised 5 minutes a day for four weeks. Those who did cyclic sighing gained more good mood than those who meditated. Anxiety eased in all groups by about the same amount. People practised at home, so nobody checked how exactly they did it.</p>
+<h2>When to be careful</h2>
+<p>If your head gets light, make the second inhale smaller or go back to normal breathing. If working with the breath makes panic stronger, do not push through it. With lung or heart disease ask your doctor.</p>
+<h2>Questions</h2>
+<h3>How many sighs do I need?</h3>
+<p>One to three are often enough to feel a difference in the breath, if there is one. In the study people did it for 5 minutes a day.</p>
+<h3>Is it the same as cyclic sighing?</h3>
+<p>Yes. One is called a physiological sigh, several in a row are called cyclic sighing.</p>
+<h3>Why the second inhale?</h3>
+<p>It fills the lungs a little further, so the exhale after it comes out longer.</p>
+<h2>Stay by the water</h2>
+<p>This timer is one small part of Quiet Water. There the water has the weather of your own place, and 106 practices for breath, sight, hearing and body. Free, no ads.</p>
+<p><a class="on" href="./?practice=fiziologicheskij-vzdoh&amp;src=page">Open this practice by the living water</a></p>
+<h2>Other breathing timers</h2>
+<ul>
+<li><a href="./en/dyhanie-4-7-8/">4-7-8 breathing</a></li>
+<li><a href="./en/kvadratnoe-dyhanie/">Box breathing</a></li>
+<li><a href="./en/kogerentnoe-dyhanie/">Coherent breathing</a></li>
+</ul>
+<footer>
+<p>This is an exercise, not a treatment, and it does not replace a doctor.</p>
+<nav aria-label="In other languages"><a href="./es/fiziologicheskij-vzdoh/" hreflang="es" lang="es">Español</a> <a href="./pt/fiziologicheskij-vzdoh/" hreflang="pt" lang="pt">Português</a> <a href="./fr/fiziologicheskij-vzdoh/" hreflang="fr" lang="fr">Français</a> <a href="./de/fiziologicheskij-vzdoh/" hreflang="de" lang="de">Deutsch</a> <a href="./ru/fiziologicheskij-vzdoh/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/fiziologicheskij-vzdoh/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/fiziologicheskij-vzdoh/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"fiziologicheskij-vzdoh","lang":"en","beats":[[3,1.2,7,2]],"sigh":1,"mins":[1,3,5],"words":{"start":"Start","stop":"Stop","again":"Once more","in":"inhale","more":"a little more","hold":"hold","out":"exhale","rest":"rest","ready":"The light rises: breathe in. It sinks to the water: breathe out.","done":"Done. Notice how you breathe now.","round":"round {n} of {m}","soundOn":"sound on","soundOff":"sound off"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

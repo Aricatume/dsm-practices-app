@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Kohärentes Atmen · Stille Wasser</title>
-<meta name="description" content="Probier es am lebendigen Wasser, direkt im Browser. Kostenlos. Gleichmäßiges, langsames Atmen nach Zählung: Ein- und Ausatmen gleich lang, je etwa 5–6 Sekunden, rund fünf Atemzüge pro Minute." />
+<title>Kohärentes Atmen: Timer online, 5,5 pro Minute</title>
+<meta name="description" content="Gleichmäßig atmen, 5 bis 6 Mal pro Minute. Kostenloser Online-Taktgeber mit Ton: 5, 5,5 oder 6 Sekunden ein und aus, 5 oder 10 Minuten. Ohne App." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Stille Wasser" />
 <meta property="og:locale" content="de_DE" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kogerentnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/de/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kogerentnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kogerentnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Kohärentes Atmen · Stille Wasser</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">kostenlos · im Browser · ohne Anmeldung</p>
+<h1>Kohärentes Atmen: Timer</h1>
+<p class="lead">Ein und aus gleich lang, ohne Pausen, etwa fünf bis sechs Atemzüge pro Minute.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">5 s</button><button type="button" aria-pressed="true" data-i="1">5,5 s</button><button type="button" aria-pressed="false" data-i="2">6 s</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="true" data-i="0">5 Min.</button><button type="button" aria-pressed="false" data-i="1">10 Min.</button></div>
+<button type="button" class="stone go">Beginnen</button>
+<button type="button" class="snd">Ton an</button>
+</div>
+</section>
+<article>
+<h2>So geht es</h2>
+<ol>
+<li>Setz dich aufrecht hin und lass die Schultern sinken.</li>
+<li>Atme durch die Nase ein, während das Licht steigt.</li>
+<li>Atme genauso lang aus, während es sinkt.</li>
+<li>Halt an den Wendepunkten nicht an, eines fließt ins andere.</li>
+<li>Atme leicht, mit etwas weniger Luft, als du gern hättest.</li>
+</ol>
+<h2>Wann es passt</h2>
+<p>Wenn du fünf ruhige Minuten hast und nichts Anstrengendes willst: morgens, nach dem Essen, im Zug. Es gibt keine Pausen, darum ist es der sanfteste dieser Timer.</p>
+<h2>Was Studien zeigen</h2>
+<p>In einer <a href="https://www.nature.com/articles/s41598-023-49279-8" rel="noopener">Studie von 2023</a> atmeten 400 Menschen vier Wochen lang etwa zehn Minuten am Tag nach Takt: die Hälfte mit 5,5 Atemzügen pro Minute, die andere mit 12. Der Stress ließ in beiden Gruppen etwa gleich stark nach. Die genaue Zahl ist also wohl nicht magisch, und die tägliche Pause zählt vielleicht genauso viel.</p>
+<h2>Wann du vorsichtig sein solltest</h2>
+<p>Schwindel kommt meist von zu viel Luft: Atme leichter oder wähl 5 Sekunden. Ist dir oft schwindlig oder hast du Herzprobleme, frag ärztlich nach, ob langsames Atmen für dich passt.</p>
+<h2>Fragen</h2>
+<h3>5, 5,5 oder 6 Sekunden?</h3>
+<p>So viel, wie du halten kannst, ohne nach Luft schnappen zu wollen. 5,5 Sekunden ein und aus ergeben etwa fünfeinhalb Atemzüge pro Minute.</p>
+<h3>Ist das dasselbe wie Resonanzatmung?</h3>
+<p>Fast. Die Resonanzatmung sucht dein eigenes Tempo, meist zwischen 4,5 und 7 Atemzügen pro Minute. Kohärentes Atmen nimmt eines für alle.</p>
+<h3>Wie oft?</h3>
+<p>Fünf Minuten am Tag sind ein guter Anfang. Eine kurze Übung, zu der du zurückkommst, ist mehr wert als eine lange, die du aufgibst.</p>
+<h2>Bleib am Wasser</h2>
+<p>Dieser Timer ist ein kleiner Teil von Stille Wasser. Dort hat das Wasser das Wetter deines Ortes, und es gibt 106 Übungen für Atem, Augen, Ohren und Körper. Kostenlos und ohne Werbung.</p>
+<p><a class="on" href="./?practice=kogerentnoe-dyhanie&amp;src=page">Diese Übung am lebendigen Wasser öffnen</a></p>
+<h2>Weitere Atem-Timer</h2>
+<ul>
+<li><a href="./de/dyhanie-4-7-8/">4-7-8-Atmung</a></li>
+<li><a href="./de/kvadratnoe-dyhanie/">Box-Atmung</a></li>
+<li><a href="./de/fiziologicheskij-vzdoh/">Physiologischer Seufzer</a></li>
+</ul>
+<footer>
+<p>Das ist eine Übung, keine Behandlung, und sie ersetzt keinen Arzt.</p>
+<nav aria-label="In anderen Sprachen"><a href="./en/kogerentnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./es/kogerentnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./pt/kogerentnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kogerentnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./ru/kogerentnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/kogerentnoe-dyhanie/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/kogerentnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kogerentnoe-dyhanie","lang":"de","beats":[[5,0,5,0],[5.5,0,5.5,0],[6,0,6,0]],"beat":1,"mins":[5,10],"words":{"start":"Beginnen","stop":"Anhalten","again":"Noch einmal","in":"einatmen","more":"noch ein wenig","hold":"halten","out":"ausatmen","rest":"ruhen","ready":"Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.","done":"Fertig. Spür nach, wie du jetzt atmest.","round":"Runde {n} von {m}","soundOn":"Ton an","soundOff":"Ton aus"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

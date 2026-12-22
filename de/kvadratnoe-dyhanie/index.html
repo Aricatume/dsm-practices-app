@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-sky="night">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>(function(){var q=new URLSearchParams(location.search),u=q.get("utm_source");if(q.has("m")||q.has("src")||q.has("practice")||(u&&!/chatgpt|openai|perplexity|copilot/i.test(u))){window.gone=1;(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()}})()</script>
+<base href="../../" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<title>Box-Atmung · Stille Wasser</title>
-<meta name="description" content="Probier es am lebendigen Wasser, direkt im Browser. Kostenlos. Du atmest in gleichmäßigem Rhythmus „vier — vier — vier — vier“: vier Takte ein, vier mit voller Lunge halten, vier aus…" />
+<title>Box-Atmung 4-4-4-4: Timer online, kostenlos</title>
+<meta name="description" content="4 ein, 4 halten, 4 aus, 4 halten. Kostenloser Online-Timer für die Box-Atmung (Box Breathing) mit Ton: 3 bis 6 Sekunden pro Seite, 2 bis 10 Minuten. Ohne App." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Stille Wasser" />
 <meta property="og:locale" content="de_DE" />
@@ -17,8 +19,77 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<style>html{background:#0b1220}a{color:#dfe8f2}</style>
-<script>(function(){var q=new URLSearchParams(location.search),p="kvadratnoe-dyhanie";if(p&&!q.has("practice"))q.set("practice",p);if(document.referrer&&!q.has("utm_referrer"))q.set("utm_referrer",document.referrer);q=q.toString();location.replace("../../"+(q?"?"+q:"")+location.hash)})()</script>
+<link rel="canonical" href="https://aricatume.github.io/dsm-practices-app/de/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="en" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="es" href="https://aricatume.github.io/dsm-practices-app/es/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="pt" href="https://aricatume.github.io/dsm-practices-app/pt/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="fr" href="https://aricatume.github.io/dsm-practices-app/fr/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="de" href="https://aricatume.github.io/dsm-practices-app/de/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="ru" href="https://aricatume.github.io/dsm-practices-app/ru/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="vi" href="https://aricatume.github.io/dsm-practices-app/vi/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="th" href="https://aricatume.github.io/dsm-practices-app/th/kvadratnoe-dyhanie/" />
+<link rel="alternate" hreflang="x-default" href="https://aricatume.github.io/dsm-practices-app/en/kvadratnoe-dyhanie/" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./css/pace.css?v=800" />
 </head>
-<body><noscript><a href="../../">Box-Atmung · Stille Wasser</a></noscript></body>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<i class="light" aria-hidden="true"></i>
+<main>
+<section class="water">
+<header>
+<p class="kick">kostenlos · im Browser · ohne Anmeldung</p>
+<h1>Box-Atmung: Timer</h1>
+<p class="lead">Vier gleiche Seiten: ein, halten, aus, halten. Wähl die Länge einer Seite und die Dauer.</p>
+</header>
+<div class="now" aria-live="polite"><b></b><span></span><small></small></div>
+<div class="set">
+<p class="ready">Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.</p>
+<div class="row" data-kind="beat"><button type="button" aria-pressed="false" data-i="0">3 s</button><button type="button" aria-pressed="true" data-i="1">4 s</button><button type="button" aria-pressed="false" data-i="2">5 s</button><button type="button" aria-pressed="false" data-i="3">6 s</button></div>
+<div class="row" data-kind="min"><button type="button" aria-pressed="false" data-i="0">2 Min.</button><button type="button" aria-pressed="true" data-i="1">5 Min.</button><button type="button" aria-pressed="false" data-i="2">10 Min.</button></div>
+<button type="button" class="stone go">Beginnen</button>
+<button type="button" class="snd">Ton an</button>
+</div>
+</section>
+<article>
+<h2>So geht es</h2>
+<ol>
+<li>Setz dich aufrecht hin, beide Füße am Boden.</li>
+<li>Atme durch die Nase ein und zähl bis 4.</li>
+<li>Bleib 4 Takte mit voller Lunge, ohne Druck.</li>
+<li>Atme gleichmäßig aus, bis 4.</li>
+<li>Bleib 4 Takte ohne Luft und beginn von vorn.</li>
+</ol>
+<h2>Wann es passt</h2>
+<p>Vor einem Vortrag, einer Prüfung, einem schwierigen Anruf oder zwischen zwei Aufgaben. Du bleibst wach und gesammelt: Vier Seiten zu zählen lässt wenig Platz für andere Gedanken.</p>
+<h2>Was Studien zeigen</h2>
+<p>In einer <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/" rel="noopener">Studie von 2023</a> übten 108 Menschen vier Wochen lang 5 Minuten am Tag eine von drei Atemübungen oder Achtsamkeitsmeditation. Die Stimmung wurde in allen Gruppen besser. Die Box-Atmung, die 21 von ihnen machten, war der Meditation nicht klar überlegen.</p>
+<h2>Wann du vorsichtig sein solltest</h2>
+<p>Ist das Halten ohne Luft unangenehm, nimm 3 Sekunden pro Seite oder lass die Pausen weg. Bei akutem Asthma, Herzproblemen oder in der Schwangerschaft atme ohne Pausen oder frag ärztlich nach. Nie am Steuer oder im Wasser.</p>
+<h2>Fragen</h2>
+<h3>Wie lang soll eine Seite sein?</h3>
+<p>Fang mit 4 Sekunden an. Ist das nach ein paar Minuten leicht, probier 5 oder 6. Schnappst du nach Luft, geh auf 3 zurück.</p>
+<h3>Durch die Nase oder den Mund?</h3>
+<p>Einatmen durch die Nase, wenn sie frei ist. Ausatmen so, wie es leichter fällt.</p>
+<h3>Was ist anders als bei 4-7-8?</h3>
+<p>Hier sind alle Seiten gleich, und du bleibst wach. Bei 4-7-8 ist die Ausatmung lang, das heben sich die meisten für den Abend auf.</p>
+<h2>Bleib am Wasser</h2>
+<p>Dieser Timer ist ein kleiner Teil von Stille Wasser. Dort hat das Wasser das Wetter deines Ortes, und es gibt 106 Übungen für Atem, Augen, Ohren und Körper. Kostenlos und ohne Werbung.</p>
+<p><a class="on" href="./?practice=kvadratnoe-dyhanie&amp;src=page">Diese Übung am lebendigen Wasser öffnen</a></p>
+<h2>Weitere Atem-Timer</h2>
+<ul>
+<li><a href="./de/dyhanie-4-7-8/">4-7-8-Atmung</a></li>
+<li><a href="./de/fiziologicheskij-vzdoh/">Physiologischer Seufzer</a></li>
+<li><a href="./de/kogerentnoe-dyhanie/">Kohärentes Atmen</a></li>
+</ul>
+<footer>
+<p>Das ist eine Übung, keine Behandlung, und sie ersetzt keinen Arzt.</p>
+<nav aria-label="In anderen Sprachen"><a href="./en/kvadratnoe-dyhanie/" hreflang="en" lang="en">English</a> <a href="./es/kvadratnoe-dyhanie/" hreflang="es" lang="es">Español</a> <a href="./pt/kvadratnoe-dyhanie/" hreflang="pt" lang="pt">Português</a> <a href="./fr/kvadratnoe-dyhanie/" hreflang="fr" lang="fr">Français</a> <a href="./ru/kvadratnoe-dyhanie/" hreflang="ru" lang="ru">Русский</a> <a href="./vi/kvadratnoe-dyhanie/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="./th/kvadratnoe-dyhanie/" hreflang="th" lang="th">ไทย</a></nav>
+</footer>
+</article>
+</main>
+<script type="application/json" id="pace">{"id":"kvadratnoe-dyhanie","lang":"de","beats":[[3,3,3,3],[4,4,4,4],[5,5,5,5],[6,6,6,6]],"beat":1,"mins":[2,5,10],"min":1,"words":{"start":"Beginnen","stop":"Anhalten","again":"Noch einmal","in":"einatmen","more":"noch ein wenig","hold":"halten","out":"ausatmen","rest":"ruhen","ready":"Das Licht steigt: einatmen. Es sinkt zum Wasser: ausatmen.","done":"Fertig. Spür nach, wie du jetzt atmest.","round":"Runde {n} von {m}","soundOn":"Ton an","soundOff":"Ton aus"}}</script>
+<script defer src="./audio-cue.js?v=633"></script>
+<script defer src="./js/pace.js?v=800" data-metrika="./analytics.js?v=800" data-scene="./js/scene.js?v=800" data-place="./js/place.js?v=780"></script>
+</body>
 </html>

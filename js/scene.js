@@ -1344,7 +1344,7 @@ void main(){
   const WORLD_Q = 0.62;
   const INTRO_Q = () => ((window.devicePixelRatio || 1) >= 2.5 ? 0.6 : 0.72);
   class LivingWorld {
-    constructor(canvas) {
+    constructor(canvas, opts = {}) {
       this.canvas = canvas;
       this.ok = false;
       this.mode = "world";
@@ -1402,7 +1402,7 @@ void main(){
         gl.enableVertexAttribArray(0);
         gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
         const jobs = { world: begin(gl, WORLD_FRAG), sharp: begin(gl, SHARP_FRAG) };
-        this._beginGlobe();   // every launch opens with the flight
+        if (!opts.noGlobe) this._beginGlobe();   // every launch opens with the flight; a practice page has none
         this.pWorld = program(gl, jobs.world);
         this.ok = true;
         // two-pass: soft world in an offscreen buffer, crisp layer at native resolution
