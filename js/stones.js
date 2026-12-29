@@ -112,10 +112,18 @@
     const c = cv.getContext("2d");
     const serif = CSSV("--serif", "Georgia, serif"), sans = CSSV("--sans", "system-ui, sans-serif");
     const small = !!tx.small;
-    const padX = W * (small ? 0.12 : 0.15);
+    const padX = W * (small && !tx.far ? 0.12 : 0.15);
     const maxW = W - padX * 2;
     let fs = (tx.fs || (small ? 11 : 17)) * (small && !tx.fs ? 1.08 : 1);
     const blocks = [];
+    if (tx.far) {
+      // read from an arm's length (a laptop): larger letters, as far as the longest word still fits whole
+      const words = String(tx.label || "").split(/\s+/), most = fs * 1.36;
+      const fits = (k) => { c.font = small ? `600 ${k * dpr}px ${sans}` : `500 ${k * dpr}px ${serif}`; return words.every((x) => c.measureText(x).width * 1.04 <= maxW); };
+      let k = most;
+      while (k > fs && !fits(k)) k -= 0.5;
+      fs = Math.max(fs, k);
+    }
     for (let attempt = 0; attempt < 6; attempt++) {
       blocks.length = 0;
       const titleFont = small ? `600 ${fs * dpr}px ${sans}` : `500 ${fs * dpr}px ${serif}`;
@@ -254,6 +262,7 @@
     const [b0, b1, b2] = M.base, [a0, a1, a2] = M.alt, [p0, p1, p2] = M.speck, [q0, q1, q2] = M.speck2;
     const lum = (b0 + b1 + b2) / 3, polish = lum < 140 ? 1.05 : lum < 170 ? 0.55 : -0.32;
     const darkWet = 1 - wet * 0.28;
+    const far = o.text && o.text.far ? (polish > 0 ? Math.max(0.55, Math.min(1.8, 90 / lum)) : -0.3) : 0;   // from afar the letters part from the stone more
     for (let y = 0; y < H; y++) {
       const v = y / H;
       const up = Math.max(0, y - 1) * W, dn = Math.min(H - 1, y + 1) * W;
@@ -300,7 +309,7 @@
         const glint = ndh > 0.7 ? Math.pow(ndh, 40 + wetL * 120) : 0;   // below that it is under a thousandth of a shade
         const spec = 255 * ((glint * (0.08 + wetL * 0.75) + h4 * h4 * 0.05 * wetL) * (1 - shd));
         const e = 1 - nz, rim = 120 * (e * e * e * 0.1);
-        const lit = (0.32 + 0.78 * ndl) * ao * darkWet;
+        const lit = (0.32 + 0.78 * ndl) * ao * darkWet * (1 + far * ltr);
         // (a clamped byte array rounds and limits by itself)
         const j = i * 4;
         d[j] = c0 * lit + spec + rim;

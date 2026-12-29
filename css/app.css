@@ -647,27 +647,29 @@ html[data-sky="day"] .rite-chip i { color: #a8661c; text-shadow: 0 0 10px rgba(2
 .screen[data-name="moment"] .run-foot { margin-top: auto; }
 .screen[data-name="moment"] .mo-invite + .run-foot { margin-top: 14px; }
 
-/* ---- a laptop is read from an arm's length away: the words of the stories and of the shared screen grow with it */
-@media (min-width: 1000px) and (min-height: 700px) {
-  .step-line, html body .run-center.two .step-line { font-size: 28px; }
-  .phase-title { font-size: 16px; }
-  .run-name { font-size: 32px; }
-  .breath-word { font-size: 34px; }
-  .drift-hint { font-size: 17px; }
-  .two-legend { font-size: 18px; }
-  .ready-panel .rp-title { font-size: 28px; }
-  .ready-panel p { font-size: 23px; }
-  html body .md-say .s-a, html body .nb-say .s-a, html body .pz-say .s-a, html body .sk-say .s-a, html body .sv-say .s-a, html body .vl-say .s-a,
-  html body .ns-line .s-a, html body .zv-line .s-a, html body .kg-line .s-u, html body .kv-line .s-u, html body .vd-line .s-u, html body .b478-line .s-u { font-size: 28px; }
-  html body .wv p { font-size: 28px; }
-  html body .wv h1, html body .scan-verses h1, html body .rite-emo .emo-open h1 { font-size: 54px; }
-  html body .wv .wv-sub, html body .wv .wv-tiny, html body .wv .wv-note { font-size: 17px; }
-  html body .wv .wv-quiet { font-size: 23px; }
-  html body .wv-safe p { font-size: 25px; }
-  html body .scan-verses p, html body .rite-emo .emo-open p { font-size: 25px; }
-  html body .scan-rise { font-size: 32px; }
-  html body .rite .rite-hint, html body .rite .kr-hint { font-size: 22px; }
+/* ---- a laptop is read from an arm's length away: js/laptop.js lets every font-size here and in the rites
+   grow as calc(size * --lk + --la), and the words stand out more from the air behind them */
+@media (min-width: 1000px) and (min-height: 560px) {
+  :root {
+    --lk: 1.12; --la: 4px;
+    --ink-soft: rgba(244, 248, 251, 0.92);
+    --ink-faint: rgba(244, 248, 251, 0.8);
+    --shadow-text: 0 1px 2px rgba(0, 8, 18, 0.7), 0 0 8px rgba(0, 8, 22, 0.5), 0 0 26px rgba(0, 8, 22, 0.5);
+  }
+  html body .rite-feet .rite-center { top: 9%; }
+  .home-legacy { left: auto; right: 26px; bottom: 14px; }
+  html[data-sky="day"] {
+    --ink-soft: rgba(22, 36, 47, 0.92);
+    --ink-faint: rgba(22, 36, 47, 0.8);
+    --shadow-text: 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.4), 0 0 28px rgba(255, 255, 255, 0.6);
+  }
+  /* the candle darkens the day around it: light words there too */
+  html body .rite-trat, html body .tr-line {
+    --ink: #f4f8fb; --ink-soft: rgba(244, 248, 251, 0.92); --ink-faint: rgba(244, 248, 251, 0.8); color: var(--ink);
+    --shadow-text: 0 1px 2px rgba(0, 8, 18, 0.7), 0 0 8px rgba(0, 8, 22, 0.5), 0 0 26px rgba(0, 8, 22, 0.5);
+  }
 }
+@media (min-width: 1000px) and (min-height: 560px) and (max-height: 699px) { :root { --lk: 1.04; --la: 3px; } }
 
 /* ---------------- the quiet call ---------------- */
 .call-words { margin-top: 5vh; text-align: center; }

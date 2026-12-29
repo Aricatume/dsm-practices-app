@@ -50,7 +50,6 @@
 .sh-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
 .sh-dark { position: fixed; inset: 0; z-index: 60; background: #000; opacity: 0; pointer-events: none; touch-action: none; }
 .sh-stop { background: none; border: 0; padding: 14px 20px; font: inherit; font-family: var(--serif); font-size: 17px; color: var(--ink-soft); text-shadow: var(--shadow-text); }
-@media (min-width: 900px) and (min-height: 700px) { .sh-say .s-a { font-size: 32px; } .sh-say.small .s-a, .sh-stop { font-size: 21px; } }
 `;
 
   /* ---------------- the shell: a tube that winds down a cone and grows with every turn, as a whelk builds it */
