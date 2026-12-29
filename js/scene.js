@@ -1377,7 +1377,7 @@ void main(){
         tilt: 0, tiltT: 0,
         camH: 1.5, camHT: 1.5,
         pitch: 0.12, pitchT: 0.12,
-        words: new Float32Array(9), // where the words lie on the moon's path (js/laptop.js); zeros on a phone
+        words: new Float32Array(9), // where the words lie on the moon's path (js/laptop.js); zeros where there are none
         focal: 1.45, focalT: 1.45, // the eye's focal length: panorama widens the view by lowering it
         reveal: 1, revealT: 1,
         orb: [0, 1.15, 8.5, 0.35], orbT: [0, 1.15, 8.5, 0.35],

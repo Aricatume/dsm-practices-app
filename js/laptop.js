@@ -9,7 +9,7 @@
  * Small words gain more than big ones. Sizes in em follow their parent and are left alone.
  * It also tells the water where the words are (W.params.words): there the moon's path burns lower,
  * as if a thin cloud crossed it, and the words stay readable on it.
- * A phone never gets past the first check: its styles and its water are untouched. */
+ * The water does this on every screen, a phone too; the sizes of the words change on a laptop only. */
 (function () {
   "use strict";
   const mq = window.matchMedia("(min-width: 1000px) and (min-height: 560px)");
@@ -52,20 +52,24 @@
     if (px != null) {
       const half = innerHeight * 0.15, top = W.horizonY();
       const range = document.createRange();
+      const lies = (b) => b.right > px - half && b.left < px + half && b.bottom > top && b.top < innerHeight;
       const visit = (e) => {
         if (e.matches(NOT)) return;
+        const b = e.getBoundingClientRect();
+        if (b.width > 2 && b.height > 2) { if (!lies(b)) return; }   // a whole paragraph away from the path
+        else if (!e.getClientRects().length) return;                 // folded away
         // the wind carries words by the letter (.wword): a word is enough
-        const word = e.classList.contains("wword");
+        if (e.classList.contains("wword")) { mark(e, b); return; }
         for (let n = e.firstChild; n; n = n.nextSibling) {
-          if (n.nodeType === 1 && !word) { visit(n); continue; }
-          if (n.nodeType !== 3 && !word) continue;
-          if (!word && !n.data.trim()) continue;
-          if (word) range.selectNodeContents(e); else range.selectNodeContents(n);
-          const b = range.getBoundingClientRect();
-          const on = b.width > 2 && b.right > px - half && b.left < px + half && b.bottom > top && b.top < innerHeight;
-          if (on && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) found.push([b.top - 8, b.bottom + 8]);
-          if (word) return;
+          if (n.nodeType === 1) visit(n);
+          else if (n.nodeType === 3 && n.data.trim()) { range.selectNodeContents(n); mark(e, range.getBoundingClientRect()); }
         }
+      };
+      const mark = (e, b) => {
+        if (b.width < 3 || !lies(b)) return;
+        const l = found[found.length - 1];
+        if (l && b.top - 8 >= l[0] && b.bottom + 8 <= l[1]) return;   // the same line is known already
+        if (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) found.push([b.top - 8, b.bottom + 8]);
       };
       visit(document.body);
       found.sort((a, b) => a[0] - b[0]);
@@ -95,8 +99,7 @@
   let since = 1, W = null;
   function frame(dt) {
     since += dt;
-    const on = mq.matches;
-    if (since > 0.3) { since = 0; if (on) look(W); else for (const b of bands) b.to = null; }
+    if (since > 0.4) { since = 0; look(W); }
     const k = 1 - Math.exp(-dt * 2.5), w = W.params.words, H = innerHeight;
     bands.forEach((b, i) => {
       if (b.to) { b.y0 += (b.to[0] - b.y0) * k; b.y1 += (b.to[1] - b.y1) * k; }
@@ -112,9 +115,8 @@
     started = true;
     sweep();
     new MutationObserver(sweep).observe(document.head, { childList: true });
-    if (W) W.onFrame(frame);
   }
-  L.world = (world) => { W = world; if (started) W.onFrame(frame); };
+  L.world = (world) => { W = world; W.onFrame(frame); };
   start();
   if (mq.addEventListener) mq.addEventListener("change", start);
 })();
