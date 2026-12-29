@@ -665,6 +665,7 @@ uniform float uMist;
 uniform float uWind;
 uniform float uSplit;       // 1 = sharp elements are drawn by the native-resolution pass
 uniform vec3 uFlash;        // lightning: intensity, screen-x of the bolt's cloud, unused
+uniform vec3 uWords[3];     // words lying on the moon's path (js/laptop.js): from, to (0 = bottom of the screen), amount
 uniform vec2 uShower;       // a rite's own rain: how dense the drops are 0..1, how far the sky is overcast 0..1
 uniform vec4 uShowEye;      // where it falls: centre on the screen (x, y in heights, y up), radius, soft edge
 uniform vec4 uShowGap;      // where it pauses: direction from the centre (x, y), where the edge lies, how much 0..1
@@ -943,6 +944,12 @@ void main(){
     col += vec3(1.0,0.85,0.7) * pow(max(dot(n, hS),0.0), 90.0) * 0.18 * sunVis * clear;
     vec3 hM = normalize(uMoon - rd);
     col += vec3(0.85,0.9,1.0) * (pow(max(dot(n, hM),0.0), 400.0) * 4.0 + pow(max(dot(n, hM),0.0), 60.0)*0.08) * smoothstep(-0.02,-0.15,uSun.y) * (1.0-uRain*0.8)*(1.0-uShower.y) * (0.2+0.8*uMoonPhase.x) * step(0.02, uMoon.y);
+    if(uWords[0].z + uWords[1].z + uWords[2].z > 0.0){
+      float sy = gl_FragCoord.y/uRes.y, q = 0.0;
+      for(int i=0;i<3;i++) q = max(q, uWords[i].z*smoothstep(uWords[i].x - 0.13, uWords[i].x, sy)*(1.0 - smoothstep(uWords[i].y, uWords[i].y + 0.13, sy)));
+      float lw = max(dot(col, vec3(0.33)), 1e-4), calm = min(1.0, 0.085*pow(lw, 0.3)/lw);
+      col = mix(col, col*calm*mix(vec3(0.86, 0.97, 1.16), vec3(1.0), calm), q*smoothstep(0.05, 0.16, lw));
+    }
     if(uShower.y > 0.003){
       col += vec3(0.020,0.030,0.046)*uShower.y*(1.0 - dayK);   // a cloud deck with the moon behind it lights the whole lake a little
       vec3 lit = mix(vec3(0.30,0.37,0.48), vec3(0.66,0.72,0.76), dayK);
@@ -1370,6 +1377,7 @@ void main(){
         tilt: 0, tiltT: 0,
         camH: 1.5, camHT: 1.5,
         pitch: 0.12, pitchT: 0.12,
+        words: new Float32Array(9), // where the words lie on the moon's path (js/laptop.js); zeros on a phone
         focal: 1.45, focalT: 1.45, // the eye's focal length: panorama widens the view by lowering it
         reveal: 1, revealT: 1,
         orb: [0, 1.15, 8.5, 0.35], orbT: [0, 1.15, 8.5, 0.35],
@@ -2152,6 +2160,7 @@ void main(){
       gl.uniform1f(p.u.uMist, P.mist);
       gl.uniform1f(p.u.uWind, P.wind);
       gl.uniform3f(p.u.uFlash, P.flash, P.flashX, 0);
+      gl.uniform3fv(p.u.uWords, P.words);
       gl.uniform2fv(p.u.uShower, P.shower);
       gl.uniform4fv(p.u.uShowEye, P.showerEye);
       gl.uniform4fv(p.u.uShowGap, P.showerGap);

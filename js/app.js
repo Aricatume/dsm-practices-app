@@ -16,6 +16,7 @@
   const RF = window.DSMRefuge;
   const AC = window.DSMAudioCue;
   const TT = window.DSMTouch;
+  const LAP = window.DSMLaptop;
   const SPECS = (window.DSMVisualizer && window.DSMVisualizer.SPECS) || {};
 
   const TRIBUTE_TG_URL = "https://t.me/tribute/app?startapp=dUHt";
@@ -25,6 +26,7 @@
   const CATALOG_CORE = "./catalog.core.json?v=781";
 
   const W = new window.DSMWorld.LivingWorld($("world"));
+  if (LAP) LAP.world(W);
   const flora = new window.DSMFlora.Flora($("flora"), W);
   const stage = $("stage");
 
@@ -170,7 +172,7 @@
       seed: o.seed || 1, w, h, mineral: o.mineral || "river", wet: o.wet ?? 0.4, flat: o.flat ?? 0.35,
       dpr: Math.min(window.devicePixelRatio || 1, o.dpr || 2.5), light: [sunSide() * 0.45, -0.6, 0.66],
       // the label is raised out of the stone itself (see stones.js); the DOM text stays for screen readers
-      text: label || sub || o.icon ? { label, sub, icon: o.icon, fs: o.fs, small } : null,
+      text: label || sub || o.icon ? { label, sub, icon: o.icon, fs: o.fs, small, ...(LAP && LAP.on ? { far: 1 } : null) } : null,
     });
     el.classList.add("raised");
     el.innerHTML = `

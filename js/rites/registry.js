@@ -53,7 +53,7 @@
     "uderzhanie-zvuka": ["uzor-text.js?v=711", "uzor.js?v=711"],
     "vizualnaya-fiksaciya": ["fix-text.js?v=720", "fix.js?v=720"],
     "balans": ["heron-text.js?v=721", "heron.js?v=721"],
-    "stabilizaciya-vzglyada": ["shell-text.js?v=730", "shell.js?v=730"],
+    "stabilizaciya-vzglyada": ["shell-text.js?v=730", "shell.js?v=810"],
     "dekoncentraciya-vnimaniya": ["rain-text.js?v=730", "rain.js?v=730"],
     "__tishina": "tishina.js?v=610",
     // a minute for a whole chat, and its hour: not practices, opened by the bot's links
